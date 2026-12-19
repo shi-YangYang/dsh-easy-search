@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <linearGradient id="esb-bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="0.52" stop-color="#101D35"/>
+      <stop offset="1" stop-color="#0A2A46"/>
+    </linearGradient>
+    <linearGradient id="esb-brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="esb-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#38BDF8" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="esb-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#8FB4FF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" fill="url(#esb-bg)"/>
+  <rect width="1200" height="320" fill="url(#esb-grid)"/>
+  <circle cx="1020" cy="70" r="260" fill="url(#esb-glow)"/>
+  <circle cx="90" cy="300" r="190" fill="#2563EB" opacity="0.16"/>
+  <g transform="translate(72 68)">
+    <rect width="84" height="84" rx="24" fill="url(#esb-brand)"/>
+    <circle cx="38" cy="38" r="17" stroke="#FFFFFF" stroke-width="6.2"/>
+    <path d="M51 51L66 66" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="round"/>
+    <path d="M38 24.5L41 32.2L48.7 35.2L41 38.2L38 45.9L35 38.2L27.3 35.2L35 32.2L38 24.5Z" fill="#FFFFFF"/>
+  </g>
+  <text x="184" y="110" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="750" letter-spacing="-1">小洋 Easy Search</text>
+  <text x="186" y="148" fill="#AFC4E4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="500">为 DeepSeek Harness 打造的免费搜索与抓取控制面板</text>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">
+    <rect x="184" y="182" width="128" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#93C5FD" stroke-opacity="0.28"/>
+    <text x="204" y="205" fill="#DBEAFE">18 个免费引擎</text>
+    <rect x="324" y="182" width="226" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#93C5FD" stroke-opacity="0.28"/>
+    <text x="344" y="205" fill="#DBEAFE">原生 web_search + web_fetch</text>
+    <rect x="562" y="182" width="126" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#93C5FD" stroke-opacity="0.28"/>
+    <text x="582" y="205" fill="#DBEAFE">11 个内置工具</text>
+    <rect x="700" y="182" width="166" height="36" rx="18" fill="#34D399" fill-opacity="0.10" stroke="#6EE7B7" stroke-opacity="0.35"/>
+    <text x="720" y="205" fill="#A7F3D0">免 API Key · 免付费</text>
+  </g>
+  <g transform="translate(916 66)">
+    <rect width="212" height="188" rx="25" fill="#FFFFFF" fill-opacity="0.055" stroke="#BFDBFE" stroke-opacity="0.2"/>
+    <circle cx="56" cy="58" r="18" fill="#0F172A" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M68 70L84 86" stroke="#93C5FD" stroke-width="6" stroke-linecap="round"/>
+    <path d="M56 47L59 55L67 58L59 61L56 69L53 61L45 58L53 55L56 47Z" fill="#67E8F9"/>
+    <rect x="112" y="44" width="72" height="10" rx="5" fill="#DBEAFE" fill-opacity="0.8"/>
+    <rect x="112" y="63" width="52" height="8" rx="4" fill="#93C5FD" fill-opacity="0.45"/>
+    <rect x="36" y="108" width="140" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.55"/>
+    <rect x="36" y="128" width="108" height="8" rx="4" fill="#93C5FD" fill-opacity="0.35"/>
+    <rect x="36" y="148" width="64" height="20" rx="10" fill="#34D399" fill-opacity="0.24" stroke="#6EE7B7" stroke-opacity="0.35"/>
+    <circle cx="48" cy="158" r="4" fill="#34D399"/>
+    <rect x="58" y="155" width="30" height="6" rx="3" fill="#A7F3D0"/>
+  </g>
+  <text x="72" y="294" fill="#7E96B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500">dsh-easy-search · by 小洋 (shi-YangYang) · MIT</text>
+</svg>

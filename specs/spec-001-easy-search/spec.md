@@ -2,7 +2,7 @@
 
 ## 背景
 
-`dsh-easy-search` 当前只有初始许可证。需要基于 `dsh-free-search` 的免费能力，删除所有付费 API 与原作者指纹，以「小洋 Easy Search」品牌交付一个可在 DSH 0.3.x 中直接安装使用的插件，并发布到 dsh-market。
+`dsh-easy-search` 当前只有初始许可证。需要基于旧版上游搜索插件的免费能力，删除所有付费 API 与原作者指纹，以「小洋 Easy Search」品牌交付一个可在 DSH 0.3.x 中直接安装使用的插件，并发布到 dsh-market。
 
 ## 目标
 
@@ -15,11 +15,11 @@
 
 - 不提供任何 API Key 输入、凭据管理、付费扩展安装、模型计费搜索、自动升级、MCP 扩展生态。
 - 不重写 DSH 原生的 `web_search` 与 `web_fetch` 工具定义。
-- 不保留 `dsh-free-search` 的许可证、作者、仓库链接、包名、命令、配置命名空间、截图或问题编号注释。
+- 不保留旧版上游插件的许可证、作者、仓库链接、包名、命令、配置命名空间、截图或问题编号注释。
 
 ## 当前行为
 
-仓库仅有 MIT 许可证与初始提交；本机 profile 已安装上游 `dsh-free-search@1.3.4`，其将 `web.searchProvider` 设为 `ddg`、`web.fetchProvider` 设为 `fs-quality-fetch`，并展示大量付费、需 Key 引擎。
+仓库仅有 MIT 许可证与初始提交；本机 profile 已安装旧版上游搜索插件，其将 `web.searchProvider` 设为 `ddg`、`web.fetchProvider` 设为 `fs-quality-fetch`，并展示大量付费、需 Key 引擎。
 
 ## 目标行为
 
@@ -50,7 +50,7 @@
 
 - 侧栏入口与 `main` 面板；插件包详情页与行配置页复用同一面板；`/easy-search` 打开面板，`/easy-search-engine` 快速切换模式/引擎。
 - 面板至少包含：当前状态、搜索模式、引擎开关与顺序、工具开关、工具箱模式、安全搜索、Bing 市场、结果数、缓存、语言、恢复默认。
-- 所有修改经 Host 桥接保存到 volatile 配置；保存后立即生效并在界面反馈结果。
+- 所有修改经 Host 桥接保存：volatile 字段通过 `settings.mutate` 立即生效，工具箱模式通过 `configEditor.edit` 持久化并触发插件重载；界面反馈保存结果。
 - 界面文案简体中文为主，适配明暗主题（只用 DSH 主题 Token），适配窄屏。
 
 ### F5 品牌与发布
