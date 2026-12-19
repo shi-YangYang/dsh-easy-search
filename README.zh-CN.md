@@ -1,8 +1,8 @@
-# 小洋 Easy Search
+# dsh-easy-search — 小洋 Easy Search
 
 ![小洋 Easy Search：为 DeepSeek Harness 打造的免费搜索与抓取控制面板](./assets/banner.svg)
 
-[![npm version](https://img.shields.io/npm/v/dsh-easy-search?style=flat-square)](https://www.npmjs.com/package/dsh-easy-search)
+[![GitHub package version](https://img.shields.io/github/package-json/v/shi-YangYang/dsh-easy-search?style=flat-square)](https://github.com/shi-YangYang/dsh-easy-search/blob/main/package.json)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](./LICENSE)
 
@@ -10,11 +10,13 @@
 
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-06b6d4?style=flat-square)](./docs/DETAIL.md)
 
-为 DSH 提供免费多引擎搜索、抓取与工具面板，原生融合 web_search 与 web_fetch。
+小洋 Easy Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工具面板，融合原生 web_search / web_fetch。
 
 [English](./README.md) | 简体中文
 
 ![小洋 Easy Search 控制面板](./assets/screenshot.png)
+
+![小洋 Easy Search 功能概览](./assets/preview.svg)
 
 ## 目录
 
@@ -75,7 +77,7 @@ web_fetch("https://example.com/page")     # DSH 原生 HTTP → 本地浏览器�
 | `weather` | 通过 Open-Meteo 获取当前天气与 1–7 天预报 |
 | `free_search_test` | 测试免费引擎可用性、结果数量与错误分类 |
 | `research` | 多引擎搜索 + 抓取正文，输出带来源、正文摘录、注记与质量评估的证据包 |
-| `cache_search` | 在 `research` 已抓取的本地正文缓存中全文检索 |
+| `cache_search` | 在 `research` 已抓取的本地正文缓存中，按配置的保留时间内全文检索 |
 | `domain_search` | 查询软件包、版本、论文、漏洞、金融、事实、新闻与法律等免费垂直数据源 |
 | `scholar_fulltext` | 按 DOI、URL 或学术查询抓取开放获取全文并提取正文 |
 | `scholar_citations` | 按 DOI 查询参考文献与被引论文（OpenAlex，必要时 Semantic Scholar 兜底） |
@@ -88,7 +90,7 @@ web_fetch("https://example.com/page")     # DSH 原生 HTTP → 本地浏览器�
 - **原生融合**：在 DSH 的 `ctx.web` 服务上注册 `easy-search` 搜索与抓取提供方，原生工具名称、参数与输出格式保持不变。
 - **智能路由与回退**：按查询语言、意图与时间过滤需求排序，失败、限流或验证码会自动冷却并回退到下一个引擎。
 - **并发聚合**：`multi` 模式与 `multi_search` 并发查询多个引擎，合并重复 URL 并按域名交错展示，便于交叉验证。
-- **研究证据包**：`research` 抓取页面正文、清理 HTML、写入本地缓存并估算证据质量；`cache_search` 可复用最近 7 天的正文。
+- **研究证据包**：`research` 抓取页面正文、清理 HTML、写入本地缓存并估算证据质量；`cache_search` 按配置的保留时间（默认 5 分钟，最长 60 分钟）检索正文。
 - **网页抓取增强**：默认复用 DSH 原生 `HttpFetchProvider`；正文过短或遇到验证页时，使用本机已安装的 Chrome / Edge 无头渲染；可显式开启 Parallel 官方匿名抓取兜底（不发送带查询参数的 URL）。
 - **原生控制面板**：使用 DSH 主题 token 与 BeUI 组件，支持浅色/深色主题、移动端布局、键盘操作与即时保存反馈。
 - **透明的配置归属**：所有配置保存在 DSH profile 的 `easy-search` 命名空间中，可一键恢复默认，不改写 DSH 其他插件配置。
@@ -118,15 +120,15 @@ SearXNG 与 Degoog 需要你在“偏好”中填写自己的实例地址；Anti
 | `safeSearch` | `off` | `off` / `moderate` / `strict` |
 | `bingMarket` | 空 | Bing 市场代码（如 `zh-CN`、`en-US`），空为自动 |
 | `lang` / `uiLang` / `promptLanguage` | `zh` / 自动 / `en` | 搜索语言、界面语言、系统提示语言 |
-| `cache` / `cacheTtl` | `true` / `5` | `research` 正文缓存开关与保留时间（分钟） |
+| `cache` / `cacheTtl` | `true` / `5` | `research` 正文缓存开关与保留时间（分钟，0–60）；同时限制短时搜索结果缓存 |
 | `multiMaxEngines` / `multiMinSources` / `multiMaxResults` / `searchBudgetMs` | `4` / `2` / `20` / `30000` | 并发引擎上限、最少来源数、默认结果数与搜索时间预算 |
 | `searxngInstances` / `degoogInstances` | `[]` | 自建实例地址（每行一个） |
 | `blockedDomains` | `[]` | 屏蔽域名（每行一个），搜索结果与抓取都会跳过 |
 | `searchProxy` | 空 | 搜索代理（`http://` / `https://` / `socks5://`），留空使用环境代理 |
-| `browserFetch` / `browserPath` / `browserProxy` | `true` / 自动 / `system` | 浏览器渲染兜底与浏览器路径 |
+| `browserFetch` / `browserPath` | `true` / 自动 | 浏览器渲染兜底与浏览器路径（经逐跳校验的本机防护代理） |
 | `parallelFetch` | `off` | `keyless` 时启用 Parallel 匿名抓取兜底 |
 | `extract` | `off` | `simple` 时在返回前提取正文主体 |
-| `webIntegration` | `true` | 首次加载时自动接入默认/旧版提供方选择 |
+| `webIntegration` | `true` | 首次加载时自动接入默认/旧版提供方；在面板做显式选择后持久化为 `false`，恢复默认不会重新覆盖 |
 
 运行环境变量：`EASY_SEARCH_CACHE_DIR` 覆盖正文缓存目录（默认 `~/.cache/dsh-easy-search`）；`EASY_SEARCH_COOLDOWN_FILE` 覆盖冷却状态文件；`AGY_MODEL` 覆盖 Antigravity CLI 使用的模型。
 

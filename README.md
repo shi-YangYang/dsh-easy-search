@@ -1,8 +1,8 @@
-# Easy Search by 小洋
+# dsh-easy-search — Easy Search by 小洋
 
 ![Easy Search by 小洋: free search and fetch control panel for DeepSeek Harness](./assets/banner.svg)
 
-[![npm version](https://img.shields.io/npm/v/dsh-easy-search?style=flat-square)](https://www.npmjs.com/package/dsh-easy-search)
+[![GitHub package version](https://img.shields.io/github/package-json/v/shi-YangYang/dsh-easy-search?style=flat-square)](https://github.com/shi-YangYang/dsh-easy-search/blob/main/package.json)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](./LICENSE)
 
@@ -10,11 +10,13 @@
 
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-06b6d4?style=flat-square)](./docs/DETAIL.en.md)
 
-Free multi-engine search, fetch and tool panel for DSH, fused with native web_search and web_fetch.
+Easy Search by 小洋: keyless multi-engine search, fetch and research tools for DSH with native web_search / web_fetch.
 
 English | [简体中文](./README.zh-CN.md)
 
 ![Easy Search by 小洋 control panel](./assets/screenshot.png)
+
+![Easy Search feature overview](./assets/preview.svg)
 
 ## Table of Contents
 
@@ -75,7 +77,7 @@ Search results contain source titles, URLs and snippets; full page bodies are fe
 | `weather` | Current weather and a 1–7 day forecast via Open-Meteo |
 | `free_search_test` | Test free engines and report availability, result counts and failure classes |
 | `research` | Search, fetch page bodies and produce an evidence pack with sources, excerpts, notes and a quality estimate |
-| `cache_search` | Full-text search over pages previously fetched by `research` |
+| `cache_search` | Full-text search over pages previously fetched by `research` within the configured cache retention |
 | `domain_search` | Look up packages, releases, papers, advisories, finance, facts, news and legal sources on free vertical APIs |
 | `scholar_fulltext` | Resolve open-access full text by DOI, URL or scholarly query and extract the body |
 | `scholar_citations` | Get references and citing papers for a DOI (OpenAlex, Semantic Scholar fallback) |
@@ -88,7 +90,7 @@ With **Toolbox mode** on, long-tail tools fold into one `extra_search({ mode, ar
 - **Native integration**: registers `easy-search` search and fetch providers on DSH's `ctx.web` service; native tool names, parameters and output shapes stay intact.
 - **Smart routing**: orders engines by query language, intent and time-filter needs; failures, rate limits and captchas cool down and fall back automatically.
 - **Concurrent merge**: `multi` mode and `multi_search` query several engines at once, deduplicate URLs and interleave by domain for cross-source verification.
-- **Research evidence pack**: `research` fetches and cleans page bodies, stores them in a local cache and estimates evidence quality; `cache_search` reuses the last 7 days.
+- **Research evidence pack**: `research` fetches and cleans page bodies, stores them in a local cache and estimates evidence quality; `cache_search` searches the configured retention window (default 5 minutes, up to 60).
 - **Fetch enhancement**: reuses DSH's native `HttpFetchProvider`; renders short or challenged pages with local Chrome/Edge; optional Parallel official anonymous fallback never sends URLs with query strings.
 - **Native control panel**: DSH theme tokens and BeUI components, light/dark aware, responsive, keyboard accessible, with immediate save feedback.
 - **Clear ownership**: all settings live in the profile's `easy-search` namespace, can be restored to defaults, and never rewrite other plugins' configuration.
@@ -118,15 +120,15 @@ Manage settings in the panel; values are stored on the profile's `easy-search` r
 | `safeSearch` | `off` | `off` / `moderate` / `strict` |
 | `bingMarket` | empty | Bing market code (for example `zh-CN`, `en-US`); empty selects automatically |
 | `lang` / `uiLang` / `promptLanguage` | `zh` / auto / `en` | Search language, interface language and prompt language |
-| `cache` / `cacheTtl` | `true` / `5` | Research body cache switch and retention in minutes |
+| `cache` / `cacheTtl` | `true` / `5` | Research page cache switch and retention in minutes (0–60); also bounds the short-lived search result cache |
 | `multiMaxEngines` / `multiMinSources` / `multiMaxResults` / `searchBudgetMs` | `4` / `2` / `20` / `30000` | Concurrent engine cap, minimum sources, default result limit and total search budget |
 | `searxngInstances` / `degoogInstances` | `[]` | Self-hosted instance URLs (one per line) |
 | `blockedDomains` | `[]` | Domains skipped by search and fetch (one per line) |
 | `searchProxy` | empty | Search proxy (`http://`, `https://`, `socks5://`); empty follows environment proxies |
-| `browserFetch` / `browserPath` / `browserProxy` | `true` / auto / `system` | Browser render fallback and executable selection |
+| `browserFetch` / `browserPath` | `true` / auto | Browser render fallback and executable selection (runs behind a hop-by-hop validating loopback guard) |
 | `parallelFetch` | `off` | Set `keyless` to enable Parallel anonymous fetch fallback |
 | `extract` | `off` | Set `simple` to extract the main content before returning |
-| `webIntegration` | `true` | Auto-connect default or legacy provider selections on first load |
+| `webIntegration` | `true` | Auto-connect default or legacy selections on first load; an explicit panel choice persists `false` and Reset never re-claims it |
 
 Environment overrides: `EASY_SEARCH_CACHE_DIR` for the research cache directory (default `~/.cache/dsh-easy-search`), `EASY_SEARCH_COOLDOWN_FILE` for cooldown state, and `AGY_MODEL` for the Antigravity CLI model.
 

@@ -12,15 +12,24 @@ DSH 0.3.0-rc.4 的 `web` provider 选择保存在 volatile config ref 中，写�
 - 搜索 provider 与抓取 provider 都以 `easy-search` 注册；注册与释放由 `ctx.effect` 管理。
 - 初始自动接管只在当前值为空、出厂默认或旧版值（`ddg` / `http` / `fs-quality-fetch`）时执行，
   并写入 `web.searchProvider` / `web.fetchProvider`。显式选择的其他提供方保持不变。
+- 面板中任何一次显式搜索/抓取选择都会先把本插件配置的 `webIntegration` 持久化为 `false`，
+  再改 `web` 配置；因此“交还原生”在插件重载与 DSH 重启后仍保持原生。恢复默认保留该标志，
+  不会重新接管用户显式选择；重新接入仍通过面板显式操作。
 - 接管写入通过当前 HMR 服务的 `executing.exit` 跳出启动事务后再调用 `settings.mutate`；
   若宿主没有该内部字段则直接尝试并记录警告，不阻塞插件加载。
 - 抓取链路为 DSH 原生 `HttpFetchProvider` → 本机 Chrome/Edge 无头渲染 → 可选 Parallel 官方匿名
-  `web_fetch` MCP 兜底；浏览器与 Parallel 仅处理通过 SSRF 校验的公网 URL，Parallel 不接收带查询参数的 URL。
+  `web_fetch` MCP 兜底。真实 4xx/5xx 原生结果原样返回，不会被改写为 200；浏览器输出截断标志如实透传。
+- 浏览器兜底强制走本机回环防护代理（`browser_guard.js`）：每个 `CONNECT` 与 HTTP 请求先解析并校验
+  全部地址为公网（或显式允许的 fake-IP 段），再连接已校验的 IP 字面量，防 DNS rebinding；Chromium
+  禁用隐式回环绕过，重定向作为新代理请求逐跳校验。Parallel 仅处理通过公网校验且无查询串的 URL。
 - 面板桥位于 `/api/easy-search/*`，每个请求经过 Host/Origin 围栏和 DSH `connection` 认证；
   未取得连接服务时返回失败关闭（fail closed）。
 - volatile 设置通过 `settings.mutate` 保存并立即生效；非 volatile 的工具箱开关通过
   `configEditor.edit` 写入 profile 配置后由 Loader 重载插件。面板状态合并 resolved config 与
   volatile descriptor，避免只读投影遗漏非 volatile 字段。
+- `research` 与 `cache_search` 各自注册独立 effect，可分别开关。SQLite 正文缓存遵循 `cache` /
+  `cacheTtl`（0–60 分钟）；`cacheSize` 统计保留窗口内的正文条目，清空操作同时删除 SQLite 正文与
+  搜索内存缓存。搜索 LRU 也受同一缓存开关与保留时长约束。
 - 面板使用 vendored BeUI 组件与 DSH 主题 Token，源码在 `src/client/`，构建产物 `client/client.js`
   入库以便直接加载。
 
@@ -38,4 +47,5 @@ DSH 0.3.0-rc.4 的 `web` provider 选择保存在 volatile config ref 中，写�
 ## Consequences
 
 初始接管依赖 DSH HMR 服务的 `executing` 运行时字段；若未来宿主移除该字段，首次接管可能只记录警告，
-用户仍可在面板中点击“接入 Easy Search”完成切换。工具箱切换会触发一次插件重载，面板会自动恢复。
+用户仍可在面板中点击“接入 Easy Search”完成切换。工具箱切换会触发一次插件重载，面板会自动恢复；
+由于手动选择已先持久化 `webIntegration: false`，重载不会重新覆盖“交还原生”的选择。
