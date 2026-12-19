@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { TOOL_IDS } from "../lib/core/settings.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const problems = [];
@@ -26,7 +27,7 @@ for (const entry of [".", "./client", "./icon", "./locale/*.json"]) {
 const required = [
   "lib/index.js", "cordis.patch.yml", "client/client.js", "icon.svg",
   "locale/zh.json", "locale/en.json", "docs/DETAIL.md", "docs/DETAIL.en.md",
-  "assets/banner.svg", "assets/preview.svg",
+  "assets/banner.svg", "assets/preview.svg", "assets/preview-en.svg",
   "assets/screenshot.png", "assets/screenshot-en.png", "screenshots.json",
   "README.md", "README.zh-CN.md", "LICENSE",
   "THIRD_PARTY_NOTICES.md", "src/client/beui/LICENSE",
@@ -34,7 +35,7 @@ const required = [
 for (const path of required) {
   if (!existsSync(resolve(root, path)) || statSync(resolve(root, path)).size === 0) fail(`missing or empty required file: ${path}`);
 }
-for (const entry of ["lib/", "client/", "cordis.patch.yml", "locale/*.json", "docs", "assets/banner.svg", "assets/preview.svg", "assets/screenshot*.png", "screenshots.json", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+for (const entry of ["lib/", "client/", "cordis.patch.yml", "locale/*.json", "docs", "assets/banner.svg", "assets/preview*.svg", "assets/screenshot*.png", "screenshots.json", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
   if (!manifest.files?.includes(entry)) fail(`package files missing ${entry}`);
 }
 
@@ -63,6 +64,9 @@ for (const lang of ["zh", "en"]) {
       const target = /^\!\[[^\]]+\]\(([^)]+)\)$/.exec(lines[0])?.[1];
       const imagePath = resolve(root, dirname(meta.detail), target ?? "");
       if (!target || !existsSync(imagePath)) fail(`${meta.detail} image target does not exist`);
+      else if (target && imagePath !== resolve(root, lang === "en" ? "assets/screenshot-en.png" : "assets/screenshot.png")) {
+        fail(`${meta.detail} must use the ${lang === "en" ? "English" : "Chinese"} screenshot`);
+      }
     }
   }
 }
@@ -76,7 +80,7 @@ if (!client.includes("window.__ModuleLoader__.load") || !client.includes('requir
 // Brand and paid-engine exclusion across shipped source, fixtures and docs.
 const bannedBrand = /DDDMUC|dsh-free-search|web-search-free|dsh_free_search|free-search-engine|modsearch/i;
 const bannedEngines = /\b(zhipu|perplexity|serpbase|serply|serper|metaso|yandex|yuanbao|doubao|zhihu_global|zhihu_site|openai|gemini|claude|deepseek-tools|deepseek-official|google_search)\b/i;
-const bannedLegacy = /easy-search-mcp|P3-[1-8]|assert-weather-contract|mcp_server\.js|registries\.py|sec_edgar\.py|0\.8\.[45]|移植方案/i;
+const bannedLegacy = /easy-search-mcp|P3-[1-8]|assert-weather-contract|mcp_server\.js|registries\.py|sec_edgar\.py|0\.8\.[45]|移植方案|ponytail|参考实现|stdio MCP|MCP server|\bT1(?:\.5)?\b|首版|rapidfuzz|reference implementation|ported from|earlier version/i;
 const bannedCredentialCode = /\b(api[_-]?key|authorization|bearer|resolveApiKey|openAlexApiKey|s2ApiKey|resolveCredential|credentialStore)\b|ctx\.credentials/i;
 const generated = new Set(["src/client/beui.generated.css"]);
 const binaryExt = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2"]);
@@ -148,6 +152,19 @@ for (const path of ["src/client/styles.ts", "src/client/beui.css"]) {
   const text = read(path);
   if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/.test(text)) fail(`${path}: fixed color literal found; use DSH theme tokens`);
 }
+const panelCss = ["src/client/styles.ts", "src/client/beui.css"].map(read).join("\n");
+const definedTokens = new Set([...panelCss.matchAll(/(--es-[a-z0-9-]+)\s*:/g)].map((match) => match[1]));
+for (const match of panelCss.matchAll(/var\((--es-[a-z0-9-]+)/g)) {
+  if (!definedTokens.has(match[1])) fail(`panel CSS uses undefined token ${match[1]}`);
+}
+
+// Brand illustrations must not drift from the registered tool count.
+const bannerSvg = read("assets/banner.svg");
+const previewZh = read("assets/preview.svg");
+const previewEn = read("assets/preview-en.svg");
+if (!bannerSvg.includes(`${TOOL_IDS.length} 个内置工具`)) fail("assets/banner.svg: built-in tool count is stale");
+if (!previewZh.includes(`${TOOL_IDS.length} 个免费工具`)) fail("assets/preview.svg: tool count is stale");
+if (!previewEn.includes(`${TOOL_IDS.length} built-in tools`)) fail("assets/preview-en.svg: tool count is stale");
 
 // Config surface: no static web takeover, no credential fields.
 for (const path of ["lib/index.js", "lib/core/settings.js", "lib/core/web_integration.js", "lib/core/fetch.js"]) {
@@ -172,9 +189,12 @@ for (const path of ["README.md", "README.zh-CN.md"]) {
   const intro = lines.slice(1).find((line) => line.trim() && !line.startsWith("![") && !line.startsWith("[![") && !line.startsWith("English |") && !line.startsWith("简体中文") && !line.startsWith("<!--"));
   if (!intro || intro.length >= 120) fail(`${path}: missing one-line intro under 120 characters`);
   else if (intro.trim() !== readmeIntros[path]) fail(`${path}: intro must match the package/project description (${readmeIntros[path]})`);
-  if (!text.includes("](./assets/screenshot.png)") && path === "README.md") fail(`${path}: panel screenshot missing`);
-  if (!text.includes("](./assets/screenshot.png)") && path === "README.zh-CN.md") fail(`${path}: panel screenshot missing`);
-  if (!text.includes("](./assets/preview.svg)")) fail(`${path}: overview illustration assets/preview.svg is not referenced`);
+  const wantedAssets = path === "README.md"
+    ? ["./assets/screenshot-en.png", "./assets/preview-en.svg"]
+    : ["./assets/screenshot.png", "./assets/preview.svg"];
+  for (const asset of wantedAssets) {
+    if (!text.includes(`](${asset})`)) fail(`${path}: localized image ${asset} is not referenced`);
+  }
   if (/npmjs\.com\/package\/dsh-easy-search/.test(text)) fail(`${path}: npm badge must only be used after the registry package is live`);
   if (!/https:\/\/img\.shields\.io\//.test(text)) fail(`${path}: no shields badge found`);
   const badgeLines = text.split(/\r?\n/).filter((line) => line.includes("img.shields.io/"));

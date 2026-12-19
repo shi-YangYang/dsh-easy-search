@@ -35,8 +35,8 @@
   --color-muted-foreground: var(--es-ink-2);
   --color-accent: var(--es-surface-2);
   --color-accent-foreground: var(--es-ink);
-  --color-border: var(--es-line);
-  --color-input: var(--es-line-strong);
+  --color-border: var(--es-border);
+  --color-input: var(--es-border-strong);
   --color-ring: var(--es-brand);
   --color-destructive: var(--es-error);
   --color-success: var(--es-success);
@@ -65,8 +65,8 @@
   --color-muted-foreground: var(--es-ink-2);
   --color-accent: var(--es-surface-2);
   --color-accent-foreground: var(--es-ink);
-  --color-border: var(--es-line);
-  --color-input: var(--es-line-strong);
+  --color-border: var(--es-border);
+  --color-input: var(--es-border-strong);
   --color-ring: var(--es-brand);
   --color-destructive: var(--es-error);
   --color-success: var(--es-success);

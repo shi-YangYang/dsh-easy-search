@@ -46,3 +46,64 @@ test("authority helpers parse IPv4/IPv6 loopback and host header ports", () => {
   assert.equal(parseAuthority("127.0.0.1:58562").hostname, "127.0.0.1");
   assert.equal(parseAuthority("bad host"), null);
 });
+
+test("web-provider bridge persists the manual opt-out before switching providers", async () => {
+  const { Readable } = await import("node:stream");
+  const { createBridgeRoutes } = await import("../lib/core/bridge.js");
+  const { planAutoIntegration } = await import("../lib/core/web_integration.js");
+  const calls = [];
+  const pluginSettings = { webIntegration: true };
+  const providerValues = { searchProvider: "easy-search", fetchProvider: "easy-search" };
+  const web = {
+    config: {
+      searchProvider: { get: () => providerValues.searchProvider },
+      fetchProvider: { get: () => providerValues.fetchProvider },
+    },
+  };
+  const settings = {
+    describe: () => [{ ns: "easy-search", revision: 1, value: pluginSettings }],
+    mutate: async (ns, ops) => {
+      calls.push([ns, ops]);
+      for (const op of ops) {
+        const key = op.path[0];
+        if (ns === "easy-search") pluginSettings[key] = op.value;
+        else if (op.op === "unset") providerValues[key] = undefined;
+        else providerValues[key] = op.value;
+      }
+    },
+  };
+  const routes = createBridgeRoutes({
+    settings,
+    getConfig: () => pluginSettings,
+    web,
+    searchService: { diagnostics: () => [], clearCache() {}, cacheSize: () => 0 },
+    providers: () => ({ search: [], fetch: [] }),
+    getConnection: () => ({ admit: () => ({ peer: { id: "owner" } }) }),
+    trust: { hosts: [], publicHost: "" },
+    version: "1.0.0",
+    logger: { warn() {} },
+  });
+  const route = routes.find((entry) => entry.path === "/api/easy-search/web-provider");
+  const req = Readable.from([Buffer.from(JSON.stringify({ search: "native", fetch: "native" }))]);
+  req.method = "POST";
+  req.headers = { host: "127.0.0.1:58562", origin: "http://127.0.0.1:58562", "content-type": "application/json" };
+  req.socket = { remoteAddress: "127.0.0.1", localAddress: "127.0.0.1" };
+  const response = await new Promise((resolve, reject) => {
+    const res = {
+      statusCode: 0,
+      writeHead(status) { this.statusCode = status; },
+      end(payload) { resolve({ status: this.statusCode, body: JSON.parse(payload) }); },
+    };
+    route.handler(req, res).catch(reject);
+  });
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0][0], "easy-search");
+  assert.equal(calls[0][1][0].path[0], "webIntegration");
+  assert.equal(calls[0][1][0].value, false);
+  assert.equal(calls[1][0], "web");
+  assert.equal(response.body.value.integration.searchState, "native-auto");
+  assert.equal(response.body.value.integration.fetchState, "native");
+  assert.equal(pluginSettings.webIntegration, false);
+  assert.deepEqual(planAutoIntegration(web, pluginSettings), []);
+});

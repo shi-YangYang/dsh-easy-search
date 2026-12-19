@@ -155,6 +155,50 @@ test("all engines failing produces a clear error; cooldown skips failing engine 
   }
 });
 
+test("search result cache honors a reduced TTL and is cleared while disabled", async () => {
+  let clock = 1_000_000;
+  let calls = 0;
+  const config = {
+    provider: "exa", enabledEngines: ["exa"], fallbackOrder: ["exa"], lang: "en",
+    cache: true, cacheTtl: 60, multiMinSources: 1, multiMaxEngines: 1, searchBudgetMs: 5000,
+  };
+  const service = createSearchService({
+    getConfig: () => config,
+    now: () => clock,
+    logger: { warn() {} },
+    overrideRunners: {
+      exa: async () => {
+        calls += 1;
+        return {
+          sources: [
+            { url: `https://good.example/${calls}/1`, title: "DeepSeek Harness", snippet: "DeepSeek Harness guide" },
+            { url: `https://good.example/${calls}/2`, title: "DeepSeek Harness docs", snippet: "More DeepSeek Harness details" },
+          ],
+          truncated: false,
+        };
+      },
+    },
+  });
+  const hit = await service.searchOnce({ query: "DeepSeek Harness" });
+  assert.equal(hit._cache, "miss");
+  clock += 10 * 60_000;
+  assert.equal((await service.searchOnce({ query: "DeepSeek Harness" }))._cache, "hit");
+  assert.equal(calls, 1);
+  config.cacheTtl = 5;
+  const expired = await service.searchOnce({ query: "DeepSeek Harness" });
+  assert.equal(expired._cache, "miss");
+  assert.equal(calls, 2);
+  config.cache = false;
+  await service.searchOnce({ query: "DeepSeek Harness" });
+  assert.equal(calls, 3);
+  config.cache = true;
+  config.cacheTtl = 60;
+  const afterReenable = await service.searchOnce({ query: "DeepSeek Harness" });
+  assert.equal(afterReenable._cache, "miss");
+  assert.equal(calls, 4);
+  assert.equal(service.cacheSize(), 1);
+});
+
 test("explicit mode returns engine error when only engine fails", async () => {
   const { service } = makeService({
     bing: async () => { throw new Error("captcha"); },

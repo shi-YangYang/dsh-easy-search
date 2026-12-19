@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import http from "node:http";
 import net from "node:net";
 import { createBrowserGuardProxy, resolvePublicTarget } from "../lib/core/browser_guard.js";
+import { assertPublicUrl } from "../lib/ssrf.js";
 
 test("browser guard resolves public targets once and rejects private or mixed answers", async () => {
   const publicLookup = async () => [{ address: "93.184.216.34", family: 4 }];
@@ -15,6 +16,13 @@ test("browser guard resolves public targets once and rejects private or mixed an
     /resolves to private address 127\.0\.0\.1/,
   );
   await assert.rejects(() => resolvePublicTarget("nowhere.example", { lookup: async () => [] }), /no address/);
+});
+
+test("SSRF validation rejects IPv4-compatible IPv6 loopback forms", async () => {
+  await assert.rejects(() => assertPublicUrl("http://[::127.0.0.1]/"), /private address/);
+  await assert.rejects(() => assertPublicUrl("http://[::7f00:1]/"), /private address/);
+  await assert.rejects(() => assertPublicUrl("http://[0:0:0:0:0:0:7f00:1]/"), /private address/);
+  await assert.rejects(() => resolvePublicTarget("[::7f00:1]"), /SSRF blocked/);
 });
 
 test("browser guard blocks loopback HTTP proxy requests and CONNECT tunnels", async () => {
