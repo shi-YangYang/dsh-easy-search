@@ -21,9 +21,8 @@ const FREE_ENGINES = [
 
 test("catalog contains exactly the 18 free engines and no paid engines", () => {
   assert.deepEqual([...ALL_ENGINE_IDS].sort(), [...FREE_ENGINES].sort());
-  for (const paid of ["perplexity", "zhipu", "brave", "openai", "gemini", "claude", "deepseek-tools", "deepseek-official", "serper", "tavily-paid"]) {
-    assert.equal(ENGINE_BY_ID[paid], undefined);
-  }
+  assert.equal(Object.keys(ENGINE_BY_ID).length, FREE_ENGINES.length);
+  assert.ok(ALL_ENGINE_IDS.every((id) => FREE_ENGINES.includes(id)));
   assert.equal(SEARCH_MODES.length, 20);
   assert.ok(DEFAULT_ENABLED_ENGINES.every((id) => ALL_ENGINE_IDS.includes(id)));
 });
@@ -211,6 +210,22 @@ test("multi search throws after every engine fails", async () => {
     ddg: async () => { throw new Error("boom3"); },
   });
   await assert.rejects(() => service.multiSearch({ query: "DeepSeek Harness" }), /all multi-search engines failed/);
+});
+
+test("multi search honors configured default result limit and an unlimited engine cap", async () => {
+  const seen = [];
+  const runner = (name) => async () => {
+    seen.push(name);
+    return { sources: [{ url: `https://${name}.example/1`, title: name, snippet: name }], truncated: false };
+  };
+  const { service } = makeService(
+    { bing: runner("bing"), exa: runner("exa"), ddg: runner("ddg") },
+    { multiMaxEngines: 0, multiMaxResults: 2 },
+  );
+  const result = await service.multiSearch({ query: "DeepSeek Harness" });
+  assert.equal(seen.length, 3);
+  assert.equal(result.sources.length, 2);
+  assert.equal(result.enginesUsed.length, 3);
 });
 
 test("engine test reports ok/failure and honors time range", async () => {

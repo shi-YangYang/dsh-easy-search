@@ -1,0 +1,112 @@
+{
+  "name": "dsh-easy-search",
+  "version": "1.0.0",
+  "description": "小洋 Easy Search：为 DeepSeek Harness 提供开箱即用的免费多引擎搜索、网页抓取与控制面板，融合原生 web_search / web_fetch，无需任何 API Key。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "client/",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "assets/banner.svg",
+    "assets/preview.svg",
+    "assets/screenshot*.png",
+    "screenshots.json",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "search",
+    "keyless-search",
+    "multi-search",
+    "web-search",
+    "web-fetch",
+    "research",
+    "bing",
+    "duckduckgo",
+    "searxng",
+    "scholar"
+  ],
+  "license": "MIT",
+  "author": "小洋 (shi-YangYang)",
+  "homepage": "https://github.com/shi-YangYang/dsh-easy-search#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shi-YangYang/dsh-easy-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shi-YangYang/dsh-easy-search/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.18",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-settings": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/dsh-web": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/dsh-web-fetch-http": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/schemastery": ">=3.18.4 <4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": { "optional": true },
+    "@deepseek-ai/dsh-settings": { "optional": true },
+    "@deepseek-ai/dsh-tools": { "optional": true },
+    "@deepseek-ai/dsh-web": { "optional": true },
+    "@deepseek-ai/dsh-web-fetch-http": { "optional": true },
+    "@deepseek-ai/schemastery": { "optional": true }
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-web-fetch-http": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "^3.20.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.25.0",
+    "lucide-react": "^0.468.0",
+    "motion": "^14.10.1",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-commands"
+      ]
+    },
+    "engines": {
+      "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+    }
+  }
+}

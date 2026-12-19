@@ -1,0 +1,73 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./**/*.{ts,tsx}";
+@source "./beui/**/*.{ts,tsx}";
+
+@layer base {
+  .es-root button,
+  .es-root input {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .es-root *,
+  .es-root *::before,
+  .es-root *::after {
+    border-width: 0;
+    border-style: solid;
+  }
+}
+
+@theme inline {
+  --color-background: var(--es-surface);
+  --color-foreground: var(--es-ink);
+  --color-card: var(--es-surface);
+  --color-card-foreground: var(--es-ink);
+  --color-popover: var(--es-surface);
+  --color-popover-foreground: var(--es-ink);
+  --color-primary: var(--es-brand);
+  --color-primary-foreground: var(--dsw-alias-bg-base, #ffffff);
+  --color-secondary: var(--es-surface-2);
+  --color-secondary-foreground: var(--es-ink);
+  --color-muted: var(--es-surface-2);
+  --color-muted-foreground: var(--es-ink-2);
+  --color-accent: var(--es-surface-2);
+  --color-accent-foreground: var(--es-ink);
+  --color-border: var(--es-line);
+  --color-input: var(--es-line-strong);
+  --color-ring: var(--es-brand);
+  --color-destructive: var(--es-error);
+  --color-success: var(--es-success);
+}
+
+.es-root button,
+.es-root input {
+  font: inherit;
+}
+
+
+/* Resolve the semantic palette inside the dashboard root so DSH theme tokens
+   are available where the Tailwind utilities are actually used. */
+.es-root {
+  --color-background: var(--es-surface);
+  --color-foreground: var(--es-ink);
+  --color-card: var(--es-surface);
+  --color-card-foreground: var(--es-ink);
+  --color-popover: var(--es-surface);
+  --color-popover-foreground: var(--es-ink);
+  --color-primary: var(--es-brand);
+  --color-primary-foreground: var(--dsw-alias-bg-base, #ffffff);
+  --color-secondary: var(--es-surface-2);
+  --color-secondary-foreground: var(--es-ink);
+  --color-muted: var(--es-surface-2);
+  --color-muted-foreground: var(--es-ink-2);
+  --color-accent: var(--es-surface-2);
+  --color-accent-foreground: var(--es-ink);
+  --color-border: var(--es-line);
+  --color-input: var(--es-line-strong);
+  --color-ring: var(--es-brand);
+  --color-destructive: var(--es-error);
+  --color-success: var(--es-success);
+}
