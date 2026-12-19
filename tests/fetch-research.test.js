@@ -81,6 +81,41 @@ test("fetch provider uses opt-in Parallel keyless fallback and never sends query
   assert.equal(browserCalls, 0);
 });
 
+test("fetch provider keeps real 4xx/5xx responses instead of rewriting them as 200", async () => {
+  let browserCalls = 0;
+  const provider = createFetchProvider({
+    getConfig: () => ({ browserFetch: true }),
+    httpProvider: fakeHttp({ url: "https://example.com/missing", statusCode: 404, body: { kind: "text", content: "not found" }, truncated: false }),
+    browserAvailable: () => "/fake/chrome",
+    browserFetch: async () => { browserCalls += 1; return `<html><body><p>${LONG_TEXT}</p></body></html>`; },
+    validateUrl: async (url) => new URL(url),
+    logger: { warn() {} },
+  });
+  const result = await provider.fetch({ url: "https://example.com/missing" });
+  assert.equal(result.statusCode, 404);
+  assert.equal(result.body.content, "not found");
+  assert.equal(browserCalls, 0);
+});
+
+test("browser fallback runs behind the loopback guard and propagates truncation", async () => {
+  let seenOptions = null;
+  const provider = createFetchProvider({
+    getConfig: () => ({ browserFetch: true }),
+    httpProvider: fakeHttp(html("tiny")),
+    browserAvailable: () => "/fake/chrome",
+    browserFetch: async (_path, _url, options) => {
+      seenOptions = options;
+      return { html: `<html><body><article><p>${LONG_TEXT}</p></article></body></html>`, truncated: true };
+    },
+    validateUrl: async (url) => new URL(url),
+    logger: { warn() {} },
+  });
+  const result = await provider.fetch({ url: "https://example.com/a" });
+  assert.equal(result.statusCode, 200);
+  assert.equal(result.truncated, true);
+  assert.match(seenOptions.guardProxy, /^http:\/\/127\.0\.0\.1:\d+$/);
+});
+
 test("research collects sources and fetched documents, degrades gracefully and writes cache", async () => {
   const dir = mkdtempSync(join(tmpdir(), "easy-search-research-"));
   process.env.EASY_SEARCH_CACHE_DIR = dir;

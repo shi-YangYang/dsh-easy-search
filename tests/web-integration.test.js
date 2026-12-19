@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   OWN_PROVIDER_ID, providerSelection, shouldTakeOverSearch, shouldTakeOverFetch,
-  planAutoTakeover, planProviderChoice, describeIntegration,
+  planAutoTakeover, planAutoIntegration, planProviderChoice, manualProviderSettingsOps,
+  describeIntegration,
 } from "../lib/core/web_integration.js";
 
 test("volatile config refs and legacy service properties are both readable", () => {
@@ -63,6 +64,30 @@ test("panel provider choice switches integration on and restores native defaults
     { op: "set", path: ["fetchProvider"], value: "http" },
   ]);
   assert.deepEqual(planProviderChoice({}), []);
+});
+
+test("explicit native choice disables future auto takeover across reloads", () => {
+  const web = {
+    config: {
+      searchProvider: { value: "easy-search", get() { return this.value; }, set(v) { this.value = v; } },
+      fetchProvider: { value: "easy-search", get() { return this.value; }, set(v) { this.value = v; } },
+    },
+  };
+  const config = { webIntegration: true };
+  for (const op of planProviderChoice({ search: "native", fetch: "native" })) {
+    if (op.op === "unset") web.config[op.path[0]].value = undefined;
+    else web.config[op.path[0]].value = op.value;
+  }
+  for (const op of manualProviderSettingsOps({ search: "native", fetch: "native" })) {
+    config[op.path[0]] = op.value;
+  }
+  assert.equal(config.webIntegration, false);
+  assert.deepEqual(planAutoIntegration(web, config), []);
+  // An explicit reconnect remains explicit and does not re-enable auto-claiming.
+  const reconnect = planProviderChoice({ search: "easy-search" });
+  web.config.searchProvider.value = reconnect[0].value;
+  assert.deepEqual(planAutoIntegration(web, config), []);
+  assert.deepEqual(manualProviderSettingsOps({}), []);
 });
 
 test("integration description distinguishes native, integrated and external", () => {

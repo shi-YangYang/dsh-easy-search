@@ -70,11 +70,12 @@ test("validateSettingsPatch rejects unknown keys, engines, tools and bad ranges"
   }
 });
 
-test("patchToOps emits only volatile keys and resetOps resets all of them", () => {
+test("patchToOps emits only volatile keys and resetOps preserves manual integration", () => {
   const ops = patchToOps({ provider: "bing", toolbox: false, enabledEngines: [] });
   assert.deepEqual(ops.map((op) => op.path[0]), ["provider", "enabledEngines"]);
   const reset = resetOps();
-  assert.equal(reset.length, VOLATILE_KEYS.length);
+  assert.equal(reset.length, VOLATILE_KEYS.length - 1);
+  assert.equal(reset.some((op) => op.path[0] === "webIntegration" || op.path[0] === "toolbox"), false);
   assert.ok(reset.find((op) => op.path[0] === "provider" && op.value === "auto"));
 });
 

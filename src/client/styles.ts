@@ -1,20 +1,21 @@
 /** Easy Search panel styles: DSH theme tokens only, light/dark safe. */
 export const CSS = `
 .es-root {
-  --es-bg: var(--dsw-alias-bg-base, #f5f6f8);
-  --es-surface: var(--dsw-alias-bg-layer-1, #ffffff);
-  --es-surface-2: var(--dsw-alias-bg-layer-2, #f2f4f7);
-  --es-overlay: var(--dsw-alias-bg-overlay, #ffffff);
-  --es-border: var(--dsw-alias-border-l1, rgba(15, 23, 42, 0.10));
-  --es-border-strong: var(--dsw-alias-border-l2, rgba(15, 23, 42, 0.18));
-  --es-ink: var(--dsw-alias-label-primary, #172033);
-  --es-ink-2: var(--dsw-alias-label-secondary, #667085);
-  --es-brand: var(--dsw-alias-brand-primary, #2563eb);
+  --es-bg: var(--dsw-alias-bg-base);
+  --es-surface: var(--dsw-alias-bg-layer-1);
+  --es-surface-2: var(--dsw-alias-bg-layer-2);
+  --es-overlay: var(--dsw-alias-bg-overlay);
+  --es-border: var(--dsw-alias-border-l1);
+  --es-border-strong: var(--dsw-alias-border-l2);
+  --es-ink: var(--dsw-alias-label-primary);
+  --es-ink-2: var(--dsw-alias-label-secondary);
+  --es-brand: var(--dsw-alias-brand-primary);
+  --es-on-brand: var(--dsw-alias-bg-base);
   --es-brand-soft: color-mix(in srgb, var(--es-brand) 11%, transparent);
-  --es-success: var(--dsw-alias-state-success-primary, #15803d);
-  --es-warn: var(--dsw-alias-state-warn-primary, #b45309);
-  --es-error: var(--dsw-alias-state-error-primary, #dc2626);
-  --es-idle: var(--dsw-alias-state-idle-primary, #94a3b8);
+  --es-success: var(--dsw-alias-state-success-primary);
+  --es-warn: var(--dsw-alias-state-warn-primary);
+  --es-error: var(--dsw-alias-state-error-primary);
+  --es-idle: var(--dsw-alias-state-idle-primary);
   height: 100%;
   min-height: 0;
   display: flex;
@@ -94,7 +95,7 @@ export const CSS = `
 .es-tab-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .es-card {
   background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 16px;
-  padding: 18px 18px 17px; min-width: 0; box-shadow: 0 1px 2px color-mix(in srgb, #000000 4%, transparent);
+  padding: 18px 18px 17px; min-width: 0; box-shadow: 0 1px 2px color-mix(in srgb, var(--es-ink) 4%, transparent);
 }
 .es-card--soft { background: var(--es-surface-2); box-shadow: none; }
 .es-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 13px; }
@@ -129,7 +130,7 @@ export const CSS = `
   width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
   background: var(--es-surface-2); color: var(--es-ink-2); flex-shrink: 0;
 }
-.es-mode-option.is-active .es-mode-icon { background: var(--es-brand); color: #ffffff; }
+.es-mode-option.is-active .es-mode-icon { background: var(--es-brand); color: var(--es-on-brand); }
 .es-mode-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-right: 14px; }
 .es-mode-title { font-weight: 650; font-size: 12.8px; line-height: 1.35; }
 .es-mode-desc { color: var(--es-ink-2); font-size: 11.5px; line-height: 1.5; }
@@ -199,8 +200,8 @@ export const CSS = `
 .es-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
 .es-toggle:focus-visible { outline: 2px solid color-mix(in srgb, var(--es-brand) 45%, transparent); outline-offset: 2px; }
 .es-toggle-knob {
-  width: 16px; height: 16px; border-radius: 50%; background: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25); transition: transform 180ms ease;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--es-on-brand);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--es-ink) 25%, transparent); transition: transform 180ms ease;
 }
 .es-toggle--sm .es-toggle-knob { width: 14px; height: 14px; }
 .es-toggle.is-on .es-toggle-knob { transform: translateX(16px); }
@@ -251,7 +252,7 @@ export const CSS = `
 .es-root .es-select-trigger:hover { border-color: color-mix(in srgb, var(--es-brand) 45%, var(--es-border-strong)); }
 .es-root .es-select-content {
   border-radius: 11px; border: 1px solid var(--es-border); background: var(--es-overlay);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); z-index: 40;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--es-ink) 14%, transparent); z-index: 40;
 }
 .es-option-row { display: flex; align-items: flex-start; gap: 11px; padding: 2px 0; }
 .es-option-row--flush { padding: 0; }

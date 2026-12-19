@@ -56,11 +56,8 @@
         searchBudgetMs: 30000
         browserFetch: true
         browserPath: ""
-        browserProxy: system
         extract: off
         allowFakeIpCidrs: []
         parallelFetch: off
         searchProxy: ""
-        sidebarEntry: true
-        slashCommands: true
         webIntegration: true

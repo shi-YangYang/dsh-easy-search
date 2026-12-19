@@ -25,13 +25,10 @@ export interface Settings {
   searchBudgetMs: number;
   browserFetch: boolean;
   browserPath: string;
-  browserProxy: string;
   extract: string;
   allowFakeIpCidrs: string[];
   parallelFetch: string;
   searchProxy: string;
-  sidebarEntry: boolean;
-  slashCommands: boolean;
   webIntegration: boolean;
 }
 

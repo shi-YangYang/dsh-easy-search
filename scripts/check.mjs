@@ -27,13 +27,14 @@ const required = [
   "lib/index.js", "cordis.patch.yml", "client/client.js", "icon.svg",
   "locale/zh.json", "locale/en.json", "docs/DETAIL.md", "docs/DETAIL.en.md",
   "assets/banner.svg", "assets/preview.svg",
-  "assets/screenshot.png", "README.md", "README.zh-CN.md", "LICENSE",
+  "assets/screenshot.png", "assets/screenshot-en.png", "screenshots.json",
+  "README.md", "README.zh-CN.md", "LICENSE",
   "THIRD_PARTY_NOTICES.md", "src/client/beui/LICENSE",
 ];
 for (const path of required) {
   if (!existsSync(resolve(root, path)) || statSync(resolve(root, path)).size === 0) fail(`missing or empty required file: ${path}`);
 }
-for (const entry of ["lib/", "client/", "cordis.patch.yml", "locale/*.json", "docs", "assets/banner.svg", "assets/preview.svg", "assets/screenshot*.png", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+for (const entry of ["lib/", "client/", "cordis.patch.yml", "locale/*.json", "docs", "assets/banner.svg", "assets/preview.svg", "assets/screenshot*.png", "screenshots.json", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
   if (!manifest.files?.includes(entry)) fail(`package files missing ${entry}`);
 }
 
@@ -75,10 +76,36 @@ if (!client.includes("window.__ModuleLoader__.load") || !client.includes('requir
 // Brand and paid-engine exclusion across shipped source, fixtures and docs.
 const bannedBrand = /DDDMUC|dsh-free-search|web-search-free|dsh_free_search|free-search-engine|modsearch/i;
 const bannedEngines = /\b(zhipu|perplexity|serpbase|serply|serper|metaso|yandex|yuanbao|doubao|zhihu_global|zhihu_site|openai|gemini|claude|deepseek-tools|deepseek-official|google_search)\b/i;
-const bannedCredentialCode = /\b(apiKey|api_key|resolveApiKey|openAlexApiKey|s2ApiKey|resolveCredential)\b|ctx\.credentials/;
+const bannedLegacy = /easy-search-mcp|P3-[1-8]|assert-weather-contract|mcp_server\.js|registries\.py|sec_edgar\.py|0\.8\.[45]|移植方案/i;
+const bannedCredentialCode = /\b(api[_-]?key|authorization|bearer|resolveApiKey|openAlexApiKey|s2ApiKey|resolveCredential|credentialStore)\b|ctx\.credentials/i;
 const generated = new Set(["src/client/beui.generated.css"]);
 const binaryExt = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2"]);
 const skipDir = new Set(["node_modules", ".git", ".ptc", "tmp"]);
+
+/** Strip comments and string/template literals so only executable identifiers remain. */
+function codeOnly(source) {
+  let out = "";
+  let mode = "code";
+  let quote = "";
+  for (let i = 0; i < source.length; i += 1) {
+    const c = source[i];
+    const n = source[i + 1];
+    if (mode === "code") {
+      if (c === "/" && n === "/") { mode = "line"; i += 1; continue; }
+      if (c === "/" && n === "*") { mode = "block"; i += 1; continue; }
+      if (c === "'" || c === '"' || c === "`") { quote = c; mode = "string"; out += " "; continue; }
+      out += c;
+    } else if (mode === "line") {
+      if (c === "\n") { mode = "code"; out += "\n"; }
+    } else if (mode === "block") {
+      if (c === "*" && n === "/") { mode = "code"; i += 1; }
+    } else if (mode === "string") {
+      if (c === "\\") i += 1;
+      else if (c === quote) mode = "code";
+    }
+  }
+  return out;
+}
 
 function walk(dir, out = []) {
   for (const name of readdirSync(resolve(root, dir))) {
@@ -110,9 +137,16 @@ for (const rel of [...new Set(files)]) {
   const text = readFileSync(resolve(root, rel), "utf8");
   if (bannedBrand.test(text)) fail(`${rel}: upstream project identifier found`);
   if (bannedEngines.test(text)) fail(`${rel}: paid engine identifier found`);
-  if ((rel.startsWith("lib/") || rel.startsWith("src/")) && bannedCredentialCode.test(text)) {
+  if (bannedLegacy.test(text)) fail(`${rel}: legacy project fingerprint found`);
+  if ((rel.startsWith("lib/") || rel.startsWith("src/")) && bannedCredentialCode.test(codeOnly(text))) {
     fail(`${rel}: credential/API-key code found in shipped source`);
   }
+}
+
+// Handwritten panel CSS must use DSH theme tokens, never fixed light/dark colors.
+for (const path of ["src/client/styles.ts", "src/client/beui.css"]) {
+  const text = read(path);
+  if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/.test(text)) fail(`${path}: fixed color literal found; use DSH theme tokens`);
 }
 
 // Config surface: no static web takeover, no credential fields.
@@ -130,9 +164,18 @@ for (const file of walk("lib").filter((path) => path.endsWith(".js"))) {
 }
 
 // README structural contract (Standard Readme, banner + badges + license last).
+const readmeIntros = { "README.zh-CN.md": manifest.description, "README.md": "Easy Search by 小洋: keyless multi-engine search, fetch and research tools for DSH with native web_search / web_fetch." };
 for (const path of ["README.md", "README.zh-CN.md"]) {
   const text = read(path);
-  if (!/^# .+\n\n!\[[^\]]+\]\([^)]+\)/.test(text)) fail(`${path}: title is not followed immediately by a banner`);
+  if (!/^# dsh-easy-search\b[^\n]*\n\n!\[[^\]]+\]\([^)]+\)/.test(text)) fail(`${path}: title must name dsh-easy-search and be followed immediately by a banner`);
+  const lines = text.split(/\r?\n/);
+  const intro = lines.slice(1).find((line) => line.trim() && !line.startsWith("![") && !line.startsWith("[![") && !line.startsWith("English |") && !line.startsWith("简体中文") && !line.startsWith("<!--"));
+  if (!intro || intro.length >= 120) fail(`${path}: missing one-line intro under 120 characters`);
+  else if (intro.trim() !== readmeIntros[path]) fail(`${path}: intro must match the package/project description (${readmeIntros[path]})`);
+  if (!text.includes("](./assets/screenshot.png)") && path === "README.md") fail(`${path}: panel screenshot missing`);
+  if (!text.includes("](./assets/screenshot.png)") && path === "README.zh-CN.md") fail(`${path}: panel screenshot missing`);
+  if (!text.includes("](./assets/preview.svg)")) fail(`${path}: overview illustration assets/preview.svg is not referenced`);
+  if (/npmjs\.com\/package\/dsh-easy-search/.test(text)) fail(`${path}: npm badge must only be used after the registry package is live`);
   if (!/https:\/\/img\.shields\.io\//.test(text)) fail(`${path}: no shields badge found`);
   const badgeLines = text.split(/\r?\n/).filter((line) => line.includes("img.shields.io/"));
   if (badgeLines.some((line) => !/^\[!\[.*\]\(.*\)\]\(.*\)$/.test(line.trim()))) fail(`${path}: each badge must occupy its own line`);

@@ -28,7 +28,7 @@
   --color-popover: var(--es-surface);
   --color-popover-foreground: var(--es-ink);
   --color-primary: var(--es-brand);
-  --color-primary-foreground: var(--dsw-alias-bg-base, #ffffff);
+  --color-primary-foreground: var(--es-on-brand);
   --color-secondary: var(--es-surface-2);
   --color-secondary-foreground: var(--es-ink);
   --color-muted: var(--es-surface-2);
@@ -58,7 +58,7 @@
   --color-popover: var(--es-surface);
   --color-popover-foreground: var(--es-ink);
   --color-primary: var(--es-brand);
-  --color-primary-foreground: var(--dsw-alias-bg-base, #ffffff);
+  --color-primary-foreground: var(--es-on-brand);
   --color-secondary: var(--es-surface-2);
   --color-secondary-foreground: var(--es-ink);
   --color-muted: var(--es-surface-2);
