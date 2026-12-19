@@ -199,6 +199,51 @@ test("search result cache honors a reduced TTL and is cleared while disabled", a
   assert.equal(service.cacheSize(), 1);
 });
 
+test("disabling cache with no search in between still drops old hits on re-enable", async () => {
+  let clock = 1_000_000;
+  let calls = 0;
+  const config = {
+    provider: "exa", enabledEngines: ["exa"], fallbackOrder: ["exa"], lang: "en",
+    cache: true, cacheTtl: 60, multiMinSources: 1, multiMaxEngines: 1, searchBudgetMs: 5000,
+  };
+  const service = createSearchService({
+    getConfig: () => config,
+    now: () => clock,
+    logger: { warn() {} },
+    overrideRunners: {
+      exa: async () => {
+        calls += 1;
+        return {
+          sources: [
+            { url: `https://good.example/${calls}/1`, title: "DeepSeek Harness", snippet: "DeepSeek Harness guide" },
+            { url: `https://good.example/${calls}/2`, title: "DeepSeek Harness docs", snippet: "More DeepSeek Harness details" },
+          ],
+          truncated: false,
+        };
+      },
+    },
+  });
+  assert.equal((await service.searchOnce({ query: "DeepSeek Harness" }))._cache, "miss");
+  clock += 10 * 60_000;
+  // Settings lifecycle calls syncCachePolicy on both transitions; no search
+  // runs while caching is disabled.
+  config.cache = false;
+  assert.equal(service.syncCachePolicy(config), false);
+  config.cache = true;
+  assert.equal(service.syncCachePolicy(config), true);
+  const afterReenable = await service.searchOnce({ query: "DeepSeek Harness" });
+  assert.equal(afterReenable._cache, "miss");
+  assert.equal(calls, 2);
+  // cacheTtl: 0 has the same disabled semantics.
+  config.cacheTtl = 0;
+  assert.equal(service.syncCachePolicy(config), false);
+  config.cacheTtl = 60;
+  assert.equal(service.syncCachePolicy(config), true);
+  const afterZeroTtl = await service.searchOnce({ query: "DeepSeek Harness" });
+  assert.equal(afterZeroTtl._cache, "miss");
+  assert.equal(calls, 3);
+});
+
 test("explicit mode returns engine error when only engine fails", async () => {
   const { service } = makeService({
     bing: async () => { throw new Error("captcha"); },
