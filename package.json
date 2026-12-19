@@ -18,7 +18,7 @@
     "locale/*.json",
     "docs",
     "assets/banner.svg",
-    "assets/preview.svg",
+    "assets/preview*.svg",
     "assets/screenshot*.png",
     "screenshots.json",
     "icon.svg",

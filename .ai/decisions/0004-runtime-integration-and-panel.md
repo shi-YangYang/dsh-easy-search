@@ -29,7 +29,8 @@ DSH 0.3.0-rc.4 的 `web` provider 选择保存在 volatile config ref 中，写�
   volatile descriptor，避免只读投影遗漏非 volatile 字段。
 - `research` 与 `cache_search` 各自注册独立 effect，可分别开关。SQLite 正文缓存遵循 `cache` /
   `cacheTtl`（0–60 分钟）；`cacheSize` 统计保留窗口内的正文条目，清空操作同时删除 SQLite 正文与
-  搜索内存缓存。搜索 LRU 也受同一缓存开关与保留时长约束。
+  搜索内存缓存。搜索 LRU 在读取时按当前 `cacheTtl` 校验条目年龄，缩短 TTL 立即失效；禁用缓存时
+  清空旧条目，重新启用后不会复用禁用前的响应。
 - 面板使用 vendored BeUI 组件与 DSH 主题 Token，源码在 `src/client/`，构建产物 `client/client.js`
   入库以便直接加载。
 

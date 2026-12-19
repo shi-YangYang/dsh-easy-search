@@ -14,9 +14,9 @@ Easy Search by 小洋: keyless multi-engine search, fetch and research tools for
 
 English | [简体中文](./README.zh-CN.md)
 
-![Easy Search by 小洋 control panel](./assets/screenshot.png)
+![Easy Search by 小洋 control panel](./assets/screenshot-en.png)
 
-![Easy Search feature overview](./assets/preview.svg)
+![Easy Search feature overview](./assets/preview-en.svg)
 
 ## Table of Contents
 

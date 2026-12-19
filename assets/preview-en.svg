@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="pv-bg" x1="0" y1="0" x2="1200" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="0.55" stop-color="#111C33"/>
+      <stop offset="1" stop-color="#0A2540"/>
+    </linearGradient>
+    <linearGradient id="pv-brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <filter id="pv-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="url(#pv-bg)"/>
+  <circle cx="1040" cy="120" r="230" fill="#2563EB" opacity="0.16"/>
+  <circle cx="120" cy="700" r="250" fill="#06B6D4" opacity="0.10"/>
+  <g>
+    <rect x="88" y="58" width="44" height="44" rx="13" fill="url(#pv-brand)"/>
+    <circle cx="108" cy="78" r="9" stroke="#fff" stroke-width="3.2"/>
+    <path d="M115 85L123 93" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+    <text x="148" y="79" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="25" font-weight="700">Easy Search by 小洋</text>
+    <text x="148" y="102" fill="#9FB0CC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5">Free multi-engine web search · native DSH web_search / web_fetch integration</text>
+  </g>
+  <g filter="url(#pv-shadow)">
+    <rect x="88" y="142" width="1024" height="548" rx="22" fill="#F7F9FC"/>
+  </g>
+  <g>
+    <rect x="118" y="172" width="290" height="70" rx="16" fill="#FFFFFF" stroke="#DDE5F0"/>
+    <rect x="136" y="188" width="38" height="38" rx="12" fill="url(#pv-brand)"/>
+    <text x="190" y="202" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700">Easy Search by 小洋</text>
+    <text x="190" y="223" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">v1.0.0 · all keyless</text>
+    <rect x="876" y="188" width="206" height="38" rx="19" fill="#EAF7EF" stroke="#BFE5CE"/>
+    <circle cx="900" cy="207" r="5" fill="#15803D"/>
+    <text x="914" y="212" fill="#15803D" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600">web_search · connected</text>
+  </g>
+  <g>
+    <rect x="118" y="258" width="492" height="194" rx="18" fill="#FFFFFF" stroke="#DDE5F0"/>
+    <text x="140" y="290" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700">Search modes</text>
+    <rect x="140" y="312" width="142" height="114" rx="13" fill="#EEF5FF" stroke="#8CB7FF"/>
+    <circle cx="160" cy="335" r="10" fill="#2563EB"/>
+    <path d="M160 329L162.4 334.6L168 337L162.4 339.4L160 345L157.6 339.4L152 337L157.6 334.6L160 329Z" fill="#fff"/>
+    <text x="178" y="340" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="700">Smart routing</text>
+    <text x="152" y="365" fill="#4B5C76" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Intent + time aware</text>
+    <text x="152" y="382" fill="#4B5C76" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Auto-pick + fallback</text>
+    <rect x="292" y="312" width="142" height="114" rx="13" fill="#FFFFFF" stroke="#DDE5F0"/>
+    <text x="310" y="340" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="700">Multi-engine merge</text>
+    <text x="304" y="365" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Query in parallel</text>
+    <text x="304" y="382" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Merge & dedupe</text>
+    <rect x="444" y="312" width="142" height="114" rx="13" fill="#FFFFFF" stroke="#DDE5F0"/>
+    <text x="462" y="340" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="700">Pick one engine</text>
+    <text x="456" y="365" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Try chosen first</text>
+    <text x="456" y="382" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Auto fallback</text>
+  </g>
+  <g>
+    <rect x="628" y="258" width="484" height="194" rx="18" fill="#FFFFFF" stroke="#DDE5F0"/>
+    <text x="650" y="290" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700">Built-in tools & native integration</text>
+    <rect x="650" y="310" width="440" height="42" rx="11" fill="#F1F7F4" stroke="#CDE5D6"/>
+    <rect x="662" y="321" width="28" height="20" rx="10" fill="#15803D"/>
+    <circle cx="680" cy="331" r="7" fill="#fff"/>
+    <text x="700" y="336" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600">11 built-in tools · Toolbox mode saves context</text>
+    <rect x="650" y="364" width="210" height="66" rx="12" fill="#F7F9FC" stroke="#E2E8F0"/>
+    <text x="664" y="390" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">research evidence pack</text>
+    <text x="664" y="409" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">Fetch · cache · quality</text>
+    <rect x="880" y="364" width="210" height="66" rx="12" fill="#F7F9FC" stroke="#E2E8F0"/>
+    <text x="894" y="390" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">18 free search sources</text>
+    <text x="894" y="409" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">Bing · DDG · Exa · Tavily · …</text>
+  </g>
+  <g>
+    <rect x="118" y="476" width="994" height="182" rx="18" fill="#FFFFFF" stroke="#DDE5F0"/>
+    <text x="140" y="506" fill="#172033" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700">Enabled search engines</text>
+    <text x="1020" y="506" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Keyless & free</text>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+      <rect x="140" y="524" width="226" height="52" rx="12" fill="#F2F8F4" stroke="#B8DEC6"/>
+      <text x="156" y="548" fill="#172033" font-size="13.5" font-weight="700">Bing</text>
+      <text x="156" y="566" fill="#667085" font-size="10.5">Default · Chinese & English</text>
+      <rect x="334" y="540" width="24" height="14" rx="7" fill="#2563EB"/>
+      <circle cx="351" cy="547" r="5" fill="#fff"/>
+      <rect x="378" y="524" width="226" height="52" rx="12" fill="#F2F8F4" stroke="#B8DEC6"/>
+      <text x="394" y="548" fill="#172033" font-size="13.5" font-weight="700">Exa</text>
+      <text x="394" y="566" fill="#667085" font-size="10.5">Semantic search · date filters</text>
+      <rect x="572" y="540" width="24" height="14" rx="7" fill="#2563EB"/>
+      <circle cx="589" cy="547" r="5" fill="#fff"/>
+      <rect x="616" y="524" width="226" height="52" rx="12" fill="#F2F8F4" stroke="#B8DEC6"/>
+      <text x="632" y="548" fill="#172033" font-size="13.5" font-weight="700">DuckDuckGo</text>
+      <text x="632" y="566" fill="#667085" font-size="10.5">Privacy-friendly · time filter</text>
+      <rect x="810" y="540" width="24" height="14" rx="7" fill="#2563EB"/>
+      <circle cx="827" cy="547" r="5" fill="#fff"/>
+      <rect x="854" y="524" width="226" height="52" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="870" y="548" fill="#172033" font-size="13.5" font-weight="700">Tavily</text>
+      <text x="870" y="566" fill="#667085" font-size="10.5">Anonymous tier · clean snippets</text>
+    </g>
+    <rect x="140" y="596" width="950" height="40" rx="10" fill="#F7F9FC"/>
+    <text x="156" y="621" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5">Time filters, instances, proxy, domain blocking and guarded browser fetch · one panel</text>
+  </g>
+</svg>
