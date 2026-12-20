@@ -20,7 +20,7 @@ interface Props {
   patchDraft: (patch: Partial<Settings>) => void;
   tests: Record<string, TestResult | "pending">;
   testing: boolean;
-  testSummary: string;
+  testSummary: { ok: number; tested: number } | null;
   onTest: (engines: string[]) => void;
   providerBusy: boolean;
   onProvider: (kind: "search" | "fetch", action: "easy-search" | "native") => void;

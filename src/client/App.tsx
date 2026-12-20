@@ -71,7 +71,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
   const [resetArmed, setResetArmed] = useState(false);
   const [tab, setTab] = useState("home");
   const [tests, setTests] = useState<Record<string, TestResult | "pending">>({});
-  const [testSummary, setTestSummary] = useState("");
+  const [testSummary, setTestSummary] = useState<{ ok: number; tested: number } | null>(null);
 
   const lang = resolveLang(localeId, draft?.uiLang ?? state?.settings.uiLang);
   const t: any = copyFor(lang);
@@ -244,7 +244,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
   async function handleTest(engines: string[]) {
     if (testing || engines.length === 0) return;
     setTesting(true);
-    setTestSummary("");
+    setTestSummary(null);
     setTests((current) => {
       const next = { ...current };
       for (const id of engines) next[id] = "pending";
@@ -258,7 +258,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
         for (const item of result.results) next[item.engine] = item;
         return next;
       });
-      setTestSummary(t.sources.testPassed(result.ok, result.tested));
+      setTestSummary({ ok: result.ok, tested: result.tested });
     } catch (error) {
       setTests((current) => {
         const next = { ...current };

@@ -19566,17 +19566,17 @@ window.__ModuleLoader__.load({
       const integrated = state.integration.fullyIntegrated;
       const noSources = readyCount === 0;
       const ready = integrated && !noSources;
-      return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react49.createElement)("section", { className: `es-hero${ready ? " is-ready" : " is-pending"}`, "aria-labelledby": "es-home-title" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-top" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-hero-icon", "aria-hidden": "true" }, ready ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 24 }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 24 })), /* @__PURE__ */ (0, import_react49.createElement)("h2", { id: "es-home-title", className: "es-hero-title" }, noSources ? home.noSourcesTitle : ready ? home.readyTitle : home.almostTitle)), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-actions" }, noSources ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", onClick: onOpenAdvanced }, home.goAdvanced) : /* @__PURE__ */ (0, import_react49.createElement)(import_react49.Fragment, null, !integrated ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", disabled: providerBusy, onClick: onConnect }, providerBusy ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 18, "aria-hidden": "true" }), providerBusy ? home.connecting : home.connect) : null, /* @__PURE__ */ (0, import_react49.createElement)(
+      return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react49.createElement)("section", { className: `es-hero${ready ? " is-ready" : " is-pending"}`, "aria-labelledby": "es-home-title" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-top" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-hero-icon", "aria-hidden": "true" }, ready ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 24 }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 24 })), /* @__PURE__ */ (0, import_react49.createElement)("h2", { id: "es-home-title", className: "es-hero-title" }, noSources ? home.noSourcesTitle : ready ? home.readyTitle : home.almostTitle)), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-actions" }, noSources ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", onClick: onOpenAdvanced }, home.goAdvanced) : !integrated ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", disabled: providerBusy, onClick: onConnect }, providerBusy ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 18, "aria-hidden": "true" }), providerBusy ? home.connecting : home.connect) : /* @__PURE__ */ (0, import_react49.createElement)(
         Button,
         {
-          variant: integrated ? "primary" : "outline",
+          variant: "primary",
           size: "lg",
           disabled: quickTesting,
           onClick: onTest
         },
         quickTesting ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Search, { size: 18, "aria-hidden": "true" }),
         quickTesting ? home.testing : home.test
-      ))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-status", role: "status", "aria-live": "polite" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Earth, { size: 16, "aria-hidden": "true" }), home.status.sources(readyCount)), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, integrated ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 16, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Clock3, { size: 16, "aria-hidden": "true" }), integrated ? home.status.connected : home.status.pending))));
+      )), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-status", role: "status", "aria-live": "polite" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Earth, { size: 16, "aria-hidden": "true" }), home.status.sources(readyCount)), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, integrated ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 16, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Clock3, { size: 16, "aria-hidden": "true" }), integrated ? home.status.connected : home.status.pending))));
     }
 
     // src/client/tabs/AdvancedTab.tsx
@@ -19710,7 +19710,7 @@ window.__ModuleLoader__.load({
           pending ? s.testing : s.test
         )));
       };
-      return /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-section-toolbar" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-toolbar-count" }, s.enabledCount(enabledCount, state.engines.length)), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-toolbar-actions" }, testSummary ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "success" }, testSummary) : null, /* @__PURE__ */ (0, import_react51.createElement)(
+      return /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-section-toolbar" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-toolbar-count" }, s.enabledCount(enabledCount, state.engines.length)), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-toolbar-actions" }, testSummary ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "success" }, s.testPassed(testSummary.ok, testSummary.tested)) : null, /* @__PURE__ */ (0, import_react51.createElement)(
         Button,
         {
           variant: "secondary",
@@ -20765,7 +20765,7 @@ window.__ModuleLoader__.load({
       const [resetArmed, setResetArmed] = (0, import_react57.useState)(false);
       const [tab, setTab] = (0, import_react57.useState)("home");
       const [tests, setTests] = (0, import_react57.useState)({});
-      const [testSummary, setTestSummary] = (0, import_react57.useState)("");
+      const [testSummary, setTestSummary] = (0, import_react57.useState)(null);
       const lang = resolveLang(localeId, draft?.uiLang ?? state?.settings.uiLang);
       const t = copyFor(lang);
       const adopt = (0, import_react57.useCallback)((next) => {
@@ -20922,7 +20922,7 @@ window.__ModuleLoader__.load({
       async function handleTest(engines) {
         if (testing || engines.length === 0) return;
         setTesting(true);
-        setTestSummary("");
+        setTestSummary(null);
         setTests((current) => {
           const next = { ...current };
           for (const id3 of engines) next[id3] = "pending";
@@ -20936,7 +20936,7 @@ window.__ModuleLoader__.load({
             for (const item of result.results) next[item.engine] = item;
             return next;
           });
-          setTestSummary(t.sources.testPassed(result.ok, result.tested));
+          setTestSummary({ ok: result.ok, tested: result.tested });
         } catch (error) {
           setTests((current) => {
             const next = { ...current };

@@ -194,10 +194,10 @@ for (const rel of projectClientFiles) {
     fail(`${rel}: raw native control found; use the BeUI/Radix wrapper layer`);
   }
   if (/size="sm"/.test(text)) fail(`${rel}: small library control size is not allowed in the panel`);
-  if (/es-(?:hint|section-lead|tab-lead|section-summary|tool-desc|setting-desc|setting-state|source-desc|source-hint|choice-desc|strategy-(?:list|item|icon|copy|title|desc)|card\b|tagline|subsection|group-label|home-note|hero-desc)\b/.test(text)) {
+  if (/es-(?:hint|summary-desc|section-lead|tab-lead|section-summary|tool-desc|setting-desc|setting-state|source-desc|source-hint|choice-desc|tagline|group-label|hero-desc|home-(?:note|foot)|reset-(?:copy|title|desc)|strategy(?:-[a-z]+)*|card(?:-[a-z]+)*|subsection(?:-[a-z]+)*)\b/.test(text)) {
     fail(`${rel}: explanatory helper text or redundant section summary markup is not allowed in the panel`);
   }
-  if (/\b(?:hint|summary)=\{/.test(text)) fail(`${rel}: explanatory hint/summary props are not allowed in the panel`);
+  if (/\b(?:hint|summary)\s*=\s*(?:\{|["'])/.test(text)) fail(`${rel}: explanatory hint/summary props are not allowed in the panel`);
 }
 const panelCss = ["src/client/styles.ts", "src/client/beui.css"].map(read).join("\n");
 const definedTokens = new Set([...panelCss.matchAll(/(--es-[a-z0-9-]+)\s*:/g)].map((match) => match[1]));
@@ -205,13 +205,14 @@ for (const match of panelCss.matchAll(/var\((--es-[a-z0-9-]+)/g)) {
   if (!definedTokens.has(match[1])) fail(`panel CSS uses undefined token ${match[1]}`);
 }
 
-// Brand illustrations must not drift from the registered tool count.
+// Brand illustrations must match the label-only home instead of promoting extra copy.
 const bannerSvg = read("assets/banner.svg");
 const previewZh = read("assets/preview.svg");
 const previewEn = read("assets/preview-en.svg");
 if (!bannerSvg.includes(`${TOOL_IDS.length} 个内置工具`)) fail("assets/banner.svg: built-in tool count is stale");
-if (!previewZh.includes(`${TOOL_IDS.length} 个免费工具`)) fail("assets/preview.svg: tool count is stale");
-if (!previewEn.includes(`${TOOL_IDS.length} built-in tools`)) fail("assets/preview-en.svg: tool count is stale");
+if (!previewZh.includes("已经准备好了") || !previewZh.includes("测试一下搜索")) fail("assets/preview.svg: minimal home labels are missing or stale");
+if (!previewEn.includes("all set") || !previewEn.includes("Try a search")) fail("assets/preview-en.svg: minimal home labels are missing or stale");
+if (previewZh.includes("11 个免费工具") || previewEn.includes("11 built-in tools")) fail("assets/preview*.svg: old promotional tool/source footer must not return");
 
 // Config surface: no static web takeover, no credential fields.
 for (const path of ["lib/index.js", "lib/core/settings.js", "lib/core/web_integration.js", "lib/core/fetch.js"]) {

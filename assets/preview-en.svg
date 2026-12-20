@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" fill="none">
   <defs>
     <linearGradient id="pv-bg" x1="0" y1="0" x2="1200" y2="660" gradientUnits="userSpaceOnUse">
       <stop stop-color="#0B1220"/><stop offset="0.55" stop-color="#111C33"/><stop offset="1" stop-color="#0A2540"/>
@@ -10,7 +10,7 @@
       <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#020617" flood-opacity="0.5"/>
     </filter>
   </defs>
-  <rect width="1200" height="660" fill="url(#pv-bg)"/>
+  <rect width="1200" height="600" fill="url(#pv-bg)"/>
   <circle cx="1040" cy="120" r="230" fill="#2563EB" opacity="0.16"/>
   <circle cx="120" cy="640" r="250" fill="#06B6D4" opacity="0.10"/>
   <g>
@@ -20,7 +20,7 @@
     <text x="150" y="78" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="25" font-weight="700">Easy Search by 小洋</text>
   </g>
   <g filter="url(#pv-shadow)">
-    <rect x="88" y="116" width="1024" height="484" rx="22" fill="#F7F9FC"/>
+    <rect x="88" y="116" width="1024" height="420" rx="22" fill="#F7F9FC"/>
   </g>
   <g>
     <rect x="124" y="148" width="32" height="32" rx="10" fill="url(#pv-brand)"/>
@@ -45,6 +45,5 @@
     <circle cx="392" cy="466" r="8" stroke="#15803D" stroke-width="1.8"/>
     <path d="M388 466L391 469L396 463" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="410" y="472" fill="#15803D" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15.5" font-weight="550">Connected</text>
-    <text x="124" y="558" fill="#667085" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15.5">11 built-in tools · 18 free search sources</text>
   </g>
 </svg>

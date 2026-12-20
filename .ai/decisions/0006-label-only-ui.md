@@ -17,7 +17,7 @@ Decision 0005 把面板改成了两页签并把策略内置，但用户继续反
   - 专家选项：去掉三个嵌套折叠子标题、说明与全部提示；外层展开后直接显示三组字段网格（数值、自建/网络、地区/提示语言）。
 - **插件摘要与斜杠命令**：内嵌摘要只保留品牌、两项接入状态 chips 与打开按钮，删除摘要段落；斜杠命令快速选择只保留选项名称与当前项标记，删除模式详情描述；命令帮助文字精简。
 - **文案和样式只留实际使用项**：`copy.ts` 删掉所有已不再交互使用的描述、策略数组、分组说明、提示与摘要键；`styles.ts` 删除对应说明/标题/卡片样式和相关响应式规则，保留主题 Token、控件库封装、固定输入尺寸、字号下限 ≥13px、下拉不被折叠裁切等既有约束。`components.tsx` 删除 Card 与 hint/summary 属性；工具复制文案只留名称。
-- **自动约束**：`scripts/check.mjs` 增加禁止解释性 helper 类名（hint、section-lead、tab-lead、summary、tool-desc、setting-desc、choice-desc、source-desc 等）及 `hint=` / `summary=` 属性的静态检查；原有组件库边界、原生控件、输入尺寸、字号和素材检查继续生效。
+- **自动约束**：`scripts/check.mjs` 增加禁止解释性 helper 类名（hint、summary-desc、section-lead、tab-lead、summary、tool-desc、setting-desc、choice-desc、source-desc 等）及 `hint` / `summary` JSX 属性（含引号、花括号与任意空白的写法）的静态检查；两张预览 SVG 移除推广计数脚注，检查改为核对极简首页状态/按钮标签并禁止旧推广句回归；原有组件库边界、原生控件、输入尺寸、字号和素材检查继续生效。
 
 ## Reason
 

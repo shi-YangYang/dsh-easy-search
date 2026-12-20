@@ -12,7 +12,7 @@ interface Props {
   patchDraft: (patch: Partial<Settings>) => void;
   tests: Record<string, TestResult | "pending">;
   testing: boolean;
-  testSummary: string;
+  testSummary: { ok: number; tested: number } | null;
   onTest: (engines: string[]) => void;
 }
 
@@ -91,7 +91,7 @@ export function SourcesSection({
       <div className="es-section-toolbar">
         <span className="es-toolbar-count">{s.enabledCount(enabledCount, state.engines.length)}</span>
         <div className="es-toolbar-actions">
-          {testSummary ? <Badge tone="success">{testSummary}</Badge> : null}
+          {testSummary ? <Badge tone="success">{s.testPassed(testSummary.ok, testSummary.tested)}</Badge> : null}
           <Button
             variant="secondary"
             size="md"

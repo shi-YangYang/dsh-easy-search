@@ -48,16 +48,14 @@ export function HomeTab({
             <Button variant="primary" size="lg" onClick={onOpenAdvanced}>
               {home.goAdvanced}
             </Button>
+          ) : !integrated ? (
+            <Button variant="primary" size="lg" disabled={providerBusy} onClick={onConnect}>
+              {providerBusy ? <Loader2 size={18} className="es-spin" aria-hidden="true" /> : <Sparkles size={18} aria-hidden="true" />}
+              {providerBusy ? home.connecting : home.connect}
+            </Button>
           ) : (
-            <>
-              {!integrated ? (
-                <Button variant="primary" size="lg" disabled={providerBusy} onClick={onConnect}>
-                  {providerBusy ? <Loader2 size={18} className="es-spin" aria-hidden="true" /> : <Sparkles size={18} aria-hidden="true" />}
-                  {providerBusy ? home.connecting : home.connect}
-                </Button>
-              ) : null}
               <Button
-                variant={integrated ? "primary" : "outline"}
+                variant="primary"
                 size="lg"
                 disabled={quickTesting}
                 onClick={onTest}
@@ -65,7 +63,6 @@ export function HomeTab({
                 {quickTesting ? <Loader2 size={18} className="es-spin" aria-hidden="true" /> : <Search size={18} aria-hidden="true" />}
                 {quickTesting ? home.testing : home.test}
               </Button>
-            </>
           )}
         </div>
         <div className="es-hero-status" role="status" aria-live="polite">
