@@ -39,10 +39,10 @@ window.__ModuleLoader__.load({
     module.exports = __toCommonJS(index_exports);
 
     // src/client/plugin.tsx
-    var import_react50 = require("react");
+    var import_react59 = require("react");
 
     // src/client/App.tsx
-    var import_react48 = require("react");
+    var import_react57 = require("react");
 
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.js
     var import_react2 = require("react");
@@ -114,14 +114,6 @@ window.__ModuleLoader__.load({
       Component3.displayName = `${iconName}`;
       return Component3;
     };
-
-    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/arrow-down-up.js
-    var ArrowDownUp = createLucideIcon("ArrowDownUp", [
-      ["path", { d: "m3 16 4 4 4-4", key: "1co6wj" }],
-      ["path", { d: "M7 20V4", key: "1yoxec" }],
-      ["path", { d: "m21 8-4-4-4 4", key: "1c9v7m" }],
-      ["path", { d: "M17 4v16", key: "7dpous" }]
-    ]);
 
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/arrow-up-right.js
     var ArrowUpRight = createLucideIcon("ArrowUpRight", [
@@ -217,6 +209,38 @@ window.__ModuleLoader__.load({
       ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
     ]);
 
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/file-text.js
+    var FileText = createLucideIcon("FileText", [
+      ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
+      ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
+      ["path", { d: "M10 9H8", key: "b1mrlr" }],
+      ["path", { d: "M16 13H8", key: "t4e002" }],
+      ["path", { d: "M16 17H8", key: "z1uh3a" }]
+    ]);
+
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/gauge.js
+    var Gauge = createLucideIcon("Gauge", [
+      ["path", { d: "m12 14 4-4", key: "9kzdfg" }],
+      ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
+    ]);
+
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/history.js
+    var History = createLucideIcon("History", [
+      ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+      ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
+      ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
+    ]);
+
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/languages.js
+    var Languages = createLucideIcon("Languages", [
+      ["path", { d: "m5 8 6 6", key: "1wu5hv" }],
+      ["path", { d: "m4 14 6-6 2-3", key: "1k1g8d" }],
+      ["path", { d: "M2 5h12", key: "or177f" }],
+      ["path", { d: "M7 2h1", key: "1t2jsx" }],
+      ["path", { d: "m22 22-5-10-5 10", key: "don7ne" }],
+      ["path", { d: "M14 18h6", key: "1m8k6r" }]
+    ]);
+
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/layers.js
     var Layers = createLucideIcon("Layers", [
       [
@@ -256,6 +280,13 @@ window.__ModuleLoader__.load({
 
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/minus.js
     var Minus = createLucideIcon("Minus", [["path", { d: "M5 12h14", key: "1ays0h" }]]);
+
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/monitor.js
+    var Monitor = createLucideIcon("Monitor", [
+      ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2", key: "48i651" }],
+      ["line", { x1: "8", x2: "16", y1: "21", y2: "21", key: "1svkeh" }],
+      ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
+    ]);
 
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/network.js
     var Network = createLucideIcon("Network", [
@@ -313,6 +344,18 @@ window.__ModuleLoader__.load({
       ["circle", { cx: "7", cy: "7", r: "3", key: "dfmy0x" }]
     ]);
 
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.js
+    var ShieldCheck = createLucideIcon("ShieldCheck", [
+      [
+        "path",
+        {
+          d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+          key: "oel41y"
+        }
+      ],
+      ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+    ]);
+
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.js
     var SlidersHorizontal = createLucideIcon("SlidersHorizontal", [
       ["line", { x1: "21", x2: "14", y1: "4", y2: "4", key: "obuewd" }],
@@ -350,6 +393,12 @@ window.__ModuleLoader__.load({
       ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
     ]);
 
+    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/undo-2.js
+    var Undo2 = createLucideIcon("Undo2", [
+      ["path", { d: "M9 14 4 9l5-5", key: "102s5s" }],
+      ["path", { d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11", key: "f3b9sd" }]
+    ]);
+
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/unplug.js
     var Unplug = createLucideIcon("Unplug", [
       ["path", { d: "m19 5 3-3", key: "yk6iyv" }],
@@ -383,18 +432,18 @@ window.__ModuleLoader__.load({
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]);
 
-    // src/client/beui/components/motion/button/base.tsx
-    var import_react32 = require("react");
+    // src/client/beui/components/motion/tabs.tsx
+    var import_react31 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
     var import_jsx_runtime3 = require("react/jsx-runtime");
     var import_react12 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
     var import_react3 = require("react");
     var LayoutGroupContext = /* @__PURE__ */ (0, import_react3.createContext)({});
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/use-constant.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-constant.mjs
     var import_react4 = require("react");
     function useConstant(init) {
       const ref = (0, import_react4.useRef)(null);
@@ -404,25 +453,25 @@ window.__ModuleLoader__.load({
       return ref.current;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
     var import_react5 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/is-browser.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/is-browser.mjs
     var isBrowser = typeof window !== "undefined";
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
     var useIsomorphicLayoutEffect = isBrowser ? import_react5.useLayoutEffect : import_react5.useEffect;
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
     var import_jsx_runtime2 = require("react/jsx-runtime");
     var React3 = __toESM(require("react"), 1);
     var import_react9 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/PresenceContext.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/PresenceContext.mjs
     var import_react6 = require("react");
     var PresenceContext = /* @__PURE__ */ (0, import_react6.createContext)(null);
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
     var import_jsx_runtime = require("react/jsx-runtime");
 
     // node_modules/.pnpm/motion-utils@14.7.0/node_modules/motion-utils/dist/es/array.mjs
@@ -3244,12 +3293,12 @@ window.__ModuleLoader__.load({
         if (isEasingArray(ease2))
           ease2 = ease2[span];
         const offsets = this.offsets();
-        const at = (i) => this.startTime + (delay2 + offsets[i] * this.totalDuration) / this.speed;
+        const at2 = (i) => this.startTime + (delay2 + offsets[i] * this.totalDuration) / this.speed;
         if (span >= 0) {
           const easing = isBezierDefinition(ease2) ? cubicBezierAsString(ease2) : isNativeEasing(ease2) ? supportedWaapiEasing[ease2] : easingDefinitionToFunction(ease2);
           return [
-            at(span),
-            at(span + 1),
+            at2(span),
+            at2(span + 1),
             typeof easing === "string" || isNear(easing(0), 0) && isNear(easing(1), 1) ? easing : void 0
           ];
         }
@@ -3446,13 +3495,13 @@ window.__ModuleLoader__.load({
           else if (!isNear(p, quick))
             return;
         }
-        const at = spread(from, to, samples).concat(bounds).sort(byTime);
+        const at2 = spread(from, to, samples).concat(bounds).sort(byTime);
         const position = (t) => progress(from, to, t);
         let shared;
         let progressAt;
         for (const track of moving) {
           const first = track.numberAt(from);
-          const changes = at.map((t) => track.numberAt(t) - first);
+          const changes = at2.map((t) => track.numberAt(t) - first);
           const end2 = changes[changes.length - 1];
           const range = changes.some((change) => Math.abs(change) * easingTolerance > Math.abs(end2)) ? 0 : end2;
           const progress2 = changes.map((change) => range ? change / range : change);
@@ -3463,14 +3512,14 @@ window.__ModuleLoader__.load({
             return;
           }
         }
-        if (!shared || shared.every((p, i) => isNear(p, position(at[i])))) {
+        if (!shared || shared.every((p, i) => isNear(p, position(at2[i])))) {
           return "linear";
         }
         const points = [];
         const point = (t, p = progressAt(t)) => points.push(round(p) + " " + round(position(t) * 100) + "%");
         shared.forEach((p, i) => {
-          i && Math.abs(p - shared[i - 1]) > 0.2 && jumpAt(progressAt, at[i - 1], at[i]).forEach((t) => point(t));
-          point(at[i], p);
+          i && Math.abs(p - shared[i - 1]) > 0.2 && jumpAt(progressAt, at2[i - 1], at2[i]).forEach((t) => point(t));
+          point(at2[i], p);
         });
         return "linear(" + points + ")";
       };
@@ -3551,10 +3600,10 @@ window.__ModuleLoader__.load({
         });
       };
       const wakeIn = (delay2) => {
-        const at = time.now() + delay2;
-        if (at < wakeAt) {
+        const at2 = time.now() + delay2;
+        if (at2 < wakeAt) {
           clearTimeout(wake);
-          wakeAt = at;
+          wakeAt = at2;
           wake = setTimeout(() => {
             wakeAt = Infinity;
             group.schedule(false);
@@ -6897,7 +6946,7 @@ window.__ModuleLoader__.load({
                         keyframes: i ? [edges[i - 1], 0] : o.keyframes,
                         velocity: v
                       }));
-                      const count = springs.length;
+                      const count2 = springs.length;
                       relative && springs.push(spring({
                         ...o,
                         keyframes: [0, 0],
@@ -6915,7 +6964,7 @@ window.__ModuleLoader__.load({
                           let done = state.done;
                           for (let i = 1; i < springs.length; i++) {
                             const { value, done: rest } = springs[i].next(t);
-                            if (i < count) {
+                            if (i < count2) {
                               values[i - 1] = value;
                             } else {
                               this.impulse = value / 1e3;
@@ -8953,8 +9002,8 @@ window.__ModuleLoader__.load({
           cancelFrame(previous.expire);
           sequences.delete(target);
         }
-        const count = previous ? previous.count + 1 : 1;
-        const isFinal = count >= presses;
+        const count2 = previous ? previous.count + 1 : 1;
+        const isFinal = count2 >= presses;
         const isHeld = isFinal && (hold || repeat);
         let isActive = !hold;
         let repeats = 0;
@@ -9018,7 +9067,7 @@ window.__ModuleLoader__.load({
               }
             };
             sequences.set(target, {
-              count,
+              count: count2,
               event: startEvent,
               handlers,
               expire
@@ -9572,11 +9621,11 @@ window.__ModuleLoader__.load({
       return state;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
     var React2 = __toESM(require("react"), 1);
     var import_react8 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
     var import_react7 = require("react");
     var MotionConfigContext = /* @__PURE__ */ (0, import_react7.createContext)({
       transformPagePoint: (p) => p,
@@ -9584,7 +9633,7 @@ window.__ModuleLoader__.load({
       reducedMotion: "never"
     });
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs
     var React = __toESM(require("react"), 1);
     function setRef(ref, value) {
       if (typeof ref === "function") {
@@ -9621,7 +9670,7 @@ window.__ModuleLoader__.load({
       return React.useCallback(composeRefs(...refs), refs);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
     var measureScale = (element) => {
       const { width, height } = element?.getBoundingClientRect() || {};
       return [
@@ -9739,7 +9788,7 @@ window.__ModuleLoader__.load({
       return (0, import_jsx_runtime.jsx)(PopChildMeasure, { isPresent, getElement, sizeRef: size, pop, children: pop === false ? children : React2.cloneElement(children, { ref: composedRef }) });
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
     var PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, presenceAffectsLayout, mode, anchorX, anchorY, root }) => {
       const presenceChildren = useConstant(newChildrenMap);
       const id3 = (0, import_react9.useId)();
@@ -9794,24 +9843,24 @@ window.__ModuleLoader__.load({
       return /* @__PURE__ */ new Map();
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
     var import_react10 = require("react");
-    function usePresence(subscribe = true) {
+    function usePresence(subscribe2 = true) {
       const context = (0, import_react10.useContext)(PresenceContext);
       if (context === null)
         return [true, null];
       const { isPresent, onExitComplete, register } = context;
       const id3 = (0, import_react10.useId)();
       (0, import_react10.useEffect)(() => {
-        if (subscribe) {
+        if (subscribe2) {
           return register(id3);
         }
-      }, [subscribe]);
-      const safeToRemove = (0, import_react10.useCallback)(() => subscribe && onExitComplete && onExitComplete(id3), [id3, onExitComplete, subscribe]);
+      }, [subscribe2]);
+      const safeToRemove = (0, import_react10.useCallback)(() => subscribe2 && onExitComplete && onExitComplete(id3), [id3, onExitComplete, subscribe2]);
       return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/utils.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/utils.mjs
     var import_react11 = require("react");
     var getChildKey = (child) => child.key || "";
     function onlyElements(children) {
@@ -9823,7 +9872,7 @@ window.__ModuleLoader__.load({
       return filtered;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
     var AnimatePresence = ({ children, custom, initial = true, onExitComplete, presenceAffectsLayout = true, mode = "sync", propagate = false, anchorX = "left", anchorY = "top", root }) => {
       const [isParentPresent, safeToRemove] = usePresence(propagate);
       const presentChildren = (0, import_react12.useMemo)(() => onlyElements(children), [children]);
@@ -9913,13 +9962,13 @@ window.__ModuleLoader__.load({
       }) });
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/LazyContext.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/LazyContext.mjs
     var import_react13 = require("react");
     var LazyContext = /* @__PURE__ */ (0, import_react13.createContext)({
       strict: false
     });
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/definitions.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/definitions.mjs
     var featureProps = {
       animation: ["variants", ...variantPriorityOrder],
       exit: ["exit"],
@@ -9949,7 +9998,7 @@ window.__ModuleLoader__.load({
       return getFeatureDefinitions();
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/load-features.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/load-features.mjs
     function loadFeatures(features) {
       const featureDefinitions2 = getInitializedFeatureDefinitions();
       for (const key in features) {
@@ -9961,7 +10010,7 @@ window.__ModuleLoader__.load({
       setFeatureDefinitions(featureDefinitions2);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs
     var import_jsx_runtime4 = require("react/jsx-runtime");
     var import_react14 = require("react");
     function MotionConfig({ children, ...config }) {
@@ -9979,18 +10028,18 @@ window.__ModuleLoader__.load({
       return (0, import_jsx_runtime4.jsx)(MotionConfigContext.Provider, { value: context, children });
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/index.mjs
     var import_jsx_runtime5 = require("react/jsx-runtime");
     var import_react24 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
     var import_react15 = require("react");
     var MotionContext = /* @__PURE__ */ (0, import_react15.createContext)({});
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
     var import_react16 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
     function getCurrentTreeVariants(props, context) {
       if (isControllingVariants(props)) {
         const { initial, animate: animate2 } = props;
@@ -10002,7 +10051,7 @@ window.__ModuleLoader__.load({
       return props.inherit !== false ? context : {};
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
     function useCreateMotionContext(props) {
       const { initial, animate: animate2 } = getCurrentTreeVariants(props, (0, import_react16.useContext)(MotionContext));
       return (0, import_react16.useMemo)(() => ({ initial, animate: animate2 }), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate2)]);
@@ -10011,13 +10060,13 @@ window.__ModuleLoader__.load({
       return Array.isArray(prop) ? prop.join(" ") : prop;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
     var import_react19 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-props.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-props.mjs
     var import_react17 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/html/utils/create-render-state.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/html/utils/create-render-state.mjs
     var createHtmlRenderState = () => ({
       style: {},
       transform: {},
@@ -10025,7 +10074,7 @@ window.__ModuleLoader__.load({
       vars: {}
     });
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-props.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-props.mjs
     function copyRawValuesOnly(target, source, props) {
       for (const key in source) {
         if (!isMotionValue(source[key]) && !isForcedMotionValue(key, props)) {
@@ -10062,16 +10111,16 @@ window.__ModuleLoader__.load({
       return htmlProps;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
     var import_react18 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
     var createSvgRenderState = () => ({
       ...createHtmlRenderState(),
       attrs: {}
     });
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
     function useSVGProps(props, visualState, _isStatic, Component3) {
       const visualProps = (0, import_react18.useMemo)(() => {
         const state = createSvgRenderState();
@@ -10089,7 +10138,7 @@ window.__ModuleLoader__.load({
       return visualProps;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs
     var validMotionProps = /* @__PURE__ */ new Set([
       "animate",
       "exit",
@@ -10128,7 +10177,7 @@ window.__ModuleLoader__.load({
       return key.startsWith("while") || key.startsWith("drag") && key !== "draggable" || key.startsWith("layout") || key.startsWith("onTap") || key.startsWith("onPan") || key.startsWith("onLayout") || validMotionProps.has(key);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs
     function shouldForward(key, isValidProp) {
       return key.startsWith("on") ? !isValidMotionProp(key) : isValidProp?.(key) ?? !isValidMotionProp(key);
     }
@@ -10152,7 +10201,7 @@ window.__ModuleLoader__.load({
       return filteredProps;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/svg/lowercase-elements.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/lowercase-elements.mjs
     var lowercaseSVGElements = [
       "animate",
       "circle",
@@ -10181,7 +10230,7 @@ window.__ModuleLoader__.load({
       "view"
     ];
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs
     function isSVGComponent(Component3) {
       if (
         /**
@@ -10208,7 +10257,7 @@ window.__ModuleLoader__.load({
       return false;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
     function useRender(Component3, props, ref, { latestValues }, isStatic, forwardMotionProps = false, isSVG, isValidProp) {
       const useVisualProps = isSVG ?? isSVGComponent(Component3) ? useSVGProps : useHTMLProps;
       const visualProps = useVisualProps(props, latestValues, isStatic, Component3);
@@ -10222,7 +10271,7 @@ window.__ModuleLoader__.load({
       });
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs
     var import_react20 = require("react");
     function makeState({ scrapeMotionValuesFromProps: scrapeMotionValuesFromProps3, createRenderState }, props, context, presenceContext) {
       const state = {
@@ -10280,22 +10329,22 @@ window.__ModuleLoader__.load({
       return isStatic ? make() : useConstant(make);
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs
     var useHTMLVisualState = /* @__PURE__ */ makeUseVisualState({
       scrapeMotionValuesFromProps,
       createRenderState: createHtmlRenderState
     });
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs
     var useSVGVisualState = /* @__PURE__ */ makeUseVisualState({
       scrapeMotionValuesFromProps: scrapeMotionValuesFromProps2,
       createRenderState: createSvgRenderState
     });
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs
     var motionComponentSymbol = /* @__PURE__ */ Symbol.for("motionComponentSymbol");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs
     var import_react21 = require("react");
     function useMotionRef(visualState, visualElement, externalRef) {
       const externalRefContainer = (0, import_react21.useRef)(externalRef);
@@ -10329,14 +10378,14 @@ window.__ModuleLoader__.load({
       }, [visualElement]);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
     var import_react23 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
     var import_react22 = require("react");
     var SwitchLayoutGroupContext = /* @__PURE__ */ (0, import_react22.createContext)({});
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
     function useVisualElement(Component3, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
       const { visualElement: parent } = (0, import_react23.useContext)(MotionContext);
       const lazyContext = (0, import_react23.useContext)(LazyContext);
@@ -10408,7 +10457,7 @@ window.__ModuleLoader__.load({
       return visualElement;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/index.mjs
     function createMotionComponent(Component3, { forwardMotionProps = false, type } = {}, preloadedFeatures, createVisualElement) {
       preloadedFeatures && loadFeatures(preloadedFeatures);
       const isSVG = type ? type === "svg" : isSVGComponent(Component3);
@@ -10465,7 +10514,7 @@ window.__ModuleLoader__.load({
       };
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/components/create-proxy.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/components/create-proxy.mjs
     function createMotionProxy(preloadedFeatures, createVisualElement) {
       if (typeof Proxy === "undefined") {
         return createMotionComponent;
@@ -10497,7 +10546,7 @@ window.__ModuleLoader__.load({
       });
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
     var import_react25 = require("react");
     var createDomVisualElement = (Component3, options) => {
       const isSVG = options.isSVG ?? isSVGComponent(Component3);
@@ -10506,7 +10555,7 @@ window.__ModuleLoader__.load({
       });
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
     var AnimationFeature = class extends Feature {
       /**
        * We dynamically generate the AnimationState manager as it contains a reference
@@ -10540,7 +10589,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/animation/exit.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/animation/exit.mjs
     var id2 = 0;
     var ExitAnimationFeature = class extends Feature {
       constructor() {
@@ -10593,7 +10642,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/animations.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/animations.mjs
     var animations = {
       animation: {
         Feature: AnimationFeature
@@ -10603,7 +10652,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/gestures/drag/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/gestures/drag/index.mjs
     var DragGesture = class extends Feature {
       constructor(node) {
         super(node);
@@ -10639,7 +10688,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/gestures/pan/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/gestures/pan/index.mjs
     var asyncHandler = (handler) => (event, info) => {
       if (handler) {
         frame.update(() => handler(event, info), false, true);
@@ -10683,7 +10732,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
     var import_jsx_runtime6 = require("react/jsx-runtime");
     var import_react26 = require("react");
     var hasTakenAnySnapshot = false;
@@ -10804,7 +10853,7 @@ window.__ModuleLoader__.load({
       return (0, import_jsx_runtime6.jsx)(MeasureLayoutWithContext, { ...props, layoutGroup, switchLayoutGroup: (0, import_react26.useContext)(SwitchLayoutGroupContext), isPresent, safeToRemove });
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/drag.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/drag.mjs
     var drag = {
       pan: {
         Feature: PanGesture
@@ -10816,7 +10865,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/gestures/hover.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/gestures/hover.mjs
     function handleGestureEvent(node, event, gesture, lifecycle, isRepeat) {
       const { props } = node;
       const whileKey = "while" + gesture;
@@ -10842,7 +10891,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/gestures/focus.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/gestures/focus.mjs
     var FocusGesture = class extends Feature {
       constructor() {
         super(...arguments);
@@ -10873,7 +10922,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/gestures/press.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/gestures/press.mjs
     function handlePressEvent(node, event, lifecycle, isRepeat) {
       if (node.current instanceof HTMLButtonElement && node.current.disabled) {
         return;
@@ -10912,7 +10961,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs
     var observerCallbacks = /* @__PURE__ */ new WeakMap();
     var observers = /* @__PURE__ */ new WeakMap();
     var fireObserverCallback = (entry) => {
@@ -10944,7 +10993,7 @@ window.__ModuleLoader__.load({
       };
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs
     var thresholdNames = {
       some: 0,
       all: 1
@@ -11005,7 +11054,7 @@ window.__ModuleLoader__.load({
       return (name) => viewport[name] !== prevViewport[name];
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/gestures.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/gestures.mjs
     var gestureAnimations = {
       inView: {
         Feature: InViewFeature
@@ -11021,7 +11070,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/motion/features/layout.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/layout.mjs
     var layout = {
       layout: {
         ProjectionNode: HTMLProjectionNode,
@@ -11029,19 +11078,19 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/components/motion/feature-bundle.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/components/motion/feature-bundle.mjs
     var featureBundle = /* @__PURE__ */ Object.assign({}, animations, gestureAnimations, drag, layout);
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs
     var motion = /* @__PURE__ */ createMotionProxy(featureBundle, createDomVisualElement);
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs
     var import_react27 = require("react");
     function useMotionValueEvent(value, event, callback) {
       (0, import_react27.useInsertionEffect)(() => value.on(event, callback), [value, event, callback]);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-motion-value.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-motion-value.mjs
     var import_react28 = require("react");
     function useMotionValue(initial) {
       const value = useConstant(() => motionValue(initial));
@@ -11053,7 +11102,7 @@ window.__ModuleLoader__.load({
       return value;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-combine-values.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-combine-values.mjs
     function useCombineMotionValues(values, combineValues) {
       const value = useMotionValue(combineValues());
       const updateValue = () => value.set(combineValues());
@@ -11070,10 +11119,10 @@ window.__ModuleLoader__.load({
       return value;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-follow-value.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-follow-value.mjs
     var import_react29 = require("react");
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-computed.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-computed.mjs
     function useComputed(compute) {
       collectMotionValues.current = [];
       compute();
@@ -11082,7 +11131,7 @@ window.__ModuleLoader__.load({
       return value;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-follow-value.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-follow-value.mjs
     function useFollow(source, options, attach) {
       const { isStatic } = (0, import_react29.useContext)(MotionConfigContext);
       const getFromSource = () => isMotionValue(source) ? source.get() : source;
@@ -11096,12 +11145,12 @@ window.__ModuleLoader__.load({
       return value;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-spring.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-spring.mjs
     function useSpring(source, options = {}) {
       return useFollow(source, options, attachSpring);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/value/use-transform.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-transform.mjs
     function useTransform(input, inputRangeOrTransformer, outputRangeOrMap, options) {
       if (typeof input === "function") {
         return useComputed(input);
@@ -11151,7 +11200,7 @@ window.__ModuleLoader__.load({
       return output;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs
     var import_react30 = require("react");
     function useReducedMotion() {
       !hasReducedMotionListener.current && initPrefersReducedMotion();
@@ -11162,12 +11211,12 @@ window.__ModuleLoader__.load({
       return shouldReduceMotion;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/utils/is-dom-keyframes.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/utils/is-dom-keyframes.mjs
     function isDOMKeyframes(keyframes2) {
       return typeof keyframes2 === "object" && !Array.isArray(keyframes2);
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/resolve-subjects.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/resolve-subjects.mjs
     function resolveSubjects(subject, keyframes2, scope, selectorCache) {
       if (subject == null) {
         return [];
@@ -11183,12 +11232,12 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-repeat-duration.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-repeat-duration.mjs
     function calculateRepeatDuration(duration, repeat, repeatDelay) {
       return duration * (repeat + 1) + repeatDelay * repeat;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-time.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-time.mjs
     function calcLabelTime(position, labels) {
       if (labels.has(position))
         return labels.get(position);
@@ -11209,7 +11258,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/edit.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/edit.mjs
     function eraseKeyframes(sequence, startTime, endTime) {
       for (let i = 0; i < sequence.length; i++) {
         const keyframe = sequence[i];
@@ -11230,7 +11279,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/normalize-times.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/normalize-times.mjs
     function normalizeTimes(times, repeat, repeatDelayUnits = 0) {
       const totalUnits = repeat + 1 + repeat * repeatDelayUnits;
       for (let i = 0; i < times.length; i++) {
@@ -11238,7 +11287,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/sort.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/utils/sort.mjs
     function compareByTime(a, b) {
       if (a.at === b.at) {
         if (a.value === null)
@@ -11251,7 +11300,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/create.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/sequence/create.mjs
     var defaultSegmentEasing = "easeInOut";
     var MAX_REPEAT = 20;
     function createAnimationsFromSequence(sequence, { defaultTransition = {}, ...sequenceTransition } = {}, scope, generators, info) {
@@ -11265,7 +11314,7 @@ window.__ModuleLoader__.load({
       let totalDuration = 0;
       const resolveSequence = (sequence2, base) => {
         let sequenceEnd = base;
-        const resolveTime = (at) => typeof at === "number" ? base + at : calcNextTime(currentTime, at, prevTime, timeLabels);
+        const resolveTime = (at2) => typeof at2 === "number" ? base + at2 : calcNextTime(currentTime, at2, prevTime, timeLabels);
         for (let i = 0; i < sequence2.length; i++) {
           const segment = sequence2[i];
           if (typeof segment === "string") {
@@ -11399,9 +11448,9 @@ window.__ModuleLoader__.load({
           const valueOffset = [];
           const valueEasing = [];
           for (let i = 0; i < valueSequence.length; i++) {
-            const { at, value, easing } = valueSequence[i];
+            const { at: at2, value, easing } = valueSequence[i];
             keyframes2.push(value);
-            valueOffset.push(progress(0, totalDuration, at));
+            valueOffset.push(progress(0, totalDuration, at2));
             valueEasing.push(easing || "easeOut");
           }
           if (valueOffset[0] !== 0) {
@@ -11454,7 +11503,7 @@ window.__ModuleLoader__.load({
     var isNumber = (keyframe) => typeof keyframe === "number";
     var isNumberKeyframesArray = (keyframes2) => keyframes2.every(isNumber);
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/subject.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/subject.mjs
     function isSingleValue(subject, keyframes2) {
       return isMotionValue(subject) || typeof subject === "number" || typeof subject === "string" && !isDOMKeyframes(keyframes2);
     }
@@ -11484,7 +11533,7 @@ window.__ModuleLoader__.load({
       return animations2;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/sequence.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/sequence.mjs
     function animateSequence(sequence, options, scope, info) {
       const animations2 = [];
       const processedSequence = sequence.map((segment) => {
@@ -11513,7 +11562,7 @@ window.__ModuleLoader__.load({
       return animations2;
     }
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/timeline/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/timeline/index.mjs
     var markerId = 0;
     function inRepeat({ repeat = 0, repeatDelay = 0, repeatType = "loop", delay: delay2 = 0 }, duration, time2, index) {
       const cycle = duration + repeatDelay;
@@ -11527,13 +11576,13 @@ window.__ModuleLoader__.load({
         time2 = duration - time2;
       return [index, isSplit ? time2 : delay2 + index * cycle + time2];
     }
-    function withAt(segment, at) {
+    function withAt(segment, at2) {
       const copy = [...segment];
       const i = typeof copy[0] === "function" ? Math.max(1, copy.length - 1) : 2;
-      copy[i] = { ...copy[i], at };
+      copy[i] = { ...copy[i], at: at2 };
       return copy;
     }
-    var label = (name, at) => at === void 0 ? name : { name, at };
+    var label = (name, at2) => at2 === void 0 ? name : { name, at: at2 };
     function rewind(animation) {
       animation.pause();
       animation.time = 0;
@@ -11583,39 +11632,39 @@ window.__ModuleLoader__.load({
        * on the segment. The item itself is the handle for `move()` and
        * `remove()`.
        */
-      add(item, at) {
+      add(item, at2) {
         if (item instanceof _Timeline)
           item.adopt(this);
-        return this.push({ item, at });
+        return this.push({ item, at: at2 });
       }
       /**
        * Fire a callback when the playhead crosses `at`, in either direction.
        * It receives the direction: 1 forwards, -1 backwards.
        */
-      call(callback, at) {
+      call(callback, at2) {
         return this.push({
           item: callback,
-          at,
+          at: at2,
           marker: { name: "_m" + markerId++, time: 0, callback }
         });
       }
       /**
        * Pause when the playhead reaches `at`.
        */
-      addPause(at, callback) {
+      addPause(at2, callback) {
         return this.push({
           item: callback || {},
-          at,
+          at: at2,
           marker: { name: "_m" + markerId++, time: 0, callback, pause: true }
         });
       }
       /**
        * Change where an item starts.
        */
-      move(item, at) {
+      move(item, at2) {
         this.entries.forEach((entry) => {
           if (entry.item === item)
-            entry.at = at;
+            entry.at = at2;
         });
         return this.invalidate();
       }
@@ -11861,19 +11910,19 @@ window.__ModuleLoader__.load({
         this.watch();
       }
       toSequence(markers) {
-        return this.entries.map(({ item, at, marker }) => {
+        return this.entries.map(({ item, at: at2, marker }) => {
           if (marker) {
             markers.set(marker.name, marker);
-            return label(marker.name, at);
+            return label(marker.name, at2);
           }
           if (item instanceof _Timeline) {
-            return { sequence: item.toSequence(markers), at };
+            return { sequence: item.toSequence(markers), at: at2 };
           }
           if (typeof item === "string")
-            return label(item, at);
-          if (at === void 0)
+            return label(item, at2);
+          if (at2 === void 0)
             return item;
-          return Array.isArray(item) ? withAt(item, at) : { ...item, at };
+          return Array.isArray(item) ? withAt(item, at2) : { ...item, at: at2 };
         });
       }
       resolve(position) {
@@ -11968,7 +12017,7 @@ window.__ModuleLoader__.load({
       }
     };
 
-    // node_modules/.pnpm/framer-motion@14.14.0_react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/index.mjs
+    // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/animation/animate/index.mjs
     function isSequence(value) {
       return Array.isArray(value) && value.some((item) => Array.isArray(item) || item?.sequence);
     }
@@ -12030,11 +12079,11 @@ window.__ModuleLoader__.load({
       }
     );
 
-    // node_modules/.pnpm/motion@14.14.0_react@19.3.1/node_modules/motion/dist/es/react.mjs
+    // node_modules/.pnpm/motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/motion/dist/es/react.mjs
     var motion2 = motion;
 
-    // src/client/beui/components/motion/button/base.tsx
-    var import_react34 = require("react");
+    // src/client/beui/components/motion/tabs.tsx
+    var import_react33 = require("react");
 
     // src/client/beui/lib/ease.ts
     var EASE_OUT = [0.16, 1, 0.3, 1];
@@ -12050,21 +12099,6 @@ window.__ModuleLoader__.load({
       damping: 30,
       mass: 0.55
     };
-
-    // src/client/beui/lib/hooks/use-hover-capable.ts
-    var import_react31 = require("react");
-    function useHoverCapable() {
-      const [canHover, setCanHover] = (0, import_react31.useState)(false);
-      (0, import_react31.useEffect)(() => {
-        if (typeof window === "undefined" || !window.matchMedia) return;
-        const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-        const update = () => setCanHover(mq.matches);
-        update();
-        mq.addEventListener?.("change", update);
-        return () => mq.removeEventListener?.("change", update);
-      }, []);
-      return canHover;
-    }
 
     // node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
     function r(e) {
@@ -15443,136 +15477,10 @@ window.__ModuleLoader__.load({
       return twMerge(clsx(inputs));
     }
 
-    // src/client/beui/components/motion/button/base.tsx
-    var VARIANT_CLASS = {
-      primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-      secondary: "border border-border bg-card text-foreground hover:border-border",
-      ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/60",
-      outline: "border border-border bg-transparent text-foreground hover:bg-muted/60"
-    };
-    var SIZE_CLASS = {
-      sm: "h-8 px-3 text-xs gap-1.5 rounded-full",
-      md: "h-10 px-5 text-sm gap-2 rounded-full",
-      lg: "h-12 px-6 text-base gap-2 rounded-full",
-      icon: "h-8 w-8 rounded-lg"
-    };
-    var Button = (0, import_react34.forwardRef)(
-      function Button2({
-        variant = "primary",
-        size = "md",
-        pressScale = 0.93,
-        ripple = false,
-        className,
-        children,
-        onPointerDown,
-        ...rest
-      }, ref) {
-        const reduce = useReducedMotion();
-        const canHover = useHoverCapable();
-        const [ripples, setRipples] = (0, import_react34.useState)([]);
-        const nextId = (0, import_react34.useRef)(0);
-        const handlePointerDown = (0, import_react34.useCallback)(
-          (event) => {
-            if (ripple && !reduce) {
-              const rect = event.currentTarget.getBoundingClientRect();
-              const size2 = Math.max(rect.width, rect.height) * 2;
-              const id3 = nextId.current++;
-              setRipples((prev) => [
-                ...prev,
-                {
-                  id: id3,
-                  x: event.clientX - rect.left,
-                  y: event.clientY - rect.top,
-                  size: size2
-                }
-              ]);
-            }
-            onPointerDown?.(event);
-          },
-          [ripple, reduce, onPointerDown]
-        );
-        return /* @__PURE__ */ (0, import_react32.createElement)(
-          motion2.button,
-          {
-            ref,
-            type: "button",
-            whileTap: reduce ? void 0 : { scale: pressScale },
-            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
-            transition: SPRING_PRESS,
-            onPointerDown: handlePointerDown,
-            className: cn(
-              "inline-flex items-center justify-center font-medium select-none",
-              "transition-colors",
-              "disabled:pointer-events-none disabled:opacity-50",
-              ripple && "relative overflow-hidden",
-              VARIANT_CLASS[variant],
-              SIZE_CLASS[size],
-              className
-            ),
-            ...rest
-          },
-          ripple && !reduce ? /* @__PURE__ */ (0, import_react32.createElement)("span", { className: "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" }, /* @__PURE__ */ (0, import_react32.createElement)(AnimatePresence, null, ripples.map((r2) => /* @__PURE__ */ (0, import_react32.createElement)(
-            motion2.span,
-            {
-              key: r2.id,
-              className: "absolute rounded-full bg-current",
-              style: {
-                left: r2.x,
-                top: r2.y,
-                width: r2.size,
-                height: r2.size,
-                x: "-50%",
-                y: "-50%"
-              },
-              initial: { scale: 0.05, opacity: 0.3 },
-              animate: { scale: 1, opacity: 0 },
-              exit: { opacity: 0 },
-              transition: { duration: 1.6, ease: EASE_OUT },
-              onAnimationComplete: () => setRipples((prev) => prev.filter((x) => x.id !== r2.id))
-            }
-          )))) : null,
-          children
-        );
-      }
-    );
-    var ButtonLink = (0, import_react34.forwardRef)(
-      function ButtonLink2({
-        variant = "primary",
-        size = "md",
-        pressScale = 0.93,
-        className,
-        children,
-        ...rest
-      }, ref) {
-        const reduce = useReducedMotion();
-        const canHover = useHoverCapable();
-        return /* @__PURE__ */ (0, import_react32.createElement)(
-          motion2.a,
-          {
-            ref,
-            whileTap: reduce ? void 0 : { scale: pressScale },
-            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
-            transition: SPRING_PRESS,
-            className: cn(
-              "inline-flex items-center justify-center font-medium select-none",
-              "transition-colors",
-              VARIANT_CLASS[variant],
-              SIZE_CLASS[size],
-              className
-            ),
-            ...rest
-          },
-          children
-        );
-      }
-    );
-
     // src/client/beui/components/motion/tabs.tsx
-    var import_react35 = require("react");
-    var import_react37 = require("react");
-    var TabsCtx = (0, import_react37.createContext)(null);
+    var TabsCtx = (0, import_react33.createContext)(null);
     function useTabs() {
-      const ctx = (0, import_react37.useContext)(TabsCtx);
+      const ctx = (0, import_react33.useContext)(TabsCtx);
       if (!ctx) throw new Error("Tabs.* must be used inside <Tabs>");
       return ctx;
     }
@@ -15591,12 +15499,12 @@ window.__ModuleLoader__.load({
       children,
       className
     }) {
-      const [internal, setInternal] = (0, import_react37.useState)(defaultValue ?? "");
-      const layoutId = (0, import_react37.useId)();
+      const [internal, setInternal] = (0, import_react33.useState)(defaultValue ?? "");
+      const layoutId = (0, import_react33.useId)();
       const reduce = useReducedMotion();
       const controlled = value !== void 0;
       const current = controlled ? value : internal;
-      const setValue = (0, import_react37.useCallback)(
+      const setValue = (0, import_react33.useCallback)(
         (v) => {
           if (!controlled) setInternal(v);
           onValueChange?.(v);
@@ -15607,13 +15515,13 @@ window.__ModuleLoader__.load({
       const y = useSpring(0, transition);
       const width = useSpring(0, transition);
       const height = useSpring(0, transition);
-      const track = (0, import_react37.useMemo)(() => ({ x, y, width, height }), [x, y, width, height]);
-      const [placed, setPlaced] = (0, import_react37.useState)(false);
-      const [tabs, setTabs] = (0, import_react37.useState)(/* @__PURE__ */ new Map());
-      const registerTab = (0, import_react37.useCallback)((tab, disabled) => {
+      const track = (0, import_react33.useMemo)(() => ({ x, y, width, height }), [x, y, width, height]);
+      const [placed, setPlaced] = (0, import_react33.useState)(false);
+      const [tabs, setTabs] = (0, import_react33.useState)(/* @__PURE__ */ new Map());
+      const registerTab = (0, import_react33.useCallback)((tab, disabled) => {
         setTabs((map) => map.get(tab) === disabled ? map : new Map(map).set(tab, disabled));
       }, []);
-      const unregisterTab = (0, import_react37.useCallback)((tab) => {
+      const unregisterTab = (0, import_react33.useCallback)((tab) => {
         setTabs((map) => {
           if (!map.has(tab)) return map;
           const next = new Map(map);
@@ -15621,11 +15529,11 @@ window.__ModuleLoader__.load({
           return next;
         });
       }, []);
-      const [panels, setPanels] = (0, import_react37.useState)(/* @__PURE__ */ new Set());
-      const registerPanel = (0, import_react37.useCallback)((panel) => {
+      const [panels, setPanels] = (0, import_react33.useState)(/* @__PURE__ */ new Set());
+      const registerPanel = (0, import_react33.useCallback)((panel) => {
         setPanels((set) => set.has(panel) ? set : new Set(set).add(panel));
       }, []);
-      const unregisterPanel = (0, import_react37.useCallback)((panel) => {
+      const unregisterPanel = (0, import_react33.useCallback)((panel) => {
         setPanels((set) => {
           if (!set.has(panel)) return set;
           const next = new Set(set);
@@ -15638,10 +15546,10 @@ window.__ModuleLoader__.load({
         const enabled = Array.from(tabs).filter(([, disabled]) => !disabled);
         tabStop = enabled.some(([tab]) => tab === current) ? current : enabled[0]?.[0] ?? "";
       }
-      const baseId = (0, import_react37.useId)();
-      const tabId = (0, import_react37.useCallback)((tab) => `${baseId}-tab-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
-      const panelId = (0, import_react37.useCallback)((tab) => `${baseId}-panel-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
-      const contextValue = (0, import_react37.useMemo)(
+      const baseId = (0, import_react33.useId)();
+      const tabId = (0, import_react33.useCallback)((tab) => `${baseId}-tab-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
+      const panelId = (0, import_react33.useCallback)((tab) => `${baseId}-panel-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
+      const contextValue = (0, import_react33.useMemo)(
         () => ({
           value: current,
           setValue,
@@ -15662,7 +15570,7 @@ window.__ModuleLoader__.load({
         }),
         [current, icons, layoutId, setValue, variant, track, placed, tabStop, registerTab, unregisterTab, panels, registerPanel, unregisterPanel, tabId, panelId]
       );
-      return /* @__PURE__ */ (0, import_react35.createElement)(MotionConfig, { transition: reduce ? { duration: 0 } : transition }, /* @__PURE__ */ (0, import_react35.createElement)(TabsCtx.Provider, { value: contextValue }, /* @__PURE__ */ (0, import_react35.createElement)(motion2.div, { layoutRoot: true, className }, children)));
+      return /* @__PURE__ */ (0, import_react31.createElement)(MotionConfig, { transition: reduce ? { duration: 0 } : transition }, /* @__PURE__ */ (0, import_react31.createElement)(TabsCtx.Provider, { value: contextValue }, /* @__PURE__ */ (0, import_react31.createElement)(motion2.div, { layoutRoot: true, className }, children)));
     }
     var listClasses = {
       pill: "inline-flex items-center gap-1 rounded-full bg-card p-1",
@@ -15679,12 +15587,12 @@ window.__ModuleLoader__.load({
       const { variant, value, icons, track, placed, setPlaced } = useTabs();
       const reduce = useReducedMotion();
       const tracked = icons === "selected" && variant !== "underline";
-      const rootRef = (0, import_react37.useRef)(null);
-      const viewportRef = (0, import_react37.useRef)(null);
-      const listRef = (0, import_react37.useRef)(null);
-      const viewportId = (0, import_react37.useId)();
-      const [edges, setEdges] = (0, import_react37.useState)({ overflow: false, left: false, right: false });
-      const measure = (0, import_react37.useCallback)(() => {
+      const rootRef = (0, import_react33.useRef)(null);
+      const viewportRef = (0, import_react33.useRef)(null);
+      const listRef = (0, import_react33.useRef)(null);
+      const viewportId = (0, import_react33.useId)();
+      const [edges, setEdges] = (0, import_react33.useState)({ overflow: false, left: false, right: false });
+      const measure = (0, import_react33.useCallback)(() => {
         const root = rootRef.current;
         const viewport = viewportRef.current;
         if (!root || !viewport) return;
@@ -15695,7 +15603,7 @@ window.__ModuleLoader__.load({
         const next = { overflow, left: fromLeft > 1, right: fromLeft < max - 1 };
         setEdges((previous) => previous.overflow === next.overflow && previous.left === next.left && previous.right === next.right ? previous : next);
       }, []);
-      const reveal = (0, import_react37.useCallback)((tab) => {
+      const reveal = (0, import_react33.useCallback)((tab) => {
         const viewport = viewportRef.current;
         if (!viewport || !tab) return;
         const frame2 = viewport.getBoundingClientRect();
@@ -15708,7 +15616,7 @@ window.__ModuleLoader__.load({
         const delta = item.left < left ? item.left - left : item.right > right ? item.right - right : 0;
         if (delta) viewport.scrollBy({ left: delta, behavior: reduce ? "instant" : "smooth" });
       }, [reduce]);
-      (0, import_react37.useLayoutEffect)(() => {
+      (0, import_react33.useLayoutEffect)(() => {
         const root = rootRef.current;
         const viewport = viewportRef.current;
         const list = listRef.current;
@@ -15728,14 +15636,14 @@ window.__ModuleLoader__.load({
           viewport.removeEventListener("scroll", measure);
         };
       }, [measure, reveal]);
-      (0, import_react37.useLayoutEffect)(() => {
+      (0, import_react33.useLayoutEffect)(() => {
         void children;
         void value;
         void edges.overflow;
         measure();
         reveal(listRef.current?.querySelector('[role="tab"][aria-selected="true"]') ?? null);
       }, [children, value, edges.overflow, measure, reveal]);
-      (0, import_react37.useLayoutEffect)(() => {
+      (0, import_react33.useLayoutEffect)(() => {
         if (!tracked) return;
         const list = listRef.current;
         if (!list) return;
@@ -15773,7 +15681,7 @@ window.__ModuleLoader__.load({
         for (const tab of list.querySelectorAll('[role="tab"]')) if (tab.parentElement) observer2.observe(tab.parentElement);
         return () => observer2.disconnect();
       }, [tracked, value, children, reduce, track, setPlaced]);
-      (0, import_react37.useLayoutEffect)(() => {
+      (0, import_react33.useLayoutEffect)(() => {
         if (variant === "underline") return;
         const list = listRef.current;
         if (!list) return;
@@ -15828,12 +15736,12 @@ window.__ModuleLoader__.load({
         const tabs = Array.from(list.querySelectorAll('[role="tab"]')).filter(
           (tab) => !tab.disabled && tab.closest('[role="tablist"]') === list
         );
-        const at = tabs.indexOf(event.target);
-        if (at < 0) return;
+        const at2 = tabs.indexOf(event.target);
+        if (at2 < 0) return;
         const rtl = getComputedStyle(list).direction === "rtl";
         const forward = rtl ? "ArrowLeft" : "ArrowRight";
         const back = rtl ? "ArrowRight" : "ArrowLeft";
-        const next = event.key === forward ? tabs[(at + 1) % tabs.length] : event.key === back ? tabs[(at - 1 + tabs.length) % tabs.length] : event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1] : null;
+        const next = event.key === forward ? tabs[(at2 + 1) % tabs.length] : event.key === back ? tabs[(at2 - 1 + tabs.length) % tabs.length] : event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1] : null;
         if (!next) return;
         event.preventDefault();
         next.focus();
@@ -15845,7 +15753,7 @@ window.__ModuleLoader__.load({
       };
       const controlClass = "absolute inset-y-0 z-20 inline-flex w-9 items-center justify-center text-foreground transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-0";
       const surfaceClass = variant === "pill" ? "rounded-full bg-card" : variant === "segment" ? "rounded-lg bg-card" : "";
-      return /* @__PURE__ */ (0, import_react35.createElement)("div", { ref: rootRef, className: cn("relative isolate flex w-full max-w-full min-w-0 items-center", edges.overflow && surfaceClass, wrapperClassName) }, edges.overflow && /* @__PURE__ */ (0, import_react35.createElement)("button", { type: "button", "aria-label": "Scroll tabs left", "aria-controls": viewportId, disabled: !edges.left, onClick: () => scroll(-1), className: cn(controlClass, "left-0 rounded-l-full") }, /* @__PURE__ */ (0, import_react35.createElement)(ChevronLeft, { size: 20, "aria-hidden": "true" })), /* @__PURE__ */ (0, import_react35.createElement)(
+      return /* @__PURE__ */ (0, import_react31.createElement)("div", { ref: rootRef, className: cn("relative isolate flex w-full max-w-full min-w-0 items-center", edges.overflow && surfaceClass, wrapperClassName) }, edges.overflow && /* @__PURE__ */ (0, import_react31.createElement)("button", { type: "button", "aria-label": "Scroll tabs left", "aria-controls": viewportId, disabled: !edges.left, onClick: () => scroll(-1), className: cn(controlClass, "left-0 rounded-l-full") }, /* @__PURE__ */ (0, import_react31.createElement)(ChevronLeft, { size: 20, "aria-hidden": "true" })), /* @__PURE__ */ (0, import_react31.createElement)(
         motion2.div,
         {
           ref: viewportRef,
@@ -15859,17 +15767,17 @@ window.__ModuleLoader__.load({
             if (event.target instanceof HTMLElement && event.target.getAttribute("role") === "tab") reveal(event.target);
           }
         },
-        /* @__PURE__ */ (0, import_react35.createElement)("div", { ...props, ref: listRef, role: "tablist", onKeyDown: onListKeyDown, className: cn(listClasses[variant], "w-max", tracked && "relative", className) }, children)
-      ), edges.overflow && edges.left && /* @__PURE__ */ (0, import_react35.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 left-0 z-10 w-10 rounded-l-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_right,black,transparent)]" }), edges.overflow && edges.right && /* @__PURE__ */ (0, import_react35.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 right-0 z-10 w-10 rounded-r-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_left,black,transparent)]" }), edges.overflow && /* @__PURE__ */ (0, import_react35.createElement)("button", { type: "button", "aria-label": "Scroll tabs right", "aria-controls": viewportId, disabled: !edges.right, onClick: () => scroll(1), className: cn(controlClass, "right-0 rounded-r-full") }, /* @__PURE__ */ (0, import_react35.createElement)(ChevronRight, { size: 20, "aria-hidden": "true" })));
+        /* @__PURE__ */ (0, import_react31.createElement)("div", { ...props, ref: listRef, role: "tablist", onKeyDown: onListKeyDown, className: cn(listClasses[variant], "w-max", tracked && "relative", className) }, children)
+      ), edges.overflow && edges.left && /* @__PURE__ */ (0, import_react31.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 left-0 z-10 w-10 rounded-l-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_right,black,transparent)]" }), edges.overflow && edges.right && /* @__PURE__ */ (0, import_react31.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 right-0 z-10 w-10 rounded-r-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_left,black,transparent)]" }), edges.overflow && /* @__PURE__ */ (0, import_react31.createElement)("button", { type: "button", "aria-label": "Scroll tabs right", "aria-controls": viewportId, disabled: !edges.right, onClick: () => scroll(1), className: cn(controlClass, "right-0 rounded-r-full") }, /* @__PURE__ */ (0, import_react31.createElement)(ChevronRight, { size: 20, "aria-hidden": "true" })));
     }
     var ICON_GAP = 6;
     function TriggerIcon({ icon, active: active2 }) {
       const { icons } = useTabs();
       const reduce = useReducedMotion();
       if (icons === "always") {
-        return /* @__PURE__ */ (0, import_react35.createElement)("span", { "aria-hidden": "true", className: "mr-1.5 inline-flex shrink-0 items-center" }, icon);
+        return /* @__PURE__ */ (0, import_react31.createElement)("span", { "aria-hidden": "true", className: "mr-1.5 inline-flex shrink-0 items-center" }, icon);
       }
-      return /* @__PURE__ */ (0, import_react35.createElement)(
+      return /* @__PURE__ */ (0, import_react31.createElement)(
         motion2.span,
         {
           "aria-hidden": "true",
@@ -15913,19 +15821,19 @@ window.__ModuleLoader__.load({
       } = useTabs();
       const active2 = current === value;
       const disabled = Boolean(props.disabled);
-      (0, import_react37.useLayoutEffect)(() => {
+      (0, import_react33.useLayoutEffect)(() => {
         registerTab(value, disabled);
       }, [registerTab, value, disabled]);
-      (0, import_react37.useLayoutEffect)(() => () => unregisterTab(value), [unregisterTab, value]);
+      (0, import_react33.useLayoutEffect)(() => () => unregisterTab(value), [unregisterTab, value]);
       const a11y = {
         id: tabId(value),
         "aria-controls": panels.has(value) ? panelId(value) : void 0,
         tabIndex: !disabled && (tabStop === null || tabStop === value) ? 0 : -1
       };
-      const content = icon ? /* @__PURE__ */ (0, import_react35.createElement)(import_react35.Fragment, null, /* @__PURE__ */ (0, import_react35.createElement)(TriggerIcon, { icon, active: active2 }), children) : children;
-      const [initialClip] = (0, import_react37.useState)(() => active2 ? "inset(0)" : "inset(0 100% 0 0)");
+      const content = icon ? /* @__PURE__ */ (0, import_react31.createElement)(import_react31.Fragment, null, /* @__PURE__ */ (0, import_react31.createElement)(TriggerIcon, { icon, active: active2 }), children) : children;
+      const [initialClip] = (0, import_react33.useState)(() => active2 ? "inset(0)" : "inset(0 100% 0 0)");
       if (variant === "underline") {
-        return /* @__PURE__ */ (0, import_react35.createElement)(
+        return /* @__PURE__ */ (0, import_react31.createElement)(
           "button",
           {
             ...a11y,
@@ -15944,7 +15852,7 @@ window.__ModuleLoader__.load({
             )
           },
           content,
-          active2 ? /* @__PURE__ */ (0, import_react35.createElement)(
+          active2 ? /* @__PURE__ */ (0, import_react31.createElement)(
             motion2.span,
             {
               layoutId,
@@ -15959,7 +15867,7 @@ window.__ModuleLoader__.load({
       }
       const radius = variant === "pill" ? "rounded-full" : "rounded-md";
       const tracked = icons === "selected" && placed;
-      return /* @__PURE__ */ (0, import_react35.createElement)("div", { className: cn("shrink-0", !tracked && "relative") }, active2 && tracked ? /* @__PURE__ */ (0, import_react35.createElement)(
+      return /* @__PURE__ */ (0, import_react31.createElement)("div", { className: cn("shrink-0", !tracked && "relative") }, active2 && tracked ? /* @__PURE__ */ (0, import_react31.createElement)(
         motion2.span,
         {
           key: "tracked",
@@ -15967,7 +15875,7 @@ window.__ModuleLoader__.load({
           style: { ...track, borderRadius: variant === "pill" ? 9999 : 8 },
           className: cn("absolute top-0 left-0 bg-primary", radius, indicatorClassName)
         }
-      ) : active2 ? /* @__PURE__ */ (0, import_react35.createElement)(
+      ) : active2 ? /* @__PURE__ */ (0, import_react31.createElement)(
         motion2.span,
         {
           key: "layout",
@@ -15981,7 +15889,7 @@ window.__ModuleLoader__.load({
             indicatorClassName
           )
         }
-      ) : null, /* @__PURE__ */ (0, import_react35.createElement)(
+      ) : null, /* @__PURE__ */ (0, import_react31.createElement)(
         "button",
         {
           ...a11y,
@@ -16002,7 +15910,7 @@ window.__ModuleLoader__.load({
           )
         },
         content,
-        /* @__PURE__ */ (0, import_react35.createElement)(
+        /* @__PURE__ */ (0, import_react31.createElement)(
           "span",
           {
             "data-tabs-label": "",
@@ -16019,7 +15927,7 @@ window.__ModuleLoader__.load({
       const { value: current, registerPanel, unregisterPanel, tabId, panelId } = useTabs();
       const reduce = useReducedMotion();
       const active2 = current === value;
-      (0, import_react37.useLayoutEffect)(() => {
+      (0, import_react33.useLayoutEffect)(() => {
         registerPanel(value);
         return () => unregisterPanel(value);
       }, [registerPanel, unregisterPanel, value]);
@@ -16029,9 +15937,9 @@ window.__ModuleLoader__.load({
         "aria-labelledby": tabId(value)
       };
       if (!active2) {
-        return /* @__PURE__ */ (0, import_react35.createElement)("div", { ...a11y, hidden: true, className }, children);
+        return /* @__PURE__ */ (0, import_react31.createElement)("div", { ...a11y, hidden: true, className }, children);
       }
-      return /* @__PURE__ */ (0, import_react35.createElement)(
+      return /* @__PURE__ */ (0, import_react31.createElement)(
         motion2.div,
         {
           ...a11y,
@@ -16047,19 +15955,2973 @@ window.__ModuleLoader__.load({
     }
 
     // src/client/components.tsx
-    var import_react44 = require("react");
+    var import_react48 = require("react");
+
+    // node_modules/.pnpm/@radix-ui+react-switch@1.4.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-switch/dist/index.mjs
+    var React14 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/can-use-dom.mjs
+    var canUseDOM = !!(typeof window !== "undefined" && window.document && window.document.createElement);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/dom.mjs
+    var __defProp2 = Object.defineProperty;
+    var __name = (target, value) => __defProp2(target, "name", { value, configurable: true });
+    function composeEventHandlers(originalEventHandler, ourEventHandler, { checkForDefaultPrevented = true } = {}) {
+      return /* @__PURE__ */ __name(function handleEvent(event) {
+        originalEventHandler?.(event);
+        if (checkForDefaultPrevented === false || !event || !event.defaultPrevented) {
+          return ourEventHandler?.(event);
+        }
+      }, "handleEvent");
+    }
+    __name(composeEventHandlers, "composeEventHandlers");
+    function getOwnerWindow(element) {
+      if (!canUseDOM) {
+        throw new Error("Cannot access window outside of the DOM");
+      }
+      return element?.ownerDocument?.defaultView ?? window;
+    }
+    __name(getOwnerWindow, "getOwnerWindow");
+    function getOwnerDocument(element) {
+      if (!canUseDOM) {
+        throw new Error("Cannot access document outside of the DOM");
+      }
+      return element?.ownerDocument ?? document;
+    }
+    __name(getOwnerDocument, "getOwnerDocument");
+    function getActiveElement(node, activeDescendant = false) {
+      const { activeElement } = getOwnerDocument(node);
+      if (!activeElement?.nodeName) {
+        return null;
+      }
+      if (isFrame(activeElement) && activeElement.contentDocument) {
+        return getActiveElement(activeElement.contentDocument.body, activeDescendant);
+      }
+      if (activeDescendant) {
+        const id3 = activeElement.getAttribute("aria-activedescendant");
+        if (id3) {
+          const element = getOwnerDocument(activeElement).getElementById(id3);
+          if (element) {
+            return element;
+          }
+        }
+      }
+      return activeElement;
+    }
+    __name(getActiveElement, "getActiveElement");
+    function isFrame(element) {
+      return element.tagName === "IFRAME";
+    }
+    __name(isFrame, "isFrame");
+
+    // node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.7_react@19.3.1/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
+    var React4 = __toESM(require("react"), 1);
+    var __defProp3 = Object.defineProperty;
+    var __name2 = (target, value) => __defProp3(target, "name", { value, configurable: true });
+    function setRef2(ref, value) {
+      if (typeof ref === "function") {
+        return ref(value);
+      } else if (ref !== null && ref !== void 0) {
+        ref.current = value;
+      }
+    }
+    __name2(setRef2, "setRef");
+    function composeRefs2(...refs) {
+      return (node) => {
+        let hasCleanup = false;
+        const cleanups = refs.map((ref) => {
+          const cleanup = setRef2(ref, node);
+          if (!hasCleanup && typeof cleanup == "function") {
+            hasCleanup = true;
+          }
+          return cleanup;
+        });
+        if (hasCleanup) {
+          return () => {
+            for (let i = 0; i < cleanups.length; i++) {
+              const cleanup = cleanups[i];
+              if (typeof cleanup == "function") {
+                cleanup();
+              } else {
+                setRef2(refs[i], null);
+              }
+            }
+          };
+        }
+      };
+    }
+    __name2(composeRefs2, "composeRefs");
+    function useComposedRefs2(...refs) {
+      return React4.useCallback(composeRefs2(...refs), refs);
+    }
+    __name2(useComposedRefs2, "useComposedRefs");
+
+    // node_modules/.pnpm/@radix-ui+react-context@1.3.2_react@19.3.1/node_modules/@radix-ui/react-context/dist/index.mjs
+    var React5 = __toESM(require("react"), 1);
+    var import_jsx_runtime7 = require("react/jsx-runtime");
+    var __defProp4 = Object.defineProperty;
+    var __name3 = (target, value) => __defProp4(target, "name", { value, configurable: true });
+    // @__NO_SIDE_EFFECTS__
+    function createContext22(rootComponentName, defaultContext) {
+      const Context = React5.createContext(defaultContext);
+      Context.displayName = rootComponentName + "Context";
+      const Provider = /* @__PURE__ */ __name3((props) => {
+        const { children, ...context } = props;
+        const value = React5.useMemo(() => context, Object.values(context));
+        return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Context.Provider, { value, children });
+      }, "Provider");
+      Provider.displayName = rootComponentName + "Provider";
+      function useContext22(consumerName, options = {}) {
+        const { optional = false } = options;
+        const context = React5.useContext(Context);
+        if (context) return context;
+        if (defaultContext !== void 0) return defaultContext;
+        if (optional) return void 0;
+        throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
+      }
+      __name3(useContext22, "useContext");
+      return [Provider, useContext22];
+    }
+    __name3(createContext22, "createContext");
+    // @__NO_SIDE_EFFECTS__
+    function createContextScope(scopeName, createContextScopeDeps = []) {
+      let defaultContexts = [];
+      function createContext32(rootComponentName, defaultContext) {
+        const BaseContext = React5.createContext(defaultContext);
+        BaseContext.displayName = rootComponentName + "Context";
+        const index = defaultContexts.length;
+        defaultContexts = [...defaultContexts, defaultContext];
+        const Provider = /* @__PURE__ */ __name3((props) => {
+          const { scope, children, ...context } = props;
+          const Context = scope?.[scopeName]?.[index] || BaseContext;
+          const value = React5.useMemo(() => context, Object.values(context));
+          return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Context.Provider, { value, children });
+        }, "Provider");
+        Provider.displayName = rootComponentName + "Provider";
+        function useContext22(consumerName, scope, options = {}) {
+          const { optional = false } = options;
+          const Context = scope?.[scopeName]?.[index] || BaseContext;
+          const context = React5.useContext(Context);
+          if (context) return context;
+          if (defaultContext !== void 0) return defaultContext;
+          if (optional) return void 0;
+          throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
+        }
+        __name3(useContext22, "useContext");
+        return [Provider, useContext22];
+      }
+      __name3(createContext32, "createContext");
+      const createScope = /* @__PURE__ */ __name3(() => {
+        const scopeContexts = defaultContexts.map((defaultContext) => {
+          return React5.createContext(defaultContext);
+        });
+        return /* @__PURE__ */ __name3(function useScope(scope) {
+          const contexts = scope?.[scopeName] || scopeContexts;
+          return React5.useMemo(
+            () => ({ [`__scope${scopeName}`]: { ...scope, [scopeName]: contexts } }),
+            [scope, contexts]
+          );
+        }, "useScope");
+      }, "createScope");
+      createScope.scopeName = scopeName;
+      return [createContext32, composeContextScopes(createScope, ...createContextScopeDeps)];
+    }
+    __name3(createContextScope, "createContextScope");
+    function composeContextScopes(...scopes) {
+      const baseScope = scopes[0];
+      if (scopes.length === 1) return baseScope;
+      const createScope = /* @__PURE__ */ __name3(() => {
+        const scopeHooks = scopes.map((createScope2) => ({
+          useScope: createScope2(),
+          scopeName: createScope2.scopeName
+        }));
+        return /* @__PURE__ */ __name3(function useComposedScopes(overrideScopes) {
+          const nextScopes = scopeHooks.reduce((nextScopes2, { useScope, scopeName }) => {
+            const scopeProps = useScope(overrideScopes);
+            const currentScope = scopeProps[`__scope${scopeName}`];
+            return { ...nextScopes2, ...currentScope };
+          }, {});
+          return React5.useMemo(() => ({ [`__scope${baseScope.scopeName}`]: nextScopes }), [nextScopes]);
+        }, "useComposedScopes");
+      }, "createScope");
+      createScope.scopeName = baseScope.scopeName;
+      return createScope;
+    }
+    __name3(composeContextScopes, "composeContextScopes");
+
+    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+    var React8 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs
+    var IS_DEVELOPMENT = false;
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/warning.mjs
+    var __defProp5 = Object.defineProperty;
+    var __name4 = (target, value) => __defProp5(target, "name", { value, configurable: true });
+    function warning2(condition, message) {
+      if (IS_DEVELOPMENT) {
+        if (condition) {
+          return;
+        }
+        try {
+          console.warn(message);
+          throw new Error(message);
+        } catch {
+        }
+      }
+    }
+    __name4(warning2, "warning");
+
+    // node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.6_react@19.3.1/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
+    var React6 = __toESM(require("react"), 1);
+    var useLayoutEffect22 = globalThis?.document ? React6.useLayoutEffect : () => {
+    };
+
+    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+    var React22 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-use-effect-event@0.0.7_react@19.3.1/node_modules/@radix-ui/react-use-effect-event/dist/index.mjs
+    var React7 = __toESM(require("react"), 1);
+    var __defProp6 = Object.defineProperty;
+    var __name5 = (target, value) => __defProp6(target, "name", { value, configurable: true });
+    var useReactEffectEvent = React7[" useEffectEvent ".trim().toString()];
+    var useReactInsertionEffect = React7[" useInsertionEffect ".trim().toString()];
+    function useEffectEvent(callback) {
+      if (typeof useReactEffectEvent === "function") {
+        return useReactEffectEvent(callback);
+      }
+      const ref = React7.useRef(() => {
+        throw new Error("Cannot call an event handler while rendering.");
+      });
+      if (typeof useReactInsertionEffect === "function") {
+        useReactInsertionEffect(() => {
+          ref.current = callback;
+        });
+      } else {
+        useLayoutEffect22(() => {
+          ref.current = callback;
+        });
+      }
+      return React7.useMemo(() => ((...args) => ref.current?.(...args)), []);
+    }
+    __name5(useEffectEvent, "useEffectEvent");
+
+    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+    var __defProp7 = Object.defineProperty;
+    var __name6 = (target, value) => __defProp7(target, "name", { value, configurable: true });
+    var useInsertionEffect6 = React8[" useInsertionEffect ".trim().toString()] || useLayoutEffect22;
+    function useControllableState({
+      prop,
+      defaultProp,
+      onChange = /* @__PURE__ */ __name6(() => {
+      }, "onChange"),
+      caller
+    }) {
+      const [uncontrolledProp, setUncontrolledProp, onChangeRef] = useUncontrolledState({
+        defaultProp,
+        onChange
+      });
+      const isControlled = prop !== void 0;
+      const value = isControlled ? prop : uncontrolledProp;
+      if (IS_DEVELOPMENT) {
+        const isControlledRef = React8.useRef(prop !== void 0);
+        React8.useEffect(() => {
+          const wasControlled = isControlledRef.current;
+          const from = wasControlled ? "controlled" : "uncontrolled";
+          const to = isControlled ? "controlled" : "uncontrolled";
+          warning2(
+            wasControlled === isControlled,
+            `${caller} is changing from ${from} to ${to}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`
+          );
+          isControlledRef.current = isControlled;
+        }, [isControlled, caller]);
+      }
+      const setValue = React8.useCallback(
+        (nextValue) => {
+          if (isControlled) {
+            const value2 = isFunction(nextValue) ? nextValue(prop) : nextValue;
+            if (value2 !== prop) {
+              onChangeRef.current?.(value2);
+            }
+          } else {
+            setUncontrolledProp(nextValue);
+          }
+        },
+        [isControlled, prop, setUncontrolledProp, onChangeRef]
+      );
+      return [value, setValue];
+    }
+    __name6(useControllableState, "useControllableState");
+    function useUncontrolledState({
+      defaultProp,
+      onChange
+    }) {
+      const [value, setValue] = React8.useState(defaultProp);
+      const prevValueRef = React8.useRef(value);
+      const onChangeRef = React8.useRef(onChange);
+      useInsertionEffect6(() => {
+        onChangeRef.current = onChange;
+      }, [onChange]);
+      React8.useEffect(() => {
+        if (prevValueRef.current !== value) {
+          onChangeRef.current?.(value);
+          prevValueRef.current = value;
+        }
+      }, [value, prevValueRef]);
+      return [value, setValue, onChangeRef];
+    }
+    __name6(useUncontrolledState, "useUncontrolledState");
+    function isFunction(value) {
+      return typeof value === "function";
+    }
+    __name6(isFunction, "isFunction");
+    var SYNC_STATE = Symbol("RADIX:SYNC_STATE");
+    function useControllableStateReducer(reducer, userArgs, initialArg, init) {
+      const { prop: controlledState, defaultProp, onChange: onChangeProp, caller } = userArgs;
+      const isControlled = controlledState !== void 0;
+      const onChange = useEffectEvent(onChangeProp);
+      if (IS_DEVELOPMENT) {
+        const isControlledRef = React22.useRef(controlledState !== void 0);
+        React22.useEffect(() => {
+          const wasControlled = isControlledRef.current;
+          const from = wasControlled ? "controlled" : "uncontrolled";
+          const to = isControlled ? "controlled" : "uncontrolled";
+          warning2(
+            wasControlled === isControlled,
+            `${caller} is changing from ${from} to ${to}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`
+          );
+          isControlledRef.current = isControlled;
+        }, [isControlled, caller]);
+      }
+      const args = [{ ...initialArg, state: defaultProp }];
+      if (init) {
+        args.push(init);
+      }
+      const [internalState, dispatch] = React22.useReducer(
+        (state2, action) => {
+          if (action.type === SYNC_STATE) {
+            return { ...state2, state: action.state };
+          }
+          const next = reducer(state2, action);
+          if (isControlled && !Object.is(next.state, state2.state)) {
+            onChange(next.state);
+          }
+          return next;
+        },
+        ...args
+      );
+      const uncontrolledState = internalState.state;
+      const prevValueRef = React22.useRef(uncontrolledState);
+      React22.useEffect(() => {
+        if (prevValueRef.current !== uncontrolledState) {
+          prevValueRef.current = uncontrolledState;
+          if (!isControlled) {
+            onChange(uncontrolledState);
+          }
+        }
+      }, [uncontrolledState, prevValueRef, isControlled]);
+      const state = React22.useMemo(() => {
+        const isControlled2 = controlledState !== void 0;
+        if (isControlled2) {
+          return { ...internalState, state: controlledState };
+        }
+        return internalState;
+      }, [internalState, controlledState]);
+      React22.useEffect(() => {
+        if (isControlled && !Object.is(controlledState, internalState.state)) {
+          dispatch({ type: SYNC_STATE, state: controlledState });
+        }
+      }, [controlledState, internalState.state, isControlled]);
+      return [state, dispatch];
+    }
+    __name6(useControllableStateReducer, "useControllableStateReducer");
+
+    // node_modules/.pnpm/@radix-ui+react-use-is-hydrated@0.1.5_react@19.3.1/node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs
+    var React23 = __toESM(require("react"), 1);
+    var React9 = __toESM(require("react"), 1);
+    var __defProp8 = Object.defineProperty;
+    var __name7 = (target, value) => __defProp8(target, "name", { value, configurable: true });
+    var _isHydrated = false;
+    function useIsHydrated() {
+      const [isHydrated, setIsHydrated] = React9.useState(_isHydrated);
+      React9.useEffect(() => {
+        if (!_isHydrated) {
+          _isHydrated = true;
+          setIsHydrated(true);
+        }
+      }, []);
+      return isHydrated;
+    }
+    __name7(useIsHydrated, "useIsHydrated");
+    var useReactSyncExternalStore = React23[" useSyncExternalStore ".trim().toString()];
+    function subscribe() {
+      return () => {
+      };
+    }
+    __name7(subscribe, "subscribe");
+    function useIsHydratedModern() {
+      return useReactSyncExternalStore(
+        subscribe,
+        () => true,
+        () => false
+      );
+    }
+    __name7(useIsHydratedModern, "useIsHydratedModern");
+    var useIsHydrated2 = typeof useReactSyncExternalStore === "function" ? useIsHydratedModern : useIsHydrated;
+
+    // node_modules/.pnpm/@radix-ui+react-use-size@1.1.8_react@19.3.1/node_modules/@radix-ui/react-use-size/dist/index.mjs
+    var React10 = __toESM(require("react"), 1);
+    var __defProp9 = Object.defineProperty;
+    var __name8 = (target, value) => __defProp9(target, "name", { value, configurable: true });
+    function useSize(element) {
+      const [size, setSize] = React10.useState(void 0);
+      useLayoutEffect22(() => {
+        if (element) {
+          const initialWidth = element.offsetWidth;
+          const initialHeight = element.offsetHeight;
+          setSize((previousSize) => {
+            if (previousSize && previousSize.width === initialWidth && previousSize.height === initialHeight) {
+              return previousSize;
+            }
+            return { width: initialWidth, height: initialHeight };
+          });
+          let lastWidth = initialWidth;
+          let lastHeight = initialHeight;
+          let rAF = 0;
+          const resizeObserver = new ResizeObserver((entries) => {
+            if (!Array.isArray(entries)) {
+              return;
+            }
+            if (!entries.length) {
+              return;
+            }
+            const entry = entries[0];
+            window.cancelAnimationFrame(rAF);
+            rAF = window.requestAnimationFrame(() => {
+              let width;
+              let height;
+              if ("borderBoxSize" in entry) {
+                const borderSizeEntry = entry["borderBoxSize"];
+                const borderSize = Array.isArray(borderSizeEntry) ? borderSizeEntry[0] : borderSizeEntry;
+                width = borderSize["inlineSize"];
+                height = borderSize["blockSize"];
+              } else {
+                width = element.offsetWidth;
+                height = element.offsetHeight;
+              }
+              if (width === lastWidth && height === lastHeight) {
+                return;
+              }
+              lastWidth = width;
+              lastHeight = height;
+              setSize({ width, height });
+            });
+          });
+          resizeObserver.observe(element, { box: "border-box" });
+          return () => {
+            window.cancelAnimationFrame(rAF);
+            resizeObserver.unobserve(element);
+          };
+        } else {
+          setSize(void 0);
+        }
+      }, [element]);
+      return size;
+    }
+    __name8(useSize, "useSize");
+
+    // node_modules/.pnpm/@radix-ui+react-primitive@2.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-primitive/dist/index.mjs
+    var React13 = __toESM(require("react"), 1);
+    var ReactDOM = __toESM(require("react-dom"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-slot@1.5.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-slot/dist/index.mjs
+    var React12 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/react.mjs
+    var React11 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/type-checking.mjs
+    var __defProp10 = Object.defineProperty;
+    var __name9 = (target, value) => __defProp10(target, "name", { value, configurable: true });
+    function isFunction2(value) {
+      return !(!value || "[object Function]" !== {}.toString.call(value));
+    }
+    __name9(isFunction2, "isFunction");
+    function isPromiseLike(value) {
+      return typeof value === "object" && value !== null && "then" in value;
+    }
+    __name9(isPromiseLike, "isPromiseLike");
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/react.mjs
+    var __defProp11 = Object.defineProperty;
+    var __name10 = (target, value) => __defProp11(target, "name", { value, configurable: true });
+    var use = React11[" use ".trim().toString()];
+    var REACT_LAZY_TYPE = Symbol.for("react.lazy");
+    function isLazyComponent(element) {
+      return element != null && typeof element === "object" && "$$typeof" in element && element.$$typeof === REACT_LAZY_TYPE && "_payload" in element && isPromiseLike(element._payload);
+    }
+    __name10(isLazyComponent, "isLazyComponent");
+    function useUnwrappedLazy(value) {
+      let unwrapped = value;
+      while (isLazyComponent(unwrapped) && typeof use === "function") {
+        unwrapped = use(unwrapped._payload);
+      }
+      return unwrapped;
+    }
+    __name10(useUnwrappedLazy, "useUnwrappedLazy");
+
+    // node_modules/.pnpm/@radix-ui+react-slot@1.5.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-slot/dist/index.mjs
+    var __defProp12 = Object.defineProperty;
+    var __name11 = (target, value) => __defProp12(target, "name", { value, configurable: true });
+    var use2 = React12[" use ".trim().toString()];
+    // @__NO_SIDE_EFFECTS__
+    function createSlot(ownerName) {
+      const Slot2 = React12.forwardRef((props, forwardedRef) => {
+        let { children, ...slotProps } = props;
+        let slottableElement = null;
+        let hasSlottable = false;
+        const newChildren = [];
+        children = useUnwrappedLazy(children);
+        React12.Children.forEach(children, (maybeSlottable) => {
+          if (isSlottable(maybeSlottable)) {
+            hasSlottable = true;
+            const slottable = maybeSlottable;
+            let child = "child" in slottable.props ? slottable.props.child : slottable.props.children;
+            while (isLazyComponent(child) && typeof use2 === "function") {
+              child = use2(child._payload);
+            }
+            slottableElement = getSlottableElementFromSlottable(slottable, child);
+            newChildren.push(slottableElement?.props?.children);
+          } else {
+            newChildren.push(maybeSlottable);
+          }
+        });
+        if (slottableElement) {
+          slottableElement = React12.cloneElement(slottableElement, void 0, newChildren);
+        } else if (
+          // A `Slottable` was found but it didn't resolve to a single element (e.g.
+          // it wrapped multiple elements, text, or a render-prop `child` that
+          // wasn't an element). Don't fall back to treating the `Slottable` wrapper
+          // itself as the slot target — throw a descriptive error below instead.
+          !hasSlottable && React12.Children.count(children) === 1 && React12.isValidElement(children)
+        ) {
+          slottableElement = children;
+        }
+        const slottableElementRef = slottableElement ? getElementRef(slottableElement) : void 0;
+        const composedRef = useComposedRefs2(forwardedRef, slottableElementRef);
+        if (!slottableElement) {
+          if (children || children === 0) {
+            throw new Error(
+              hasSlottable ? createSlottableError(ownerName) : createSlotError(ownerName)
+            );
+          }
+          return children;
+        }
+        const mergedProps = mergeProps(slotProps, slottableElement.props ?? {});
+        if (slottableElement.type !== React12.Fragment) {
+          mergedProps.ref = forwardedRef ? composedRef : slottableElementRef;
+        }
+        return React12.cloneElement(slottableElement, mergedProps);
+      });
+      Slot2.displayName = `${ownerName}.Slot`;
+      return Slot2;
+    }
+    __name11(createSlot, "createSlot");
+    var SLOTTABLE_IDENTIFIER = Symbol.for("radix.slottable");
+    // @__NO_SIDE_EFFECTS__
+    function createSlottable(ownerName) {
+      const Slottable2 = /* @__PURE__ */ __name11((props) => "child" in props ? props.children(props.child) : props.children, "Slottable");
+      Slottable2.displayName = `${ownerName}.Slottable`;
+      Slottable2.__radixId = SLOTTABLE_IDENTIFIER;
+      return Slottable2;
+    }
+    __name11(createSlottable, "createSlottable");
+    var getSlottableElementFromSlottable = /* @__PURE__ */ __name11((slottable, child) => {
+      if ("child" in slottable.props) {
+        if (!React12.isValidElement(child)) return null;
+        return React12.cloneElement(child, void 0, slottable.props.children(child.props.children));
+      }
+      return React12.isValidElement(child) ? child : null;
+    }, "getSlottableElementFromSlottable");
+    function mergeProps(slotProps, childProps) {
+      const overrideProps = { ...childProps };
+      for (const propName in childProps) {
+        const slotPropValue = slotProps[propName];
+        const childPropValue = childProps[propName];
+        const isHandler = /^on[A-Z]/.test(propName);
+        if (isHandler) {
+          if (slotPropValue && childPropValue) {
+            overrideProps[propName] = (...args) => {
+              const result = childPropValue(...args);
+              slotPropValue(...args);
+              return result;
+            };
+          } else if (slotPropValue) {
+            overrideProps[propName] = slotPropValue;
+          }
+        } else if (propName === "style") {
+          overrideProps[propName] = { ...slotPropValue, ...childPropValue };
+        } else if (propName === "className") {
+          overrideProps[propName] = [slotPropValue, childPropValue].filter(Boolean).join(" ");
+        } else if (propName === "aria-describedby") {
+          overrideProps[propName] = concatAriaDescribedby(childPropValue, slotPropValue);
+        }
+      }
+      return { ...slotProps, ...overrideProps };
+    }
+    __name11(mergeProps, "mergeProps");
+    function getElementRef(element) {
+      let getter = Object.getOwnPropertyDescriptor(element.props, "ref")?.get;
+      let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.ref;
+      }
+      getter = Object.getOwnPropertyDescriptor(element, "ref")?.get;
+      mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.props.ref;
+      }
+      return element.props.ref || element.ref;
+    }
+    __name11(getElementRef, "getElementRef");
+    function isSlottable(child) {
+      return React12.isValidElement(child) && typeof child.type === "function" && "__radixId" in child.type && child.type.__radixId === SLOTTABLE_IDENTIFIER;
+    }
+    __name11(isSlottable, "isSlottable");
+    function concatAriaDescribedby(...values) {
+      const ids = /* @__PURE__ */ new Set();
+      for (const value of values) {
+        if (typeof value !== "string") continue;
+        for (const id3 of String(value).trim().split(/\s+/)) {
+          if (id3) ids.add(id3);
+        }
+      }
+      return ids.size > 0 ? Array.from(ids).join(" ") : void 0;
+    }
+    __name11(concatAriaDescribedby, "concatAriaDescribedby");
+    var createSlotError = /* @__PURE__ */ __name11((ownerName) => {
+      return `${ownerName} failed to slot onto its children. Expected a single React element child or \`Slottable\`.`;
+    }, "createSlotError");
+    var createSlottableError = /* @__PURE__ */ __name11((ownerName) => {
+      return `${ownerName} failed to slot onto its \`Slottable\`. Expected \`Slottable\` to receive a single React element child.`;
+    }, "createSlottableError");
+
+    // node_modules/.pnpm/@radix-ui+react-primitive@2.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-primitive/dist/index.mjs
+    var import_jsx_runtime8 = require("react/jsx-runtime");
+    var __defProp13 = Object.defineProperty;
+    var __name12 = (target, value) => __defProp13(target, "name", { value, configurable: true });
+    var NODES = [
+      "a",
+      "button",
+      "div",
+      "form",
+      "h2",
+      "h3",
+      "img",
+      "input",
+      "label",
+      "li",
+      "nav",
+      "ol",
+      "p",
+      "select",
+      "span",
+      "svg",
+      "ul"
+    ];
+    var Primitive = NODES.reduce((primitive, node) => {
+      const Slot = createSlot(`Primitive.${node}`);
+      const Node2 = React13.forwardRef((props, forwardedRef) => {
+        const { asChild, ...primitiveProps } = props;
+        const Comp = asChild ? Slot : node;
+        if (typeof window !== "undefined") {
+          window[Symbol.for("radix-ui")] = true;
+        }
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Comp, { ...primitiveProps, ref: forwardedRef });
+      });
+      Node2.displayName = `Primitive.${node}`;
+      return { ...primitive, [node]: Node2 };
+    }, {});
+    function dispatchDiscreteCustomEvent(target, event) {
+      if (target) ReactDOM.flushSync(() => target.dispatchEvent(event));
+    }
+    __name12(dispatchDiscreteCustomEvent, "dispatchDiscreteCustomEvent");
+
+    // node_modules/.pnpm/@radix-ui+react-switch@1.4.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-switch/dist/index.mjs
+    var import_jsx_runtime9 = require("react/jsx-runtime");
+    var __defProp14 = Object.defineProperty;
+    var __name13 = (target, value) => __defProp14(target, "name", { value, configurable: true });
+    var SWITCH_NAME = "Switch";
+    var [createSwitchContext, createSwitchScope] = createContextScope(SWITCH_NAME);
+    var [SwitchProviderImpl, useSwitchContext] = createSwitchContext(SWITCH_NAME);
+    function SwitchProvider(props) {
+      const {
+        __scopeSwitch,
+        checked: checkedProp,
+        children,
+        defaultChecked,
+        disabled,
+        form,
+        name,
+        onCheckedChange,
+        required,
+        value = "on",
+        // @ts-expect-error
+        internal_do_not_use_render
+      } = props;
+      const [checked, setChecked] = useControllableState({
+        prop: checkedProp,
+        defaultProp: defaultChecked ?? false,
+        onChange: onCheckedChange,
+        caller: SWITCH_NAME
+      });
+      const [control, setControl] = React14.useState(null);
+      const [bubbleInput, setBubbleInput] = React14.useState(null);
+      const [userClick, setUserClick] = React14.useState(null);
+      const isHydrated = useIsHydrated2();
+      const isFormControl = control ? !!form || !!control.closest("form") : (
+        // We set this to true by default so that events bubble to forms without JS (SSR)
+        !isHydrated
+      );
+      const context = {
+        checked,
+        setChecked,
+        disabled,
+        control,
+        setControl,
+        name,
+        form,
+        value,
+        userClick,
+        onUserClick: setUserClick,
+        required,
+        defaultChecked,
+        isFormControl,
+        bubbleInput,
+        setBubbleInput
+      };
+      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction3(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
+    }
+    __name13(SwitchProvider, "SwitchProvider");
+    var TRIGGER_NAME = "SwitchTrigger";
+    var SwitchTrigger = /* @__PURE__ */ React14.forwardRef(
+      /* @__PURE__ */ __name13(function SwitchTrigger2({ __scopeSwitch, onClick, ...switchProps }, forwardedRef) {
+        const {
+          control,
+          form,
+          value,
+          disabled,
+          checked,
+          required,
+          setControl,
+          setChecked,
+          onUserClick,
+          isFormControl,
+          bubbleInput
+        } = useSwitchContext(TRIGGER_NAME, __scopeSwitch);
+        const composedRefs = useComposedRefs2(forwardedRef, setControl);
+        const initialCheckedStateRef = React14.useRef(checked);
+        React14.useEffect(() => {
+          const associatedForm = form ? control?.ownerDocument.getElementById(form) : control?.form;
+          if (associatedForm instanceof HTMLFormElement) {
+            const reset = /* @__PURE__ */ __name13(() => setChecked(initialCheckedStateRef.current), "reset");
+            associatedForm.addEventListener("reset", reset);
+            return () => associatedForm.removeEventListener("reset", reset);
+          }
+        }, [control, form, setChecked]);
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          Primitive.button,
+          {
+            type: "button",
+            role: "switch",
+            "aria-checked": checked,
+            "aria-required": required,
+            "data-state": getState(checked),
+            "data-disabled": disabled ? "" : void 0,
+            disabled,
+            value,
+            ...switchProps,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              const hasConsumerStoppedPropagation = event.isPropagationStopped();
+              onUserClick({ requestedChecked: !checked, hasConsumerStoppedPropagation });
+              setChecked((prevChecked) => !prevChecked);
+              if (bubbleInput && isFormControl) {
+                if (!hasConsumerStoppedPropagation) {
+                  event.stopPropagation();
+                }
+              }
+            })
+          }
+        );
+      }, "SwitchTrigger")
+    );
+    var Switch = /* @__PURE__ */ React14.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name13(function Switch2(props, forwardedRef) {
+        const {
+          __scopeSwitch,
+          name,
+          checked,
+          defaultChecked,
+          required,
+          disabled,
+          value,
+          onCheckedChange,
+          form,
+          ...switchProps
+        } = props;
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          SwitchProvider,
+          {
+            __scopeSwitch,
+            checked,
+            defaultChecked,
+            disabled,
+            required,
+            onCheckedChange,
+            name,
+            form,
+            value,
+            internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                SwitchTrigger,
+                {
+                  ...switchProps,
+                  ref: forwardedRef,
+                  __scopeSwitch
+                }
+              ),
+              isFormControl && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                SwitchBubbleInput,
+                {
+                  __scopeSwitch
+                }
+              )
+            ] })
+          }
+        );
+      }, "Switch")
+    );
+    var THUMB_NAME = "SwitchThumb";
+    var SwitchThumb = /* @__PURE__ */ React14.forwardRef(
+      /* @__PURE__ */ __name13(function SwitchThumb2(props, forwardedRef) {
+        const { __scopeSwitch, ...thumbProps } = props;
+        const context = useSwitchContext(THUMB_NAME, __scopeSwitch);
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          Primitive.span,
+          {
+            "data-state": getState(context.checked),
+            "data-disabled": context.disabled ? "" : void 0,
+            ...thumbProps,
+            ref: forwardedRef
+          }
+        );
+      }, "SwitchThumb")
+    );
+    var BUBBLE_INPUT_NAME = "SwitchBubbleInput";
+    var SwitchBubbleInput = /* @__PURE__ */ React14.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name13(function SwitchBubbleInput2({ __scopeSwitch, onClick, ...props }, forwardedRef) {
+        const {
+          control,
+          userClick,
+          checked,
+          defaultChecked,
+          required,
+          disabled,
+          name,
+          value,
+          form,
+          bubbleInput,
+          setBubbleInput
+        } = useSwitchContext(BUBBLE_INPUT_NAME, __scopeSwitch);
+        const composedRefs = useComposedRefs2(forwardedRef, setBubbleInput);
+        const controlSize = useSize(control);
+        const shouldStopClickPropagationRef = React14.useRef(false);
+        const prevCheckedRef = React14.useRef(checked);
+        const handledUserClickRef = React14.useRef(userClick);
+        const pendingUserClickRef = React14.useRef(null);
+        React14.useEffect(() => {
+          const input = bubbleInput;
+          if (!input) return;
+          const inputProto = window.HTMLInputElement.prototype;
+          const descriptor = Object.getOwnPropertyDescriptor(
+            inputProto,
+            "checked"
+          );
+          const setChecked = descriptor.set;
+          if (!setChecked) {
+            return;
+          }
+          const checkedChanged = prevCheckedRef.current !== checked;
+          prevCheckedRef.current = checked;
+          const isNewUserClick = userClick !== null && userClick !== handledUserClickRef.current;
+          handledUserClickRef.current = userClick;
+          if (isNewUserClick) {
+            pendingUserClickRef.current = checkedChanged ? null : userClick;
+            if (checkedChanged) {
+              setChecked.call(input, checked);
+            }
+            input.dispatchEvent(
+              new Event("click", { bubbles: !userClick.hasConsumerStoppedPropagation })
+            );
+          } else if (checkedChanged) {
+            const pendingUserClick = pendingUserClickRef.current;
+            pendingUserClickRef.current = null;
+            const isPendingUserChange = pendingUserClick?.requestedChecked === checked;
+            shouldStopClickPropagationRef.current = true;
+            setChecked.call(input, checked);
+            input.dispatchEvent(
+              new Event("click", {
+                bubbles: !(isPendingUserChange && pendingUserClick.hasConsumerStoppedPropagation)
+              })
+            );
+            shouldStopClickPropagationRef.current = false;
+          }
+        }, [bubbleInput, checked, userClick]);
+        const defaultCheckedRef = React14.useRef(checked);
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          Primitive.input,
+          {
+            type: "checkbox",
+            "aria-hidden": true,
+            defaultChecked: defaultChecked ?? defaultCheckedRef.current,
+            required,
+            disabled,
+            name,
+            value,
+            form,
+            ...props,
+            tabIndex: -1,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              if (shouldStopClickPropagationRef.current) {
+                event.stopPropagation();
+              }
+            }),
+            style: {
+              ...props.style,
+              ...controlSize,
+              position: "absolute",
+              pointerEvents: "none",
+              opacity: 0,
+              margin: 0,
+              // We transform because the input is absolutely positioned but we have
+              // rendered it **after** the button. This pulls it back to sit on top
+              // of the button.
+              transform: "translateX(-100%)"
+            }
+          }
+        );
+      }, "SwitchBubbleInput")
+    );
+    function isFunction3(value) {
+      return typeof value === "function";
+    }
+    __name13(isFunction3, "isFunction");
+    function getState(checked) {
+      return checked ? "checked" : "unchecked";
+    }
+    __name13(getState, "getState");
+
+    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+    var React26 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-roving-focus@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
+    var React19 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-collection@1.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-collection/dist/index.mjs
+    var React15 = __toESM(require("react"), 1);
+    var import_jsx_runtime10 = require("react/jsx-runtime");
+    var React24 = __toESM(require("react"), 1);
+    var import_jsx_runtime11 = require("react/jsx-runtime");
+    var __defProp15 = Object.defineProperty;
+    var __name14 = (target, value) => __defProp15(target, "name", { value, configurable: true });
+    // @__NO_SIDE_EFFECTS__
+    function createCollection(name) {
+      const PROVIDER_NAME = name + "CollectionProvider";
+      const [createCollectionContext, createCollectionScope2] = createContextScope(PROVIDER_NAME);
+      const [CollectionProviderImpl, useCollectionContext] = createCollectionContext(
+        PROVIDER_NAME,
+        { collectionRef: { current: null }, itemMap: /* @__PURE__ */ new Map() }
+      );
+      const CollectionProvider = /* @__PURE__ */ __name14((props) => {
+        const { scope, children } = props;
+        const ref = React15.useRef(null);
+        const itemMap = React15.useRef(/* @__PURE__ */ new Map()).current;
+        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollectionProviderImpl, { scope, itemMap, collectionRef: ref, children });
+      }, "CollectionProvider");
+      CollectionProvider.displayName = PROVIDER_NAME;
+      const COLLECTION_SLOT_NAME = name + "CollectionSlot";
+      const CollectionSlotImpl = createSlot(COLLECTION_SLOT_NAME);
+      const CollectionSlot = React15.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children } = props;
+          const context = useCollectionContext(COLLECTION_SLOT_NAME, scope);
+          const composedRefs = useComposedRefs2(forwardedRef, context.collectionRef);
+          return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollectionSlotImpl, { ref: composedRefs, children });
+        }
+      );
+      CollectionSlot.displayName = COLLECTION_SLOT_NAME;
+      const ITEM_SLOT_NAME = name + "CollectionItemSlot";
+      const ITEM_DATA_ATTR = "data-radix-collection-item";
+      const CollectionItemSlotImpl = createSlot(ITEM_SLOT_NAME);
+      const CollectionItemSlot = React15.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children, ...itemData } = props;
+          const ref = React15.useRef(null);
+          const composedRefs = useComposedRefs2(forwardedRef, ref);
+          const context = useCollectionContext(ITEM_SLOT_NAME, scope);
+          React15.useEffect(() => {
+            context.itemMap.set(ref, { ref, ...itemData });
+            return () => void context.itemMap.delete(ref);
+          });
+          return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollectionItemSlotImpl, { ...{ [ITEM_DATA_ATTR]: "" }, ref: composedRefs, children });
+        }
+      );
+      CollectionItemSlot.displayName = ITEM_SLOT_NAME;
+      function useCollection2(scope) {
+        const context = useCollectionContext(name + "CollectionConsumer", scope);
+        const getItems = React15.useCallback(() => {
+          const collectionNode = context.collectionRef.current;
+          if (!collectionNode) return [];
+          const orderedNodes = Array.from(collectionNode.querySelectorAll(`[${ITEM_DATA_ATTR}]`));
+          const items = Array.from(context.itemMap.values());
+          const orderedItems = items.sort(
+            (a, b) => orderedNodes.indexOf(a.ref.current) - orderedNodes.indexOf(b.ref.current)
+          );
+          return orderedItems;
+        }, [context.collectionRef, context.itemMap]);
+        return getItems;
+      }
+      __name14(useCollection2, "useCollection");
+      return [
+        { Provider: CollectionProvider, Slot: CollectionSlot, ItemSlot: CollectionItemSlot },
+        useCollection2,
+        createCollectionScope2
+      ];
+    }
+    __name14(createCollection, "createCollection");
+    var __instantiated = /* @__PURE__ */ new WeakMap();
+    var OrderedDict = class _OrderedDict extends Map {
+      static {
+        __name14(this, "OrderedDict");
+      }
+      #keys;
+      constructor(entries) {
+        super(entries);
+        this.#keys = [...super.keys()];
+        __instantiated.set(this, true);
+      }
+      set(key, value) {
+        if (__instantiated.get(this) && !this.has(key)) {
+          this.#keys.push(key);
+        }
+        super.set(key, value);
+        return this;
+      }
+      /**
+       * Sets a key-value pair so that it ends up at the given index.
+       * - Existing keys are moved
+       * - Negative indices count from the end of the resulting dictionary, so
+       *   inserting at -1 makes the item the last one, -2 the second to last, etc.
+       * - Out-of-range indices are clamped
+       */
+      insert(index, key, value) {
+        const has = this.has(key);
+        const finalSize = has ? this.size : this.size + 1;
+        const relativeIndex = toSafeInteger(index);
+        const targetIndex = relativeIndex >= 0 ? Math.min(relativeIndex, finalSize - 1) : Math.max(finalSize + relativeIndex, 0);
+        if (has ? this.#keys.indexOf(key) === targetIndex : targetIndex === this.size) {
+          this.set(key, value);
+          return this;
+        }
+        const keys = this.#keys.filter((existingKey) => existingKey !== key);
+        keys.splice(targetIndex, 0, key);
+        const entries = keys.map((entryKey) => [
+          entryKey,
+          entryKey === key ? value : this.get(entryKey)
+        ]);
+        this.clear();
+        for (const [entryKey, entryValue] of entries) {
+          this.set(entryKey, entryValue);
+        }
+        return this;
+      }
+      with(index, key, value) {
+        const copy = new _OrderedDict(this);
+        copy.insert(index, key, value);
+        return copy;
+      }
+      before(key) {
+        const index = this.#keys.indexOf(key) - 1;
+        if (index < 0) {
+          return void 0;
+        }
+        return this.entryAt(index);
+      }
+      /**
+       * Sets a new key-value pair at the position before the given key.
+       */
+      setBefore(key, newKey, value) {
+        const index = this.#keys.indexOf(key);
+        if (index === -1) {
+          return this;
+        }
+        const currentIndex = this.#keys.indexOf(newKey);
+        const targetIndex = currentIndex !== -1 && currentIndex < index ? index - 1 : index;
+        return this.insert(targetIndex, newKey, value);
+      }
+      after(key) {
+        let index = this.#keys.indexOf(key);
+        index = index === -1 || index === this.size - 1 ? -1 : index + 1;
+        if (index === -1) {
+          return void 0;
+        }
+        return this.entryAt(index);
+      }
+      /**
+       * Sets a new key-value pair at the position after the given key.
+       */
+      setAfter(key, newKey, value) {
+        const index = this.#keys.indexOf(key);
+        if (index === -1) {
+          return this;
+        }
+        const currentIndex = this.#keys.indexOf(newKey);
+        const targetIndex = currentIndex !== -1 && currentIndex <= index ? index : index + 1;
+        return this.insert(targetIndex, newKey, value);
+      }
+      first() {
+        return this.entryAt(0);
+      }
+      last() {
+        return this.entryAt(-1);
+      }
+      clear() {
+        this.#keys = [];
+        return super.clear();
+      }
+      delete(key) {
+        const deleted = super.delete(key);
+        if (deleted) {
+          this.#keys.splice(this.#keys.indexOf(key), 1);
+        }
+        return deleted;
+      }
+      deleteAt(index) {
+        const key = this.keyAt(index);
+        if (key !== void 0) {
+          return this.delete(key);
+        }
+        return false;
+      }
+      at(index) {
+        const key = at(this.#keys, index);
+        if (key !== void 0) {
+          return this.get(key);
+        }
+      }
+      entryAt(index) {
+        const key = at(this.#keys, index);
+        if (key !== void 0) {
+          return [key, this.get(key)];
+        }
+      }
+      indexOf(key) {
+        return this.#keys.indexOf(key);
+      }
+      keyAt(index) {
+        return at(this.#keys, index);
+      }
+      from(key, offset) {
+        const index = this.indexOf(key);
+        if (index === -1) {
+          return void 0;
+        }
+        let dest = index + offset;
+        if (dest < 0) dest = 0;
+        if (dest >= this.size) dest = this.size - 1;
+        return this.at(dest);
+      }
+      keyFrom(key, offset) {
+        const index = this.indexOf(key);
+        if (index === -1) {
+          return void 0;
+        }
+        let dest = index + offset;
+        if (dest < 0) dest = 0;
+        if (dest >= this.size) dest = this.size - 1;
+        return this.keyAt(dest);
+      }
+      find(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return entry;
+          }
+          index++;
+        }
+        return void 0;
+      }
+      findIndex(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return index;
+          }
+          index++;
+        }
+        return -1;
+      }
+      filter(predicate, thisArg) {
+        const entries = [];
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            entries.push(entry);
+          }
+          index++;
+        }
+        return new _OrderedDict(entries);
+      }
+      map(callbackfn, thisArg) {
+        const entries = [];
+        let index = 0;
+        for (const entry of this) {
+          entries.push([entry[0], Reflect.apply(callbackfn, thisArg, [entry, index, this])]);
+          index++;
+        }
+        return new _OrderedDict(entries);
+      }
+      reduce(...args) {
+        const [callbackfn, initialValue] = args;
+        const hasInitialValue = args.length > 1;
+        if (!hasInitialValue && this.size === 0) {
+          throw new TypeError("Reduce of empty OrderedDict with no initial value");
+        }
+        let index = 0;
+        let accumulator = initialValue;
+        for (const entry of this) {
+          if (index === 0 && !hasInitialValue) {
+            accumulator = entry;
+          } else {
+            accumulator = Reflect.apply(callbackfn, this, [accumulator, entry, index, this]);
+          }
+          index++;
+        }
+        return accumulator;
+      }
+      reduceRight(...args) {
+        const [callbackfn, initialValue] = args;
+        const hasInitialValue = args.length > 1;
+        if (!hasInitialValue && this.size === 0) {
+          throw new TypeError("Reduce of empty OrderedDict with no initial value");
+        }
+        let accumulator = initialValue;
+        for (let index = this.size - 1; index >= 0; index--) {
+          const entry = this.entryAt(index);
+          if (index === this.size - 1 && !hasInitialValue) {
+            accumulator = entry;
+          } else {
+            accumulator = Reflect.apply(callbackfn, this, [accumulator, entry, index, this]);
+          }
+        }
+        return accumulator;
+      }
+      /**
+       * Sorts the dictionary in place. This method mutates the dictionary and
+       * returns a reference to the same object
+       *
+       * @param compareFn Function used to determine the order of the elements. It
+       * is expected to return a negative value if the first argument is less than
+       * the second argument, zero if they're equal, and a positive value otherwise.
+       */
+      sort(compareFn) {
+        if (typeof compareFn !== "function") {
+          throw new TypeError(`OrderedDict.sort requires a compare function`);
+        }
+        const entries = [...this.entries()].sort(compareFn);
+        this.clear();
+        for (const [key, value] of entries) {
+          this.set(key, value);
+        }
+        return this;
+      }
+      /**
+       * Returns a copy of the dictionary with its elements sorted.
+       *
+       * @param compareFn Function used to determine the order of the elements. It
+       * is expected to return a negative value if the first argument is less than
+       * the second argument, zero if they're equal, and a positive value otherwise.
+       */
+      toSorted(compareFn) {
+        if (typeof compareFn !== "function") {
+          throw new TypeError(`OrderedDict.toSorted requires a compare function`);
+        }
+        const entries = [...this.entries()].sort(compareFn);
+        return new _OrderedDict(entries);
+      }
+      toReversed() {
+        const reversed = new _OrderedDict();
+        for (let index = this.size - 1; index >= 0; index--) {
+          const key = this.keyAt(index);
+          const element = this.get(key);
+          reversed.set(key, element);
+        }
+        return reversed;
+      }
+      toSpliced(...args) {
+        const entries = [...this.entries()];
+        entries.splice(...args);
+        return new _OrderedDict(entries);
+      }
+      slice(start, end) {
+        const result = new _OrderedDict();
+        for (const key of this.#keys.slice(start, end)) {
+          result.set(key, this.get(key));
+        }
+        return result;
+      }
+      every(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (!Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return false;
+          }
+          index++;
+        }
+        return true;
+      }
+      some(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return true;
+          }
+          index++;
+        }
+        return false;
+      }
+    };
+    function at(array, index) {
+      if ("at" in Array.prototype) {
+        return Array.prototype.at.call(array, index);
+      }
+      const actualIndex = toSafeIndex(array, index);
+      return actualIndex === -1 ? void 0 : array[actualIndex];
+    }
+    __name14(at, "at");
+    function toSafeIndex(array, index) {
+      const length = array.length;
+      const relativeIndex = toSafeInteger(index);
+      const actualIndex = relativeIndex >= 0 ? relativeIndex : length + relativeIndex;
+      return actualIndex < 0 || actualIndex >= length ? -1 : actualIndex;
+    }
+    __name14(toSafeIndex, "toSafeIndex");
+    function toSafeInteger(number2) {
+      return number2 !== number2 || number2 === 0 ? 0 : Math.trunc(number2);
+    }
+    __name14(toSafeInteger, "toSafeInteger");
+    // @__NO_SIDE_EFFECTS__
+    function createCollection2(name) {
+      const PROVIDER_NAME = name + "CollectionProvider";
+      const [createCollectionContext, createCollectionScope2] = createContextScope(PROVIDER_NAME);
+      const [CollectionStableContextProvider, useStableCollectionContext] = createCollectionContext(PROVIDER_NAME);
+      CollectionStableContextProvider.displayName = name + "CollectionStableContextProvider";
+      const [CollectionStatefulContextProvider, useStatefulCollectionContext] = createCollectionContext(PROVIDER_NAME);
+      CollectionStatefulContextProvider.displayName = name + "CollectionStatefulContextProvider";
+      const CollectionProvider = /* @__PURE__ */ __name14(({ state, ...props }) => {
+        return state ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionProviderImpl, { ...props, state }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionInit, { ...props });
+      }, "CollectionProvider");
+      CollectionProvider.displayName = PROVIDER_NAME;
+      const CollectionInit = /* @__PURE__ */ __name14((props) => {
+        const state = useInitCollection();
+        return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionProviderImpl, { ...props, state });
+      }, "CollectionInit");
+      CollectionInit.displayName = name + "CollectionInit";
+      const CollectionProviderImpl = /* @__PURE__ */ __name14((props) => {
+        const { scope, children, state } = props;
+        const ref = React24.useRef(null);
+        const [collectionElement, setCollectionElement] = React24.useState(
+          null
+        );
+        const composeRefs3 = useComposedRefs2(ref, setCollectionElement);
+        const [collection, setCollection] = state;
+        const registryRef = React24.useRef(
+          new OrderedDict()
+        );
+        const getCollection = React24.useCallback(() => {
+          const registry = registryRef.current;
+          if (!isInDocumentOrder(registry)) {
+            registry.sort(sortByDocumentPosition);
+          }
+          return registry;
+        }, []);
+        React24.useEffect(() => {
+          if (!collectionElement) {
+            return;
+          }
+          const observer2 = getChildListObserver(() => {
+            setCollection((map) => {
+              const sorted = map.toSorted(sortByDocumentPosition);
+              const orderChanged = sorted.some(([key], index) => map.keyAt(index) !== key);
+              return orderChanged ? sorted : map;
+            });
+          });
+          observer2.observe(collectionElement, {
+            childList: true,
+            subtree: true
+          });
+          return () => {
+            observer2.disconnect();
+          };
+        }, [collectionElement, setCollection]);
+        return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+          CollectionStableContextProvider,
+          {
+            scope,
+            collectionElementRef: composeRefs3,
+            collectionElementRefObject: ref,
+            getCollection,
+            setCollection,
+            registryRef,
+            children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+              CollectionStatefulContextProvider,
+              {
+                scope,
+                collectionElement,
+                collection,
+                children
+              }
+            )
+          }
+        );
+      }, "CollectionProviderImpl");
+      CollectionProviderImpl.displayName = name + "CollectionProviderImpl";
+      const COLLECTION_SLOT_NAME = name + "CollectionSlot";
+      const CollectionSlotImpl = createSlot(COLLECTION_SLOT_NAME);
+      const CollectionSlot = React24.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children } = props;
+          const context = useStableCollectionContext(COLLECTION_SLOT_NAME, scope);
+          const composedRefs = useComposedRefs2(forwardedRef, context.collectionElementRef);
+          return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionSlotImpl, { ref: composedRefs, children });
+        }
+      );
+      CollectionSlot.displayName = COLLECTION_SLOT_NAME;
+      const ITEM_SLOT_NAME = name + "CollectionItemSlot";
+      const ITEM_DATA_ATTR = "data-radix-collection-item";
+      const CollectionItemSlotImpl = createSlot(ITEM_SLOT_NAME);
+      const CollectionItemSlot = React24.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children, ...itemData } = props;
+          const ref = React24.useRef(null);
+          const context = useStableCollectionContext(ITEM_SLOT_NAME, scope);
+          const { setCollection, registryRef } = context;
+          const itemDataRef = React24.useRef(itemData);
+          if (!shallowEqual(itemDataRef.current, itemData)) {
+            itemDataRef.current = itemData;
+          }
+          const memoizedItemData = itemDataRef.current;
+          const registerElement = React24.useCallback(
+            (node) => {
+              const registry = registryRef.current;
+              if (node) {
+                registry.set(node, {
+                  ...itemDataRef.current,
+                  element: node
+                });
+              } else if (ref.current) {
+                registry.delete(ref.current);
+              }
+            },
+            [registryRef]
+          );
+          const composedRefs = useComposedRefs2(forwardedRef, registerElement, ref);
+          useLayoutEffect22(() => {
+            const node = ref.current;
+            const registry = registryRef.current;
+            if (node && registry.has(node)) {
+              registry.set(node, { ...memoizedItemData, element: node });
+            }
+          }, [memoizedItemData, registryRef]);
+          const registeredRef = React24.useRef(null);
+          React24.useEffect(() => {
+            const element = ref.current;
+            const registered = registeredRef.current;
+            if ((registered?.element ?? null) === element && (!element || registered?.itemData === memoizedItemData)) {
+              return;
+            }
+            registeredRef.current = element ? { element, itemData: memoizedItemData } : null;
+            setCollection((map) => {
+              const next = new OrderedDict(map);
+              if (registered && registered.element !== element) {
+                next.delete(registered.element);
+              }
+              if (element) {
+                next.set(element, { ...memoizedItemData, element });
+              }
+              return next.sort(sortByDocumentPosition);
+            });
+          });
+          React24.useEffect(() => {
+            return () => {
+              const registered = registeredRef.current;
+              registeredRef.current = null;
+              if (!registered) {
+                return;
+              }
+              setCollection((map) => {
+                if (!map.has(registered.element)) {
+                  return map;
+                }
+                const next = new OrderedDict(map);
+                next.delete(registered.element);
+                return next;
+              });
+            };
+          }, [setCollection]);
+          return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionItemSlotImpl, { ...{ [ITEM_DATA_ATTR]: "" }, ref: composedRefs, children });
+        }
+      );
+      CollectionItemSlot.displayName = ITEM_SLOT_NAME;
+      function useInitCollection() {
+        return React24.useState(new OrderedDict());
+      }
+      __name14(useInitCollection, "useInitCollection");
+      function useCollection2(scope) {
+        const { collection } = useStatefulCollectionContext(name + "CollectionConsumer", scope);
+        return collection;
+      }
+      __name14(useCollection2, "useCollection");
+      function useGetCollection(scope) {
+        const { getCollection } = useStableCollectionContext(name + "CollectionConsumer", scope);
+        return getCollection;
+      }
+      __name14(useGetCollection, "useGetCollection");
+      const functions = {
+        createCollectionScope: createCollectionScope2,
+        useCollection: useCollection2,
+        useGetCollection,
+        useInitCollection
+      };
+      return [
+        { Provider: CollectionProvider, Slot: CollectionSlot, ItemSlot: CollectionItemSlot },
+        functions
+      ];
+    }
+    __name14(createCollection2, "createCollection");
+    function shallowEqual(a, b) {
+      if (a === b) return true;
+      if (typeof a !== "object" || typeof b !== "object") return false;
+      if (a == null || b == null) return false;
+      const keysA = Object.keys(a);
+      const keysB = Object.keys(b);
+      if (keysA.length !== keysB.length) return false;
+      for (const key of keysA) {
+        if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+        if (a[key] !== b[key]) return false;
+      }
+      return true;
+    }
+    __name14(shallowEqual, "shallowEqual");
+    function isElementPreceding(a, b) {
+      return !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    }
+    __name14(isElementPreceding, "isElementPreceding");
+    function isInDocumentOrder(dict) {
+      let previous;
+      for (const element of dict.keys()) {
+        if (previous) {
+          const position = previous.compareDocumentPosition(element);
+          if (!(position & Node.DOCUMENT_POSITION_DISCONNECTED) && position & Node.DOCUMENT_POSITION_PRECEDING) {
+            return false;
+          }
+        }
+        previous = element;
+      }
+      return true;
+    }
+    __name14(isInDocumentOrder, "isInDocumentOrder");
+    function sortByDocumentPosition(a, b) {
+      return !a[1].element || !b[1].element ? 0 : isElementPreceding(a[1].element, b[1].element) ? -1 : 1;
+    }
+    __name14(sortByDocumentPosition, "sortByDocumentPosition");
+    function getChildListObserver(callback) {
+      const observer2 = new MutationObserver((mutationsList) => {
+        for (const mutation of mutationsList) {
+          if (mutation.type === "childList") {
+            callback();
+            return;
+          }
+        }
+      });
+      return observer2;
+    }
+    __name14(getChildListObserver, "getChildListObserver");
+
+    // node_modules/.pnpm/@radix-ui+react-id@1.1.7_react@19.3.1/node_modules/@radix-ui/react-id/dist/index.mjs
+    var React16 = __toESM(require("react"), 1);
+    var __defProp16 = Object.defineProperty;
+    var __name15 = (target, value) => __defProp16(target, "name", { value, configurable: true });
+    var useReactId = React16[" useId ".trim().toString()];
+    var count = 0;
+    function useIdModern(deterministicId) {
+      const id3 = useReactId();
+      return deterministicId || `radix-${id3}`;
+    }
+    __name15(useIdModern, "useIdModern");
+    function useIdLegacy(deterministicId) {
+      const [id3, setId] = React16.useState(void 0);
+      useLayoutEffect22(() => {
+        if (!deterministicId) setId((reactId) => reactId ?? String(count++));
+      }, [deterministicId]);
+      return deterministicId || (id3 ? `radix-${id3}` : "");
+    }
+    __name15(useIdLegacy, "useIdLegacy");
+    var useId5 = typeof useReactId === "function" ? useIdModern : useIdLegacy;
+
+    // node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.7_react@19.3.1/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
+    var React17 = __toESM(require("react"), 1);
+    var __defProp17 = Object.defineProperty;
+    var __name16 = (target, value) => __defProp17(target, "name", { value, configurable: true });
+    var useReactInsertionEffect2 = React17[" useInsertionEffect ".trim().toString()];
+    function useCallbackRef(callback) {
+      const callbackRef = React17.useRef(callback);
+      if (typeof useReactInsertionEffect2 === "function") {
+        useReactInsertionEffect2(() => {
+          callbackRef.current = callback;
+        });
+      } else {
+        useLayoutEffect22(() => {
+          callbackRef.current = callback;
+        });
+      }
+      return React17.useMemo(() => ((...args) => callbackRef.current?.(...args)), []);
+    }
+    __name16(useCallbackRef, "useCallbackRef");
+
+    // node_modules/.pnpm/@radix-ui+react-direction@1.2.2_react@19.3.1/node_modules/@radix-ui/react-direction/dist/index.mjs
+    var React18 = __toESM(require("react"), 1);
+    var import_jsx_runtime12 = require("react/jsx-runtime");
+    var __defProp18 = Object.defineProperty;
+    var __name17 = (target, value) => __defProp18(target, "name", { value, configurable: true });
+    var Direction = {
+      LTR: "ltr",
+      RTL: "rtl"
+    };
+    var DirectionContext = React18.createContext(void 0);
+    function useDirection(localDir) {
+      const globalDir = React18.useContext(DirectionContext);
+      return localDir || globalDir || Direction.LTR;
+    }
+    __name17(useDirection, "useDirection");
+
+    // node_modules/.pnpm/@radix-ui+react-roving-focus@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
+    var import_jsx_runtime13 = require("react/jsx-runtime");
+    var __defProp19 = Object.defineProperty;
+    var __name18 = (target, value) => __defProp19(target, "name", { value, configurable: true });
+    var ENTRY_FOCUS = "rovingFocusGroup.onEntryFocus";
+    var EVENT_OPTIONS = { bubbles: false, cancelable: true };
+    var GROUP_NAME = "RovingFocusGroup";
+    var [Collection, useCollection, createCollectionScope] = createCollection(GROUP_NAME);
+    var [createRovingFocusGroupContext, createRovingFocusGroupScope] = createContextScope(
+      GROUP_NAME,
+      [createCollectionScope]
+    );
+    var Orientation = {
+      Vertical: "vertical",
+      Horizontal: "horizontal"
+    };
+    var Direction2 = {
+      LTR: "ltr",
+      RTL: "rtl"
+    };
+    var [RovingFocusProvider, useRovingFocusContext] = createRovingFocusGroupContext(GROUP_NAME);
+    var RovingFocusGroup = /* @__PURE__ */ React19.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name18(function RovingFocusGroup2(props, forwardedRef) {
+        return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Collection.Provider, { scope: props.__scopeRovingFocusGroup, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Collection.Slot, { scope: props.__scopeRovingFocusGroup, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(RovingFocusGroupImpl, { ...props, ref: forwardedRef }) }) });
+      }, "RovingFocusGroup")
+    );
+    var RovingFocusGroupImpl = /* @__PURE__ */ React19.forwardRef(/* @__PURE__ */ __name18(function RovingFocusGroupImpl2(props, forwardedRef) {
+      const {
+        __scopeRovingFocusGroup,
+        orientation,
+        loop = false,
+        dir,
+        currentTabStopId: currentTabStopIdProp,
+        defaultCurrentTabStopId,
+        onCurrentTabStopIdChange,
+        onEntryFocus,
+        preventScrollOnEntryFocus = false,
+        ...groupProps
+      } = props;
+      const ref = React19.useRef(null);
+      const composedRefs = useComposedRefs2(forwardedRef, ref);
+      const direction = useDirection(dir);
+      const [currentTabStopId, setCurrentTabStopId] = useControllableState({
+        prop: currentTabStopIdProp,
+        defaultProp: defaultCurrentTabStopId ?? null,
+        onChange: onCurrentTabStopIdChange,
+        caller: GROUP_NAME
+      });
+      const [isTabbingBackOut, setIsTabbingBackOut] = React19.useState(false);
+      const handleEntryFocus = useCallbackRef(onEntryFocus);
+      const getItems = useCollection(__scopeRovingFocusGroup);
+      const isClickFocusRef = React19.useRef(false);
+      const [focusableItemsCount, setFocusableItemsCount] = React19.useState(0);
+      React19.useEffect(() => {
+        const node = ref.current;
+        if (node) {
+          node.addEventListener(ENTRY_FOCUS, handleEntryFocus);
+          return () => node.removeEventListener(ENTRY_FOCUS, handleEntryFocus);
+        }
+      }, [handleEntryFocus]);
+      return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+        RovingFocusProvider,
+        {
+          scope: __scopeRovingFocusGroup,
+          orientation,
+          dir: direction,
+          loop,
+          currentTabStopId,
+          onItemFocus: React19.useCallback(
+            (tabStopId) => setCurrentTabStopId(tabStopId),
+            [setCurrentTabStopId]
+          ),
+          onItemShiftTab: React19.useCallback(() => setIsTabbingBackOut(true), []),
+          onFocusableItemAdd: React19.useCallback(
+            () => setFocusableItemsCount((prevCount) => prevCount + 1),
+            []
+          ),
+          onFocusableItemRemove: React19.useCallback(
+            () => setFocusableItemsCount((prevCount) => prevCount - 1),
+            []
+          ),
+          children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+            Primitive.div,
+            {
+              tabIndex: isTabbingBackOut || focusableItemsCount === 0 ? -1 : 0,
+              "data-orientation": orientation,
+              ...groupProps,
+              ref: composedRefs,
+              style: { outline: "none", ...props.style },
+              onMouseDown: composeEventHandlers(props.onMouseDown, () => {
+                isClickFocusRef.current = true;
+              }),
+              onFocus: composeEventHandlers(props.onFocus, (event) => {
+                const isKeyboardFocus = !isClickFocusRef.current;
+                if (event.target === event.currentTarget && isKeyboardFocus && !isTabbingBackOut) {
+                  const entryFocusEvent = new CustomEvent(ENTRY_FOCUS, EVENT_OPTIONS);
+                  event.currentTarget.dispatchEvent(entryFocusEvent);
+                  if (!entryFocusEvent.defaultPrevented) {
+                    const items = getItems().filter((item) => item.focusable);
+                    const activeItem = items.find((item) => item.active);
+                    const currentItem = items.find((item) => item.id === currentTabStopId);
+                    const candidateItems = [activeItem, currentItem, ...items].filter(
+                      Boolean
+                    );
+                    const candidateNodes = candidateItems.map((item) => item.ref.current);
+                    focusFirst(candidateNodes, preventScrollOnEntryFocus);
+                  }
+                }
+                isClickFocusRef.current = false;
+              }),
+              onBlur: composeEventHandlers(props.onBlur, () => setIsTabbingBackOut(false))
+            }
+          )
+        }
+      );
+    }, "RovingFocusGroupImpl"));
+    var ITEM_NAME = "RovingFocusGroupItem";
+    var RovingFocusGroupItem = /* @__PURE__ */ React19.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name18(function RovingFocusGroupItem2(props, forwardedRef) {
+        const {
+          __scopeRovingFocusGroup,
+          focusable = true,
+          active: active2 = false,
+          tabStopId,
+          children,
+          ...itemProps
+        } = props;
+        const autoId = useId5();
+        const id3 = tabStopId || autoId;
+        const context = useRovingFocusContext(ITEM_NAME, __scopeRovingFocusGroup);
+        const isCurrentTabStop = context.currentTabStopId === id3;
+        const getItems = useCollection(__scopeRovingFocusGroup);
+        const { onFocusableItemAdd, onFocusableItemRemove, currentTabStopId } = context;
+        const isHydrated = useIsHydrated2();
+        useLayoutEffect22(() => {
+          if (!isHydrated || !focusable) {
+            return;
+          }
+          onFocusableItemAdd();
+          return () => onFocusableItemRemove();
+        }, [isHydrated, focusable, onFocusableItemAdd, onFocusableItemRemove]);
+        React19.useEffect(() => {
+          if (isHydrated || !focusable) {
+            return;
+          }
+          onFocusableItemAdd();
+          return () => onFocusableItemRemove();
+        }, [isHydrated, focusable, onFocusableItemAdd, onFocusableItemRemove]);
+        return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+          Collection.ItemSlot,
+          {
+            scope: __scopeRovingFocusGroup,
+            id: id3,
+            focusable,
+            active: active2,
+            children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+              Primitive.span,
+              {
+                tabIndex: isCurrentTabStop ? 0 : -1,
+                "data-orientation": context.orientation,
+                ...itemProps,
+                ref: forwardedRef,
+                onMouseDown: composeEventHandlers(props.onMouseDown, (event) => {
+                  if (!focusable) event.preventDefault();
+                  else context.onItemFocus(id3);
+                }),
+                onFocus: composeEventHandlers(props.onFocus, () => context.onItemFocus(id3)),
+                onKeyDown: composeEventHandlers(props.onKeyDown, (event) => {
+                  if (event.key === "Tab" && event.shiftKey) {
+                    context.onItemShiftTab();
+                    return;
+                  }
+                  if (event.target !== event.currentTarget) return;
+                  const focusIntent = getFocusIntent(event, context.orientation, context.dir);
+                  if (focusIntent !== void 0) {
+                    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                    event.preventDefault();
+                    const items = getItems().filter((item) => item.focusable);
+                    let candidateNodes = items.map((item) => item.ref.current);
+                    if (focusIntent === "last") candidateNodes.reverse();
+                    else if (focusIntent === "prev" || focusIntent === "next") {
+                      if (focusIntent === "prev") candidateNodes.reverse();
+                      const currentIndex = candidateNodes.indexOf(event.currentTarget);
+                      candidateNodes = context.loop ? wrapArray(candidateNodes, currentIndex + 1) : candidateNodes.slice(currentIndex + 1);
+                    }
+                    setTimeout(() => focusFirst(candidateNodes));
+                  }
+                }),
+                children: typeof children === "function" ? children({ isCurrentTabStop, hasTabStop: currentTabStopId != null }) : children
+              }
+            )
+          }
+        );
+      }, "RovingFocusGroupItem")
+    );
+    var MAP_KEY_TO_FOCUS_INTENT = {
+      ArrowLeft: "prev",
+      ArrowUp: "prev",
+      ArrowRight: "next",
+      ArrowDown: "next",
+      PageUp: "first",
+      Home: "first",
+      PageDown: "last",
+      End: "last"
+    };
+    function getDirectionAwareKey(key, dir) {
+      if (dir !== Direction2.RTL) return key;
+      return key === "ArrowLeft" ? "ArrowRight" : key === "ArrowRight" ? "ArrowLeft" : key;
+    }
+    __name18(getDirectionAwareKey, "getDirectionAwareKey");
+    function getFocusIntent(event, orientation, dir) {
+      const key = getDirectionAwareKey(event.key, dir);
+      if (orientation === Orientation.Vertical && ["ArrowLeft", "ArrowRight"].includes(key)) {
+        return void 0;
+      }
+      if (orientation === Orientation.Horizontal && ["ArrowUp", "ArrowDown"].includes(key)) {
+        return void 0;
+      }
+      return MAP_KEY_TO_FOCUS_INTENT[key];
+    }
+    __name18(getFocusIntent, "getFocusIntent");
+    function focusFirst(candidates, preventScroll = false) {
+      const PREVIOUSLY_FOCUSED_ELEMENT = document.activeElement;
+      for (const candidate of candidates) {
+        if (candidate === PREVIOUSLY_FOCUSED_ELEMENT) return;
+        candidate.focus({ preventScroll });
+        if (document.activeElement !== PREVIOUSLY_FOCUSED_ELEMENT) return;
+      }
+    }
+    __name18(focusFirst, "focusFirst");
+    function wrapArray(array, startIndex) {
+      return array.map((_, index) => array[(startIndex + index) % array.length]);
+    }
+    __name18(wrapArray, "wrapArray");
+
+    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+    var React21 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-presence@1.1.15_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-presence/dist/index.mjs
+    var React25 = __toESM(require("react"), 1);
+    var React20 = __toESM(require("react"), 1);
+    var __defProp20 = Object.defineProperty;
+    var __name19 = (target, value) => __defProp20(target, "name", { value, configurable: true });
+    function useStateMachine(initialState, machine) {
+      const [state, setState] = React20.useState(initialState);
+      const stateRef = React20.useRef(state);
+      const send = React20.useCallback(
+        (event) => {
+          const transitions = machine[stateRef.current];
+          const nextState = transitions[event];
+          if (nextState !== void 0) {
+            stateRef.current = nextState;
+            setState(nextState);
+          }
+        },
+        [machine]
+      );
+      return [state, send];
+    }
+    __name19(useStateMachine, "useStateMachine");
+    var Presence = /* @__PURE__ */ __name19((props) => {
+      const { present, children } = props;
+      const presence = usePresence2(present);
+      const child = typeof children === "function" ? children({ present: presence.isPresent }) : React25.Children.only(children);
+      const ref = useStableComposedRefs(presence.ref, getElementRef2(child));
+      const forceMount = typeof children === "function";
+      return forceMount || presence.isPresent ? React25.cloneElement(child, { ref }) : null;
+    }, "Presence");
+    var PRESENCE_MACHINE = {
+      mounted: {
+        UNMOUNT: "unmounted",
+        ANIMATION_OUT: "unmountSuspended"
+      },
+      unmountSuspended: {
+        MOUNT: "mounted",
+        ANIMATION_END: "unmounted"
+      },
+      unmounted: {
+        MOUNT: "mounted"
+      }
+    };
+    function usePresence2(present) {
+      const [node, setNode] = React25.useState();
+      const stylesRef = React25.useRef(null);
+      const prevPresentRef = React25.useRef(present);
+      const prevAnimationNameRef = React25.useRef("none");
+      const mountAnimationNameRef = React25.useRef(void 0);
+      const initialState = present ? "mounted" : "unmounted";
+      const [state, send] = useStateMachine(initialState, PRESENCE_MACHINE);
+      React25.useEffect(() => {
+        if (state === "mounted") {
+          prevAnimationNameRef.current = mountAnimationNameRef.current ?? getAnimationName(stylesRef.current);
+          mountAnimationNameRef.current = void 0;
+        } else {
+          prevAnimationNameRef.current = "none";
+        }
+      }, [state]);
+      useLayoutEffect22(() => {
+        const styles = stylesRef.current;
+        const wasPresent = prevPresentRef.current;
+        const hasPresentChanged = wasPresent !== present;
+        if (hasPresentChanged) {
+          const prevAnimationName = prevAnimationNameRef.current;
+          const currentAnimationName = getAnimationName(styles);
+          if (present) {
+            mountAnimationNameRef.current = currentAnimationName;
+            send("MOUNT");
+          } else if (currentAnimationName === "none" || styles?.display === "none") {
+            send("UNMOUNT");
+          } else {
+            const isAnimating = prevAnimationName !== currentAnimationName;
+            if (wasPresent && isAnimating) {
+              send("ANIMATION_OUT");
+            } else {
+              send("UNMOUNT");
+            }
+          }
+          prevPresentRef.current = present;
+        }
+      }, [present, send]);
+      useLayoutEffect22(() => {
+        if (node) {
+          let timeoutId;
+          const ownerWindow = node.ownerDocument.defaultView ?? window;
+          const handleAnimationEnd = /* @__PURE__ */ __name19((event) => {
+            const currentAnimationName = getAnimationName(stylesRef.current);
+            const isCurrentAnimation = currentAnimationName.includes(CSS.escape(event.animationName));
+            if (event.target === node && isCurrentAnimation) {
+              send("ANIMATION_END");
+              if (!prevPresentRef.current) {
+                const currentFillMode = node.style.animationFillMode;
+                node.style.animationFillMode = "forwards";
+                timeoutId = ownerWindow.setTimeout(() => {
+                  if (node.style.animationFillMode === "forwards") {
+                    node.style.animationFillMode = currentFillMode;
+                  }
+                });
+              }
+            }
+          }, "handleAnimationEnd");
+          const handleAnimationStart = /* @__PURE__ */ __name19((event) => {
+            if (event.target === node) {
+              prevAnimationNameRef.current = getAnimationName(stylesRef.current);
+            }
+          }, "handleAnimationStart");
+          node.addEventListener("animationstart", handleAnimationStart);
+          node.addEventListener("animationcancel", handleAnimationEnd);
+          node.addEventListener("animationend", handleAnimationEnd);
+          return () => {
+            ownerWindow.clearTimeout(timeoutId);
+            node.removeEventListener("animationstart", handleAnimationStart);
+            node.removeEventListener("animationcancel", handleAnimationEnd);
+            node.removeEventListener("animationend", handleAnimationEnd);
+          };
+        } else {
+          send("ANIMATION_END");
+        }
+      }, [node, send]);
+      return {
+        isPresent: ["mounted", "unmountSuspended"].includes(state),
+        ref: React25.useCallback((node2) => {
+          if (node2) {
+            const styles = getComputedStyle(node2);
+            stylesRef.current = styles;
+            mountAnimationNameRef.current = getAnimationName(styles);
+          } else {
+            stylesRef.current = null;
+          }
+          setNode(node2);
+        }, [])
+      };
+    }
+    __name19(usePresence2, "usePresence");
+    function setRef3(ref, value) {
+      if (typeof ref === "function") {
+        return ref(value);
+      } else if (ref !== null && ref !== void 0) {
+        ref.current = value;
+      }
+    }
+    __name19(setRef3, "setRef");
+    function useStableComposedRefs(...refs) {
+      const refsRef = React25.useRef(refs);
+      refsRef.current = refs;
+      const attachedRefsRef = React25.useRef([]);
+      return React25.useCallback((node) => {
+        if (node === null) {
+          const attachedRefs = attachedRefsRef.current;
+          attachedRefsRef.current = [];
+          for (const ref of attachedRefs) {
+            setRef3(ref, null);
+          }
+          return;
+        }
+        const currentRefs = refsRef.current;
+        attachedRefsRef.current = currentRefs;
+        let hasCleanup = false;
+        const cleanups = currentRefs.map((ref) => {
+          const cleanup = setRef3(ref, node);
+          if (!hasCleanup && typeof cleanup === "function") {
+            hasCleanup = true;
+          }
+          return cleanup;
+        });
+        if (hasCleanup) {
+          return () => {
+            attachedRefsRef.current = [];
+            for (let i = 0; i < cleanups.length; i++) {
+              const cleanup = cleanups[i];
+              if (typeof cleanup === "function") {
+                cleanup();
+              } else {
+                setRef3(currentRefs[i], null);
+              }
+            }
+          };
+        }
+      }, []);
+    }
+    __name19(useStableComposedRefs, "useStableComposedRefs");
+    function getAnimationName(styles) {
+      return styles?.animationName || "none";
+    }
+    __name19(getAnimationName, "getAnimationName");
+    function getElementRef2(element) {
+      let getter = Object.getOwnPropertyDescriptor(element.props, "ref")?.get;
+      let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.ref;
+      }
+      getter = Object.getOwnPropertyDescriptor(element, "ref")?.get;
+      mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.props.ref;
+      }
+      return element.props.ref || element.ref;
+    }
+    __name19(getElementRef2, "getElementRef");
+
+    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+    var import_jsx_runtime14 = require("react/jsx-runtime");
+    var import_jsx_runtime15 = require("react/jsx-runtime");
+    var __defProp21 = Object.defineProperty;
+    var __name20 = (target, value) => __defProp21(target, "name", { value, configurable: true });
+    var RADIO_NAME = "Radio";
+    var [createRadioContext, createRadioScope] = createContextScope(RADIO_NAME);
+    var [RadioProviderImpl, useRadioContext] = createRadioContext(RADIO_NAME);
+    function RadioProvider(props) {
+      const {
+        __scopeRadio,
+        checked = false,
+        children,
+        disabled,
+        form,
+        name,
+        onCheck,
+        required,
+        value = "on",
+        // @ts-expect-error
+        internal_do_not_use_render
+      } = props;
+      const [control, setControl] = React21.useState(null);
+      const [bubbleInput, setBubbleInput] = React21.useState(null);
+      const [userClick, setUserClick] = React21.useState(null);
+      const isHydrated = useIsHydrated2();
+      const isFormControl = control ? !!form || !!control.closest("form") : (
+        // We set this to true by default so that events bubble to forms without JS (SSR)
+        !isHydrated
+      );
+      const context = {
+        checked,
+        disabled,
+        required,
+        name,
+        form,
+        value,
+        control,
+        setControl,
+        userClick,
+        onUserClick: setUserClick,
+        isFormControl,
+        bubbleInput,
+        setBubbleInput,
+        onCheck: /* @__PURE__ */ __name20(() => onCheck?.(), "onCheck")
+      };
+      return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(RadioProviderImpl, { scope: __scopeRadio, ...context, children: isFunction4(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
+    }
+    __name20(RadioProvider, "RadioProvider");
+    var TRIGGER_NAME2 = "RadioTrigger";
+    var RadioTrigger = /* @__PURE__ */ React21.forwardRef(
+      /* @__PURE__ */ __name20(function RadioTrigger2({ __scopeRadio, onClick, ...radioProps }, forwardedRef) {
+        const {
+          checked,
+          disabled,
+          value,
+          setControl,
+          onCheck,
+          onUserClick,
+          isFormControl,
+          bubbleInput
+        } = useRadioContext(TRIGGER_NAME2, __scopeRadio);
+        const composedRefs = useComposedRefs2(forwardedRef, setControl);
+        return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+          Primitive.button,
+          {
+            type: "button",
+            role: "radio",
+            "aria-checked": checked,
+            "data-state": getState2(checked),
+            "data-disabled": disabled ? "" : void 0,
+            disabled,
+            value,
+            ...radioProps,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              const hasConsumerStoppedPropagation = event.isPropagationStopped();
+              if (!checked) {
+                onUserClick({ hasConsumerStoppedPropagation });
+                onCheck();
+              }
+              if (bubbleInput && isFormControl) {
+                if (!hasConsumerStoppedPropagation) {
+                  event.stopPropagation();
+                }
+              }
+            })
+          }
+        );
+      }, "RadioTrigger")
+    );
+    var INDICATOR_NAME = "RadioIndicator";
+    var RadioIndicator = /* @__PURE__ */ React21.forwardRef(
+      /* @__PURE__ */ __name20(function RadioIndicator2(props, forwardedRef) {
+        const { __scopeRadio, forceMount, ...indicatorProps } = props;
+        const context = useRadioContext(INDICATOR_NAME, __scopeRadio);
+        return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Presence, { present: forceMount || context.checked, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+          Primitive.span,
+          {
+            "data-state": getState2(context.checked),
+            "data-disabled": context.disabled ? "" : void 0,
+            ...indicatorProps,
+            ref: forwardedRef
+          }
+        ) });
+      }, "RadioIndicator")
+    );
+    var BUBBLE_INPUT_NAME2 = "RadioBubbleInput";
+    var RadioBubbleInput = /* @__PURE__ */ React21.forwardRef(
+      /* @__PURE__ */ __name20(function RadioBubbleInput2({ __scopeRadio, onClick, ...props }, forwardedRef) {
+        const {
+          control,
+          checked,
+          required,
+          disabled,
+          name,
+          value,
+          form,
+          bubbleInput,
+          setBubbleInput,
+          userClick
+        } = useRadioContext(BUBBLE_INPUT_NAME2, __scopeRadio);
+        const composedRefs = useComposedRefs2(forwardedRef, setBubbleInput);
+        const controlSize = useSize(control);
+        const shouldStopClickPropagationRef = React21.useRef(false);
+        const prevCheckedRef = React21.useRef(checked);
+        const handledUserClickRef = React21.useRef(userClick);
+        const pendingUserClickRef = React21.useRef(null);
+        React21.useEffect(() => {
+          const input = bubbleInput;
+          if (!input) return;
+          const inputProto = window.HTMLInputElement.prototype;
+          const descriptor = Object.getOwnPropertyDescriptor(
+            inputProto,
+            "checked"
+          );
+          const setChecked = descriptor.set;
+          if (!setChecked) return;
+          const checkedChanged = prevCheckedRef.current !== checked;
+          prevCheckedRef.current = checked;
+          const isNewUserClick = userClick !== null && userClick !== handledUserClickRef.current;
+          handledUserClickRef.current = userClick;
+          if (isNewUserClick) {
+            pendingUserClickRef.current = checkedChanged ? null : userClick;
+            if (checkedChanged) {
+              setChecked.call(input, checked);
+            }
+            input.dispatchEvent(
+              new Event("click", { bubbles: !userClick.hasConsumerStoppedPropagation })
+            );
+          } else if (checkedChanged) {
+            const pendingUserClick = pendingUserClickRef.current;
+            pendingUserClickRef.current = null;
+            const isPendingUserChange = checked && pendingUserClick !== null;
+            shouldStopClickPropagationRef.current = true;
+            setChecked.call(input, checked);
+            input.dispatchEvent(
+              new Event("click", {
+                bubbles: !(isPendingUserChange && pendingUserClick.hasConsumerStoppedPropagation)
+              })
+            );
+            shouldStopClickPropagationRef.current = false;
+          }
+        }, [bubbleInput, checked, userClick]);
+        const defaultCheckedRef = React21.useRef(checked);
+        return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+          Primitive.input,
+          {
+            type: "radio",
+            "aria-hidden": true,
+            defaultChecked: defaultCheckedRef.current,
+            required,
+            disabled,
+            name,
+            value,
+            form,
+            ...props,
+            tabIndex: -1,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              if (shouldStopClickPropagationRef.current) {
+                event.stopPropagation();
+              }
+            }),
+            style: {
+              ...props.style,
+              ...controlSize,
+              position: "absolute",
+              pointerEvents: "none",
+              opacity: 0,
+              margin: 0,
+              // We transform because the input is absolutely positioned but we have
+              // rendered it **after** the button. This pulls it back to sit on top
+              // of the button.
+              transform: "translateX(-100%)"
+            }
+          }
+        );
+      }, "RadioBubbleInput")
+    );
+    function isFunction4(value) {
+      return typeof value === "function";
+    }
+    __name20(isFunction4, "isFunction");
+    function getState2(checked) {
+      return checked ? "checked" : "unchecked";
+    }
+    __name20(getState2, "getState");
+    var ARROW_KEYS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+    var RADIO_GROUP_NAME = "RadioGroup";
+    var [createRadioGroupContext, createRadioGroupScope] = createContextScope(RADIO_GROUP_NAME, [
+      createRovingFocusGroupScope,
+      createRadioScope
+    ]);
+    var useRovingFocusGroupScope = createRovingFocusGroupScope();
+    var useRadioScope = createRadioScope();
+    var [RadioGroupProvider, useRadioGroupContext] = createRadioGroupContext(RADIO_GROUP_NAME);
+    var RadioGroup = /* @__PURE__ */ React26.forwardRef(
+      /* @__PURE__ */ __name20(function RadioGroup2(props, forwardedRef) {
+        const {
+          __scopeRadioGroup,
+          name,
+          form,
+          defaultValue,
+          value: valueProp,
+          required = false,
+          disabled = false,
+          orientation,
+          dir,
+          loop = true,
+          onValueChange,
+          ...groupProps
+        } = props;
+        const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
+        const direction = useDirection(dir);
+        const [value, setValue] = useControllableState({
+          prop: valueProp,
+          defaultProp: defaultValue ?? null,
+          onChange: onValueChange,
+          caller: RADIO_GROUP_NAME
+        });
+        const [control, setControl] = React26.useState(null);
+        const composedRefs = useComposedRefs2(forwardedRef, setControl);
+        const initialValueRef = React26.useRef(value);
+        React26.useEffect(() => {
+          const associatedForm = form ? control?.ownerDocument.getElementById(form) : control?.closest("form");
+          if (associatedForm instanceof HTMLFormElement) {
+            const reset = /* @__PURE__ */ __name20(() => setValue(initialValueRef.current), "reset");
+            associatedForm.addEventListener("reset", reset);
+            return () => associatedForm.removeEventListener("reset", reset);
+          }
+        }, [control, form, setValue]);
+        return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+          RadioGroupProvider,
+          {
+            scope: __scopeRadioGroup,
+            name,
+            form,
+            required,
+            disabled,
+            value,
+            onValueChange: setValue,
+            orientation,
+            children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RovingFocusGroup, { asChild: true, ...rovingFocusGroupScope, dir: direction, loop, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+              Primitive.div,
+              {
+                role: "radiogroup",
+                "aria-required": required,
+                "aria-orientation": orientation,
+                "data-orientation": orientation,
+                "aria-disabled": disabled || void 0,
+                "data-disabled": disabled ? "" : void 0,
+                dir: direction,
+                ...groupProps,
+                ref: composedRefs
+              }
+            ) })
+          }
+        );
+      }, "RadioGroup")
+    );
+    var ITEM_PROVIDER_NAME = "RadioGroupItemProvider";
+    var ITEM_TRIGGER_NAME = "RadioGroupItemTrigger";
+    function RadioGroupItemProvider(props) {
+      const {
+        __scopeRadioGroup,
+        value,
+        disabled,
+        children,
+        // @ts-expect-error
+        internal_do_not_use_render
+      } = props;
+      const context = useRadioGroupContext(ITEM_PROVIDER_NAME, __scopeRadioGroup);
+      const radioScope = useRadioScope(__scopeRadioGroup);
+      const isDisabled = context.disabled || disabled;
+      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        RadioProvider,
+        {
+          ...radioScope,
+          checked: context.value === value,
+          disabled: isDisabled,
+          required: context.required,
+          name: context.name,
+          form: context.form,
+          value,
+          onCheck: () => context.onValueChange(value),
+          internal_do_not_use_render,
+          children
+        }
+      );
+    }
+    __name20(RadioGroupItemProvider, "RadioGroupItemProvider");
+    var RadioGroupItemTrigger = /* @__PURE__ */ React26.forwardRef(/* @__PURE__ */ __name20(function RadioGroupItemTrigger2(props, forwardedRef) {
+      const { __scopeRadioGroup, ...triggerProps } = props;
+      const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
+      const radioScope = useRadioScope(__scopeRadioGroup);
+      const { orientation } = useRadioGroupContext(ITEM_TRIGGER_NAME, __scopeRadioGroup);
+      const { checked, disabled } = useRadioContext(ITEM_TRIGGER_NAME, radioScope.__scopeRadio);
+      const ref = React26.useRef(null);
+      const composedRefs = useComposedRefs2(forwardedRef, ref);
+      const isArrowKeyPressedRef = React26.useRef(false);
+      React26.useEffect(() => {
+        const handleKeyDown = /* @__PURE__ */ __name20((event) => {
+          if (ARROW_KEYS.includes(event.key)) {
+            isArrowKeyPressedRef.current = true;
+          }
+        }, "handleKeyDown");
+        const handleKeyUp = /* @__PURE__ */ __name20(() => isArrowKeyPressedRef.current = false, "handleKeyUp");
+        document.addEventListener("keydown", handleKeyDown);
+        document.addEventListener("keyup", handleKeyUp);
+        return () => {
+          document.removeEventListener("keydown", handleKeyDown);
+          document.removeEventListener("keyup", handleKeyUp);
+        };
+      }, []);
+      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        RovingFocusGroupItem,
+        {
+          asChild: true,
+          ...rovingFocusGroupScope,
+          focusable: !disabled,
+          active: checked,
+          children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+            RadioTrigger,
+            {
+              ...radioScope,
+              "data-orientation": orientation,
+              ...triggerProps,
+              ref: composedRefs,
+              onKeyDown: composeEventHandlers(triggerProps.onKeyDown, (event) => {
+                if (event.key === "Enter") event.preventDefault();
+              }),
+              onFocus: composeEventHandlers(triggerProps.onFocus, () => {
+                if (isArrowKeyPressedRef.current) {
+                  ref.current?.click();
+                }
+              })
+            }
+          )
+        }
+      );
+    }, "RadioGroupItemTrigger"));
+    var RadioGroupItem = /* @__PURE__ */ React26.forwardRef(
+      /* @__PURE__ */ __name20(function RadioGroupItem2(props, forwardedRef) {
+        const { __scopeRadioGroup, value, disabled, ...itemProps } = props;
+        return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+          RadioGroupItemProvider,
+          {
+            __scopeRadioGroup,
+            value,
+            disabled,
+            internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+                RadioGroupItemTrigger,
+                {
+                  ...itemProps,
+                  ref: forwardedRef,
+                  __scopeRadioGroup
+                }
+              ),
+              isFormControl && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+                RadioGroupItemBubbleInput,
+                {
+                  __scopeRadioGroup
+                }
+              )
+            ] })
+          }
+        );
+      }, "RadioGroupItem")
+    );
+    var RadioGroupItemBubbleInput = /* @__PURE__ */ React26.forwardRef(/* @__PURE__ */ __name20(function RadioGroupItemBubbleInput2(props, forwardedRef) {
+      const { __scopeRadioGroup, ...bubbleProps } = props;
+      const radioScope = useRadioScope(__scopeRadioGroup);
+      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RadioBubbleInput, { ...radioScope, ...bubbleProps, ref: forwardedRef });
+    }, "RadioGroupItemBubbleInput"));
+    var RadioGroupIndicator = /* @__PURE__ */ React26.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name20(function RadioGroupIndicator2(props, forwardedRef) {
+        const { __scopeRadioGroup, ...indicatorProps } = props;
+        const radioScope = useRadioScope(__scopeRadioGroup);
+        return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RadioIndicator, { ...radioScope, ...indicatorProps, ref: forwardedRef });
+      }, "RadioGroupIndicator")
+    );
+
+    // node_modules/.pnpm/@radix-ui+react-collapsible@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-collapsible/dist/index.mjs
+    var React27 = __toESM(require("react"), 1);
+    var import_jsx_runtime16 = require("react/jsx-runtime");
+    var __defProp22 = Object.defineProperty;
+    var __name21 = (target, value) => __defProp22(target, "name", { value, configurable: true });
+    var COLLAPSIBLE_NAME = "Collapsible";
+    var [createCollapsibleContext, createCollapsibleScope] = createContextScope(COLLAPSIBLE_NAME);
+    var [CollapsibleProvider, useCollapsibleContext] = createCollapsibleContext(COLLAPSIBLE_NAME);
+    var Collapsible = /* @__PURE__ */ React27.forwardRef(
+      /* @__PURE__ */ __name21(function Collapsible2(props, forwardedRef) {
+        const {
+          __scopeCollapsible,
+          open: openProp,
+          defaultOpen,
+          disabled,
+          onOpenChange,
+          ...collapsibleProps
+        } = props;
+        const [open, setOpen] = useControllableState({
+          prop: openProp,
+          defaultProp: defaultOpen ?? false,
+          onChange: onOpenChange,
+          caller: COLLAPSIBLE_NAME
+        });
+        return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+          CollapsibleProvider,
+          {
+            scope: __scopeCollapsible,
+            disabled,
+            contentId: useId5(),
+            open,
+            onOpenToggle: React27.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
+            children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+              Primitive.div,
+              {
+                "data-state": getState3(open),
+                "data-disabled": disabled ? "" : void 0,
+                ...collapsibleProps,
+                ref: forwardedRef
+              }
+            )
+          }
+        );
+      }, "Collapsible")
+    );
+    var TRIGGER_NAME3 = "CollapsibleTrigger";
+    var CollapsibleTrigger = /* @__PURE__ */ React27.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name21(function CollapsibleTrigger2(props, forwardedRef) {
+        const { __scopeCollapsible, ...triggerProps } = props;
+        const context = useCollapsibleContext(TRIGGER_NAME3, __scopeCollapsible);
+        return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+          Primitive.button,
+          {
+            type: "button",
+            "aria-controls": context.open ? context.contentId : void 0,
+            "aria-expanded": context.open || false,
+            "data-state": getState3(context.open),
+            "data-disabled": context.disabled ? "" : void 0,
+            disabled: context.disabled,
+            ...triggerProps,
+            ref: forwardedRef,
+            onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
+          }
+        );
+      }, "CollapsibleTrigger")
+    );
+    var CONTENT_NAME = "CollapsibleContent";
+    var CollapsibleContent = /* @__PURE__ */ React27.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name21(function CollapsibleContent2(props, forwardedRef) {
+        const { forceMount, ...contentProps } = props;
+        const context = useCollapsibleContext(CONTENT_NAME, props.__scopeCollapsible);
+        return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Presence, { present: forceMount || context.open, children: ({ present }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(CollapsibleContentImpl, { ...contentProps, ref: forwardedRef, present }) });
+      }, "CollapsibleContent")
+    );
+    var CollapsibleContentImpl = /* @__PURE__ */ React27.forwardRef(/* @__PURE__ */ __name21(function CollapsibleContentImpl2(props, forwardedRef) {
+      const { __scopeCollapsible, present, children, ...contentProps } = props;
+      const context = useCollapsibleContext(CONTENT_NAME, __scopeCollapsible);
+      const [isPresent, setIsPresent] = React27.useState(present);
+      const ref = React27.useRef(null);
+      const composedRefs = useComposedRefs2(forwardedRef, ref);
+      const heightRef = React27.useRef(void 0);
+      const height = heightRef.current;
+      const widthRef = React27.useRef(void 0);
+      const width = widthRef.current;
+      const isOpen = context.open || isPresent;
+      const isMountAnimationPreventedRef = React27.useRef(isOpen);
+      const originalStylesRef = React27.useRef(void 0);
+      React27.useEffect(() => {
+        const rAF = requestAnimationFrame(() => isMountAnimationPreventedRef.current = false);
+        return () => cancelAnimationFrame(rAF);
+      }, []);
+      useLayoutEffect22(() => {
+        const node = ref.current;
+        if (node) {
+          originalStylesRef.current = originalStylesRef.current || {
+            transitionDuration: node.style.transitionDuration,
+            animationName: node.style.animationName
+          };
+          node.style.transitionDuration = "0s";
+          node.style.animationName = "none";
+          const rect = node.getBoundingClientRect();
+          heightRef.current = rect.height;
+          widthRef.current = rect.width;
+          if (!isMountAnimationPreventedRef.current) {
+            node.style.transitionDuration = originalStylesRef.current.transitionDuration;
+            node.style.animationName = originalStylesRef.current.animationName;
+          }
+          setIsPresent(present);
+        }
+      }, [context.open, present]);
+      return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+        Primitive.div,
+        {
+          "data-state": getState3(context.open),
+          "data-disabled": context.disabled ? "" : void 0,
+          id: context.contentId,
+          hidden: !isOpen,
+          ...contentProps,
+          ref: composedRefs,
+          style: {
+            [`--radix-collapsible-content-height`]: height !== void 0 ? `${height}px` : void 0,
+            [`--radix-collapsible-content-width`]: width !== void 0 ? `${width}px` : void 0,
+            ...props.style
+          },
+          children: isOpen && children
+        }
+      );
+    }, "CollapsibleContentImpl"));
+    function getState3(open) {
+      return open ? "open" : "closed";
+    }
+    __name21(getState3, "getState");
+
+    // src/client/beui/components/motion/button/base.tsx
+    var import_react36 = require("react");
+    var import_react38 = require("react");
+
+    // src/client/beui/lib/hooks/use-hover-capable.ts
+    var import_react35 = require("react");
+    function useHoverCapable() {
+      const [canHover, setCanHover] = (0, import_react35.useState)(false);
+      (0, import_react35.useEffect)(() => {
+        if (typeof window === "undefined" || !window.matchMedia) return;
+        const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+        const update = () => setCanHover(mq.matches);
+        update();
+        mq.addEventListener?.("change", update);
+        return () => mq.removeEventListener?.("change", update);
+      }, []);
+      return canHover;
+    }
+
+    // src/client/beui/components/motion/button/base.tsx
+    var VARIANT_CLASS = {
+      primary: "bg-primary text-primary-foreground hover:bg-primary/90",
+      secondary: "border border-border bg-card text-foreground hover:border-border",
+      ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/60",
+      outline: "border border-border bg-transparent text-foreground hover:bg-muted/60"
+    };
+    var SIZE_CLASS = {
+      sm: "h-8 px-3 text-xs gap-1.5 rounded-full",
+      md: "h-10 px-5 text-sm gap-2 rounded-full",
+      lg: "h-12 px-6 text-base gap-2 rounded-full",
+      icon: "h-8 w-8 rounded-lg"
+    };
+    var Button = (0, import_react38.forwardRef)(
+      function Button2({
+        variant = "primary",
+        size = "md",
+        pressScale = 0.93,
+        ripple = false,
+        className,
+        children,
+        onPointerDown,
+        ...rest
+      }, ref) {
+        const reduce = useReducedMotion();
+        const canHover = useHoverCapable();
+        const [ripples, setRipples] = (0, import_react38.useState)([]);
+        const nextId = (0, import_react38.useRef)(0);
+        const handlePointerDown = (0, import_react38.useCallback)(
+          (event) => {
+            if (ripple && !reduce) {
+              const rect = event.currentTarget.getBoundingClientRect();
+              const size2 = Math.max(rect.width, rect.height) * 2;
+              const id3 = nextId.current++;
+              setRipples((prev) => [
+                ...prev,
+                {
+                  id: id3,
+                  x: event.clientX - rect.left,
+                  y: event.clientY - rect.top,
+                  size: size2
+                }
+              ]);
+            }
+            onPointerDown?.(event);
+          },
+          [ripple, reduce, onPointerDown]
+        );
+        return /* @__PURE__ */ (0, import_react36.createElement)(
+          motion2.button,
+          {
+            ref,
+            type: "button",
+            whileTap: reduce ? void 0 : { scale: pressScale },
+            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
+            transition: SPRING_PRESS,
+            onPointerDown: handlePointerDown,
+            className: cn(
+              "inline-flex items-center justify-center font-medium select-none",
+              "transition-colors",
+              "disabled:pointer-events-none disabled:opacity-50",
+              ripple && "relative overflow-hidden",
+              VARIANT_CLASS[variant],
+              SIZE_CLASS[size],
+              className
+            ),
+            ...rest
+          },
+          ripple && !reduce ? /* @__PURE__ */ (0, import_react36.createElement)("span", { className: "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" }, /* @__PURE__ */ (0, import_react36.createElement)(AnimatePresence, null, ripples.map((r2) => /* @__PURE__ */ (0, import_react36.createElement)(
+            motion2.span,
+            {
+              key: r2.id,
+              className: "absolute rounded-full bg-current",
+              style: {
+                left: r2.x,
+                top: r2.y,
+                width: r2.size,
+                height: r2.size,
+                x: "-50%",
+                y: "-50%"
+              },
+              initial: { scale: 0.05, opacity: 0.3 },
+              animate: { scale: 1, opacity: 0 },
+              exit: { opacity: 0 },
+              transition: { duration: 1.6, ease: EASE_OUT },
+              onAnimationComplete: () => setRipples((prev) => prev.filter((x) => x.id !== r2.id))
+            }
+          )))) : null,
+          children
+        );
+      }
+    );
+    var ButtonLink = (0, import_react38.forwardRef)(
+      function ButtonLink2({
+        variant = "primary",
+        size = "md",
+        pressScale = 0.93,
+        className,
+        children,
+        ...rest
+      }, ref) {
+        const reduce = useReducedMotion();
+        const canHover = useHoverCapable();
+        return /* @__PURE__ */ (0, import_react36.createElement)(
+          motion2.a,
+          {
+            ref,
+            whileTap: reduce ? void 0 : { scale: pressScale },
+            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
+            transition: SPRING_PRESS,
+            className: cn(
+              "inline-flex items-center justify-center font-medium select-none",
+              "transition-colors",
+              VARIANT_CLASS[variant],
+              SIZE_CLASS[size],
+              className
+            ),
+            ...rest
+          },
+          children
+        );
+      }
+    );
+
+    // src/client/beui/components/motion/input.tsx
+    var import_react39 = require("react");
+    var import_react41 = require("react");
+    var Input = (0, import_react41.forwardRef)(function Input2({
+      label: label2,
+      value: valueProp,
+      defaultValue,
+      onChange,
+      onFocus,
+      onBlur,
+      error,
+      reserveErrorLine = false,
+      success,
+      leftIcon,
+      rightIcon,
+      className,
+      classNames,
+      disabled,
+      id: idProp,
+      type,
+      ...rest
+    }, ref) {
+      const reactId = (0, import_react41.useId)();
+      const id3 = idProp ?? reactId;
+      const reduce = useReducedMotion();
+      const controlled = valueProp !== void 0;
+      const [internal, setInternal] = (0, import_react41.useState)(defaultValue ?? "");
+      const value = controlled ? valueProp ?? "" : internal;
+      const [focused, setFocused] = (0, import_react41.useState)(false);
+      const fieldRef = (0, import_react41.useRef)(null);
+      const hasError = Boolean(error);
+      const errorMessage = typeof error === "string" ? error : null;
+      const rightSlot = success ? null : rightIcon;
+      (0, import_react41.useEffect)(() => {
+        if (!fieldRef.current || reduce || !hasError) return;
+        animate(
+          fieldRef.current,
+          { x: [0, -6, 6, -4, 4, -2, 0] },
+          { duration: 0.45 }
+        );
+      }, [hasError, reduce]);
+      const handleChange = (next) => {
+        if (!controlled) setInternal(next);
+        onChange?.(next);
+      };
+      return /* @__PURE__ */ (0, import_react39.createElement)(
+        "div",
+        {
+          className: cn("flex flex-col gap-1.5", className, classNames?.root)
+        },
+        label2 ? /* @__PURE__ */ (0, import_react39.createElement)(
+          "label",
+          {
+            htmlFor: id3,
+            className: cn(
+              "px-1 text-sm font-medium text-foreground",
+              classNames?.label
+            )
+          },
+          label2
+        ) : null,
+        /* @__PURE__ */ (0, import_react39.createElement)(
+          "div",
+          {
+            ref: fieldRef,
+            "data-state": hasError ? "error" : success ? "success" : focused ? "focused" : "idle",
+            className: cn(
+              "relative h-11 overflow-hidden rounded-full border transition-colors duration-200",
+              "border-border",
+              focused && !hasError && "border-foreground/40 ring-2 ring-ring/40",
+              hasError && "border-destructive ring-2 ring-destructive/25",
+              disabled && "opacity-60",
+              classNames?.field
+            )
+          },
+          leftIcon ? /* @__PURE__ */ (0, import_react39.createElement)(
+            "span",
+            {
+              className: cn(
+                "pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 items-center text-muted-foreground [&_svg]:h-4 [&_svg]:w-4",
+                classNames?.leftIcon
+              )
+            },
+            leftIcon
+          ) : null,
+          /* @__PURE__ */ (0, import_react39.createElement)(
+            "input",
+            {
+              ref,
+              id: id3,
+              type,
+              value,
+              disabled,
+              "aria-invalid": hasError || void 0,
+              "aria-describedby": errorMessage ? `${id3}-error` : void 0,
+              ...rest,
+              onChange: (e) => handleChange(e.target.value),
+              onFocus: (event) => {
+                setFocused(true);
+                onFocus?.(event);
+              },
+              onBlur: (event) => {
+                setFocused(false);
+                onBlur?.(event);
+              },
+              className: cn(
+                "peer h-full w-full bg-transparent text-base leading-6 text-foreground caret-foreground outline-none",
+                "placeholder:text-muted-foreground/60",
+                leftIcon ? "pl-10" : "pl-3.5",
+                rightSlot || success ? "pr-10" : "pr-3.5",
+                disabled && "cursor-not-allowed",
+                classNames?.input
+              )
+            }
+          ),
+          success ? /* @__PURE__ */ (0, import_react39.createElement)(
+            motion2.svg,
+            {
+              viewBox: "0 0 24 24",
+              fill: "none",
+              className: cn(
+                "absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-(--color-success)",
+                classNames?.successIcon
+              )
+            },
+            /* @__PURE__ */ (0, import_react39.createElement)(
+              motion2.path,
+              {
+                d: "M5 12.5l4.5 4.5L19 7.5",
+                stroke: "currentColor",
+                strokeWidth: 2.5,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+                initial: reduce ? { pathLength: 1 } : { pathLength: 0 },
+                animate: { pathLength: 1 },
+                transition: { duration: 0.35, ease: "easeOut" }
+              }
+            )
+          ) : rightSlot ? /* @__PURE__ */ (0, import_react39.createElement)(
+            "span",
+            {
+              className: cn(
+                "absolute right-0 top-0 flex h-full items-center text-muted-foreground [&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_svg]:h-4 [&_svg]:w-4",
+                classNames?.rightIcon
+              )
+            },
+            rightSlot
+          ) : null
+        ),
+        /* @__PURE__ */ (0, import_react39.createElement)("div", { className: reserveErrorLine ? "min-h-4" : "contents" }, /* @__PURE__ */ (0, import_react39.createElement)(AnimatePresence, { initial: false }, errorMessage ? /* @__PURE__ */ (0, import_react39.createElement)(
+          motion2.p,
+          {
+            id: `${id3}-error`,
+            role: "alert",
+            initial: reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(4px)" },
+            animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+            exit: reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(4px)" },
+            transition: { duration: 0.2 },
+            className: cn(
+              "px-1 text-xs text-destructive",
+              classNames?.errorMessage
+            )
+          },
+          errorMessage
+        ) : null))
+      );
+    });
 
     // src/client/beui/components/motion/select.tsx
-    var import_react41 = require("react");
-    var import_react43 = require("react");
+    var import_react45 = require("react");
+    var import_react47 = require("react");
 
     // src/client/beui/lib/hooks/use-listbox.ts
-    var import_react40 = require("react");
+    var import_react44 = require("react");
 
     // src/client/beui/lib/hooks/use-on-open.ts
-    var import_react38 = require("react");
+    var import_react42 = require("react");
     function useOnOpen(open, start) {
-      const [wasOpen, setWasOpen] = (0, import_react38.useState)(open);
+      const [wasOpen, setWasOpen] = (0, import_react42.useState)(open);
       if (open !== wasOpen) {
         setWasOpen(open);
         if (open) start();
@@ -16067,30 +18929,30 @@ window.__ModuleLoader__.load({
     }
 
     // src/client/beui/lib/hooks/use-row-cursor.ts
-    var import_react39 = require("react");
+    var import_react43 = require("react");
     function indexOfCursor(rows, query, cursor) {
       if (cursor === null || cursor.query !== query) return -1;
       return rows.findIndex((row) => row.id === cursor.id);
     }
     function useRowCursor(rows, query) {
-      const [cursor, setCursor] = (0, import_react39.useState)(null);
-      const latest = (0, import_react39.useRef)({ rows, query });
-      (0, import_react39.useLayoutEffect)(() => {
+      const [cursor, setCursor] = (0, import_react43.useState)(null);
+      const latest = (0, import_react43.useRef)({ rows, query });
+      (0, import_react43.useLayoutEffect)(() => {
         latest.current = { rows, query };
       });
       const cursorRow = indexOfCursor(rows, query, cursor);
       if (cursor !== null && cursorRow < 0) setCursor(null);
-      const moveTo = (0, import_react39.useCallback)(
+      const moveTo = (0, import_react43.useCallback)(
         (id3) => setCursor(id3 === null ? null : { id: id3, query: latest.current.query }),
         []
       );
-      const moveActive = (0, import_react39.useCallback)((direction) => {
+      const moveActive = (0, import_react43.useCallback)((direction) => {
         const { rows: live, query: liveQuery } = latest.current;
         const last = live.length - 1;
         if (last < 0) return;
         setCursor((current) => {
-          const at = Math.max(indexOfCursor(live, liveQuery, current), 0);
-          const next = Math.min(Math.max(at + direction, 0), last);
+          const at2 = Math.max(indexOfCursor(live, liveQuery, current), 0);
+          const next = Math.min(Math.max(at2 + direction, 0), last);
           return { id: live[next].id, query: liveQuery };
         });
       }, []);
@@ -16105,19 +18967,19 @@ window.__ModuleLoader__.load({
       selected,
       list
     }) {
-      const enabled = (0, import_react40.useMemo)(() => rows.filter((row) => !row.disabled), [rows]);
+      const enabled = (0, import_react44.useMemo)(() => rows.filter((row) => !row.disabled), [rows]);
       const { activeIndex, moveTo, moveActive } = useRowCursor(enabled, "");
       useOnOpen(
         open,
         () => moveTo(enabled.some((row) => row.id === selected) ? selected ?? null : null)
       );
       const activeId = enabled[activeIndex]?.id;
-      const typed = (0, import_react40.useRef)({ text: "", at: 0 });
-      const openedOnMount = (0, import_react40.useRef)(open);
-      (0, import_react40.useEffect)(() => {
+      const typed = (0, import_react44.useRef)({ text: "", at: 0 });
+      const openedOnMount = (0, import_react44.useRef)(open);
+      (0, import_react44.useEffect)(() => {
         if (!open) openedOnMount.current = false;
       }, [open]);
-      (0, import_react40.useEffect)(() => {
+      (0, import_react44.useEffect)(() => {
         if (!open || activeId === void 0) return;
         if (openedOnMount.current && !list.current?.contains(document.activeElement))
           return;
@@ -16170,10 +19032,10 @@ window.__ModuleLoader__.load({
       hidden: { opacity: 0, y: -4, transition: { duration: 0.08, ease: EASE_OUT } },
       show: { opacity: 1, y: 0, transition: { duration: 0.12, ease: EASE_OUT } }
     };
-    var SelectContext = (0, import_react43.createContext)(null);
-    var ActiveOptionContext = (0, import_react43.createContext)(void 0);
+    var SelectContext = (0, import_react47.createContext)(null);
+    var ActiveOptionContext = (0, import_react47.createContext)(void 0);
     function useSelectContext(component) {
-      const ctx = (0, import_react43.useContext)(SelectContext);
+      const ctx = (0, import_react47.useContext)(SelectContext);
       if (!ctx) throw new Error(`${component} must be used within <Select>`);
       return ctx;
     }
@@ -16189,31 +19051,31 @@ window.__ModuleLoader__.load({
       children
     }) {
       const reduce = useReducedMotion() ?? false;
-      const baseId = (0, import_react43.useId)();
-      const rootRef = (0, import_react43.useRef)(null);
-      const [internalOpen, setInternalOpen] = (0, import_react43.useState)(defaultOpen);
-      const [internal, setInternal] = (0, import_react43.useState)(defaultValue);
-      const [labels, setLabels] = (0, import_react43.useState)(/* @__PURE__ */ new Map());
-      const [placement, setPlacement] = (0, import_react43.useState)("bottom");
+      const baseId = (0, import_react47.useId)();
+      const rootRef = (0, import_react47.useRef)(null);
+      const [internalOpen, setInternalOpen] = (0, import_react47.useState)(defaultOpen);
+      const [internal, setInternal] = (0, import_react47.useState)(defaultValue);
+      const [labels, setLabels] = (0, import_react47.useState)(/* @__PURE__ */ new Map());
+      const [placement, setPlacement] = (0, import_react47.useState)("bottom");
       const controlled = value !== void 0;
       const current = controlled ? value : internal;
       const openControlled = openProp !== void 0;
       const open = openControlled ? openProp : internalOpen;
       const progress2 = useMotionValue(open ? 1 : 0);
-      const setOpen = (0, import_react43.useCallback)(
+      const setOpen = (0, import_react47.useCallback)(
         (next) => {
           if (!openControlled) setInternalOpen(next);
           onOpenChange?.(next);
         },
         [onOpenChange, openControlled]
       );
-      const close = (0, import_react43.useCallback)(() => {
+      const close = (0, import_react47.useCallback)(() => {
         const trigger = document.getElementById(`${baseId}-trigger`);
         if (rootRef.current?.contains(document.activeElement) && document.activeElement !== trigger)
           trigger?.focus();
         setOpen(false);
       }, [baseId, setOpen]);
-      const select = (0, import_react43.useCallback)(
+      const select = (0, import_react47.useCallback)(
         (next) => {
           if (!controlled) setInternal(next);
           onValueChange?.(next);
@@ -16221,14 +19083,14 @@ window.__ModuleLoader__.load({
         },
         [controlled, onValueChange, close]
       );
-      const register = (0, import_react43.useCallback)((v, label2, disabled2) => {
+      const register = (0, import_react47.useCallback)((v, label2, disabled2) => {
         setLabels((m2) => {
           const entry = m2.get(v);
           if (entry?.label === label2 && entry.disabled === disabled2) return m2;
           return new Map(m2).set(v, { label: label2, disabled: disabled2 });
         });
       }, []);
-      const unregister = (0, import_react43.useCallback)((v) => {
+      const unregister = (0, import_react47.useCallback)((v) => {
         setLabels((m2) => {
           if (!m2.has(v)) return m2;
           const next = new Map(m2);
@@ -16236,7 +19098,7 @@ window.__ModuleLoader__.load({
           return next;
         });
       }, []);
-      (0, import_react43.useEffect)(() => {
+      (0, import_react47.useEffect)(() => {
         const animation = animate(
           progress2,
           open ? 1 : 0,
@@ -16244,7 +19106,7 @@ window.__ModuleLoader__.load({
         );
         return () => animation.stop();
       }, [open, progress2, reduce]);
-      (0, import_react43.useEffect)(() => {
+      (0, import_react47.useEffect)(() => {
         if (!open) return;
         const onKey = (e) => e.key === "Escape" && close();
         const onPointer = (e) => {
@@ -16258,7 +19120,7 @@ window.__ModuleLoader__.load({
           window.removeEventListener("pointerdown", onPointer);
         };
       }, [open, setOpen, close]);
-      const rows = (0, import_react43.useMemo)(
+      const rows = (0, import_react47.useMemo)(
         () => Array.from(labels, ([id3, entry]) => ({
           id: id3,
           label: entry.label,
@@ -16266,7 +19128,7 @@ window.__ModuleLoader__.load({
         })),
         [labels]
       );
-      const ctx = (0, import_react43.useMemo)(
+      const ctx = (0, import_react47.useMemo)(
         () => ({
           value: current,
           open,
@@ -16302,7 +19164,7 @@ window.__ModuleLoader__.load({
           placement
         ]
       );
-      return /* @__PURE__ */ (0, import_react41.createElement)(SelectContext.Provider, { value: ctx }, /* @__PURE__ */ (0, import_react41.createElement)("div", { ref: rootRef, className: cn("relative", className) }, children));
+      return /* @__PURE__ */ (0, import_react45.createElement)(SelectContext.Provider, { value: ctx }, /* @__PURE__ */ (0, import_react45.createElement)("div", { ref: rootRef, className: cn("relative", className) }, children));
     }
     function SelectTrigger({ className, ariaLabel, children }) {
       const ctx = useSelectContext("SelectTrigger");
@@ -16316,7 +19178,7 @@ window.__ModuleLoader__.load({
         ctx.progress,
         (p) => ctx.reduce ? ctx.open ? 180 : 0 : Math.min(1, Math.max(0, p)) * 180
       );
-      return /* @__PURE__ */ (0, import_react41.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.button,
         {
           type: "button",
@@ -16347,21 +19209,21 @@ window.__ModuleLoader__.load({
           )
         },
         children,
-        /* @__PURE__ */ (0, import_react41.createElement)(
+        /* @__PURE__ */ (0, import_react45.createElement)(
           motion2.span,
           {
             "aria-hidden": true,
             style: { rotate: rotate2 },
             className: "text-muted-foreground"
           },
-          /* @__PURE__ */ (0, import_react41.createElement)(ChevronDown, { className: "h-4 w-4" })
+          /* @__PURE__ */ (0, import_react45.createElement)(ChevronDown, { className: "h-4 w-4" })
         )
       );
     }
     function SelectValue({ placeholder, className }) {
       const ctx = useSelectContext("SelectValue");
       const label2 = ctx.labelFor(ctx.value);
-      return /* @__PURE__ */ (0, import_react41.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)(
         "span",
         {
           className: cn(label2 ? "text-foreground" : "text-muted-foreground", className)
@@ -16371,8 +19233,8 @@ window.__ModuleLoader__.load({
     }
     function SelectContent({ className, children }) {
       const ctx = useSelectContext("SelectContent");
-      const panelRef = (0, import_react43.useRef)(null);
-      const [height, setHeight] = (0, import_react43.useState)(0);
+      const panelRef = (0, import_react47.useRef)(null);
+      const [height, setHeight] = (0, import_react47.useState)(0);
       const { open, progress: progress2, reduce, setPlacement } = ctx;
       const { activeId, onKeyDown } = useListbox({
         open,
@@ -16380,8 +19242,8 @@ window.__ModuleLoader__.load({
         selected: ctx.value,
         list: panelRef
       });
-      const [exiting, setExiting] = (0, import_react43.useState)(false);
-      const [wasOpen, setWasOpen] = (0, import_react43.useState)(open);
+      const [exiting, setExiting] = (0, import_react47.useState)(false);
+      const [wasOpen, setWasOpen] = (0, import_react47.useState)(open);
       if (open !== wasOpen) {
         setWasOpen(open);
         if (!open) setExiting(true);
@@ -16390,7 +19252,7 @@ window.__ModuleLoader__.load({
       useMotionValueEvent(progress2, "animationComplete", () => {
         if (progress2.get() === 0) setExiting(false);
       });
-      (0, import_react43.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         const node = panelRef.current;
         if (!node || !present) return;
         const measure = () => setHeight(node.offsetHeight);
@@ -16399,16 +19261,16 @@ window.__ModuleLoader__.load({
         observer2.observe(node);
         return () => observer2.disconnect();
       }, [present]);
-      (0, import_react43.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         if (!open) return;
         const trigger = document.getElementById(ctx.triggerId);
         const node = panelRef.current;
         if (!trigger || !node) return;
         const rect = trigger.getBoundingClientRect();
-        const h11 = node.offsetHeight;
+        const h17 = node.offsetHeight;
         const below = window.innerHeight - rect.bottom;
         const above = rect.top;
-        setPlacement(below < h11 + 16 && above > below ? "top" : "bottom");
+        setPlacement(below < h17 + 16 && above > below ? "top" : "bottom");
       }, [open, ctx.triggerId, setPlacement]);
       const isTop = ctx.placement === "top";
       const ready = height > 0 && !reduce;
@@ -16430,7 +19292,7 @@ window.__ModuleLoader__.load({
         return `inset(${inset} round ${corners})`;
       });
       const opacity = useTransform(progress2, reduce ? [0, 1] : [0, 0.12], [0, 1]);
-      return /* @__PURE__ */ (0, import_react41.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.div,
         {
           ref: panelRef,
@@ -16461,7 +19323,7 @@ window.__ModuleLoader__.load({
             className
           )
         },
-        /* @__PURE__ */ (0, import_react41.createElement)(ActiveOptionContext.Provider, { value: activeId }, /* @__PURE__ */ (0, import_react41.createElement)(
+        /* @__PURE__ */ (0, import_react45.createElement)(ActiveOptionContext.Provider, { value: activeId }, /* @__PURE__ */ (0, import_react45.createElement)(
           motion2.div,
           {
             initial: false,
@@ -16479,14 +19341,14 @@ window.__ModuleLoader__.load({
       children
     }) {
       const ctx = useSelectContext("SelectItem");
-      const activeId = (0, import_react43.useContext)(ActiveOptionContext);
+      const activeId = (0, import_react47.useContext)(ActiveOptionContext);
       const selected = ctx.value === value;
       const label2 = typeof children === "string" ? children : value;
-      (0, import_react43.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         ctx.register(value, label2, disabled);
       }, [ctx.register, value, label2, disabled]);
-      (0, import_react43.useLayoutEffect)(() => () => ctx.unregister(value), [ctx.unregister, value]);
-      return /* @__PURE__ */ (0, import_react41.createElement)(motion2.div, { variants: ctx.reduce ? void 0 : ITEM_VARIANTS }, /* @__PURE__ */ (0, import_react41.createElement)(
+      (0, import_react47.useLayoutEffect)(() => () => ctx.unregister(value), [ctx.unregister, value]);
+      return /* @__PURE__ */ (0, import_react45.createElement)(motion2.div, { variants: ctx.reduce ? void 0 : ITEM_VARIANTS }, /* @__PURE__ */ (0, import_react45.createElement)(
         "button",
         {
           type: "button",
@@ -16504,15 +19366,30 @@ window.__ModuleLoader__.load({
           )
         },
         children,
-        selected ? /* @__PURE__ */ (0, import_react41.createElement)(Check, { className: "h-3.5 w-3.5 shrink-0" }) : null
+        selected ? /* @__PURE__ */ (0, import_react45.createElement)(Check, { className: "h-3.5 w-3.5 shrink-0" }) : null
       ));
     }
 
     // src/client/components.tsx
-    function Message({ kind, text, onClose }) {
+    function Message({
+      kind,
+      text,
+      onClose,
+      closeLabel = "\u5173\u95ED"
+    }) {
       if (!text) return null;
       const Icon2 = kind === "success" ? Check : kind === "error" ? X : Minus;
-      return /* @__PURE__ */ (0, import_react44.createElement)("div", { className: `es-message es-message--${kind}`, role: kind === "error" ? "alert" : "status" }, /* @__PURE__ */ (0, import_react44.createElement)("span", { className: "es-message-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react44.createElement)(Icon2, { size: 15, strokeWidth: 2.4 })), /* @__PURE__ */ (0, import_react44.createElement)("span", { className: "es-message-text" }, text), onClose ? /* @__PURE__ */ (0, import_react44.createElement)("button", { type: "button", className: "es-message-close", "aria-label": "Close", onClick: onClose }, /* @__PURE__ */ (0, import_react44.createElement)(X, { size: 14, "aria-hidden": "true" })) : null);
+      return /* @__PURE__ */ (0, import_react48.createElement)("div", { className: `es-message es-message--${kind}`, role: kind === "error" ? "alert" : "status" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-message-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react48.createElement)(Icon2, { size: 18, strokeWidth: 2.4 })), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-message-text" }, text), onClose ? /* @__PURE__ */ (0, import_react48.createElement)(
+        Button,
+        {
+          variant: "ghost",
+          size: "icon",
+          className: "es-message-close",
+          "aria-label": closeLabel,
+          onClick: onClose
+        },
+        /* @__PURE__ */ (0, import_react48.createElement)(X, { size: 16, "aria-hidden": "true" })
+      ) : null);
     }
     function Card({
       title,
@@ -16522,43 +19399,156 @@ window.__ModuleLoader__.load({
       className = "",
       tone = "default"
     }) {
-      return /* @__PURE__ */ (0, import_react44.createElement)("section", { className: `es-card${tone === "soft" ? " es-card--soft" : ""}${className ? ` ${className}` : ""}` }, title || desc || actions ? /* @__PURE__ */ (0, import_react44.createElement)("header", { className: "es-card-head" }, /* @__PURE__ */ (0, import_react44.createElement)("div", { className: "es-card-heading" }, title ? /* @__PURE__ */ (0, import_react44.createElement)("h2", { className: "es-card-title" }, title) : null, desc ? /* @__PURE__ */ (0, import_react44.createElement)("p", { className: "es-card-desc" }, desc) : null), actions ? /* @__PURE__ */ (0, import_react44.createElement)("div", { className: "es-card-actions" }, actions) : null) : null, children);
+      return /* @__PURE__ */ (0, import_react48.createElement)("section", { className: `es-card${tone === "soft" ? " es-card--soft" : ""}${className ? ` ${className}` : ""}` }, title || desc || actions ? /* @__PURE__ */ (0, import_react48.createElement)("header", { className: "es-card-head" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-card-heading" }, title ? /* @__PURE__ */ (0, import_react48.createElement)("h2", { className: "es-card-title" }, title) : null, desc ? /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-card-desc" }, desc) : null), actions ? /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-card-actions" }, actions) : null) : null, children);
     }
     function Badge({
       children,
-      tone = "neutral"
+      tone = "neutral",
+      icon
     }) {
-      return /* @__PURE__ */ (0, import_react44.createElement)("span", { className: `es-badge es-badge--${tone}` }, children);
+      return /* @__PURE__ */ (0, import_react48.createElement)("span", { className: `es-badge es-badge--${tone}` }, icon ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-badge-icon", "aria-hidden": "true" }, icon) : null, children);
     }
-    function Toggle({
+    function Switch3({
       checked,
-      onChange,
+      onCheckedChange,
       label: label2,
-      disabled = false,
-      size = "md"
+      disabled = false
     }) {
-      return /* @__PURE__ */ (0, import_react44.createElement)(
-        "button",
+      return /* @__PURE__ */ (0, import_react48.createElement)(
+        Switch,
         {
-          type: "button",
-          role: "switch",
-          "aria-checked": checked,
-          "aria-label": label2,
-          title: label2,
+          className: "es-switch",
+          checked,
+          onCheckedChange,
           disabled,
-          className: `es-toggle es-toggle--${size}${checked ? " is-on" : ""}`,
-          onClick: () => onChange(!checked)
+          "aria-label": label2
         },
-        /* @__PURE__ */ (0, import_react44.createElement)("span", { className: "es-toggle-knob", "aria-hidden": "true" })
+        /* @__PURE__ */ (0, import_react48.createElement)(SwitchThumb, { className: "es-switch-thumb" })
       );
     }
-    function Field({
+    function RadioCards({
+      value,
+      onValueChange,
+      options,
+      ariaLabel
+    }) {
+      return /* @__PURE__ */ (0, import_react48.createElement)(
+        RadioGroup,
+        {
+          className: "es-choice-grid",
+          value,
+          onValueChange,
+          "aria-label": ariaLabel
+        },
+        options.map((option) => /* @__PURE__ */ (0, import_react48.createElement)(RadioGroupItem, { key: option.value, value: option.value, className: "es-choice" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-icon", "aria-hidden": "true" }, option.icon), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-copy" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-title" }, option.title), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-desc" }, option.desc)), /* @__PURE__ */ (0, import_react48.createElement)(RadioGroupIndicator, { className: "es-choice-indicator", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react48.createElement)(Check, { size: 14, strokeWidth: 3 }))))
+      );
+    }
+    function Section({
+      title,
+      summary,
+      icon,
+      defaultOpen = false,
+      children
+    }) {
+      return /* @__PURE__ */ (0, import_react48.createElement)(Collapsible, { defaultOpen, className: "es-section" }, /* @__PURE__ */ (0, import_react48.createElement)(CollapsibleTrigger, { asChild: true }, /* @__PURE__ */ (0, import_react48.createElement)(Button, { variant: "ghost", size: "md", className: "es-section-trigger" }, icon ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-icon", "aria-hidden": "true" }, icon) : null, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-heading" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-title" }, title), summary ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-summary" }, summary) : null), /* @__PURE__ */ (0, import_react48.createElement)(ChevronDown, { size: 18, className: "es-section-chevron", "aria-hidden": "true" }))), /* @__PURE__ */ (0, import_react48.createElement)(CollapsibleContent, { className: "es-section-content" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-section-inner" }, children)));
+    }
+    function TextInput({
       label: label2,
       hint,
-      children,
-      wide = false
+      value,
+      onChange,
+      placeholder,
+      disabled = false,
+      type = "text",
+      inputMode,
+      min,
+      max,
+      step,
+      spellCheck = false,
+      autoComplete = "off"
     }) {
-      return /* @__PURE__ */ (0, import_react44.createElement)("div", { className: `es-field${wide ? " es-field--wide" : ""}` }, /* @__PURE__ */ (0, import_react44.createElement)("span", { className: "es-field-label" }, label2), children, hint ? /* @__PURE__ */ (0, import_react44.createElement)("span", { className: "es-field-hint" }, hint) : null);
+      return /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-field" }, /* @__PURE__ */ (0, import_react48.createElement)(
+        Input,
+        {
+          label: label2,
+          value,
+          onChange,
+          placeholder,
+          disabled,
+          type,
+          inputMode,
+          min,
+          max,
+          step,
+          spellCheck,
+          autoComplete,
+          classNames: { label: "es-input-label", input: "es-input-control" }
+        }
+      ), hint ? /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-hint" }, hint) : null);
+    }
+    function NumberInput({
+      label: label2,
+      hint,
+      value,
+      onChange,
+      min,
+      max,
+      disabled = false
+    }) {
+      const shown = Number.isFinite(Number(value)) ? String(value) : "";
+      return /* @__PURE__ */ (0, import_react48.createElement)(
+        TextInput,
+        {
+          label: label2,
+          hint,
+          value: shown,
+          type: "number",
+          inputMode: "numeric",
+          min,
+          max,
+          step: 1,
+          disabled,
+          onChange: (next) => {
+            const parsed = Number(next);
+            onChange(Number.isFinite(parsed) ? parsed : min);
+          }
+        }
+      );
+    }
+    function ListInput({
+      label: label2,
+      hint,
+      value,
+      onChange,
+      placeholder,
+      disabled = false
+    }) {
+      const [text, setText] = (0, import_react48.useState)(value.join(", "));
+      const lastValue2 = (0, import_react48.useRef)(JSON.stringify(value));
+      (0, import_react48.useEffect)(() => {
+        const serialized = JSON.stringify(value);
+        if (serialized !== lastValue2.current) {
+          lastValue2.current = serialized;
+          setText(value.join(", "));
+        }
+      }, [value]);
+      return /* @__PURE__ */ (0, import_react48.createElement)(
+        TextInput,
+        {
+          label: label2,
+          hint,
+          value: text,
+          placeholder,
+          disabled,
+          spellCheck: false,
+          onChange: (raw) => {
+            setText(raw);
+            const list = asList(raw);
+            lastValue2.current = JSON.stringify(list);
+            onChange(list);
+          }
+        }
+      );
     }
     function SettingSelect({
       value,
@@ -16567,377 +19557,159 @@ window.__ModuleLoader__.load({
       ariaLabel,
       disabled = false
     }) {
-      return /* @__PURE__ */ (0, import_react44.createElement)(Select, { value, onValueChange: onChange, disabled, className: "es-select-root" }, /* @__PURE__ */ (0, import_react44.createElement)(SelectTrigger, { className: "es-select-trigger", ariaLabel }, /* @__PURE__ */ (0, import_react44.createElement)(SelectValue, null)), /* @__PURE__ */ (0, import_react44.createElement)(SelectContent, { className: "es-select-content" }, options.map((option) => /* @__PURE__ */ (0, import_react44.createElement)(SelectItem, { key: option.value, value: option.value }, option.label))));
+      return /* @__PURE__ */ (0, import_react48.createElement)(Select, { value, onValueChange: onChange, disabled, className: "es-select-root" }, /* @__PURE__ */ (0, import_react48.createElement)(SelectTrigger, { className: "es-select-trigger", ariaLabel }, /* @__PURE__ */ (0, import_react48.createElement)(SelectValue, null)), /* @__PURE__ */ (0, import_react48.createElement)(SelectContent, { className: "es-select-content" }, options.map((option) => /* @__PURE__ */ (0, import_react48.createElement)(SelectItem, { key: option.value, value: option.value }, option.label))));
     }
-    function NumberField({
+    function SelectField({
+      label: label2,
+      hint,
       value,
       onChange,
-      min,
-      max,
-      ariaLabel,
+      options,
       disabled = false
     }) {
-      return /* @__PURE__ */ (0, import_react44.createElement)(
-        "input",
+      return /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-field" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-field-label" }, label2), /* @__PURE__ */ (0, import_react48.createElement)(
+        SettingSelect,
         {
-          className: "es-input es-input--number",
-          type: "number",
-          inputMode: "numeric",
-          min,
-          max,
-          step: 1,
-          value: Number.isFinite(Number(value)) ? String(value) : "",
-          "aria-label": ariaLabel,
-          disabled,
-          onChange: (event) => {
-            const next = Number(event.target.value);
-            onChange(Number.isFinite(next) ? next : min);
-          }
+          value,
+          onChange,
+          options,
+          ariaLabel: label2,
+          disabled
         }
-      );
+      ), hint ? /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-hint" }, hint) : null);
     }
     function asList(value) {
       return [...new Set(value.split(/\r?\n|,\s*/).map((item) => item.trim()).filter(Boolean))];
     }
 
-    // src/client/tabs/SearchTab.tsx
-    var import_react45 = require("react");
-
-    // src/client/copy.ts
-    var COPY = {
-      zh: {
-        brand: "\u5C0F\u6D0B Easy Search",
-        shortBrand: "Easy Search",
-        tagline: "\u514D\u8D39\u591A\u5F15\u64CE\u641C\u7D22 \xB7 \u878D\u5408 DSH \u539F\u751F web_search \u4E0E web_fetch",
-        version: (v) => `v${v}`,
-        tabs: { search: "\u641C\u7D22", tools: "\u5DE5\u5177", prefs: "\u504F\u597D" },
-        save: "\u4FDD\u5B58\u66F4\u6539",
-        saving: "\u4FDD\u5B58\u4E2D\u2026",
-        reset: "\u6062\u590D\u9ED8\u8BA4",
-        confirmReset: "\u518D\u6B21\u70B9\u51FB\u786E\u8BA4\u6062\u590D",
-        cancelReset: "\u53D6\u6D88",
-        loading: "\u6B63\u5728\u8BFB\u53D6\u8BBE\u7F6E\u2026",
-        loadError: "\u65E0\u6CD5\u8BFB\u53D6 Easy Search \u8BBE\u7F6E",
-        retry: "\u91CD\u8BD5",
-        unsaved: "\u6709\u672A\u4FDD\u5B58\u7684\u66F4\u6539",
-        savedHint: "\u66F4\u6539\u5DF2\u4FDD\u5B58\u5E76\u7ACB\u5373\u751F\u6548",
-        dirtyHint: "\u4FDD\u5B58\u540E\u751F\u6548",
-        readOnly: "\u5F53\u524D\u914D\u7F6E\u4E0D\u53EF\u5199",
-        saveSuccess: "\u8BBE\u7F6E\u5DF2\u4FDD\u5B58",
-        resetSuccess: "\u5DF2\u6062\u590D\u9ED8\u8BA4\u8BBE\u7F6E",
-        providerSuccess: "\u539F\u751F\u5DE5\u5177\u63A5\u5165\u5DF2\u66F4\u65B0",
-        cacheCleared: "\u6B63\u6587\u7F13\u5B58\u5DF2\u6E05\u7A7A",
-        saveError: "\u4FDD\u5B58\u5931\u8D25",
-        resetError: "\u6062\u590D\u9ED8\u8BA4\u5931\u8D25",
-        providerError: "\u66F4\u65B0\u539F\u751F\u5DE5\u5177\u63A5\u5165\u5931\u8D25",
-        testError: "\u6D4B\u8BD5\u5F15\u64CE\u5931\u8D25",
-        cacheError: "\u6E05\u7A7A\u7F13\u5B58\u5931\u8D25",
-        noEnabled: "\u81F3\u5C11\u542F\u7528\u4E00\u4E2A\u641C\u7D22\u5F15\u64CE\uFF0C\u5426\u5219\u641C\u7D22\u4F1A\u5931\u8D25\u3002",
-        integration: {
-          title: "DSH \u539F\u751F\u5DE5\u5177\u63A5\u5165",
-          desc: "DSH \u81EA\u5E26\u7684 web_search \u4E0E web_fetch \u76F4\u63A5\u4F7F\u7528\u8FD9\u91CC\u7684\u514D\u8D39\u641C\u7D22\u4E0E\u6293\u53D6\u80FD\u529B\u3002",
-          search: "web_search \u641C\u7D22",
-          fetch: "web_fetch \u6293\u53D6",
-          integrated: "\u5DF2\u63A5\u5165 Easy Search",
-          native: "DSH \u539F\u751F",
-          nativeAuto: "DSH \u81EA\u52A8\u9009\u62E9",
-          external: "\u5176\u4ED6\u63D0\u4F9B\u65B9",
-          connect: "\u63A5\u5165 Easy Search",
-          restore: "\u4EA4\u8FD8 DSH \u539F\u751F",
-          current: (id3) => `\u5F53\u524D\uFF1A${id3}`
-        },
-        search: {
-          modeTitle: "\u641C\u7D22\u6A21\u5F0F",
-          modeDesc: "\u51B3\u5B9A\u539F\u751F web_search \u4E0E advanced_search \u9ED8\u8BA4\u5982\u4F55\u9009\u62E9\u5F15\u64CE\u3002",
-          auto: "\u667A\u80FD\u8DEF\u7531",
-          autoDesc: "\u6309\u8BED\u8A00\u3001\u95EE\u9898\u610F\u56FE\u4E0E\u65F6\u95F4\u9700\u6C42\u81EA\u52A8\u9009\u62E9\u5F15\u64CE\uFF0C\u5931\u8D25\u81EA\u52A8\u56DE\u9000\u3002",
-          multi: "\u5E76\u53D1\u805A\u5408",
-          multiDesc: "\u540C\u65F6\u67E5\u8BE2\u591A\u4E2A\u5F15\u64CE\uFF0C\u5408\u5E76\u53BB\u91CD\u540E\u4EA4\u9519\u5C55\u793A\u4E0D\u540C\u6765\u6E90\u3002",
-          single: "\u6307\u5B9A\u5F15\u64CE",
-          singleDesc: "\u4F18\u5148\u4F7F\u7528\u6307\u5B9A\u5F15\u64CE\uFF1B\u4E0D\u53EF\u7528\u6216\u51B7\u5374\u65F6\u4ECD\u4F1A\u81EA\u52A8\u56DE\u9000\u3002",
-          singleLabel: "\u4F18\u5148\u5F15\u64CE",
-          engineTitle: "\u542F\u7528\u7684\u641C\u7D22\u5F15\u64CE",
-          engineDesc: "\u5168\u90E8\u514D Key\u3001\u514D\u4ED8\u8D39\u3002\u6309\u9700\u542F\u7528\uFF1B\u5361\u7247\u4E0A\u7684\u201C\u65F6\u95F4\u8FC7\u6EE4\u201D\u8868\u793A\u652F\u6301\u65E5\u671F\u7B5B\u9009\u3002",
-          defaultBadge: "\u9ED8\u8BA4",
-          timeBadge: "\u65F6\u95F4\u8FC7\u6EE4",
-          instanceBadge: "\u9700\u5B9E\u4F8B",
-          cliBadge: "\u9700 CLI",
-          cooling: (s) => `\u51B7\u5374\u4E2D ${s}s`,
-          test: "\u6D4B\u8BD5",
-          testing: "\u6D4B\u8BD5\u4E2D\u2026",
-          testAll: "\u6D4B\u8BD5\u5DF2\u542F\u7528\u5F15\u64CE",
-          testAllBusy: "\u6B63\u5728\u6D4B\u8BD5\u5F15\u64CE\u2026",
-          testPassed: (passed, total) => `${passed}/${total} \u4E2A\u5F15\u64CE\u53EF\u7528`,
-          testOk: (count, ms) => `${count} \u6761\u7ED3\u679C \xB7 ${ms}ms`,
-          testFail: "\u4E0D\u53EF\u7528",
-          instanceHint: "\u9700\u5148\u5728\u201C\u504F\u597D\u201D\u4E2D\u586B\u5199\u5B9E\u4F8B\u5730\u5740",
-          cliHint: "\u9700\u672C\u673A\u5B89\u88C5\u5E76\u767B\u5F55\u5BF9\u5E94 CLI",
-          fallbackTitle: "\u56DE\u9000\u987A\u5E8F",
-          fallbackDesc: "\u524D\u9762\u7684\u5F15\u64CE\u4F18\u5148\uFF1B\u5931\u8D25\u3001\u9650\u6D41\u6216\u51B7\u5374\u65F6\u81EA\u52A8\u987A\u5EF6\u5230\u4E0B\u4E00\u4E2A\u3002",
-          fallbackToggle: (n) => `\u8C03\u6574\u987A\u5E8F\uFF08${n} \u4E2A\u5F15\u64CE\uFF09`,
-          moveUp: "\u4E0A\u79FB",
-          moveDown: "\u4E0B\u79FB",
-          disabled: "\u672A\u542F\u7528"
-        },
-        tools: {
-          title: "\u5185\u7F6E\u5DE5\u5177",
-          desc: "\u6309\u9700\u5F00\u5173\u66B4\u9732\u7ED9\u6A21\u578B\u7684\u514D\u8D39\u641C\u7D22\u5DE5\u5177\uFF1B\u5173\u95ED\u540E\u4E0D\u518D\u5360\u7528\u6A21\u578B\u4E0A\u4E0B\u6587\u3002",
-          toolboxTitle: "\u5DE5\u5177\u7BB1\u6A21\u5F0F",
-          toolboxDesc: "\u53EA\u66B4\u9732\u4E00\u4E2A extra_search \u5165\u53E3\uFF0C\u7531\u6A21\u578B\u6309\u9700\u8C03\u7528\u5176\u4ED6\u5DE5\u5177\uFF0C\u9002\u5408\u5DE5\u5177\u5217\u8868\u8F83\u957F\u65F6\u4F7F\u7528\u3002",
-          toolboxBadge: "\u7CBE\u7B80",
-          toolboxActive: "\u5DF2\u5F00\u542F\uFF1A\u957F\u5C3E\u5DE5\u5177\u6536\u8FDB extra_search",
-          toolboxInactive: "\u5173\u95ED\uFF1A\u6BCF\u4E2A\u5DE5\u5177\u5355\u72EC\u66B4\u9732",
-          nativeSection: "\u539F\u751F\u5DE5\u5177\u63A5\u5165"
-        },
-        toolCopy: {
-          advanced_search: { name: "\u9AD8\u7EA7\u641C\u7D22", desc: "\u5E26\u65F6\u95F4\u8FC7\u6EE4\u6216\u6307\u5B9A\u6A21\u5F0F/\u5F15\u64CE\u7684\u7F51\u9875\u641C\u7D22\u3002" },
-          multi_search: { name: "\u591A\u5F15\u64CE\u5E76\u53D1\u641C\u7D22", desc: "\u5E76\u53D1\u67E5\u8BE2\u591A\u4E2A\u5F15\u64CE\uFF0C\u5408\u5E76\u53BB\u91CD\u5E76\u4EA4\u9519\u5C55\u793A\u6765\u6E90\u3002" },
-          platform_search: { name: "\u7AD9\u5185\u641C\u7D22", desc: "\u5728 GitHub\u3001V2EX\u3001B \u7AD9\u3001Reddit\u3001Hacker News \u7B49 13 \u4E2A\u5E73\u53F0\u5185\u641C\u7D22\u3002" },
-          video_search: { name: "\u89C6\u9891\u641C\u7D22", desc: "\u901A\u8FC7 Bing Videos \u4E0E DuckDuckGo Videos \u67E5\u627E\u89C6\u9891\u3002" },
-          weather: { name: "\u5929\u6C14", desc: "\u901A\u8FC7 Open-Meteo \u83B7\u53D6\u5F53\u524D\u5929\u6C14\u4E0E\u6BCF\u65E5\u9884\u62A5\u3002" },
-          free_search_test: { name: "\u5F15\u64CE\u6D4B\u8BD5", desc: "\u6D4B\u8BD5\u5404\u514D\u8D39\u5F15\u64CE\u662F\u5426\u53EF\u7528\u5E76\u62A5\u544A\u7ED3\u679C\u6570\u91CF\u4E0E\u9519\u8BEF\u3002" },
-          research: { name: "\u7814\u7A76\u8BC1\u636E\u5305", desc: "\u641C\u7D22\u3001\u6293\u53D6\u6B63\u6587\u5E76\u6574\u7406\u6210\u5E26\u6765\u6E90\u4E0E\u8D28\u91CF\u8BC4\u4F30\u7684\u8BC1\u636E\u5305\u3002" },
-          cache_search: { name: "\u6B63\u6587\u7F13\u5B58\u68C0\u7D22", desc: "\u5728 research \u5DF2\u6293\u53D6\u7684\u9875\u9762\u6B63\u6587\u4E2D\u5168\u6587\u67E5\u627E\u3002" },
-          domain_search: { name: "\u5782\u76F4\u6570\u636E\u67E5\u8BE2", desc: "\u8F6F\u4EF6\u5305\u3001\u8BBA\u6587\u3001\u6F0F\u6D1E\u3001\u91D1\u878D\u3001\u4E8B\u5B9E\u4E0E\u65B0\u95FB\u7B49\u514D\u8D39\u6570\u636E\u6E90\u3002" },
-          scholar_fulltext: { name: "\u8BBA\u6587\u5168\u6587", desc: "\u6309 DOI\u3001URL \u6216\u67E5\u8BE2\u83B7\u53D6\u5F00\u653E\u83B7\u53D6\u5168\u6587\u5E76\u63D0\u53D6\u6B63\u6587\u3002" },
-          scholar_citations: { name: "\u8BBA\u6587\u5F15\u7528", desc: "\u6309 DOI \u83B7\u53D6\u53C2\u8003\u6587\u732E\u4E0E\u88AB\u5F15\u8BBA\u6587\u3002" }
-        },
-        prefs: {
-          searchTitle: "\u641C\u7D22\u504F\u597D",
-          searchDesc: "\u63A7\u5236\u7ED3\u679C\u8FC7\u6EE4\u3001\u8BED\u8A00\u4E0E\u754C\u9762\u6587\u6848\u3002",
-          safeSearch: "\u5B89\u5168\u641C\u7D22",
-          safeOff: "\u5173\u95ED",
-          safeModerate: "\u9002\u4E2D",
-          safeStrict: "\u4E25\u683C",
-          bingMarket: "Bing \u5E02\u573A",
-          marketAuto: "\u81EA\u52A8\u5224\u65AD",
-          lang: "\u641C\u7D22\u8BED\u8A00",
-          langZh: "\u7B80\u4F53\u4E2D\u6587",
-          langEn: "English",
-          langJa: "\u65E5\u672C\u8A9E",
-          langDe: "Deutsch",
-          langFr: "Fran\xE7ais",
-          langEs: "Espa\xF1ol",
-          langRu: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-          langKo: "\uD55C\uAD6D\uC5B4",
-          uiLang: "\u754C\u9762\u8BED\u8A00",
-          uiAuto: "\u8DDF\u968F DSH",
-          promptLanguage: "\u7CFB\u7EDF\u63D0\u793A\u8BED\u8A00",
-          promptEn: "English",
-          promptZh: "\u7B80\u4F53\u4E2D\u6587",
-          limitsTitle: "\u5E76\u53D1\u4E0E\u9884\u7B97",
-          maxEngines: "\u5E76\u53D1\u5F15\u64CE\u4E0A\u9650",
-          maxEnginesHint: "\u5E76\u53D1\u805A\u5408\u4E0E multi_search \u6700\u591A\u540C\u65F6\u67E5\u8BE2\u7684\u5F15\u64CE\u6570\uFF081\u201318\uFF09\u3002",
-          minSources: "\u6700\u5C11\u6765\u6E90\u6570",
-          minSourcesHint: "multi \u6A21\u5F0F\u4E0B\u81F3\u5C11\u5C1D\u8BD5\u7684\u6765\u6E90\u6570\u91CF\uFF081\u201310\uFF09\u3002",
-          maxResults: "\u7ED3\u679C\u6570\u91CF\u4E0A\u9650",
-          maxResultsHint: "\u5E76\u53D1\u805A\u5408\u4E0E multi_search \u9ED8\u8BA4\u8FD4\u56DE\u7684\u7ED3\u679C\u6570\uFF081\u2013100\uFF09\u3002",
-          budgetMs: "\u5355\u6B21\u641C\u7D22\u9884\u7B97\uFF08\u6BEB\u79D2\uFF09",
-          budgetMsHint: "\u8DEF\u7531\u641C\u7D22\u7684\u603B\u65F6\u95F4\u9884\u7B97\uFF081000\u2013120000\uFF09\u3002",
-          cacheTitle: "\u6B63\u6587\u7F13\u5B58",
-          cacheEnable: "\u7F13\u5B58 research \u6293\u53D6\u7684\u9875\u9762\u6B63\u6587",
-          cacheTtl: "\u7F13\u5B58\u4FDD\u7559\u65F6\u95F4\uFF08\u5206\u949F\uFF09",
-          cacheSize: (n) => `\u5F53\u524D\u7F13\u5B58\uFF1A${n} \u4E2A\u9875\u9762\u6761\u76EE`,
-          clearCache: "\u6E05\u7A7A\u6B63\u6587\u7F13\u5B58",
-          instancesTitle: "\u5B9E\u4F8B\u4E0E\u7F51\u7EDC",
-          searxng: "SearXNG \u5B9E\u4F8B",
-          degoog: "Degoog \u5B9E\u4F8B",
-          instancesHint: "\u6BCF\u884C\u4E00\u4E2A http(s) \u5B9E\u4F8B\u5730\u5740\uFF1B\u672A\u586B\u5199\u65F6\u5BF9\u5E94\u5F15\u64CE\u4F1A\u81EA\u52A8\u8DF3\u8FC7\u3002",
-          blocked: "\u5C4F\u853D\u57DF\u540D",
-          blockedHint: "\u6BCF\u884C\u4E00\u4E2A\u57DF\u540D\uFF1B\u641C\u7D22\u7ED3\u679C\u4E0E\u7F51\u9875\u6293\u53D6\u90FD\u4F1A\u8DF3\u8FC7\u3002",
-          proxy: "\u641C\u7D22\u4EE3\u7406",
-          proxyPlaceholder: "http:// \u6216 socks5://\uFF0C\u7559\u7A7A\u4F7F\u7528\u73AF\u5883\u4EE3\u7406",
-          browserFetch: "\u6D4F\u89C8\u5668\u6E32\u67D3\u515C\u5E95",
-          browserFetchDesc: "\u539F\u751F HTTP \u76F4\u8FDE\u6B63\u6587\u4E0D\u8DB3\u6216\u88AB\u9A8C\u8BC1\u9875\u62E6\u622A\u65F6\uFF0C\u4F7F\u7528\u672C\u673A Chrome / Edge \u6E32\u67D3\u3002",
-          browserPath: "\u6D4F\u89C8\u5668\u53EF\u6267\u884C\u6587\u4EF6",
-          browserPathPlaceholder: "\u7559\u7A7A\u81EA\u52A8\u67E5\u627E Chrome / Edge",
-          parallelFetch: "Parallel \u533F\u540D\u6293\u53D6\u515C\u5E95",
-          parallelOff: "\u5173\u95ED",
-          parallelKeyless: "\u5F00\u542F\uFF08\u4EC5\u533F\u540D\uFF09",
-          parallelFetchDesc: "\u76F4\u8FDE\u4E0E\u6D4F\u89C8\u5668\u90FD\u5931\u8D25\u65F6\uFF0C\u5C06\u4E0D\u5E26\u67E5\u8BE2\u53C2\u6570\u7684 URL \u4EA4\u7ED9 Parallel \u5B98\u65B9\u533F\u540D\u63A5\u53E3\uFF1B\u4E0D\u53D1\u9001 API Key\u3002",
-          extract: "\u6B63\u6587\u63D0\u53D6",
-          extractOff: "\u5173\u95ED",
-          extractSimple: "\u63D0\u53D6\u6B63\u6587\u4E3B\u4F53",
-          footerNote: "\u6240\u6709\u80FD\u529B\u4EC5\u4F7F\u7528\u514D\u8D39\u516C\u5F00\u989D\u5EA6\u4E0E\u533F\u540D\u63A5\u53E3\uFF0C\u4E0D\u9700\u8981\u4EFB\u4F55 API Key\uFF0C\u4E5F\u4E0D\u4F1A\u4EA7\u751F\u8D39\u7528\u3002"
-        },
-        embed: {
-          open: "\u6253\u5F00\u63A7\u5236\u9762\u677F",
-          summary: "\u514D\u8D39\u591A\u5F15\u64CE\u641C\u7D22\u4E0E\u7F51\u9875\u6293\u53D6\uFF0C\u5DF2\u878D\u5408 DSH \u539F\u751F web_search / web_fetch\u3002"
-        }
-      },
-      en: {
-        brand: "Easy Search by \u5C0F\u6D0B",
-        shortBrand: "Easy Search",
-        tagline: "Free multi-engine search \xB7 native DSH web_search & web_fetch integration",
-        version: (v) => `v${v}`,
-        tabs: { search: "Search", tools: "Tools", prefs: "Preferences" },
-        save: "Save changes",
-        saving: "Saving\u2026",
-        reset: "Restore defaults",
-        confirmReset: "Click again to confirm",
-        cancelReset: "Cancel",
-        loading: "Loading settings\u2026",
-        loadError: "Could not read Easy Search settings",
-        retry: "Retry",
-        unsaved: "Unsaved changes",
-        savedHint: "Changes are saved and active",
-        dirtyHint: "Save to apply",
-        readOnly: "This configuration is read-only",
-        saveSuccess: "Settings saved",
-        resetSuccess: "Default settings restored",
-        providerSuccess: "Native tool integration updated",
-        cacheCleared: "Page cache cleared",
-        saveError: "Save failed",
-        resetError: "Restore defaults failed",
-        providerError: "Could not update native tool integration",
-        testError: "Engine test failed",
-        cacheError: "Could not clear cache",
-        noEnabled: "Enable at least one engine or searches will fail.",
-        integration: {
-          title: "Native DSH tools",
-          desc: "DSH's own web_search and web_fetch use the free search and fetch capabilities configured here.",
-          search: "web_search",
-          fetch: "web_fetch",
-          integrated: "Using Easy Search",
-          native: "DSH native",
-          nativeAuto: "DSH automatic",
-          external: "Other provider",
-          connect: "Use Easy Search",
-          restore: "Restore DSH native",
-          current: (id3) => `Current: ${id3}`
-        },
-        search: {
-          modeTitle: "Search mode",
-          modeDesc: "Controls how native web_search and advanced_search pick engines by default.",
-          auto: "Smart routing",
-          autoDesc: "Pick engines by language, intent and time needs, then fall back automatically.",
-          multi: "Concurrent merge",
-          multiDesc: "Query multiple engines at once, deduplicate and interleave sources.",
-          single: "Preferred engine",
-          singleDesc: "Prefer one engine; fall back automatically when it fails or cools down.",
-          singleLabel: "Preferred engine",
-          engineTitle: "Enabled engines",
-          engineDesc: "All keyless and free. Enable only what you need; \u201CTime filter\u201D marks date filtering support.",
-          defaultBadge: "Default",
-          timeBadge: "Time filter",
-          instanceBadge: "Needs instance",
-          cliBadge: "Needs CLI",
-          cooling: (s) => `Cooling down ${s}s`,
-          test: "Test",
-          testing: "Testing\u2026",
-          testAll: "Test enabled engines",
-          testAllBusy: "Testing engines\u2026",
-          testPassed: (passed, total) => `${passed}/${total} engines available`,
-          testOk: (count, ms) => `${count} result${count === 1 ? "" : "s"} \xB7 ${ms}ms`,
-          testFail: "Unavailable",
-          instanceHint: "Add an instance URL in Preferences first",
-          cliHint: "Requires the corresponding CLI installed and signed in locally",
-          fallbackTitle: "Fallback order",
-          fallbackDesc: "Earlier engines run first; failures, rate limits and cooldowns move to the next one.",
-          fallbackToggle: (n) => `Adjust order (${n} engines)`,
-          moveUp: "Move up",
-          moveDown: "Move down",
-          disabled: "Disabled"
-        },
-        tools: {
-          title: "Built-in tools",
-          desc: "Expose only the free search tools you need; disabled tools no longer consume model context.",
-          toolboxTitle: "Toolbox mode",
-          toolboxDesc: "Expose a single extra_search entry so the model can call long-tail tools on demand. Best for long tool lists.",
-          toolboxBadge: "Compact",
-          toolboxActive: "On: long-tail tools are folded into extra_search",
-          toolboxInactive: "Off: each tool is exposed separately",
-          nativeSection: "Native tool integration"
-        },
-        toolCopy: {
-          advanced_search: { name: "Advanced search", desc: "Web search with time filters or an explicit mode/engine." },
-          multi_search: { name: "Concurrent multi-search", desc: "Query multiple engines at once and merge sources with cross-engine hits." },
-          platform_search: { name: "Platform search", desc: "Search inside 13 platforms such as GitHub, V2EX, Bilibili, Reddit and Hacker News." },
-          video_search: { name: "Video search", desc: "Find videos through Bing Videos and DuckDuckGo Videos." },
-          weather: { name: "Weather", desc: "Current weather and daily forecast via Open-Meteo." },
-          free_search_test: { name: "Engine test", desc: "Check which free engines work and report counts and errors." },
-          research: { name: "Research evidence pack", desc: "Search, fetch page bodies and assemble sources with a quality estimate." },
-          cache_search: { name: "Cached page search", desc: "Full-text search inside pages already fetched by research." },
-          domain_search: { name: "Vertical lookup", desc: "Free sources for packages, papers, advisories, finance, facts and news." },
-          scholar_fulltext: { name: "Paper full text", desc: "Resolve open-access full text by DOI, URL or query and extract it." },
-          scholar_citations: { name: "Paper citations", desc: "Get references and citing papers for a DOI." }
-        },
-        prefs: {
-          searchTitle: "Search preferences",
-          searchDesc: "Control result filtering, language and prompt copy.",
-          safeSearch: "Safe search",
-          safeOff: "Off",
-          safeModerate: "Moderate",
-          safeStrict: "Strict",
-          bingMarket: "Bing market",
-          marketAuto: "Auto",
-          lang: "Search language",
-          langZh: "\u7B80\u4F53\u4E2D\u6587",
-          langEn: "English",
-          langJa: "\u65E5\u672C\u8A9E",
-          langDe: "Deutsch",
-          langFr: "Fran\xE7ais",
-          langEs: "Espa\xF1ol",
-          langRu: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-          langKo: "\uD55C\uAD6D\uC5B4",
-          uiLang: "Interface language",
-          uiAuto: "Follow DSH",
-          promptLanguage: "System prompt language",
-          promptEn: "English",
-          promptZh: "\u7B80\u4F53\u4E2D\u6587",
-          limitsTitle: "Concurrency & budget",
-          maxEngines: "Concurrent engine limit",
-          maxEnginesHint: "Maximum engines queried at once in multi mode and multi_search (1\u201318).",
-          minSources: "Minimum sources",
-          minSourcesHint: "Minimum sources attempted by multi mode (1\u201310).",
-          maxResults: "Result limit",
-          maxResultsHint: "Default results returned by multi mode and multi_search (1\u2013100).",
-          budgetMs: "Search budget (ms)",
-          budgetMsHint: "Total time budget for one routed search (1000\u2013120000).",
-          cacheTitle: "Page cache",
-          cacheEnable: "Cache page bodies fetched by research",
-          cacheTtl: "Cache retention (minutes)",
-          cacheSize: (n) => `Cached: ${n} page entr${n === 1 ? "y" : "ies"}`,
-          clearCache: "Clear page cache",
-          instancesTitle: "Instances & network",
-          searxng: "SearXNG instances",
-          degoog: "Degoog instances",
-          instancesHint: "One http(s) instance URL per line; engines without an instance are skipped automatically.",
-          blocked: "Blocked domains",
-          blockedHint: "One domain per line; search results and page fetches both skip them.",
-          proxy: "Search proxy",
-          proxyPlaceholder: "http:// or socks5://; leave empty to use environment proxy",
-          browserFetch: "Browser render fallback",
-          browserFetchDesc: "Render with local Chrome or Edge when native HTTP returns too little text or a challenge page.",
-          browserPath: "Browser executable",
-          browserPathPlaceholder: "Auto-detect Chrome / Edge when empty",
-          parallelFetch: "Parallel anonymous fetch fallback",
-          parallelOff: "Off",
-          parallelKeyless: "On (anonymous only)",
-          parallelFetchDesc: "After direct and browser fetch fail, send the URL without query strings to Parallel's official anonymous endpoint. No API key is sent.",
-          extract: "Body extraction",
-          extractOff: "Off",
-          extractSimple: "Extract main content",
-          footerNote: "Everything runs on free public tiers and anonymous endpoints. No API key is needed and nothing is billed."
-        },
-        embed: {
-          open: "Open control panel",
-          summary: "Free multi-engine search and web fetch, integrated with DSH native web_search / web_fetch."
-        }
-      }
-    };
-    function copyFor(lang) {
-      return COPY[lang] ?? COPY.en;
+    // src/client/tabs/HomeTab.tsx
+    var import_react49 = require("react");
+    var STRATEGY_ICONS = [Sparkles, RefreshCw, FileText, History];
+    function readySourceCount(state, draft) {
+      return state.engines.filter((engine) => {
+        if (!draft.enabledEngines.includes(engine.id)) return false;
+        if (engine.id === "searxng" && (draft.searxngInstances ?? []).length === 0) return false;
+        if (engine.id === "degoog" && (draft.degoogInstances ?? []).length === 0) return false;
+        return true;
+      }).length;
     }
-    var GROUP_LABELS = {
-      general: { zh: "\u901A\u7528\u641C\u7D22", en: "General" },
-      ai: { zh: "AI \u641C\u7D22", en: "AI search" },
-      cn: { zh: "\u4E2D\u6587\u7F51\u9875", en: "Chinese web" },
-      local: { zh: "\u672C\u5730 CLI", en: "Local CLI" }
-    };
+    function HomeTab({
+      t,
+      state,
+      draft,
+      providerBusy,
+      quickTesting,
+      onConnect,
+      onTest,
+      onOpenAdvanced
+    }) {
+      const home = t.home;
+      const enabledCount = draft.enabledEngines.length;
+      const readyCount = readySourceCount(state, draft);
+      const integrated = state.integration.fullyIntegrated;
+      const noSources = enabledCount === 0;
+      const ready = integrated && !noSources;
+      return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react49.createElement)("section", { className: `es-hero${ready ? " is-ready" : " is-pending"}`, "aria-labelledby": "es-home-title" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-top" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-hero-icon", "aria-hidden": "true" }, ready ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 26 }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 26 })), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-copy" }, /* @__PURE__ */ (0, import_react49.createElement)("h2", { id: "es-home-title", className: "es-hero-title" }, noSources ? home.noSourcesTitle : ready ? home.readyTitle : home.almostTitle), /* @__PURE__ */ (0, import_react49.createElement)("p", { className: "es-hero-desc" }, noSources ? home.noSourcesDesc : ready ? home.readyDesc : home.almostDesc))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-actions" }, noSources ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", onClick: onOpenAdvanced }, home.goAdvanced) : /* @__PURE__ */ (0, import_react49.createElement)(import_react49.Fragment, null, !integrated ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", disabled: providerBusy, onClick: onConnect }, providerBusy ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 18, "aria-hidden": "true" }), providerBusy ? home.connecting : home.connect) : null, /* @__PURE__ */ (0, import_react49.createElement)(
+        Button,
+        {
+          variant: integrated ? "primary" : "outline",
+          size: "lg",
+          disabled: quickTesting,
+          onClick: onTest
+        },
+        quickTesting ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Search, { size: 18, "aria-hidden": "true" }),
+        quickTesting ? home.testing : home.test
+      ))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-status", role: "status", "aria-live": "polite" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Earth, { size: 17, "aria-hidden": "true" }), home.status.sources(readyCount)), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, integrated ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 17, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Clock3, { size: 17, "aria-hidden": "true" }), integrated ? home.status.connected : home.status.pending), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 17, "aria-hidden": "true" }), home.status.free))), /* @__PURE__ */ (0, import_react49.createElement)(Card, { title: home.strategyTitle, desc: home.strategyDesc }, /* @__PURE__ */ (0, import_react49.createElement)("ul", { className: "es-strategy-list" }, home.strategies.map((item, index) => {
+        const Icon2 = STRATEGY_ICONS[index] ?? Sparkles;
+        return /* @__PURE__ */ (0, import_react49.createElement)("li", { key: item.title, className: "es-strategy-item" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react49.createElement)(Icon2, { size: 20 })), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-copy" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-title" }, item.title), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-desc" }, item.desc)));
+      })), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-home-foot" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-home-note" }, home.footnote))));
+    }
 
-    // src/client/tabs/SearchTab.tsx
+    // src/client/tabs/AdvancedTab.tsx
+    var import_react56 = require("react");
+
+    // src/client/tabs/StrategySection.tsx
+    var import_react50 = require("react");
+    function engineName(engine, lang, fallback) {
+      if (!engine) return fallback;
+      return lang === "zh" ? engine.labelZh || engine.label : engine.label;
+    }
+    function StrategySection({ lang, t, draft, patchDraft, engines }) {
+      const s = t.strategy;
+      const enginesById = new Map(engines.map((engine) => [engine.id, engine]));
+      const enabled = new Set(draft.enabledEngines);
+      const singleOptions = draft.enabledEngines.map((id3) => ({
+        value: id3,
+        label: engineName(enginesById.get(id3), lang, id3)
+      }));
+      const singleValue = draft.provider !== "auto" && draft.provider !== "multi" && enabled.has(draft.provider) ? draft.provider : draft.enabledEngines[0] ?? "";
+      const modeValue = draft.provider === "auto" ? "auto" : draft.provider === "multi" ? "multi" : "single";
+      const moveOrder = (id3, direction) => {
+        const order = [...draft.fallbackOrder];
+        const index = order.indexOf(id3);
+        const target = index + direction;
+        if (index < 0 || target < 0 || target >= order.length) return;
+        [order[index], order[target]] = [order[target], order[index]];
+        patchDraft({ fallbackOrder: order });
+      };
+      return /* @__PURE__ */ (0, import_react50.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react50.createElement)("p", { className: "es-section-lead" }, s.desc), /* @__PURE__ */ (0, import_react50.createElement)(
+        RadioCards,
+        {
+          ariaLabel: s.modeLabel ?? t.sections.strategy,
+          value: modeValue,
+          onValueChange: (next) => patchDraft({
+            provider: next === "single" ? singleValue || "auto" : next
+          }),
+          options: [
+            { value: "auto", title: s.auto, desc: s.autoDesc, icon: /* @__PURE__ */ (0, import_react50.createElement)(Sparkles, { size: 20 }) },
+            { value: "multi", title: s.multi, desc: s.multiDesc, icon: /* @__PURE__ */ (0, import_react50.createElement)(Layers, { size: 20 }) },
+            { value: "single", title: s.single, desc: s.singleDesc, icon: /* @__PURE__ */ (0, import_react50.createElement)(Search, { size: 20 }) }
+          ]
+        }
+      ), modeValue === "single" ? /* @__PURE__ */ (0, import_react50.createElement)("div", { className: "es-inline-setting" }, /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-inline-label" }, s.singleLabel), /* @__PURE__ */ (0, import_react50.createElement)(
+        SettingSelect,
+        {
+          value: singleValue,
+          onChange: (value) => patchDraft({ provider: value }),
+          options: singleOptions,
+          ariaLabel: s.singleLabel,
+          disabled: singleOptions.length === 0
+        }
+      )) : null, /* @__PURE__ */ (0, import_react50.createElement)(Section, { title: s.fallbackTitle, summary: s.fallbackCount(draft.fallbackOrder.length) }, /* @__PURE__ */ (0, import_react50.createElement)("p", { className: "es-section-lead" }, s.fallbackDesc), /* @__PURE__ */ (0, import_react50.createElement)("p", { className: "es-hint es-hint--block" }, s.fallbackHint), /* @__PURE__ */ (0, import_react50.createElement)("ol", { className: "es-order-list" }, draft.fallbackOrder.map((id3, index) => {
+        const on = enabled.has(id3);
+        return /* @__PURE__ */ (0, import_react50.createElement)("li", { key: id3, className: `es-order-row${on ? "" : " is-off"}` }, /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-index" }, index + 1), /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-name" }, engineName(enginesById.get(id3), lang, id3)), !on ? /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-disabled" }, s.disabled) : null, /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-actions" }, /* @__PURE__ */ (0, import_react50.createElement)(
+          Button,
+          {
+            variant: "ghost",
+            size: "icon",
+            "aria-label": `${s.moveUp} ${engineName(enginesById.get(id3), lang, id3)}`,
+            disabled: index === 0,
+            onClick: () => moveOrder(id3, -1)
+          },
+          /* @__PURE__ */ (0, import_react50.createElement)(ChevronUp, { size: 18, "aria-hidden": "true" })
+        ), /* @__PURE__ */ (0, import_react50.createElement)(
+          Button,
+          {
+            variant: "ghost",
+            size: "icon",
+            "aria-label": `${s.moveDown} ${engineName(enginesById.get(id3), lang, id3)}`,
+            disabled: index === draft.fallbackOrder.length - 1,
+            onClick: () => moveOrder(id3, 1)
+          },
+          /* @__PURE__ */ (0, import_react50.createElement)(ChevronDown, { size: 18, "aria-hidden": "true" })
+        )));
+      }))));
+    }
+
+    // src/client/tabs/SourcesSection.tsx
+    var import_react51 = require("react");
     var GROUP_ORDER = ["general", "ai", "cn", "local"];
+    var GROUP_LABELS = {
+      general: { zh: "\u901A\u7528\u641C\u7D22", en: "General search" },
+      ai: { zh: "AI \u641C\u7D22", en: "AI search" },
+      cn: { zh: "\u4E2D\u6587\u7F51\u9875", en: "Chinese pages" },
+      local: { zh: "\u672C\u673A\u5DE5\u5177", en: "Local tools" }
+    };
     function engineLabel(engine, lang) {
       return lang === "zh" ? engine.labelZh || engine.label : engine.label;
     }
@@ -16949,7 +19721,7 @@ window.__ModuleLoader__.load({
       if (engine.id === "searxng") return (draft.searxngInstances ?? []).length === 0;
       return false;
     }
-    function SearchTab({
+    function SourcesSection({
       lang,
       t,
       state,
@@ -16960,171 +19732,69 @@ window.__ModuleLoader__.load({
       testSummary,
       onTest
     }) {
-      const [showOrder, setShowOrder] = (0, import_react45.useState)(false);
+      const s = t.sources;
       const enabled = new Set(draft.enabledEngines);
       const defaults = new Set(state.defaults.enabledEngines);
       const enabledCount = draft.enabledEngines.length;
-      const enginesById = new Map(state.engines.map((engine) => [engine.id, engine]));
       const toggleEngine = (id3) => {
         const next = enabled.has(id3) ? draft.enabledEngines.filter((item) => item !== id3) : [...draft.enabledEngines, id3];
         const patch = { enabledEngines: next };
         if (enabled.has(id3) && draft.provider === id3) patch.provider = "auto";
         patchDraft(patch);
       };
-      const moveOrder = (id3, direction) => {
-        const order = [...draft.fallbackOrder];
-        const index = order.indexOf(id3);
-        const target = index + direction;
-        if (index < 0 || target < 0 || target >= order.length) return;
-        [order[index], order[target]] = [order[target], order[index]];
-        patchDraft({ fallbackOrder: order });
-      };
-      const singleOptions = draft.enabledEngines.map((id3) => {
-        const engine = enginesById.get(id3);
-        return { value: id3, label: engine ? engineLabel(engine, lang) : id3 };
-      });
-      const singleValue = draft.provider !== "auto" && draft.provider !== "multi" && enabled.has(draft.provider) ? draft.provider : draft.enabledEngines[0] ?? "";
-      const modes = [
-        { id: "auto", title: t.search.auto, desc: t.search.autoDesc, icon: Sparkles },
-        { id: "multi", title: t.search.multi, desc: t.search.multiDesc, icon: Layers },
-        { id: "single", title: t.search.single, desc: t.search.singleDesc, icon: Search }
-      ];
-      const modeActive = draft.provider === "auto" ? "auto" : draft.provider === "multi" ? "multi" : "single";
       const renderEngine = (engine) => {
         const on = enabled.has(engine.id);
         const result = tests[engine.id];
         const pending = result === "pending";
         const setupMissing = needsSetup(engine, draft);
-        const setupHint = engine.setup === "cli" ? t.search.cliHint : setupMissing ? t.search.instanceHint : "";
-        return /* @__PURE__ */ (0, import_react45.createElement)("article", { key: engine.id, className: `es-engine${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-engine-main" }, /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-engine-head" }, /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-engine-name" }, engineLabel(engine, lang)), /* @__PURE__ */ (0, import_react45.createElement)("code", { className: "es-engine-id" }, engine.id)), /* @__PURE__ */ (0, import_react45.createElement)("p", { className: "es-engine-desc" }, engineDesc(engine, lang)), /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-engine-tags" }, defaults.has(engine.id) ? /* @__PURE__ */ (0, import_react45.createElement)(Badge, { tone: "brand" }, t.search.defaultBadge) : null, engine.time ? /* @__PURE__ */ (0, import_react45.createElement)(Badge, null, /* @__PURE__ */ (0, import_react45.createElement)(Clock3, { size: 11, "aria-hidden": "true" }), t.search.timeBadge) : null, engine.setup === "instance" ? /* @__PURE__ */ (0, import_react45.createElement)(Badge, { tone: "warn" }, t.search.instanceBadge) : null, engine.setup === "cli" ? /* @__PURE__ */ (0, import_react45.createElement)(Badge, { tone: "warn" }, t.search.cliBadge) : null, engine.cooling ? /* @__PURE__ */ (0, import_react45.createElement)(Badge, { tone: "warn" }, t.search.cooling(Math.ceil((engine.remainingMs ?? 0) / 1e3))) : null), setupHint ? /* @__PURE__ */ (0, import_react45.createElement)("p", { className: "es-engine-hint" }, setupHint) : null, result && result !== "pending" ? /* @__PURE__ */ (0, import_react45.createElement)("p", { className: `es-test-result ${result.ok ? "is-ok" : "is-fail"}`, role: "status" }, result.ok ? t.search.testOk(result.count ?? 0, result.ms ?? 0) : `${t.search.testFail}${result.error ? ` \xB7 ${result.error}` : ""}`) : null), /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-engine-side" }, /* @__PURE__ */ (0, import_react45.createElement)(
-          Toggle,
+        const setupHint = engine.setup === "cli" ? s.cliHint : setupMissing ? s.instanceHint : "";
+        return /* @__PURE__ */ (0, import_react51.createElement)("article", { key: engine.id, className: `es-source${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-main" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-head" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-source-name" }, engineLabel(engine, lang)), defaults.has(engine.id) ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "brand" }, s.defaultBadge) : null, setupMissing ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "warn" }, s.unconfiguredBadge) : null, engine.cooling ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "warn", icon: /* @__PURE__ */ (0, import_react51.createElement)(Clock3, { size: 14, "aria-hidden": "true" }) }, s.cooling(Math.max(1, Math.ceil((engine.remainingMs ?? 0) / 1e3)))) : null), /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-source-desc" }, engineDesc(engine, lang)), setupHint ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-source-hint" }, setupHint) : null, result && result !== "pending" ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: `es-test-result ${result.ok ? "is-ok" : "is-fail"}`, role: "status" }, result.ok ? s.testOk(result.count ?? 0, result.ms ?? 0) : `${s.testFail}${result.error ? ` \xB7 ${result.error}` : ""}`) : null), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-side" }, /* @__PURE__ */ (0, import_react51.createElement)(
+          Switch3,
           {
             checked: on,
-            onChange: () => toggleEngine(engine.id),
-            label: `${on ? "Disable" : "Enable"} ${engine.id}`,
-            size: "sm"
+            onCheckedChange: () => toggleEngine(engine.id),
+            label: on ? s.turnOff(engineLabel(engine, lang)) : s.turnOn(engineLabel(engine, lang))
           }
-        ), /* @__PURE__ */ (0, import_react45.createElement)(
+        ), /* @__PURE__ */ (0, import_react51.createElement)(
           Button,
           {
             variant: "ghost",
-            size: "sm",
-            className: "es-test-btn",
+            size: "md",
             disabled: testing,
-            "aria-label": `${t.search.test} ${engine.id}`,
+            "aria-label": `${s.test} ${engineLabel(engine, lang)}`,
             onClick: () => onTest([engine.id])
           },
-          pending ? /* @__PURE__ */ (0, import_react45.createElement)(LoaderCircle, { size: 13, className: "es-spin", "aria-hidden": "true" }) : null,
-          pending ? t.search.testing : t.search.test
+          pending ? /* @__PURE__ */ (0, import_react51.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react51.createElement)(Earth, { size: 16, "aria-hidden": "true" }),
+          pending ? s.testing : s.test
         )));
       };
-      return /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react45.createElement)(Card, { title: t.search.modeTitle, desc: t.search.modeDesc }, /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-mode-grid", role: "radiogroup", "aria-label": t.search.modeTitle }, modes.map(({ id: id3, title, desc, icon: Icon2 }) => {
-        const active2 = modeActive === id3;
-        return /* @__PURE__ */ (0, import_react45.createElement)(
-          "button",
-          {
-            key: id3,
-            type: "button",
-            role: "radio",
-            "aria-checked": active2,
-            className: `es-mode-option${active2 ? " is-active" : ""}`,
-            onClick: () => patchDraft(id3 === "single" ? { provider: singleValue || "auto" } : { provider: id3 })
-          },
-          /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-mode-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react45.createElement)(Icon2, { size: 17 })),
-          /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-mode-copy" }, /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-mode-title" }, title), /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-mode-desc" }, desc)),
-          /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-radio-dot", "aria-hidden": "true" })
-        );
-      })), modeActive === "single" ? /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-inline-field" }, /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-field-label" }, t.search.singleLabel), /* @__PURE__ */ (0, import_react45.createElement)(
-        SettingSelect,
+      return /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-section-lead" }, s.desc), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-section-toolbar" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-toolbar-count" }, s.enabledCount(enabledCount, state.engines.length)), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-toolbar-actions" }, testSummary ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "success" }, testSummary) : null, /* @__PURE__ */ (0, import_react51.createElement)(
+        Button,
         {
-          value: singleValue,
-          onChange: (value) => patchDraft({ provider: value }),
-          options: singleOptions,
-          ariaLabel: t.search.singleLabel,
-          disabled: singleOptions.length === 0
-        }
-      )) : null), /* @__PURE__ */ (0, import_react45.createElement)(
-        Card,
-        {
-          title: t.search.engineTitle,
-          desc: t.search.engineDesc,
-          actions: /* @__PURE__ */ (0, import_react45.createElement)(import_react45.Fragment, null, testSummary ? /* @__PURE__ */ (0, import_react45.createElement)(Badge, { tone: "success" }, testSummary) : null, /* @__PURE__ */ (0, import_react45.createElement)(
-            Button,
-            {
-              variant: "secondary",
-              size: "sm",
-              disabled: testing || enabledCount === 0,
-              onClick: () => onTest(draft.enabledEngines)
-            },
-            testing ? /* @__PURE__ */ (0, import_react45.createElement)(LoaderCircle, { size: 13, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react45.createElement)(Earth, { size: 13, "aria-hidden": "true" }),
-            testing ? t.search.testAllBusy : t.search.testAll
-          ))
+          variant: "secondary",
+          size: "md",
+          disabled: testing || enabledCount === 0,
+          onClick: () => onTest(draft.enabledEngines)
         },
-        enabledCount === 0 ? /* @__PURE__ */ (0, import_react45.createElement)("p", { className: "es-inline-warning", role: "alert" }, t.noEnabled) : null,
-        /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-engine-groups" }, GROUP_ORDER.map((group) => {
-          const engines = state.engines.filter((engine) => engine.group === group);
-          if (engines.length === 0) return null;
-          const labels = GROUP_LABELS[group] ?? { zh: group, en: group };
-          return /* @__PURE__ */ (0, import_react45.createElement)("div", { key: group, className: "es-engine-group" }, /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-group-label" }, /* @__PURE__ */ (0, import_react45.createElement)("span", null, labels[lang]), /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-group-count" }, engines.filter((engine) => enabled.has(engine.id)).length, "/", engines.length)), /* @__PURE__ */ (0, import_react45.createElement)("div", { className: "es-engine-grid" }, engines.map(renderEngine)));
-        }))
-      ), /* @__PURE__ */ (0, import_react45.createElement)(
-        Card,
-        {
-          title: t.search.fallbackTitle,
-          desc: t.search.fallbackDesc,
-          actions: /* @__PURE__ */ (0, import_react45.createElement)(
-            Button,
-            {
-              variant: "outline",
-              size: "sm",
-              "aria-expanded": showOrder,
-              onClick: () => setShowOrder((value) => !value)
-            },
-            /* @__PURE__ */ (0, import_react45.createElement)(ArrowDownUp, { size: 13, "aria-hidden": "true" }),
-            t.search.fallbackToggle(draft.fallbackOrder.length),
-            showOrder ? /* @__PURE__ */ (0, import_react45.createElement)(ChevronUp, { size: 13, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react45.createElement)(ChevronDown, { size: 13, "aria-hidden": "true" })
-          )
-        },
-        showOrder ? /* @__PURE__ */ (0, import_react45.createElement)("ol", { className: "es-order-list" }, draft.fallbackOrder.map((id3, index) => {
-          const engine = enginesById.get(id3);
-          const on = enabled.has(id3);
-          return /* @__PURE__ */ (0, import_react45.createElement)("li", { key: id3, className: `es-order-row${on ? "" : " is-off"}` }, /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-order-index" }, index + 1), /* @__PURE__ */ (0, import_react45.createElement)("span", { className: `es-order-dot${on ? " is-on" : ""}`, "aria-hidden": "true" }), /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-order-name" }, engine ? engineLabel(engine, lang) : id3), /* @__PURE__ */ (0, import_react45.createElement)("code", { className: "es-order-id" }, id3), !on ? /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-order-disabled" }, t.search.disabled) : null, /* @__PURE__ */ (0, import_react45.createElement)("span", { className: "es-order-actions" }, /* @__PURE__ */ (0, import_react45.createElement)(
-            "button",
-            {
-              type: "button",
-              className: "es-icon-btn",
-              "aria-label": `${t.search.moveUp} ${id3}`,
-              title: t.search.moveUp,
-              disabled: index === 0,
-              onClick: () => moveOrder(id3, -1)
-            },
-            /* @__PURE__ */ (0, import_react45.createElement)(ChevronUp, { size: 15, "aria-hidden": "true" })
-          ), /* @__PURE__ */ (0, import_react45.createElement)(
-            "button",
-            {
-              type: "button",
-              className: "es-icon-btn",
-              "aria-label": `${t.search.moveDown} ${id3}`,
-              title: t.search.moveDown,
-              disabled: index === draft.fallbackOrder.length - 1,
-              onClick: () => moveOrder(id3, 1)
-            },
-            /* @__PURE__ */ (0, import_react45.createElement)(ChevronDown, { size: 15, "aria-hidden": "true" })
-          )));
-        })) : null
-      ));
+        testing ? /* @__PURE__ */ (0, import_react51.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react51.createElement)(Earth, { size: 16, "aria-hidden": "true" }),
+        testing ? s.testAllBusy : s.testAll
+      ))), enabledCount === 0 ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-inline-warning", role: "alert" }, t.noEnabled) : null, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-groups" }, GROUP_ORDER.map((group) => {
+        const engines = state.engines.filter((engine) => engine.group === group);
+        if (engines.length === 0) return null;
+        const labels = GROUP_LABELS[group];
+        return /* @__PURE__ */ (0, import_react51.createElement)("div", { key: group, className: "es-source-group" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-group-label" }, labels[lang]), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-grid" }, engines.map(renderEngine)));
+      })));
     }
 
-    // src/client/tabs/ToolsTab.tsx
-    var import_react46 = require("react");
-    function integrationLabel(kind, t, value) {
+    // src/client/tabs/ToolsSection.tsx
+    var import_react52 = require("react");
+    function stateLabel(t, value) {
       if (value === "integrated") return t.integration.integrated;
       if (value === "native") return t.integration.native;
       if (value === "native-auto") return t.integration.nativeAuto;
       return t.integration.external;
     }
-    function ToolsTab({
-      lang,
+    function ToolsSection({
       t,
       state,
       draft,
@@ -17134,309 +19804,396 @@ window.__ModuleLoader__.load({
     }) {
       const disabled = new Set(draft.disabledTools);
       const toggleTool = (id3) => {
-        const next = disabled.has(id3) ? draft.disabledTools.filter((item) => item !== id3) : [...draft.disabledTools, id3];
-        patchDraft({ disabledTools: next });
+        patchDraft({
+          disabledTools: disabled.has(id3) ? draft.disabledTools.filter((item) => item !== id3) : [...draft.disabledTools, id3]
+        });
       };
+      const enabledTools = state.tools.filter(({ id: id3 }) => !disabled.has(id3)).length;
       const rows = [
-        {
-          kind: "search",
-          label: t.integration.search,
-          state: state.integration.searchState,
-          provider: state.integration.searchProvider,
-          integrated: state.integration.searchIntegrated
-        },
-        {
-          kind: "fetch",
-          label: t.integration.fetch,
-          state: state.integration.fetchState,
-          provider: state.integration.fetchProvider,
-          integrated: state.integration.fetchIntegrated
-        }
+        { kind: "search", label: t.integration.search, value: state.integration.searchState, integrated: state.integration.searchIntegrated },
+        { kind: "fetch", label: t.integration.fetch, value: state.integration.fetchState, integrated: state.integration.fetchIntegrated }
       ];
-      return /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react46.createElement)(Card, { title: t.integration.title, desc: t.integration.desc }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-integration-list" }, rows.map((row) => {
-        const integrated = row.integrated;
-        return /* @__PURE__ */ (0, import_react46.createElement)("div", { key: row.kind, className: "es-integration-row" }, /* @__PURE__ */ (0, import_react46.createElement)("span", { className: `es-integration-icon${integrated ? " is-on" : ""}`, "aria-hidden": "true" }, integrated ? /* @__PURE__ */ (0, import_react46.createElement)(PlugZap, { size: 17 }) : /* @__PURE__ */ (0, import_react46.createElement)(Unplug, { size: 17 })), /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-integration-main" }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-integration-name-row" }, /* @__PURE__ */ (0, import_react46.createElement)("span", { className: "es-integration-name" }, row.label), /* @__PURE__ */ (0, import_react46.createElement)(Badge, { tone: integrated ? "success" : row.state === "native" || row.state === "native-auto" ? "neutral" : "warn" }, integrationLabel(row.kind, t, row.state))), /* @__PURE__ */ (0, import_react46.createElement)("span", { className: "es-integration-current" }, t.integration.current(row.provider || "\u2014"))), /* @__PURE__ */ (0, import_react46.createElement)(
-          Button,
-          {
-            variant: integrated ? "outline" : "primary",
-            size: "sm",
-            disabled: providerBusy,
-            onClick: () => onProvider(row.kind, integrated ? "native" : "easy-search")
-          },
-          /* @__PURE__ */ (0, import_react46.createElement)(Link2, { size: 13, "aria-hidden": "true" }),
-          integrated ? t.integration.restore : t.integration.connect
-        ));
-      }))), /* @__PURE__ */ (0, import_react46.createElement)(Card, { title: t.tools.title, desc: t.tools.desc }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-tool-grid" }, state.tools.map(({ id: id3 }) => {
+      return /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react52.createElement)("section", { className: "es-panel", "aria-label": t.integration.note }, /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-section-lead" }, t.integration.note), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-integration-list" }, rows.map((row) => /* @__PURE__ */ (0, import_react52.createElement)("div", { key: row.kind, className: "es-integration-row" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: `es-integration-icon${row.integrated ? " is-on" : ""}`, "aria-hidden": "true" }, row.integrated ? /* @__PURE__ */ (0, import_react52.createElement)(PlugZap, { size: 20 }) : /* @__PURE__ */ (0, import_react52.createElement)(Unplug, { size: 20 })), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-integration-main" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-integration-name" }, row.label), /* @__PURE__ */ (0, import_react52.createElement)(Badge, { tone: row.integrated ? "success" : row.value === "native" || row.value === "native-auto" ? "neutral" : "warn" }, stateLabel(t, row.value))), /* @__PURE__ */ (0, import_react52.createElement)(
+        Button,
+        {
+          variant: "outline",
+          size: "md",
+          disabled: providerBusy,
+          onClick: () => onProvider(row.kind, row.integrated ? "native" : "easy-search")
+        },
+        /* @__PURE__ */ (0, import_react52.createElement)(Link2, { size: 16, "aria-hidden": "true" }),
+        row.integrated ? t.integration.restore : t.integration.connect
+      ))))), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-subsection" }, /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-subsection-head" }, /* @__PURE__ */ (0, import_react52.createElement)("div", null, /* @__PURE__ */ (0, import_react52.createElement)("h3", { className: "es-subsection-title" }, t.tools.capabilitiesTitle), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-section-lead" }, t.tools.desc)), /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-toolbar-count" }, t.tools.enabledCount(enabledTools, state.tools.length))), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-tool-grid" }, state.tools.map(({ id: id3 }) => {
         const meta = t.toolCopy[id3] ?? { name: id3, desc: "" };
         const on = !disabled.has(id3);
-        return /* @__PURE__ */ (0, import_react46.createElement)("article", { key: id3, className: `es-tool${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-tool-main" }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-tool-head" }, /* @__PURE__ */ (0, import_react46.createElement)("span", { className: "es-tool-name" }, meta.name), /* @__PURE__ */ (0, import_react46.createElement)("code", { className: "es-tool-id" }, id3)), /* @__PURE__ */ (0, import_react46.createElement)("p", { className: "es-tool-desc" }, meta.desc)), /* @__PURE__ */ (0, import_react46.createElement)(
-          Toggle,
+        return /* @__PURE__ */ (0, import_react52.createElement)("article", { key: id3, className: `es-tool${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-tool-main" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-tool-name" }, meta.name), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-tool-desc" }, meta.desc)), /* @__PURE__ */ (0, import_react52.createElement)(
+          Switch3,
           {
             checked: on,
-            onChange: () => toggleTool(id3),
-            label: `${on ? "Disable" : "Enable"} ${id3}`,
-            size: "sm"
+            onCheckedChange: () => toggleTool(id3),
+            label: on ? t.tools.turnOff(meta.name) : t.tools.turnOn(meta.name)
           }
         ));
-      }))), /* @__PURE__ */ (0, import_react46.createElement)(Card, { tone: "soft" }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-option-row" }, /* @__PURE__ */ (0, import_react46.createElement)("span", { className: "es-option-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react46.createElement)(Boxes, { size: 18 })), /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-option-main" }, /* @__PURE__ */ (0, import_react46.createElement)("div", { className: "es-option-title-row" }, /* @__PURE__ */ (0, import_react46.createElement)("span", { className: "es-option-title" }, t.tools.toolboxTitle), /* @__PURE__ */ (0, import_react46.createElement)(Badge, { tone: draft.toolbox ? "brand" : "neutral" }, t.tools.toolboxBadge)), /* @__PURE__ */ (0, import_react46.createElement)("p", { className: "es-option-desc" }, t.tools.toolboxDesc), /* @__PURE__ */ (0, import_react46.createElement)("p", { className: `es-option-state${draft.toolbox ? " is-on" : ""}` }, draft.toolbox ? t.tools.toolboxActive : t.tools.toolboxInactive)), /* @__PURE__ */ (0, import_react46.createElement)(
-        Toggle,
+      }))), /* @__PURE__ */ (0, import_react52.createElement)("section", { className: "es-setting-row es-panel" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react52.createElement)(Boxes, { size: 20 })), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-setting-title" }, t.tools.toolboxTitle), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-setting-desc" }, t.tools.toolboxDesc), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: `es-setting-state${draft.toolbox ? " is-on" : ""}` }, draft.toolbox ? t.tools.toolboxActive : t.tools.toolboxInactive)), /* @__PURE__ */ (0, import_react52.createElement)(
+        Switch3,
         {
           checked: draft.toolbox,
-          onChange: (next) => patchDraft({ toolbox: next }),
+          onCheckedChange: (next) => patchDraft({ toolbox: next }),
           label: t.tools.toolboxTitle
+        }
+      )));
+    }
+
+    // src/client/tabs/DailySection.tsx
+    var import_react53 = require("react");
+    function DailySection({ t, draft, patchDraft }) {
+      const d = t.daily;
+      return /* @__PURE__ */ (0, import_react53.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react53.createElement)("p", { className: "es-section-lead" }, d.desc), /* @__PURE__ */ (0, import_react53.createElement)("div", { className: "es-grid es-grid--3" }, /* @__PURE__ */ (0, import_react53.createElement)(
+        SelectField,
+        {
+          label: d.safeSearch,
+          value: draft.safeSearch,
+          onChange: (value) => patchDraft({ safeSearch: value }),
+          options: [
+            { value: "off", label: d.safeOff },
+            { value: "moderate", label: d.safeModerate },
+            { value: "strict", label: d.safeStrict }
+          ]
+        }
+      ), /* @__PURE__ */ (0, import_react53.createElement)(
+        SelectField,
+        {
+          label: d.lang,
+          value: draft.lang,
+          onChange: (value) => patchDraft({ lang: value }),
+          options: [
+            { value: "zh", label: d.langZh },
+            { value: "en", label: d.langEn },
+            { value: "ja", label: d.langJa },
+            { value: "de", label: d.langDe },
+            { value: "fr", label: d.langFr },
+            { value: "es", label: d.langEs },
+            { value: "ru", label: d.langRu },
+            { value: "ko", label: d.langKo }
+          ]
+        }
+      ), /* @__PURE__ */ (0, import_react53.createElement)(
+        SelectField,
+        {
+          label: d.uiLang,
+          value: draft.uiLang,
+          onChange: (value) => patchDraft({ uiLang: value }),
+          options: [
+            { value: "", label: d.uiAuto },
+            { value: "zh", label: d.langZh },
+            { value: "en", label: d.langEn }
+          ]
+        }
+      )));
+    }
+
+    // src/client/tabs/WebSection.tsx
+    var import_react54 = require("react");
+    function SwitchRow({
+      icon,
+      title,
+      desc,
+      checked,
+      onChange,
+      disabled = false,
+      children
+    }) {
+      return /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-row" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, icon), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-title" }, title), /* @__PURE__ */ (0, import_react54.createElement)("p", { className: "es-setting-desc" }, desc), children), /* @__PURE__ */ (0, import_react54.createElement)(Switch3, { checked, onCheckedChange: onChange, label: title, disabled }));
+    }
+    function WebSection({ t, state, draft, patchDraft, clearing, onClearCache }) {
+      const w = t.web;
+      const disabled = !state.writable;
+      return /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react54.createElement)("p", { className: "es-section-lead" }, w.desc), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-panel es-divided" }, /* @__PURE__ */ (0, import_react54.createElement)(
+        SwitchRow,
+        {
+          icon: /* @__PURE__ */ (0, import_react54.createElement)(Monitor, { size: 20 }),
+          title: w.browserFetch,
+          desc: w.browserFetchDesc,
+          checked: draft.browserFetch,
+          onChange: (next) => patchDraft({ browserFetch: next }),
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react54.createElement)(
+        SwitchRow,
+        {
+          icon: /* @__PURE__ */ (0, import_react54.createElement)(ShieldCheck, { size: 20 }),
+          title: w.parallelFetch,
+          desc: w.parallelFetchDesc,
+          checked: draft.parallelFetch === "keyless",
+          onChange: (next) => patchDraft({ parallelFetch: next ? "keyless" : "off" }),
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react54.createElement)(
+        SwitchRow,
+        {
+          icon: /* @__PURE__ */ (0, import_react54.createElement)(FileText, { size: 20 }),
+          title: w.extract,
+          desc: w.extractDesc,
+          checked: draft.extract === "simple",
+          onChange: (next) => patchDraft({ extract: next ? "simple" : "off" }),
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-row" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react54.createElement)(Database, { size: 20 })), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-title" }, w.cacheEnable), /* @__PURE__ */ (0, import_react54.createElement)("p", { className: "es-setting-desc" }, w.cacheDesc), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-cache-line" }, /* @__PURE__ */ (0, import_react54.createElement)("span", null, w.cacheSize(state.cacheSize)), /* @__PURE__ */ (0, import_react54.createElement)(
+        Button,
+        {
+          variant: "outline",
+          size: "md",
+          disabled: clearing || state.cacheSize === 0,
+          onClick: onClearCache
+        },
+        clearing ? /* @__PURE__ */ (0, import_react54.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react54.createElement)(Trash2, { size: 16, "aria-hidden": "true" }),
+        w.clearCache
+      ))), /* @__PURE__ */ (0, import_react54.createElement)(
+        Switch3,
+        {
+          checked: draft.cache,
+          onCheckedChange: (next) => patchDraft({ cache: next }),
+          label: w.cacheEnable,
+          disabled
         }
       ))));
     }
 
-    // src/client/tabs/PrefsTab.tsx
-    var import_react47 = require("react");
-    function PrefsTab({
+    // src/client/tabs/ExpertSection.tsx
+    var import_react55 = require("react");
+    function ExpertSection({ t, state, draft, patchDraft }) {
+      const e = t.expert;
+      const disabled = !state.writable;
+      const marketOptions = [
+        { value: "", label: e.marketAuto },
+        ...["zh-CN", "zh-TW", "en-US", "en-GB", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES", "ru-RU"].map((value) => ({ value, label: value }))
+      ];
+      const promptOptions = [
+        { value: "en", label: e.promptEn },
+        { value: "zh", label: e.promptZh }
+      ];
+      return /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.desc), /* @__PURE__ */ (0, import_react55.createElement)(Section, { title: e.performanceTitle, icon: /* @__PURE__ */ (0, import_react55.createElement)(Gauge, { size: 19 }) }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.performanceDesc), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
+        NumberInput,
+        {
+          label: e.maxEngines,
+          hint: e.maxEnginesHint,
+          value: draft.multiMaxEngines,
+          onChange: (value) => patchDraft({ multiMaxEngines: value }),
+          min: 1,
+          max: 18,
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        NumberInput,
+        {
+          label: e.minSources,
+          hint: e.minSourcesHint,
+          value: draft.multiMinSources,
+          onChange: (value) => patchDraft({ multiMinSources: value }),
+          min: 1,
+          max: 10,
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        NumberInput,
+        {
+          label: e.maxResults,
+          hint: e.maxResultsHint,
+          value: draft.multiMaxResults,
+          onChange: (value) => patchDraft({ multiMaxResults: value }),
+          min: 1,
+          max: 100,
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        NumberInput,
+        {
+          label: e.budgetMs,
+          hint: e.budgetMsHint,
+          value: draft.searchBudgetMs,
+          onChange: (value) => patchDraft({ searchBudgetMs: value }),
+          min: 1e3,
+          max: 12e4,
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        NumberInput,
+        {
+          label: e.cacheTtl,
+          hint: e.cacheTtlHint,
+          value: draft.cacheTtl,
+          onChange: (value) => patchDraft({ cacheTtl: value }),
+          min: 0,
+          max: 60,
+          disabled
+        }
+      ))), /* @__PURE__ */ (0, import_react55.createElement)(Section, { title: e.networkTitle, icon: /* @__PURE__ */ (0, import_react55.createElement)(Network, { size: 19 }) }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.networkDesc), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
+        ListInput,
+        {
+          label: e.searxng,
+          hint: e.instancesHint,
+          value: draft.searxngInstances ?? [],
+          onChange: (value) => patchDraft({ searxngInstances: value }),
+          placeholder: "https://searx.example",
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        ListInput,
+        {
+          label: e.degoog,
+          hint: e.instancesHint,
+          value: draft.degoogInstances ?? [],
+          onChange: (value) => patchDraft({ degoogInstances: value }),
+          placeholder: "https://degoog.example",
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        ListInput,
+        {
+          label: e.blocked,
+          hint: e.blockedHint,
+          value: draft.blockedDomains ?? [],
+          onChange: (value) => patchDraft({ blockedDomains: value }),
+          placeholder: "spam.example, contentfarm.example",
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        TextInput,
+        {
+          label: e.proxy,
+          value: draft.searchProxy,
+          onChange: (value) => patchDraft({ searchProxy: value.trim() }),
+          placeholder: e.proxyPlaceholder,
+          spellCheck: false,
+          autoComplete: "off",
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        TextInput,
+        {
+          label: e.browserPath,
+          value: draft.browserPath,
+          onChange: (value) => patchDraft({ browserPath: value.trim() }),
+          placeholder: e.browserPathPlaceholder,
+          spellCheck: false,
+          autoComplete: "off",
+          disabled
+        }
+      ))), /* @__PURE__ */ (0, import_react55.createElement)(Section, { title: e.regionalTitle, icon: /* @__PURE__ */ (0, import_react55.createElement)(Languages, { size: 19 }) }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.regionalDesc), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
+        SelectField,
+        {
+          label: e.bingMarket,
+          value: draft.bingMarket,
+          onChange: (value) => patchDraft({ bingMarket: value }),
+          options: marketOptions,
+          disabled
+        }
+      ), /* @__PURE__ */ (0, import_react55.createElement)(
+        SelectField,
+        {
+          label: e.promptLanguage,
+          value: draft.promptLanguage,
+          onChange: (value) => patchDraft({ promptLanguage: value }),
+          options: promptOptions,
+          disabled
+        }
+      ))));
+    }
+
+    // src/client/tabs/AdvancedTab.tsx
+    function strategySummary(t, provider) {
+      if (provider === "auto") return t.strategy.auto;
+      if (provider === "multi") return t.strategy.multi;
+      return t.strategy.single;
+    }
+    function safeSummary(t, value) {
+      if (value === "moderate") return t.daily.safeModerate;
+      if (value === "strict") return t.daily.safeStrict;
+      return t.daily.safeOff;
+    }
+    function AdvancedTab({
       lang,
       t,
       state,
       draft,
       patchDraft,
+      tests,
+      testing,
+      testSummary,
+      onTest,
+      providerBusy,
+      onProvider,
       clearing,
-      onClearCache
+      onClearCache,
+      saving,
+      resetArmed,
+      onReset,
+      onCancelReset
     }) {
-      const p = t.prefs;
-      const disabled = !state.writable;
-      const safeOptions = [
-        { value: "off", label: p.safeOff },
-        { value: "moderate", label: p.safeModerate },
-        { value: "strict", label: p.safeStrict }
-      ];
-      const marketOptions = [
-        { value: "", label: p.marketAuto },
-        ...["zh-CN", "zh-TW", "en-US", "en-GB", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES", "ru-RU"].map((value) => ({ value, label: value }))
-      ];
-      const langOptions = [
-        { value: "zh", label: p.langZh },
-        { value: "en", label: p.langEn },
-        { value: "ja", label: p.langJa },
-        { value: "de", label: p.langDe },
-        { value: "fr", label: p.langFr },
-        { value: "es", label: p.langEs },
-        { value: "ru", label: p.langRu },
-        { value: "ko", label: p.langKo }
-      ];
-      const uiOptions = [
-        { value: "", label: p.uiAuto },
-        { value: "zh", label: p.langZh },
-        { value: "en", label: p.langEn }
-      ];
-      const promptOptions = [
-        { value: "en", label: p.promptEn },
-        { value: "zh", label: p.promptZh }
-      ];
-      const parallelOptions = [
-        { value: "off", label: p.parallelOff },
-        { value: "keyless", label: p.parallelKeyless }
-      ];
-      const extractOptions = [
-        { value: "off", label: p.extractOff },
-        { value: "simple", label: p.extractSimple }
-      ];
-      return /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react47.createElement)(Card, { title: p.searchTitle, desc: p.searchDesc }, /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-form-grid" }, /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.safeSearch }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
+      const enabledTools = state.tools.filter(({ id: id3 }) => !draft.disabledTools.includes(id3)).length;
+      const toolSummary = `${t.tools.enabledCount(enabledTools, state.tools.length)}${state.integration.fullyIntegrated ? ` \xB7 ${t.integration.integrated}` : ""}`;
+      const webSummary = `${draft.browserFetch ? t.web.browserFetch : t.integration.native} \xB7 ${draft.cache ? t.web.cacheEnable : t.daily.safeOff}`;
+      const dailySummary = `${safeSummary(t, draft.safeSearch)} \xB7 ${draft.uiLang === "en" ? t.daily.langEn : draft.uiLang === "zh" ? t.daily.langZh : t.daily.uiAuto}`;
+      return /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react56.createElement)("p", { className: "es-tab-lead" }, t.advanced.desc), /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-sections" }, /* @__PURE__ */ (0, import_react56.createElement)(
+        Section,
         {
-          value: draft.safeSearch,
-          onChange: (value) => patchDraft({ safeSearch: value }),
-          options: safeOptions,
-          ariaLabel: p.safeSearch,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.bingMarket }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
-        {
-          value: draft.bingMarket,
-          onChange: (value) => patchDraft({ bingMarket: value }),
-          options: marketOptions,
-          ariaLabel: p.bingMarket,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.lang }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
-        {
-          value: draft.lang,
-          onChange: (value) => patchDraft({ lang: value }),
-          options: langOptions,
-          ariaLabel: p.lang,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.uiLang }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
-        {
-          value: draft.uiLang,
-          onChange: (value) => patchDraft({ uiLang: value }),
-          options: uiOptions,
-          ariaLabel: p.uiLang,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.promptLanguage }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
-        {
-          value: draft.promptLanguage,
-          onChange: (value) => patchDraft({ promptLanguage: value }),
-          options: promptOptions,
-          ariaLabel: p.promptLanguage,
-          disabled
-        }
-      )))), /* @__PURE__ */ (0, import_react47.createElement)(Card, { title: p.limitsTitle }, /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-form-grid es-form-grid--four" }, /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.maxEngines, hint: p.maxEnginesHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        NumberField,
-        {
-          value: draft.multiMaxEngines,
-          onChange: (value) => patchDraft({ multiMaxEngines: value }),
-          min: 1,
-          max: 18,
-          ariaLabel: p.maxEngines,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.minSources, hint: p.minSourcesHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        NumberField,
-        {
-          value: draft.multiMinSources,
-          onChange: (value) => patchDraft({ multiMinSources: value }),
-          min: 1,
-          max: 10,
-          ariaLabel: p.minSources,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.maxResults, hint: p.maxResultsHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        NumberField,
-        {
-          value: draft.multiMaxResults,
-          onChange: (value) => patchDraft({ multiMaxResults: value }),
-          min: 1,
-          max: 100,
-          ariaLabel: p.maxResults,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.budgetMs, hint: p.budgetMsHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        NumberField,
-        {
-          value: draft.searchBudgetMs,
-          onChange: (value) => patchDraft({ searchBudgetMs: value }),
-          min: 1e3,
-          max: 12e4,
-          ariaLabel: p.budgetMs,
-          disabled
-        }
-      )))), /* @__PURE__ */ (0, import_react47.createElement)(Card, { title: p.cacheTitle }, /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-row es-option-row--flush" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react47.createElement)(Database, { size: 18 })), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-main" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-title" }, p.cacheEnable), /* @__PURE__ */ (0, import_react47.createElement)("p", { className: "es-option-desc" }, p.cacheSize(state.cacheSize))), /* @__PURE__ */ (0, import_react47.createElement)(
-        Toggle,
-        {
-          checked: draft.cache,
-          onChange: (value) => patchDraft({ cache: value }),
-          label: p.cacheEnable,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-cache-row" }, /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.cacheTtl }, /* @__PURE__ */ (0, import_react47.createElement)(
-        NumberField,
-        {
-          value: draft.cacheTtl,
-          onChange: (value) => patchDraft({ cacheTtl: value }),
-          min: 0,
-          max: 60,
-          ariaLabel: p.cacheTtl,
-          disabled: disabled || !draft.cache
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(
-        Button,
-        {
-          variant: "outline",
-          size: "sm",
-          disabled: clearing || state.cacheSize === 0,
-          onClick: onClearCache
+          title: t.sections.strategy,
+          summary: strategySummary(t, draft.provider),
+          icon: /* @__PURE__ */ (0, import_react56.createElement)(SlidersHorizontal, { size: 20 })
         },
-        clearing ? /* @__PURE__ */ (0, import_react47.createElement)(LoaderCircle, { size: 13, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react47.createElement)(Trash2, { size: 13, "aria-hidden": "true" }),
-        p.clearCache
-      ))), /* @__PURE__ */ (0, import_react47.createElement)(Card, { title: p.instancesTitle }, /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-form-grid" }, /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.searxng, hint: p.instancesHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        "textarea",
+        /* @__PURE__ */ (0, import_react56.createElement)(
+          StrategySection,
+          {
+            lang,
+            t,
+            draft,
+            patchDraft,
+            engines: state.engines
+          }
+        )
+      ), /* @__PURE__ */ (0, import_react56.createElement)(
+        Section,
         {
-          className: "es-textarea",
-          rows: 3,
-          spellCheck: false,
-          placeholder: "https://searx.example",
-          value: (draft.searxngInstances ?? []).join("\n"),
-          "aria-label": p.searxng,
-          disabled,
-          onChange: (event) => patchDraft({ searxngInstances: asList(event.target.value) })
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.degoog, hint: p.instancesHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        "textarea",
+          title: t.sections.sources,
+          summary: t.sources.enabledCount(draft.enabledEngines.length, state.engines.length),
+          icon: /* @__PURE__ */ (0, import_react56.createElement)(Earth, { size: 20 })
+        },
+        /* @__PURE__ */ (0, import_react56.createElement)(
+          SourcesSection,
+          {
+            lang,
+            t,
+            state,
+            draft,
+            patchDraft,
+            tests,
+            testing,
+            testSummary,
+            onTest
+          }
+        )
+      ), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.tools, summary: toolSummary, icon: /* @__PURE__ */ (0, import_react56.createElement)(Wrench, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
+        ToolsSection,
         {
-          className: "es-textarea",
-          rows: 3,
-          spellCheck: false,
-          placeholder: "https://degoog.example",
-          value: (draft.degoogInstances ?? []).join("\n"),
-          "aria-label": p.degoog,
-          disabled,
-          onChange: (event) => patchDraft({ degoogInstances: asList(event.target.value) })
+          lang,
+          t,
+          state,
+          draft,
+          patchDraft,
+          providerBusy,
+          onProvider
         }
-      ))), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-form-grid" }, /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.blocked, hint: p.blockedHint }, /* @__PURE__ */ (0, import_react47.createElement)(
-        "textarea",
+      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.daily, summary: dailySummary, icon: /* @__PURE__ */ (0, import_react56.createElement)(Languages, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(DailySection, { t, draft, patchDraft })), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.web, summary: webSummary, icon: /* @__PURE__ */ (0, import_react56.createElement)(FileText, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
+        WebSection,
         {
-          className: "es-textarea",
-          rows: 3,
-          spellCheck: false,
-          placeholder: "spam.example\\ncontentfarm.example",
-          value: (draft.blockedDomains ?? []).join("\n"),
-          "aria-label": p.blocked,
-          disabled,
-          onChange: (event) => patchDraft({ blockedDomains: asList(event.target.value.toLowerCase()) })
+          t,
+          state,
+          draft,
+          patchDraft,
+          clearing,
+          onClearCache
         }
-      )), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-field-stack" }, /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.proxy }, /* @__PURE__ */ (0, import_react47.createElement)(
-        "input",
-        {
-          className: "es-input",
-          type: "text",
-          spellCheck: false,
-          placeholder: p.proxyPlaceholder,
-          value: draft.searchProxy,
-          "aria-label": p.proxy,
-          disabled,
-          onChange: (event) => patchDraft({ searchProxy: event.target.value.trim() })
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)(Field, { label: p.browserPath }, /* @__PURE__ */ (0, import_react47.createElement)(
-        "input",
-        {
-          className: "es-input",
-          type: "text",
-          spellCheck: false,
-          placeholder: p.browserPathPlaceholder,
-          value: draft.browserPath,
-          "aria-label": p.browserPath,
-          disabled,
-          onChange: (event) => patchDraft({ browserPath: event.target.value.trim() })
-        }
-      )))), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-pref-options" }, /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-row es-option-row--flush" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react47.createElement)(Network, { size: 18 })), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-main" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-title" }, p.browserFetch), /* @__PURE__ */ (0, import_react47.createElement)("p", { className: "es-option-desc" }, p.browserFetchDesc)), /* @__PURE__ */ (0, import_react47.createElement)(
-        Toggle,
-        {
-          checked: draft.browserFetch,
-          onChange: (value) => patchDraft({ browserFetch: value }),
-          label: p.browserFetch,
-          disabled
-        }
-      )), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-row es-option-row--flush" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react47.createElement)(Search, { size: 18 })), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-main" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-title" }, p.parallelFetch), /* @__PURE__ */ (0, import_react47.createElement)("p", { className: "es-option-desc" }, p.parallelFetchDesc)), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-inline-select" }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
-        {
-          value: draft.parallelFetch,
-          onChange: (value) => patchDraft({ parallelFetch: value }),
-          options: parallelOptions,
-          ariaLabel: p.parallelFetch,
-          disabled
-        }
-      ))), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-row es-option-row--flush" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react47.createElement)(Settings2, { size: 18 })), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-option-main" }, /* @__PURE__ */ (0, import_react47.createElement)("span", { className: "es-option-title" }, p.extract), /* @__PURE__ */ (0, import_react47.createElement)("p", { className: "es-option-desc" }, p.extractSimple)), /* @__PURE__ */ (0, import_react47.createElement)("div", { className: "es-inline-select" }, /* @__PURE__ */ (0, import_react47.createElement)(
-        SettingSelect,
-        {
-          value: draft.extract,
-          onChange: (value) => patchDraft({ extract: value }),
-          options: extractOptions,
-          ariaLabel: p.extract,
-          disabled
-        }
-      ))))), /* @__PURE__ */ (0, import_react47.createElement)("p", { className: "es-footer-note" }, p.footerNote));
+      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.expert, icon: /* @__PURE__ */ (0, import_react56.createElement)(Settings2, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(ExpertSection, { t, state, draft, patchDraft }))), /* @__PURE__ */ (0, import_react56.createElement)("section", { className: "es-panel es-reset-panel", "aria-labelledby": "es-reset-title" }, /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-reset-copy" }, /* @__PURE__ */ (0, import_react56.createElement)("h3", { id: "es-reset-title", className: "es-reset-title" }, t.advanced.resetTitle), /* @__PURE__ */ (0, import_react56.createElement)("p", { className: "es-reset-desc" }, t.advanced.resetDesc)), /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-reset-actions" }, resetArmed ? /* @__PURE__ */ (0, import_react56.createElement)(import_react56.Fragment, null, /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "outline", size: "md", disabled: saving, onClick: onCancelReset }, t.advanced.resetCancel), /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "primary", size: "md", disabled: saving, onClick: onReset }, t.advanced.resetConfirm)) : /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "outline", size: "md", disabled: saving || !state.writable, onClick: onReset }, /* @__PURE__ */ (0, import_react56.createElement)(RefreshCw, { size: 16, "aria-hidden": "true" }), t.advanced.resetButton))));
     }
 
     // src/client/bridge.ts
@@ -17495,8 +20252,449 @@ window.__ModuleLoader__.load({
       return patch;
     }
 
+    // src/client/copy.ts
+    var COPY = {
+      zh: {
+        brand: "\u5C0F\u6D0B Easy Search",
+        tagline: "\u641C\u7F51\u9875\u3001\u8BFB\u6B63\u6587\u3001\u67E5\u8D44\u6599\uFF0C\u88C5\u597D\u5C31\u80FD\u7528\u3002",
+        version: (v) => `v${v}`,
+        tabs: { home: "\u5F00\u59CB\u4F7F\u7528", advanced: "\u9AD8\u7EA7\u8BBE\u7F6E" },
+        close: "\u5173\u95ED",
+        save: "\u4FDD\u5B58\u8BBE\u7F6E",
+        saving: "\u6B63\u5728\u4FDD\u5B58\u2026",
+        discard: "\u64A4\u9500\u66F4\u6539",
+        discardDone: "\u5DF2\u64A4\u9500\u672A\u4FDD\u5B58\u7684\u66F4\u6539",
+        unsaved: "\u6709\u4FEE\u6539\u8FD8\u6CA1\u4FDD\u5B58",
+        readOnly: "\u5F53\u524D\u914D\u7F6E\u53EA\u80FD\u67E5\u770B\uFF0C\u65E0\u6CD5\u4FEE\u6539",
+        loading: "\u6B63\u5728\u51C6\u5907\u641C\u7D22\u8BBE\u7F6E\u2026",
+        loadError: "\u6682\u65F6\u8BFB\u4E0D\u5230\u8BBE\u7F6E\uFF0C\u8BF7\u91CD\u8BD5",
+        retry: "\u91CD\u8BD5",
+        saveSuccess: "\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF0C\u9A6C\u4E0A\u751F\u6548",
+        saveError: "\u4FDD\u5B58\u6CA1\u6709\u6210\u529F",
+        resetSuccess: "\u5DF2\u7ECF\u6062\u590D\u5230\u521D\u59CB\u8BBE\u7F6E",
+        resetError: "\u6062\u590D\u521D\u59CB\u8BBE\u7F6E\u6CA1\u6709\u6210\u529F",
+        providerSuccess: "\u8FDE\u63A5\u65B9\u5F0F\u5DF2\u7ECF\u66F4\u65B0",
+        connectSuccess: "\u5DF2\u7ECF\u63A5\u901A\uFF0C\u4E4B\u540E\u7167\u5E38\u63D0\u95EE\u5C31\u53EF\u4EE5\u3002",
+        providerError: "\u63A5\u901A\u6CA1\u6709\u6210\u529F\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5",
+        testError: "\u6D4B\u8BD5\u6CA1\u6709\u5B8C\u6210\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5",
+        cacheCleared: "\u5DF2\u7ECF\u6E05\u7A7A\u4FDD\u5B58\u7684\u7F51\u9875",
+        cacheError: "\u6E05\u7A7A\u7F51\u9875\u6CA1\u6709\u6210\u529F",
+        noEnabled: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u641C\u7D22\u6765\u6E90\u3002",
+        home: {
+          readyTitle: "\u5DF2\u7ECF\u51C6\u5907\u597D\u4E86\uFF0C\u76F4\u63A5\u63D0\u95EE\u5C31\u884C",
+          readyDesc: "\u9700\u8981\u6700\u65B0\u8D44\u6599\u65F6\uFF0C\u4F1A\u81EA\u52A8\u5E2E\u4F60\u641C\u7D22\u7F51\u9875\u3001\u8BFB\u53D6\u6B63\u6587\u5E76\u6574\u7406\u7B54\u6848\u3002\u5B8C\u5168\u514D\u8D39\uFF0C\u4E0D\u7528\u6CE8\u518C\uFF0C\u4E5F\u4E0D\u7528\u586B\u5199\u5BC6\u94A5\u3002",
+          almostTitle: "\u8FD8\u5DEE\u4E00\u6B65\uFF0C\u5C31\u80FD\u76F4\u63A5\u4F7F\u7528",
+          almostDesc: "DSH \u81EA\u5E26\u7684\u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\u8FD8\u6CA1\u6709\u5168\u90E8\u63A5\u901A\u3002\u70B9\u4E00\u4E0B\u63A5\u901A\uFF0C\u4E4B\u540E\u7167\u5E38\u63D0\u95EE\u5C31\u53EF\u4EE5\u3002",
+          connect: "\u4E00\u952E\u63A5\u901A",
+          connecting: "\u6B63\u5728\u63A5\u901A\u2026",
+          test: "\u6D4B\u8BD5\u4E00\u4E0B\u641C\u7D22",
+          testing: "\u6B63\u5728\u6D4B\u8BD5\u2026",
+          testOk: "\u6D4B\u8BD5\u5B8C\u6210\uFF1A\u641C\u7D22\u6B63\u5E38\uFF0C\u5DF2\u7ECF\u80FD\u627E\u5230\u7ED3\u679C\u3002",
+          testFail: "\u8FD9\u6B21\u6CA1\u6709\u627E\u5230\u7ED3\u679C\uFF0C\u53EF\u4EE5\u7A0D\u540E\u518D\u8BD5\u4E00\u6B21\u3002",
+          noSourcesTitle: "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684\u641C\u7D22\u6765\u6E90",
+          noSourcesDesc: "\u5148\u5230\u9AD8\u7EA7\u8BBE\u7F6E\u91CC\u542F\u7528\u81F3\u5C11\u4E00\u4E2A\u6765\u6E90\uFF0C\u518D\u56DE\u6765\u6D4B\u8BD5\u3002",
+          goAdvanced: "\u53BB\u542F\u7528\u641C\u7D22\u6765\u6E90",
+          status: {
+            sources: (n) => `\u6709 ${n} \u4E2A\u641C\u7D22\u6765\u6E90\u53EF\u7528`,
+            connected: "DSH \u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\uFF1A\u5DF2\u63A5\u901A",
+            pending: "DSH \u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\uFF1A\u8FD8\u5DEE\u4E00\u6B65",
+            free: "\u5B8C\u5168\u514D\u8D39\uFF0C\u65E0\u9700\u586B\u5199\u5BC6\u94A5"
+          },
+          strategyTitle: "\u8FD9\u4E9B\u5DF2\u7ECF\u66FF\u4F60\u8BBE\u7F6E\u597D",
+          strategyDesc: "\u4E0D\u7528\u6311\u6A21\u5F0F\uFF0C\u4E5F\u4E0D\u7528\u9010\u4E2A\u7BA1\u7406\u6765\u6E90\u3002\u4FDD\u6301\u9ED8\u8BA4\uFF0C\u5C31\u80FD\u5F97\u5230\u7A33\u5B9A\u7684\u7ED3\u679C\u3002",
+          strategies: [
+            { title: "\u81EA\u52A8\u6311\u9009\u5408\u9002\u7684\u6765\u6E90", desc: "\u4E2D\u6587\u95EE\u9898\u4F18\u5148\u4E2D\u6587\u7ED3\u679C\uFF0C\u666E\u901A\u95EE\u9898\u81EA\u52A8\u9009\u66F4\u5408\u9002\u7684\u641C\u7D22\u6765\u6E90\u3002" },
+            { title: "\u4E00\u4E2A\u6765\u6E90\u4E0D\u884C\uFF0C\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A", desc: "\u9047\u5230\u7E41\u5FD9\u3001\u9650\u6D41\u6216\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u4F1A\u81EA\u52A8\u5C1D\u8BD5\u540E\u9762\u7684\u6765\u6E90\uFF0C\u4E0D\u7528\u624B\u52A8\u5207\u6362\u3002" },
+            { title: "\u9700\u8981\u65F6\u518D\u8BFB\u53D6\u7F51\u9875\u6B63\u6587", desc: "\u5148\u7ED9\u51FA\u53EF\u9760\u7684\u641C\u7D22\u6765\u6E90\uFF1B\u9700\u8981\u8BE6\u7EC6\u5185\u5BB9\u65F6\uFF0C\u518D\u6253\u5F00\u7F51\u9875\u5E76\u628A\u6B63\u6587\u6574\u7406\u597D\u3002" },
+            { title: "\u770B\u8FC7\u7684\u7F51\u9875\u77ED\u6682\u4FDD\u5B58", desc: "\u521A\u770B\u8FC7\u7684\u7F51\u9875\u4F1A\u77ED\u6682\u8BB0\u4F4F\uFF0C\u91CD\u590D\u67E5\u770B\u66F4\u5FEB\uFF1B\u8FC7\u671F\u540E\u81EA\u52A8\u6E05\u7406\uFF0C\u4E0D\u5360\u7A7A\u95F4\u3002" }
+          ],
+          footnote: "\u9700\u8981\u8C03\u6574\u6765\u6E90\u6216\u9AD8\u7EA7\u9009\u9879\u65F6\uFF0C\u518D\u6253\u5F00\u201C\u9AD8\u7EA7\u8BBE\u7F6E\u201D\u3002\u5E73\u65F6\u8FD9\u91CC\u4E0D\u7528\u6539\u3002"
+        },
+        advanced: {
+          title: "\u9AD8\u7EA7\u8BBE\u7F6E",
+          desc: "\u4E0B\u9762\u7684\u9009\u9879\u4E00\u822C\u4E0D\u7528\u6539\u3002\u9ED8\u8BA4\u7B56\u7565\u5DF2\u7ECF\u9002\u5408\u5927\u591A\u6570\u4EBA\uFF1B\u5C55\u5F00\u54EA\u4E00\u9879\uFF0C\u5C31\u6539\u54EA\u4E00\u9879\u3002",
+          resetTitle: "\u6062\u590D\u521D\u59CB\u8BBE\u7F6E",
+          resetDesc: "\u628A\u6240\u6709\u9009\u9879\u6062\u590D\u5230\u63A8\u8350\u72B6\u6001\u3002\u5DF2\u7ECF\u63A5\u901A\u7684\u539F\u751F\u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\u4E0D\u4F1A\u88AB\u65AD\u5F00\u3002",
+          resetButton: "\u6062\u590D\u521D\u59CB\u8BBE\u7F6E",
+          resetConfirm: "\u786E\u8BA4\u6062\u590D",
+          resetCancel: "\u53D6\u6D88"
+        },
+        sections: {
+          strategy: "\u641C\u7D22\u65B9\u5F0F",
+          sources: "\u641C\u7D22\u6765\u6E90",
+          tools: "\u5DE5\u5177\u4E0E\u914D\u5408",
+          daily: "\u65E5\u5E38\u504F\u597D",
+          web: "\u7F51\u9875\u8BFB\u53D6\u4E0E\u7F13\u5B58",
+          expert: "\u4E13\u5BB6\u9009\u9879"
+        },
+        integration: {
+          note: "\u63A5\u901A\u540E\uFF0CDSH \u81EA\u5E26\u7684\u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\u4F1A\u76F4\u63A5\u4F7F\u7528 Easy Search\u3002",
+          search: "DSH \u641C\u7D22",
+          fetch: "\u7F51\u9875\u8BFB\u53D6",
+          integrated: "\u5DF2\u63A5\u901A",
+          native: "DSH \u9ED8\u8BA4",
+          nativeAuto: "\u81EA\u52A8\u9009\u62E9",
+          external: "\u5176\u4ED6\u670D\u52A1",
+          connect: "\u6539\u7528 Easy Search",
+          restore: "\u6539\u56DE DSH \u9ED8\u8BA4",
+          current: (id3) => `\u5F53\u524D\uFF1A${id3}`
+        },
+        strategy: {
+          desc: "\u9ED8\u8BA4\u7684\u201C\u81EA\u52A8\u9009\u62E9\u201D\u9002\u5408\u7EDD\u5927\u591A\u6570\u95EE\u9898\u3002\u60F3\u591A\u770B\u51E0\u4E2A\u6765\u6E90\u65F6\uFF0C\u518D\u8003\u8651\u53E6\u5916\u4E24\u79CD\u65B9\u5F0F\u3002",
+          auto: "\u81EA\u52A8\u9009\u62E9",
+          autoDesc: "\u6309\u95EE\u9898\u548C\u8BED\u8A00\u81EA\u52A8\u6311\u6765\u6E90\uFF0C\u641C\u4E0D\u5230\u65F6\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A\u3002",
+          multi: "\u591A\u627E\u51E0\u4E2A\u6765\u6E90",
+          multiDesc: "\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF0C\u628A\u91CD\u590D\u7ED3\u679C\u5408\u5E76\uFF0C\u9002\u5408\u60F3\u591A\u770B\u51E0\u79CD\u8BF4\u6CD5\u65F6\u3002",
+          single: "\u56FA\u5B9A\u4F18\u5148\u6765\u6E90",
+          singleDesc: "\u5148\u67E5\u4F60\u6307\u5B9A\u7684\u6765\u6E90\uFF1B\u5B83\u6682\u65F6\u4E0D\u53EF\u7528\u65F6\uFF0C\u4ECD\u7136\u4F1A\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A\u3002",
+          singleLabel: "\u4F18\u5148\u6765\u6E90",
+          fallbackTitle: "\u5907\u7528\u987A\u5E8F",
+          fallbackCount: (n) => `${n} \u4E2A\u6765\u6E90`,
+          fallbackDesc: "\u524D\u9762\u7684\u6765\u6E90\u4F1A\u5148\u5C1D\u8BD5\uFF0C\u4E0D\u53EF\u7528\u65F6\u518D\u4F9D\u6B21\u5F80\u540E\u3002\u5E73\u65F6\u4E0D\u7528\u6539\u3002",
+          fallbackHint: "\u53EA\u5F71\u54CD\u201C\u81EA\u52A8\u9009\u62E9\u201D\u548C\u201C\u591A\u627E\u51E0\u4E2A\u6765\u6E90\u201D\u65F6\u5C1D\u8BD5\u7684\u5148\u540E\u987A\u5E8F\u3002",
+          moveUp: "\u4E0A\u79FB",
+          moveDown: "\u4E0B\u79FB",
+          disabled: "\u672A\u5F00\u542F",
+          recommended: "\u63A8\u8350"
+        },
+        sources: {
+          desc: "\u9ED8\u8BA4\u5DF2\u7ECF\u6311\u597D\u53EF\u76F4\u63A5\u4F7F\u7528\u7684\u514D\u8D39\u6765\u6E90\uFF0C\u4E0D\u9700\u8981\u9010\u4E2A\u8BBE\u7F6E\u3002\u53EA\u6709\u60F3\u5173\u95ED\u67D0\u4E2A\u6765\u6E90\uFF0C\u6216\u589E\u52A0\u81EA\u5EFA\u5B9E\u4F8B\u65F6\u624D\u9700\u8981\u4FEE\u6539\u3002",
+          enabledCount: (enabled, total) => `\u5DF2\u5F00\u542F ${enabled} / ${total}`,
+          defaultBadge: "\u63A8\u8350",
+          instanceBadge: "\u9700\u914D\u7F6E",
+          cliBadge: "\u9700\u5B89\u88C5",
+          cooling: (s) => `\u6682\u65F6\u7E41\u5FD9\uFF0C\u7EA6 ${s} \u79D2\u540E\u81EA\u52A8\u6062\u590D`,
+          test: "\u6D4B\u8BD5",
+          testing: "\u6D4B\u8BD5\u4E2D\u2026",
+          testAll: "\u6D4B\u8BD5\u5DF2\u5F00\u542F\u7684\u6765\u6E90",
+          testAllBusy: "\u6B63\u5728\u6D4B\u8BD5\u2026",
+          testPassed: (passed, total) => `\u53EF\u7528 ${passed} / ${total}`,
+          testOk: (count2, ms) => `\u80FD\u627E\u5230 ${count2} \u6761\u7ED3\u679C\uFF0C\u7528\u65F6 ${ms} \u6BEB\u79D2`,
+          testFail: "\u8FD9\u6B21\u6CA1\u6709\u8FD4\u56DE\u7ED3\u679C",
+          instanceHint: "\u9700\u8981\u5148\u5728\u201C\u4E13\u5BB6\u9009\u9879\u201D\u91CC\u586B\u5199\u81EA\u5EFA\u5B9E\u4F8B\u5730\u5740\u3002",
+          cliHint: "\u9700\u8981\u5148\u5728\u672C\u673A\u5B89\u88C5\u5E76\u767B\u5F55\u5BF9\u5E94\u5DE5\u5177\uFF0C\u63D2\u4EF6\u624D\u80FD\u8C03\u7528\u3002",
+          unconfiguredBadge: "\u5F85\u914D\u7F6E",
+          turnOn: (name) => `\u5F00\u542F ${name}`,
+          turnOff: (name) => `\u5173\u95ED ${name}`
+        },
+        tools: {
+          desc: "\u8FD9\u4E9B\u80FD\u529B\u9ED8\u8BA4\u5168\u90E8\u5F00\u542F\uFF0C\u6A21\u578B\u4F1A\u5728\u5408\u9002\u7684\u65F6\u5019\u81EA\u5DF1\u4F7F\u7528\uFF0C\u4E0D\u9700\u8981\u9010\u4E2A\u9009\u62E9\u3002\u53EA\u6709\u60F3\u51CF\u5C11\u67D0\u4E2A\u80FD\u529B\u65F6\u518D\u5173\u95ED\u3002",
+          capabilitiesTitle: "\u53EF\u7528\u80FD\u529B",
+          toolboxTitle: "\u7CBE\u7B80\u5DE5\u5177\u5217\u8868",
+          toolboxDesc: "\u53EA\u7ED9\u6A21\u578B\u4E00\u4E2A\u603B\u5165\u53E3\uFF0C\u7531\u5B83\u6309\u9700\u8C03\u7528\u5176\u4ED6\u80FD\u529B\u3002\u901A\u5E38\u4FDD\u6301\u5173\u95ED\u5373\u53EF\uFF1B\u5DE5\u5177\u5F88\u591A\u6216\u4E0A\u4E0B\u6587\u7A7A\u95F4\u7D27\u5F20\u65F6\u518D\u6253\u5F00\u3002",
+          toolboxBadge: "\u7CBE\u7B80",
+          turnOn: (name) => `\u5F00\u542F ${name}`,
+          turnOff: (name) => `\u5173\u95ED ${name}`,
+          toolboxActive: "\u5DF2\u5F00\u542F\uFF1A\u5176\u4ED6\u80FD\u529B\u6536\u8FDB\u4E00\u4E2A\u603B\u5165\u53E3",
+          toolboxInactive: "\u5DF2\u5173\u95ED\uFF1A\u6BCF\u4E2A\u80FD\u529B\u5355\u72EC\u63D0\u4F9B\uFF0C\u6A21\u578B\u66F4\u5BB9\u6613\u76F4\u63A5\u4F7F\u7528",
+          enabledCount: (enabled, total) => `\u5DF2\u5F00\u542F ${enabled} / ${total} \u9879\u80FD\u529B`
+        },
+        toolCopy: {
+          advanced_search: { name: "\u9AD8\u7EA7\u641C\u7D22", desc: "\u6309\u65F6\u95F4\u6216\u6307\u5B9A\u6765\u6E90\u641C\u7D22\u7F51\u9875\u3002" },
+          multi_search: { name: "\u591A\u6765\u6E90\u4E00\u8D77\u641C", desc: "\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF0C\u5408\u5E76\u91CD\u590D\u7ED3\u679C\u3002" },
+          platform_search: { name: "\u7AD9\u5185\u641C\u7D22", desc: "\u5728 GitHub\u3001\u77E5\u4E4E\u3001B \u7AD9\u3001Reddit \u7B49\u5E73\u53F0\u5185\u67E5\u627E\u5185\u5BB9\u3002" },
+          video_search: { name: "\u89C6\u9891\u641C\u7D22", desc: "\u67E5\u627E\u89C6\u9891\u94FE\u63A5\u548C\u76F8\u5173\u8BF4\u660E\u3002" },
+          weather: { name: "\u5929\u6C14", desc: "\u67E5\u8BE2\u5F53\u524D\u5929\u6C14\u548C\u672A\u6765\u51E0\u5929\u7684\u9884\u62A5\u3002" },
+          free_search_test: { name: "\u6765\u6E90\u68C0\u67E5", desc: "\u68C0\u67E5\u5DF2\u5F00\u542F\u7684\u641C\u7D22\u6765\u6E90\u662F\u5426\u53EF\u7528\u3002" },
+          research: { name: "\u4E13\u9898\u8D44\u6599\u6574\u7406", desc: "\u56F4\u7ED5\u4E00\u4E2A\u95EE\u9898\u641C\u7D22\u591A\u4E2A\u6765\u6E90\u3001\u8BFB\u53D6\u6B63\u6587\u5E76\u6574\u7406\u4F9D\u636E\u3002" },
+          cache_search: { name: "\u5DF2\u8BFB\u7F51\u9875\u67E5\u627E", desc: "\u5728\u6700\u8FD1\u8BFB\u8FC7\u7684\u7F51\u9875\u6B63\u6587\u4E2D\u67E5\u627E\u5185\u5BB9\u3002" },
+          domain_search: { name: "\u4E13\u95E8\u6570\u636E\u67E5\u8BE2", desc: "\u67E5\u8BE2\u8F6F\u4EF6\u5305\u3001\u8BBA\u6587\u3001\u6F0F\u6D1E\u516C\u544A\u3001\u91D1\u878D\u548C\u65B0\u95FB\u7B49\u516C\u5F00\u8D44\u6599\u3002" },
+          scholar_fulltext: { name: "\u8BBA\u6587\u5168\u6587", desc: "\u627E\u5230\u5E76\u8BFB\u53D6\u516C\u5F00\u7684\u8BBA\u6587\u6B63\u6587\u3002" },
+          scholar_citations: { name: "\u8BBA\u6587\u5F15\u7528", desc: "\u67E5\u8BE2\u4E00\u7BC7\u8BBA\u6587\u5F15\u7528\u4E86\u8C01\uFF0C\u4EE5\u53CA\u88AB\u8C01\u5F15\u7528\u3002" }
+        },
+        daily: {
+          desc: "\u53EA\u4FDD\u7559\u5927\u591A\u6570\u4EBA\u4F1A\u7528\u5230\u7684\u9009\u9879\u3002\u5176\u4F59\u9009\u9879\u5728\u201C\u4E13\u5BB6\u9009\u9879\u201D\u91CC\u3002",
+          safeSearch: "\u7ED3\u679C\u8FC7\u6EE4",
+          safeOff: "\u4E0D\u8FC7\u6EE4",
+          safeModerate: "\u8FC7\u6EE4\u660E\u663E\u4E0D\u9002\u5185\u5BB9",
+          safeStrict: "\u4E25\u683C\u8FC7\u6EE4",
+          lang: "\u641C\u7D22\u8BED\u8A00",
+          uiLang: "\u754C\u9762\u8BED\u8A00",
+          uiAuto: "\u8DDF\u968F DSH",
+          langZh: "\u7B80\u4F53\u4E2D\u6587",
+          langEn: "English",
+          langJa: "\u65E5\u672C\u8A9E",
+          langDe: "Deutsch",
+          langFr: "Fran\xE7ais",
+          langEs: "Espa\xF1ol",
+          langRu: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+          langKo: "\uD55C\uAD6D\uC5B4"
+        },
+        web: {
+          desc: "\u9700\u8981\u8BFB\u53D6\u7F51\u9875\u65F6\uFF0C\u4F1A\u81EA\u52A8\u6309\u987A\u5E8F\u5C1D\u8BD5\u3002\u65E5\u5E38\u4F7F\u7528\u4FDD\u6301\u5F00\u542F\u5373\u53EF\u3002",
+          browserFetch: "\u7528\u672C\u673A\u6D4F\u89C8\u5668\u8865\u8BFB",
+          browserFetchDesc: "\u9047\u5230\u9700\u8981\u8FD0\u884C\u811A\u672C\u6216\u9A8C\u8BC1\u7684\u7F51\u9875\u65F6\uFF0C\u81EA\u52A8\u7528\u672C\u673A Chrome \u6216 Edge \u6253\u5F00\uFF0C\u8BFB\u53D6\u66F4\u5B8C\u6574\u7684\u5185\u5BB9\u3002",
+          parallelFetch: "\u533F\u540D\u5907\u7528\u901A\u9053",
+          parallelFetchDesc: "\u672C\u673A\u8BFB\u53D6\u5931\u8D25\u65F6\uFF0C\u628A\u4E0D\u542B\u67E5\u8BE2\u53C2\u6570\u7684\u7F51\u5740\u4EA4\u7ED9 Parallel \u7684\u514D\u8D39\u533F\u540D\u901A\u9053\u518D\u8BD5\u4E00\u6B21\uFF1B\u4E0D\u53D1\u9001\u4EFB\u4F55\u5BC6\u94A5\u3002",
+          extract: "\u53EA\u4FDD\u7559\u6B63\u6587",
+          extractDesc: "\u53BB\u6389\u7F51\u9875\u91CC\u7684\u5BFC\u822A\u3001\u5E7F\u544A\u548C\u4FA7\u680F\uFF0C\u53EA\u7559\u4E0B\u5BF9\u56DE\u7B54\u6709\u7528\u7684\u6B63\u6587\u3002",
+          cacheEnable: "\u8BB0\u4F4F\u770B\u8FC7\u7684\u7F51\u9875",
+          cacheDesc: "\u5728\u4FDD\u7559\u65F6\u95F4\u5185\uFF0C\u91CD\u590D\u67E5\u770B\u540C\u4E00\u7F51\u9875\u4F1A\u66F4\u5FEB\uFF1B\u8FC7\u671F\u4F1A\u81EA\u52A8\u6E05\u7406\u3002",
+          cacheSize: (n) => `\u5F53\u524D\u4FDD\u5B58\u4E86 ${n} \u4E2A\u7F51\u9875`,
+          clearCache: "\u6E05\u7A7A\u5DF2\u4FDD\u5B58\u7F51\u9875"
+        },
+        expert: {
+          desc: "\u53EA\u6709\u6392\u67E5\u95EE\u9898\u3001\u8FFD\u6C42\u66F4\u7EC6\u7684\u63A7\u5236\uFF0C\u6216\u4F7F\u7528\u81EA\u5EFA\u670D\u52A1\u65F6\u624D\u9700\u8981\u4FEE\u6539\u3002",
+          performanceTitle: "\u901F\u5EA6\u4E0E\u7ED3\u679C\u6570\u91CF",
+          performanceDesc: "\u9ED8\u8BA4\u503C\u5DF2\u7ECF\u5E73\u8861\u4E86\u901F\u5EA6\u548C\u7ED3\u679C\u6570\u91CF\u3002",
+          maxEngines: "\u540C\u65F6\u67E5\u8BE2\u7684\u6765\u6E90\u6570",
+          maxEnginesHint: "\u5728\u201C\u591A\u627E\u51E0\u4E2A\u6765\u6E90\u201D\u65F6\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF081\u201318\uFF09\u3002\u9ED8\u8BA4 4 \u4E2A\u3002",
+          minSources: "\u81F3\u5C11\u5C1D\u8BD5\u7684\u6765\u6E90\u6570",
+          minSourcesHint: "\u591A\u6765\u6E90\u6A21\u5F0F\u4E0B\uFF0C\u5C3D\u91CF\u5B8C\u6210\u8FD9\u4E48\u591A\u6B21\u6765\u6E90\u5C1D\u8BD5\uFF081\u201310\uFF09\u3002\u9ED8\u8BA4 2 \u4E2A\u3002",
+          maxResults: "\u6700\u591A\u8FD4\u56DE\u591A\u5C11\u6761\u7ED3\u679C",
+          maxResultsHint: "\u591A\u6765\u6E90\u6A21\u5F0F\u9ED8\u8BA4\u8FD4\u56DE\u7684\u7ED3\u679C\u6570\u91CF\uFF081\u2013100\uFF09\u3002\u9ED8\u8BA4 20 \u6761\u3002",
+          budgetMs: "\u5355\u6B21\u641C\u7D22\u65F6\u95F4\u4E0A\u9650\uFF08\u6BEB\u79D2\uFF09",
+          budgetMsHint: "\u7B49\u5F85\u591A\u4E2A\u6765\u6E90\u7684\u603B\u65F6\u95F4\uFF0C\u8D85\u65F6\u4F1A\u5E26\u7740\u5DF2\u6709\u7ED3\u679C\u8FD4\u56DE\uFF081000\u2013120000\uFF09\u3002\u9ED8\u8BA4 30000\u3002",
+          cacheTtl: "\u7F51\u9875\u8BB0\u4F4F\u591A\u4E45\uFF08\u5206\u949F\uFF09",
+          cacheTtlHint: "0\u201360 \u5206\u949F\uFF1B\u586B 0 \u7B49\u540C\u4E8E\u5173\u95ED\u7F13\u5B58\u3002\u9ED8\u8BA4 5 \u5206\u949F\u3002",
+          networkTitle: "\u81EA\u5EFA\u670D\u52A1\u4E0E\u7F51\u7EDC",
+          networkDesc: "\u53EA\u6709\u4F7F\u7528\u81EA\u5DF1\u7684 SearXNG / Degoog\u3001\u9700\u8981\u4EE3\u7406\uFF0C\u6216\u8981\u9650\u5236\u67D0\u4E9B\u7F51\u7AD9\u65F6\u624D\u7528\u4FEE\u6539\u3002",
+          searxng: "SearXNG \u5B9E\u4F8B\u5730\u5740",
+          degoog: "Degoog \u5B9E\u4F8B\u5730\u5740",
+          instancesHint: "\u591A\u4E2A\u5730\u5740\u7528\u82F1\u6587\u9017\u53F7\u9694\u5F00\u3002\u7559\u7A7A\u65F6\uFF0C\u5BF9\u5E94\u6765\u6E90\u4F1A\u81EA\u52A8\u8DF3\u8FC7\u3002",
+          blocked: "\u4E0D\u60F3\u51FA\u73B0\u7684\u7F51\u7AD9",
+          blockedHint: "\u591A\u4E2A\u57DF\u540D\u7528\u82F1\u6587\u9017\u53F7\u9694\u5F00\uFF0C\u641C\u7D22\u7ED3\u679C\u548C\u7F51\u9875\u8BFB\u53D6\u90FD\u4F1A\u8DF3\u8FC7\u3002",
+          proxy: "\u7F51\u7EDC\u4EE3\u7406",
+          proxyPlaceholder: "\u4F8B\u5982 http://127.0.0.1:7890\uFF0C\u7559\u7A7A\u5C31\u8DDF\u968F\u7CFB\u7EDF",
+          browserPath: "\u6D4F\u89C8\u5668\u7A0B\u5E8F\u4F4D\u7F6E",
+          browserPathPlaceholder: "\u7559\u7A7A\u4F1A\u81EA\u52A8\u5BFB\u627E Chrome \u6216 Edge",
+          regionalTitle: "\u5730\u533A\u4E0E\u63D0\u793A\u8BED\u8A00",
+          regionalDesc: "\u901A\u5E38\u4FDD\u6301\u9ED8\u8BA4\u5373\u53EF\u3002",
+          bingMarket: "\u641C\u7D22\u5730\u533A\uFF08Bing\uFF09",
+          marketAuto: "\u81EA\u52A8\u5224\u65AD",
+          promptLanguage: "\u7ED9\u6A21\u578B\u7684\u8BF4\u660E\u8BED\u8A00",
+          promptEn: "English",
+          promptZh: "\u7B80\u4F53\u4E2D\u6587"
+        },
+        embed: {
+          open: "\u6253\u5F00\u63A7\u5236\u9762\u677F",
+          summary: "\u514D\u8D39\u641C\u7D22\u7F51\u9875\u3001\u8BFB\u53D6\u6B63\u6587\u548C\u6574\u7406\u8D44\u6599\uFF0C\u5DF2\u7ECF\u548C DSH \u81EA\u5E26\u7684\u641C\u7D22\u3001\u7F51\u9875\u8BFB\u53D6\u63A5\u597D\u3002"
+        }
+      },
+      en: {
+        brand: "Easy Search by \u5C0F\u6D0B",
+        tagline: "Search the web, read pages and research \u2014 ready out of the box.",
+        version: (v) => `v${v}`,
+        tabs: { home: "Start", advanced: "Advanced" },
+        close: "Close",
+        save: "Save settings",
+        saving: "Saving\u2026",
+        discard: "Discard changes",
+        discardDone: "Unsaved changes discarded",
+        unsaved: "You have unsaved changes",
+        readOnly: "This configuration is read-only",
+        loading: "Preparing search settings\u2026",
+        loadError: "Could not load settings. Please try again.",
+        retry: "Retry",
+        saveSuccess: "Settings saved and active",
+        saveError: "Could not save settings",
+        resetSuccess: "Restored the starting settings",
+        resetError: "Could not restore the starting settings",
+        providerSuccess: "Connection updated",
+        connectSuccess: "Connected. Just ask questions as usual.",
+        providerError: "Could not connect. Please try again.",
+        testError: "The test did not finish. Please try again later.",
+        cacheCleared: "Saved pages cleared",
+        cacheError: "Could not clear saved pages",
+        noEnabled: "Keep at least one search source turned on.",
+        home: {
+          readyTitle: "You're all set \u2014 just ask",
+          readyDesc: "When a question needs fresh information, Easy Search finds pages, reads the useful text and helps put the answer together. It is free; no sign-up or keys needed.",
+          almostTitle: "One step left and you're ready",
+          almostDesc: "DSH's own search and page reading are not fully connected yet. Connect them once, then keep asking questions as usual.",
+          connect: "Connect everything",
+          connecting: "Connecting\u2026",
+          test: "Try a search",
+          testing: "Testing\u2026",
+          testOk: "Test complete: search works and results are coming back.",
+          testFail: "No results came back this time. Please try again later.",
+          noSourcesTitle: "No search source is available yet",
+          noSourcesDesc: "Turn on at least one source in Advanced settings, then come back to test.",
+          goAdvanced: "Turn on a search source",
+          status: {
+            sources: (n) => `${n} search source${n === 1 ? "" : "s"} ready`,
+            connected: "DSH search and page reading: connected",
+            pending: "DSH search and page reading: one step left",
+            free: "Free to use, no keys needed"
+          },
+          strategyTitle: "Already set up for you",
+          strategyDesc: "No modes to pick and no sources to manage. Keep the defaults for steady results.",
+          strategies: [
+            { title: "Picks suitable sources automatically", desc: "Chinese questions prefer Chinese results; everyday questions get a fitting mix of search sources." },
+            { title: "Moves on when a source is busy", desc: "If one source is rate-limited or unavailable, the next one is tried without you switching anything." },
+            { title: "Reads full pages only when useful", desc: "First gives you sources; when details matter, it opens the pages and extracts the main text." },
+            { title: "Keeps recently viewed pages briefly", desc: "Pages you just read are remembered for a short time to make repeat lookups faster, then cleaned up automatically." }
+          ],
+          footnote: "Change sources or expert options only when you need to, under Advanced settings. Day to day, nothing here needs changing."
+        },
+        advanced: {
+          title: "Advanced settings",
+          desc: "Most people never need to change anything below. The defaults already work well; open a section only when you want to adjust it.",
+          resetTitle: "Restore starting settings",
+          resetDesc: "Restores every option to its recommended value. Your connected native search and page reading stay connected.",
+          resetButton: "Restore starting settings",
+          resetConfirm: "Confirm restore",
+          resetCancel: "Cancel"
+        },
+        sections: {
+          strategy: "Search approach",
+          sources: "Search sources",
+          tools: "Tools & integration",
+          daily: "Everyday preferences",
+          web: "Page reading & cache",
+          expert: "Expert options"
+        },
+        integration: {
+          note: "When connected, DSH's own search and page reading use Easy Search directly.",
+          search: "DSH search",
+          fetch: "Page reading",
+          integrated: "Connected",
+          native: "DSH default",
+          nativeAuto: "Automatic",
+          external: "Another service",
+          connect: "Use Easy Search",
+          restore: "Use DSH default",
+          current: (id3) => `Current: ${id3}`
+        },
+        strategy: {
+          desc: "Automatic is right for most questions. Try the other two only when you want to compare more sources.",
+          auto: "Choose automatically",
+          autoDesc: "Picks sources by question and language, and falls back automatically when needed.",
+          multi: "Look at several sources",
+          multiDesc: "Queries several sources together and merges duplicates. Useful when you want more than one view.",
+          single: "Prefer one source",
+          singleDesc: "Tries your preferred source first, then automatically falls back if it is unavailable.",
+          singleLabel: "Preferred source",
+          fallbackTitle: "Backup order",
+          fallbackCount: (n) => `${n} sources`,
+          fallbackDesc: "Earlier sources are tried first and later ones step in when needed. You normally do not need to touch this.",
+          fallbackHint: "Controls the order tried by automatic and multi-source search.",
+          moveUp: "Move up",
+          moveDown: "Move down",
+          disabled: "Off",
+          recommended: "Recommended"
+        },
+        sources: {
+          desc: "A ready-to-use set of free sources is already selected. Change this only to turn a source off or add your own self-hosted instance.",
+          enabledCount: (enabled, total) => `${enabled} of ${total} on`,
+          defaultBadge: "Recommended",
+          instanceBadge: "Needs setup",
+          cliBadge: "Needs install",
+          cooling: (s) => `Busy right now; recovers in about ${s}s`,
+          test: "Test",
+          testing: "Testing\u2026",
+          testAll: "Test enabled sources",
+          testAllBusy: "Testing\u2026",
+          testPassed: (passed, total) => `${passed} of ${total} available`,
+          testOk: (count2, ms) => `Found ${count2} result${count2 === 1 ? "" : "s"} in ${ms} ms`,
+          testFail: "No results came back this time",
+          instanceHint: "Add your self-hosted instance under Expert options first.",
+          cliHint: "Install and sign in to the matching local tool before enabling this source.",
+          unconfiguredBadge: "Needs setup",
+          turnOn: (name) => `Turn on ${name}`,
+          turnOff: (name) => `Turn off ${name}`
+        },
+        tools: {
+          desc: "Every capability is on by default and used only when relevant. Turn one off only if you want to hide it from the assistant.",
+          capabilitiesTitle: "Available capabilities",
+          toolboxTitle: "Compact tool list",
+          toolboxDesc: "Gives the assistant one entry point and lets it pick the right capability on demand. Usually leave this off; turn it on when the tool list is very long or context space is tight.",
+          toolboxBadge: "Compact",
+          turnOn: (name) => `Turn on ${name}`,
+          turnOff: (name) => `Turn off ${name}`,
+          toolboxActive: "On: other capabilities sit behind one entry point",
+          toolboxInactive: "Off: each capability is offered directly, which is easier for the assistant to pick",
+          enabledCount: (enabled, total) => `${enabled} of ${total} capabilities on`
+        },
+        toolCopy: {
+          advanced_search: { name: "Advanced search", desc: "Search pages with a time filter or a specific source." },
+          multi_search: { name: "Search several sources", desc: "Query several sources together and merge duplicate results." },
+          platform_search: { name: "Search inside sites", desc: "Look inside GitHub, Reddit, Bilibili, V2EX and other supported sites." },
+          video_search: { name: "Video search", desc: "Find videos and their descriptions." },
+          weather: { name: "Weather", desc: "Current weather and a forecast for the next few days." },
+          free_search_test: { name: "Source check", desc: "Check whether the enabled search sources respond." },
+          research: { name: "Topic research", desc: "Search several sources around one question, read the pages and collect evidence." },
+          cache_search: { name: "Search pages already read", desc: "Look inside the text of pages read recently." },
+          domain_search: { name: "Specialist data lookup", desc: "Look up packages, papers, security advisories, finance and news from public data sources." },
+          scholar_fulltext: { name: "Paper full text", desc: "Find and read open-access paper text." },
+          scholar_citations: { name: "Paper citations", desc: "See who a paper cites and who cites it." }
+        },
+        daily: {
+          desc: "Only the options most people use. Everything else is under Expert options.",
+          safeSearch: "Result filtering",
+          safeOff: "No filtering",
+          safeModerate: "Filter clearly inappropriate results",
+          safeStrict: "Strict filtering",
+          lang: "Search language",
+          uiLang: "Interface language",
+          uiAuto: "Follow DSH",
+          langZh: "\u7B80\u4F53\u4E2D\u6587",
+          langEn: "English",
+          langJa: "\u65E5\u672C\u8A9E",
+          langDe: "Deutsch",
+          langFr: "Fran\xE7ais",
+          langEs: "Espa\xF1ol",
+          langRu: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+          langKo: "\uD55C\uAD6D\uC5B4"
+        },
+        web: {
+          desc: "Page reads are attempted automatically in order. Leave these on for everyday use.",
+          browserFetch: "Use this computer's browser as backup",
+          browserFetchDesc: "For pages that need scripts or a verification step, open them with local Chrome or Edge to read the full content.",
+          parallelFetch: "Anonymous backup route",
+          parallelFetchDesc: "If local reading fails, try Parallel's free anonymous route with a URL without query parameters. No keys are sent.",
+          extract: "Keep the main text only",
+          extractDesc: "Remove navigation, adverts and sidebars, leaving the useful article text.",
+          cacheEnable: "Remember pages I've read",
+          cacheDesc: "Reading the same page again is faster within the retention time. Entries are cleaned up after expiry.",
+          cacheSize: (n) => `${n} saved page${n === 1 ? "" : "s"} right now`,
+          clearCache: "Clear saved pages"
+        },
+        expert: {
+          desc: "Only needed for troubleshooting, finer control, or when you use your own services.",
+          performanceTitle: "Speed and result count",
+          performanceDesc: "The defaults balance speed and the amount of material returned.",
+          maxEngines: "Sources queried at once",
+          maxEnginesHint: "How many sources run in parallel in multi-source search (1\u201318). Default: 4.",
+          minSources: "Sources to try at least",
+          minSourcesHint: "How many source attempts multi-source search aims to complete (1\u201310). Default: 2.",
+          maxResults: "Most results to return",
+          maxResultsHint: "Default number of merged results in multi-source search (1\u2013100). Default: 20.",
+          budgetMs: "Time limit per search (ms)",
+          budgetMsHint: "Total wait for several sources before returning what is ready (1000\u2013120000). Default: 30000.",
+          cacheTtl: "Remember pages for (minutes)",
+          cacheTtlHint: "0\u201360 minutes; 0 turns the cache off. Default: 5.",
+          networkTitle: "Self-hosted services and network",
+          networkDesc: "Only needed for your own SearXNG / Degoog, a proxy, or blocking certain sites.",
+          searxng: "SearXNG instance URLs",
+          degoog: "Degoog instance URLs",
+          instancesHint: "Separate several addresses with commas. Leave empty to skip that source.",
+          blocked: "Sites you never want to see",
+          blockedHint: "Separate domains with commas. Both search results and page reads will skip them.",
+          proxy: "Network proxy",
+          proxyPlaceholder: "For example http://127.0.0.1:7890; empty follows the system",
+          browserPath: "Browser program path",
+          browserPathPlaceholder: "Empty finds Chrome or Edge automatically",
+          regionalTitle: "Region and instruction language",
+          regionalDesc: "The defaults are usually best.",
+          bingMarket: "Search region (Bing)",
+          marketAuto: "Choose automatically",
+          promptLanguage: "Language of instructions to the model",
+          promptEn: "English",
+          promptZh: "\u7B80\u4F53\u4E2D\u6587"
+        },
+        embed: {
+          open: "Open control panel",
+          summary: "Free web search, page reading and research, connected to DSH's own search and page reading."
+        }
+      }
+    };
+    function copyFor(lang) {
+      return COPY[lang] ?? COPY.en;
+    }
+
     // src/client/styles.ts
-    var CSS = `
+    var CSS2 = `
     .es-root {
       --es-bg: var(--dsw-alias-bg-base);
       --es-surface: var(--dsw-alias-bg-layer-1);
@@ -17508,7 +20706,7 @@ window.__ModuleLoader__.load({
       --es-ink-2: var(--dsw-alias-label-secondary);
       --es-brand: var(--dsw-alias-brand-primary);
       --es-on-brand: var(--dsw-alias-bg-base);
-      --es-brand-soft: color-mix(in srgb, var(--es-brand) 11%, transparent);
+      --es-brand-soft: color-mix(in srgb, var(--es-brand) 10%, transparent);
       --es-success: var(--dsw-alias-state-success-primary);
       --es-warn: var(--dsw-alias-state-warn-primary);
       --es-error: var(--dsw-alias-state-error-primary);
@@ -17519,327 +20717,295 @@ window.__ModuleLoader__.load({
       flex-direction: column;
       color: var(--es-ink);
       background: var(--es-bg);
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 15px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .es-root *,
-    .es-root *::before,
-    .es-root *::after { box-sizing: border-box; }
-    .es-root button,
-    .es-root input,
-    .es-root textarea { font: inherit; }
+    .es-root * { box-sizing: border-box; }
+    .es-root--center { align-items: center; justify-content: center; padding: 32px; }
     .es-scroll { flex: 1; min-height: 0; overflow: auto; }
     .es-shell {
-      width: 100%;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: calc(26px + var(--dsh-frame-top-clearance, 0px)) clamp(16px, 3vw, 34px) 42px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
+      width: 100%; max-width: 1040px; margin: 0 auto;
+      padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 18px;
     }
-    .es-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 2px; }
-    .es-brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 330px; }
-    .es-brand-mark {
-      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 14px; background: var(--es-surface); border: 1px solid var(--es-border);
-      box-shadow: 0 8px 22px color-mix(in srgb, var(--es-brand) 15%, transparent); flex-shrink: 0;
-    }
+    .es-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .es-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .es-brand-mark { display: inline-flex; flex-shrink: 0; border-radius: 14px; box-shadow: 0 8px 22px color-mix(in srgb, var(--es-brand) 16%, transparent); }
     .es-brand-copy { min-width: 0; }
-    .es-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .es-title { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 680; letter-spacing: -0.02em; }
+    .es-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .es-title { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 720; letter-spacing: -0.02em; }
     .es-version {
-      font-size: 10.5px; font-weight: 650; padding: 2px 7px; border-radius: 999px;
-      background: var(--es-surface-2); border: 1px solid var(--es-border); color: var(--es-ink-2); line-height: 1.35;
+      font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--es-ink-2);
+      padding: 3px 10px; border-radius: 999px; background: var(--es-surface-2); border: 1px solid var(--es-border);
     }
-    .es-tagline { margin: 4px 0 0; font-size: 12.5px; color: var(--es-ink-2); line-height: 1.5; }
-    .es-head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-    .es-unsaved { font-size: 11.5px; color: var(--es-warn); padding: 0 4px; white-space: nowrap; }
-    .es-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
-    .es-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-      border: 1px solid var(--es-border); background: var(--es-surface); color: var(--es-ink-2);
-      font-size: 11.3px; line-height: 1.4; white-space: nowrap;
-    }
-    .es-chip.is-on {
-      color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 27%, var(--es-border));
-      background: color-mix(in srgb, var(--es-success) 7%, var(--es-surface));
-    }
-    .es-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--es-idle); flex-shrink: 0; }
-    .es-chip.is-on .es-chip-dot { background: var(--es-success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--es-success) 14%, transparent); }
-    .es-message {
-      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 10px;
-      border: 1px solid var(--es-border); background: var(--es-surface); font-size: 12.4px; line-height: 1.55;
-    }
-    .es-message--success { color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 24%, var(--es-border)); background: color-mix(in srgb, var(--es-success) 7%, var(--es-surface)); }
-    .es-message--error { color: var(--es-error); border-color: color-mix(in srgb, var(--es-error) 26%, var(--es-border)); background: color-mix(in srgb, var(--es-error) 7%, var(--es-surface)); }
-    .es-message--info { color: var(--es-ink-2); }
-    .es-message-icon { display: inline-flex; flex-shrink: 0; margin-top: 1px; }
-    .es-message-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-    .es-message-close { border: 0; background: transparent; color: inherit; opacity: 0.65; cursor: pointer; padding: 2px; display: inline-flex; border-radius: 5px; }
-    .es-message-close:hover { opacity: 1; }
-    .es-tabs-root { width: 100%; min-width: 0; }
-    .es-tabs-list-wrap { width: fit-content; max-width: 100%; }
-    .es-root .es-tabs-list {
-      background: var(--es-surface-2); border: 1px solid var(--es-border); border-radius: 12px; padding: 3px; gap: 2px;
-    }
-    .es-root .es-tab-trigger {
-      height: 32px; padding: 0 15px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--es-ink-2); gap: 6px;
-    }
-    .es-root .es-tab-trigger:hover { color: var(--es-ink); }
-    .es-root .es-tab-panel { margin-top: 14px; outline: none; }
-    .es-tab-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .es-card {
-      background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 16px;
-      padding: 18px 18px 17px; min-width: 0; box-shadow: 0 1px 2px color-mix(in srgb, var(--es-ink) 4%, transparent);
-    }
-    .es-card--soft { background: var(--es-surface-2); box-shadow: none; }
-    .es-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 13px; }
-    .es-card-heading { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 300px; }
-    .es-card-title { margin: 0; font-size: 14.5px; font-weight: 660; letter-spacing: -0.01em; line-height: 1.35; }
-    .es-card-desc { margin: 0; color: var(--es-ink-2); font-size: 12.3px; line-height: 1.55; max-width: 72ch; }
-    .es-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .es-badge {
-      display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; line-height: 1.3; font-weight: 600;
-      padding: 2px 7px; border-radius: 999px; background: var(--es-surface-2); color: var(--es-ink-2);
-      border: 1px solid var(--es-border); white-space: nowrap;
-    }
-    .es-badge--brand { background: var(--es-brand-soft); color: var(--es-brand); border-color: color-mix(in srgb, var(--es-brand) 22%, transparent); }
-    .es-badge--success { background: color-mix(in srgb, var(--es-success) 10%, var(--es-surface)); color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 22%, transparent); }
-    .es-badge--warn { background: color-mix(in srgb, var(--es-warn) 9%, var(--es-surface)); color: var(--es-warn); border-color: color-mix(in srgb, var(--es-warn) 22%, transparent); }
-    .es-badge--error { background: color-mix(in srgb, var(--es-error) 9%, var(--es-surface)); color: var(--es-error); border-color: color-mix(in srgb, var(--es-error) 22%, transparent); }
-    .es-mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    .es-mode-option {
-      position: relative; display: flex; align-items: flex-start; gap: 10px; text-align: left;
-      padding: 12px 12px 11px; border-radius: 12px; border: 1px solid var(--es-border);
-      background: var(--es-surface); color: inherit; cursor: pointer;
-      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
-    }
-    .es-mode-option:hover { border-color: var(--es-border-strong); background: var(--es-surface-2); }
-    .es-mode-option.is-active {
-      border-color: color-mix(in srgb, var(--es-brand) 55%, var(--es-border));
-      background: color-mix(in srgb, var(--es-brand) 6%, var(--es-surface));
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--es-brand) 22%, transparent);
-    }
-    .es-mode-option:focus-visible { outline: 2px solid color-mix(in srgb, var(--es-brand) 45%, transparent); outline-offset: 2px; }
-    .es-mode-icon {
-      width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--es-surface-2); color: var(--es-ink-2); flex-shrink: 0;
-    }
-    .es-mode-option.is-active .es-mode-icon { background: var(--es-brand); color: var(--es-on-brand); }
-    .es-mode-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-right: 14px; }
-    .es-mode-title { font-weight: 650; font-size: 12.8px; line-height: 1.35; }
-    .es-mode-desc { color: var(--es-ink-2); font-size: 11.5px; line-height: 1.5; }
-    .es-radio-dot {
-      position: absolute; right: 11px; top: 13px; width: 14px; height: 14px; border-radius: 50%;
-      border: 1.5px solid var(--es-border-strong); background: var(--es-surface);
-    }
-    .es-mode-option.is-active .es-radio-dot {
-      border-color: var(--es-brand);
-      background: radial-gradient(circle, var(--es-brand) 0 40%, transparent 46%);
-    }
-    .es-inline-field {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--es-border);
-    }
-    .es-inline-field .es-select-root { width: 220px; max-width: 100%; }
-    .es-inline-warning {
-      margin: 0 0 10px; padding: 8px 10px; border-radius: 8px;
-      background: color-mix(in srgb, var(--es-warn) 9%, var(--es-surface));
-      color: var(--es-warn); border: 1px solid color-mix(in srgb, var(--es-warn) 25%, transparent);
-      font-size: 12px; line-height: 1.5;
-    }
-    .es-engine-groups { display: flex; flex-direction: column; gap: 15px; }
-    .es-group-label {
-      display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
-      font-size: 11.3px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--es-ink-2);
-    }
-    .es-group-count { font-weight: 500; letter-spacing: 0; opacity: 0.8; }
-    .es-engine-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .es-engine {
-      display: flex; justify-content: space-between; gap: 9px; min-width: 0;
-      border: 1px solid var(--es-border); border-radius: 12px; padding: 11px 12px; background: var(--es-surface);
-      transition: border-color 150ms ease, background-color 150ms ease;
-    }
-    .es-engine:hover { border-color: var(--es-border-strong); }
-    .es-engine.is-on {
-      border-color: color-mix(in srgb, var(--es-brand) 27%, var(--es-border));
-      background: color-mix(in srgb, var(--es-brand) 3%, var(--es-surface));
-    }
-    .es-engine-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .es-engine-head { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
-    .es-engine-name { font-weight: 650; font-size: 12.8px; line-height: 1.35; }
-    .es-engine-id, .es-tool-id, .es-order-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.3px;
-      color: var(--es-ink-2); background: var(--es-surface-2); border-radius: 5px; padding: 0 5px; line-height: 1.65;
-    }
-    .es-engine-desc { margin: 0; color: var(--es-ink-2); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
-    .es-engine-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-    .es-engine-hint { margin: 1px 0 0; color: var(--es-warn); font-size: 11px; line-height: 1.45; }
-    .es-engine-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px; flex-shrink: 0; }
-    .es-root .es-test-btn {
-      min-width: 44px; height: 26px; padding: 0 9px; font-size: 11px; font-weight: 600; gap: 4px; color: var(--es-ink-2);
-    }
-    .es-test-result { margin: 2px 0 0; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
-    .es-test-result.is-ok { color: var(--es-success); }
-    .es-test-result.is-fail { color: var(--es-error); }
+    .es-tagline { margin: 4px 0 0; color: var(--es-ink-2); font-size: 15px; line-height: 1.5; }
+    .es-head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .es-unsaved { color: var(--es-warn); font-size: 14px; font-weight: 600; }
     .es-spin { animation: es-spin 0.9s linear infinite; }
     @keyframes es-spin { to { transform: rotate(360deg); } }
-    .es-toggle {
-      position: relative; display: inline-flex; align-items: center; flex-shrink: 0;
-      width: 38px; height: 22px; padding: 2px; border-radius: 999px;
-      border: 1px solid var(--es-border-strong); background: var(--es-surface-2); cursor: pointer;
-      transition: background-color 180ms ease, border-color 180ms ease;
+
+    .es-message {
+      display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px;
+      border: 1px solid var(--es-border); background: var(--es-surface); color: var(--es-ink); font-size: 15px; line-height: 1.5;
     }
-    .es-toggle--sm { width: 34px; height: 20px; }
-    .es-toggle.is-on { background: var(--es-brand); border-color: var(--es-brand); }
-    .es-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
-    .es-toggle:focus-visible { outline: 2px solid color-mix(in srgb, var(--es-brand) 45%, transparent); outline-offset: 2px; }
-    .es-toggle-knob {
-      width: 16px; height: 16px; border-radius: 50%; background: var(--es-on-brand);
-      box-shadow: 0 1px 2px color-mix(in srgb, var(--es-ink) 25%, transparent); transition: transform 180ms ease;
+    .es-message--success { color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 28%, var(--es-border)); background: color-mix(in srgb, var(--es-success) 7%, var(--es-surface)); }
+    .es-message--error { color: var(--es-error); border-color: color-mix(in srgb, var(--es-error) 28%, var(--es-border)); background: color-mix(in srgb, var(--es-error) 7%, var(--es-surface)); }
+    .es-message--info { color: var(--es-ink-2); }
+    .es-message-icon { display: inline-flex; flex-shrink: 0; }
+    .es-message-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .es-root .es-message-close { color: inherit; margin: -4px -8px -4px 0; }
+
+    .es-tabs-root { width: 100%; min-width: 0; }
+    .es-tabs-list-wrap { width: fit-content; max-width: 100%; }
+    .es-root .es-tabs-list { background: var(--es-surface-2); border: 1px solid var(--es-border); border-radius: 14px; padding: 4px; gap: 4px; }
+    .es-root .es-tab-panel { margin-top: 18px; outline: none; }
+    .es-tab-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .es-tab-lead { margin: 0; color: var(--es-ink-2); font-size: 15px; line-height: 1.6; max-width: 78ch; }
+
+    .es-card {
+      background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 18px;
+      padding: 24px; min-width: 0; box-shadow: 0 1px 2px color-mix(in srgb, var(--es-ink) 4%, transparent);
     }
-    .es-toggle--sm .es-toggle-knob { width: 14px; height: 14px; }
-    .es-toggle.is-on .es-toggle-knob { transform: translateX(16px); }
-    .es-toggle--sm.is-on .es-toggle-knob { transform: translateX(14px); }
-    .es-order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 320px; overflow: auto; }
-    .es-order-row { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 4px 0 6px; border-radius: 8px; }
+    .es-card--soft { background: var(--es-surface-2); box-shadow: none; }
+    .es-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .es-card-heading { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 280px; }
+    .es-card-title { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
+    .es-card-desc { margin: 0; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.6; max-width: 70ch; }
+    .es-card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .es-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 1.35; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: var(--es-surface-2); color: var(--es-ink-2);
+      border: 1px solid var(--es-border); white-space: nowrap;
+    }
+    .es-badge-icon { display: inline-flex; }
+    .es-badge--brand { background: var(--es-brand-soft); color: var(--es-brand); border-color: color-mix(in srgb, var(--es-brand) 22%, transparent); }
+    .es-badge--success { background: color-mix(in srgb, var(--es-success) 10%, var(--es-surface)); color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 24%, transparent); }
+    .es-badge--warn { background: color-mix(in srgb, var(--es-warn) 9%, var(--es-surface)); color: var(--es-warn); border-color: color-mix(in srgb, var(--es-warn) 24%, transparent); }
+    .es-badge--error { background: color-mix(in srgb, var(--es-error) 9%, var(--es-surface)); color: var(--es-error); border-color: color-mix(in srgb, var(--es-error) 24%, transparent); }
+
+    .es-inline-warning {
+      margin: 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--es-warn) 9%, var(--es-surface));
+      color: var(--es-warn); border: 1px solid color-mix(in srgb, var(--es-warn) 25%, transparent); font-size: 14.5px; line-height: 1.55;
+    }
+
+    .es-hero {
+      display: flex; flex-direction: column; gap: 22px; padding: 28px 30px; border-radius: 22px;
+      border: 1px solid var(--es-border); background: var(--es-surface);
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--es-ink) 5%, transparent);
+    }
+    .es-hero.is-ready { border-color: color-mix(in srgb, var(--es-success) 24%, var(--es-border)); background: color-mix(in srgb, var(--es-success) 4%, var(--es-surface)); }
+    .es-hero.is-pending { border-color: color-mix(in srgb, var(--es-brand) 22%, var(--es-border)); }
+    .es-hero-top { display: flex; align-items: flex-start; gap: 16px; }
+    .es-hero-icon {
+      width: 52px; height: 52px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--es-brand-soft); color: var(--es-brand);
+    }
+    .es-hero.is-ready .es-hero-icon { background: color-mix(in srgb, var(--es-success) 12%, var(--es-surface)); color: var(--es-success); }
+    .es-hero-copy { min-width: 0; }
+    .es-hero-title { margin: 0; font-size: 25px; line-height: 1.3; font-weight: 720; letter-spacing: -0.015em; }
+    .es-hero-desc { margin: 8px 0 0; color: var(--es-ink-2); font-size: 15.5px; line-height: 1.65; max-width: 68ch; }
+    .es-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .es-hero-status { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--es-border); }
+    .es-status-item { display: inline-flex; align-items: center; gap: 7px; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.5; }
+    .es-hero.is-ready .es-hero-status .es-status-item:nth-child(2) { color: var(--es-success); }
+
+    .es-strategy-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+    .es-strategy-item { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .es-strategy-icon {
+      width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--es-brand-soft); color: var(--es-brand);
+    }
+    .es-strategy-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .es-strategy-title { font-size: 15.5px; line-height: 1.45; font-weight: 650; }
+    .es-strategy-desc { color: var(--es-ink-2); font-size: 14.5px; line-height: 1.6; }
+    .es-home-foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--es-border); }
+    .es-home-note { color: var(--es-ink-2); font-size: 14px; line-height: 1.6; }
+
+    .es-sections { display: flex; flex-direction: column; gap: 12px; }
+    .es-section { border-radius: 18px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: clip; }
+    .es-root .es-section-trigger {
+      width: 100%; min-height: 76px; height: auto; padding: 16px 20px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: flex-start; gap: 14px; text-align: left;
+      white-space: normal; background: var(--es-surface); color: var(--es-ink); font-size: 15px; font-weight: 600;
+    }
+    .es-root .es-section-trigger:hover { background: color-mix(in srgb, var(--es-ink) 4%, var(--es-surface)); }
+    .es-section-icon {
+      width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--es-surface-2); color: var(--es-ink-2);
+    }
+    .es-section-heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .es-section-title { font-size: 17px; line-height: 1.4; font-weight: 680; }
+    .es-section-summary { font-size: 14px; line-height: 1.5; font-weight: 450; color: var(--es-ink-2); overflow-wrap: anywhere; }
+    .es-section-chevron { flex-shrink: 0; color: var(--es-ink-2); transition: transform 180ms ease; }
+    .es-section[data-state="open"] > .es-section-trigger .es-section-chevron { transform: rotate(180deg); }
+    .es-section-content { overflow: hidden; }
+    .es-section-content[data-state="open"] { animation: es-reveal 180ms ease-out; }
+    @keyframes es-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .es-section-inner { padding: 4px 22px 24px; border-top: 1px solid var(--es-border); }
+    .es-section-inner .es-section { background: var(--es-surface); box-shadow: none; border-radius: 14px; }
+    .es-root .es-section-inner .es-section-trigger { min-height: 64px; padding: 12px 16px; border-radius: 14px; }
+    .es-root .es-section-inner .es-section-trigger .es-section-icon { width: 34px; height: 34px; border-radius: 10px; }
+    .es-root .es-section-inner .es-section-trigger .es-section-title { font-size: 15.5px; }
+    .es-root .es-section-inner .es-section-inner { padding: 4px 18px 20px; }
+    .es-stack { display: flex; flex-direction: column; gap: 18px; padding-top: 18px; min-width: 0; }
+    .es-section-lead { margin: 0; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.65; max-width: 78ch; }
+    .es-subsection { display: flex; flex-direction: column; gap: 14px; }
+    .es-subsection-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .es-subsection-title { margin: 0 0 4px; font-size: 17px; line-height: 1.4; font-weight: 680; }
+
+    .es-root .es-input-label { padding-left: 0; font-size: 14px; font-weight: 600; color: var(--es-ink); }
+    .es-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .es-field-label { font-size: 14px; font-weight: 600; color: var(--es-ink); line-height: 1.45; }
+    .es-hint { margin: 0; color: var(--es-ink-2); font-size: 13.5px; line-height: 1.55; }
+    .es-hint--block { margin-top: -2px; }
+    .es-input-control { color: var(--es-ink); }
+    .es-root input[type="number"]::-webkit-inner-spin-button,
+    .es-root input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .es-root input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .es-select-root { width: 100%; }
+    .es-select-trigger { border-radius: 12px; }
+    .es-select-content { z-index: 80; }
+    .es-grid { display: grid; gap: 20px 22px; min-width: 0; }
+    .es-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .es-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .es-inline-setting { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: var(--es-surface-2); border: 1px solid var(--es-border); max-width: 420px; }
+    .es-inline-label { font-size: 14px; font-weight: 600; }
+
+    .es-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .es-choice {
+      position: relative; display: flex; align-items: flex-start; gap: 12px; text-align: left; min-height: 118px;
+      padding: 16px; border-radius: 15px; border: 1px solid var(--es-border); background: var(--es-surface); color: inherit; cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+    .es-choice:hover { border-color: var(--es-border-strong); background: var(--es-surface-2); }
+    .es-choice[data-state="checked"] {
+      border-color: color-mix(in srgb, var(--es-brand) 55%, var(--es-border));
+      background: color-mix(in srgb, var(--es-brand) 6%, var(--es-surface));
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--es-brand) 20%, transparent);
+    }
+    .es-choice:focus-visible { outline: 2px solid color-mix(in srgb, var(--es-brand) 55%, transparent); outline-offset: 2px; }
+    .es-choice-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--es-surface-2); color: var(--es-ink-2); flex-shrink: 0; }
+    .es-choice[data-state="checked"] .es-choice-icon { background: var(--es-brand); color: var(--es-on-brand); }
+    .es-choice-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-right: 18px; }
+    .es-choice-title { font-size: 15.5px; line-height: 1.4; font-weight: 650; }
+    .es-choice-desc { font-size: 14px; line-height: 1.55; color: var(--es-ink-2); }
+    .es-choice-indicator { position: absolute; right: 13px; top: 14px; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--es-border-strong); color: transparent; background: var(--es-surface); }
+    .es-choice[data-state="checked"] .es-choice-indicator { border-color: var(--es-brand); background: var(--es-brand); color: var(--es-on-brand); }
+
+    .es-root .es-switch {
+      position: relative; width: 48px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--es-border-strong);
+      background: var(--es-surface-2); cursor: pointer; flex-shrink: 0; transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .es-root .es-switch[data-state="checked"] { background: var(--es-brand); border-color: var(--es-brand); }
+    .es-root .es-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+    .es-root .es-switch:focus-visible { outline: 2px solid color-mix(in srgb, var(--es-brand) 50%, transparent); outline-offset: 2px; }
+    .es-switch-thumb {
+      display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--es-on-brand);
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--es-ink) 28%, transparent);
+      transform: translateX(2px); transition: transform 160ms ease;
+    }
+    .es-root .es-switch[data-state="checked"] .es-switch-thumb { transform: translateX(22px); }
+
+    .es-section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+    .es-toolbar-count { color: var(--es-ink-2); font-size: 14.5px; line-height: 1.5; }
+    .es-toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .es-source-groups { display: flex; flex-direction: column; gap: 22px; }
+    .es-group-label { font-size: 14px; font-weight: 680; color: var(--es-ink-2); margin-bottom: 10px; }
+    .es-source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .es-source { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 16px; border-radius: 15px; border: 1px solid var(--es-border); background: var(--es-surface); min-width: 0; }
+    .es-source.is-on { border-color: color-mix(in srgb, var(--es-brand) 26%, var(--es-border)); background: color-mix(in srgb, var(--es-brand) 3%, var(--es-surface)); }
+    .es-source-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .es-source-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .es-source-name { font-size: 16px; line-height: 1.4; font-weight: 660; }
+    .es-source-desc { margin: 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+    .es-source-hint { margin: 0; color: var(--es-warn); font-size: 13.5px; line-height: 1.55; }
+    .es-source-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+    .es-test-result { margin: 2px 0 0; font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+    .es-test-result.is-ok { color: var(--es-success); }
+    .es-test-result.is-fail { color: var(--es-error); }
+
+    .es-order-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 380px; overflow: auto; }
+    .es-order-row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 4px 0 8px; border-radius: 10px; font-size: 14.5px; }
     .es-order-row:hover { background: var(--es-surface-2); }
     .es-order-row.is-off { color: var(--es-ink-2); }
-    .es-order-index { width: 20px; text-align: right; font-size: 11px; color: var(--es-ink-2); font-variant-numeric: tabular-nums; }
-    .es-order-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--es-border-strong); flex-shrink: 0; }
-    .es-order-dot.is-on { background: var(--es-success); }
-    .es-order-name { font-size: 12.5px; font-weight: 550; min-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .es-order-disabled { font-size: 10.5px; color: var(--es-ink-2); }
-    .es-order-actions { margin-left: auto; display: inline-flex; gap: 2px; }
-    .es-icon-btn {
-      width: 26px; height: 26px; border: 0; background: transparent; color: var(--es-ink-2);
-      border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
-    }
-    .es-icon-btn:hover:not(:disabled) { background: var(--es-surface-2); color: var(--es-ink); }
-    .es-icon-btn:disabled { opacity: 0.3; cursor: default; }
-    .es-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
-    .es-form-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .es-form-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .es-form-grid + .es-form-grid { margin-top: 14px; }
-    .es-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .es-field--wide { grid-column: 1 / -1; }
-    .es-field-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .es-field-label { font-size: 12px; font-weight: 600; color: var(--es-ink); }
-    .es-field-hint { font-size: 11.2px; line-height: 1.5; color: var(--es-ink-2); margin-top: -1px; }
-    .es-input, .es-textarea {
-      width: 100%; border: 1px solid var(--es-border-strong); border-radius: 9px;
-      background: var(--es-surface); color: var(--es-ink); font-size: 12.5px; line-height: 1.45;
-      padding: 8px 10px; outline: none; transition: border-color 150ms ease, box-shadow 150ms ease;
-    }
-    .es-input { height: 36px; padding-top: 0; padding-bottom: 0; }
-    .es-textarea { resize: vertical; min-height: 76px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.8px; line-height: 1.55; }
-    .es-input:focus, .es-textarea:focus {
-      border-color: color-mix(in srgb, var(--es-brand) 65%, var(--es-border));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--es-brand) 14%, transparent);
-    }
-    .es-input:disabled, .es-textarea:disabled { opacity: 0.55; cursor: not-allowed; background: var(--es-surface-2); }
-    .es-input::placeholder, .es-textarea::placeholder { color: color-mix(in srgb, var(--es-ink-2) 70%, transparent); }
-    .es-select-root { position: relative; width: 100%; }
-    .es-root .es-select-trigger {
-      height: 36px; padding: 0 10px 0 11px; border-radius: 9px; border: 1px solid var(--es-border-strong);
-      background: var(--es-surface); color: var(--es-ink); font-size: 12.5px; font-weight: 500;
-    }
-    .es-root .es-select-trigger:hover { border-color: color-mix(in srgb, var(--es-brand) 45%, var(--es-border-strong)); }
-    .es-root .es-select-content {
-      border-radius: 11px; border: 1px solid var(--es-border); background: var(--es-overlay);
-      box-shadow: 0 10px 30px color-mix(in srgb, var(--es-ink) 14%, transparent); z-index: 40;
-    }
-    .es-option-row { display: flex; align-items: flex-start; gap: 11px; padding: 2px 0; }
-    .es-option-row--flush { padding: 0; }
-    .es-option-row + .es-option-row { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--es-border); }
-    .es-option-icon {
-      width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--es-brand-soft); color: var(--es-brand); flex-shrink: 0; margin-top: 1px;
-    }
-    .es-option-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .es-option-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .es-option-title { font-weight: 650; font-size: 12.8px; }
-    .es-option-desc { margin: 0; font-size: 12px; line-height: 1.55; color: var(--es-ink-2); max-width: 72ch; }
-    .es-option-state { margin: 2px 0 0; font-size: 11.3px; color: var(--es-ink-2); }
-    .es-option-state.is-on { color: var(--es-success); }
-    .es-pref-options { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--es-border); display: flex; flex-direction: column; gap: 13px; }
-    .es-pref-options .es-option-row + .es-option-row { margin-top: 0; padding-top: 13px; }
-    .es-inline-select { width: 170px; flex-shrink: 0; }
-    .es-cache-row { display: flex; align-items: flex-end; gap: 12px; margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--es-border); }
-    .es-cache-row .es-field { width: 190px; }
-    .es-integration-list { display: flex; flex-direction: column; }
-    .es-integration-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; }
-    .es-integration-row + .es-integration-row { border-top: 1px solid var(--es-border); }
-    .es-integration-row:first-child { padding-top: 0; }
-    .es-integration-row:last-child { padding-bottom: 0; }
-    .es-integration-icon {
-      width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--es-surface-2); color: var(--es-ink-2); flex-shrink: 0;
-    }
+    .es-order-index { width: 24px; text-align: right; font-size: 13.5px; color: var(--es-ink-2); font-variant-numeric: tabular-nums; }
+    .es-order-name { flex: 1; min-width: 0; font-weight: 560; }
+    .es-order-disabled { color: var(--es-ink-2); font-size: 13.5px; }
+    .es-order-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+
+    .es-panel { background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 16px; padding: 18px 20px; min-width: 0; }
+    .es-divided { padding-top: 2px; padding-bottom: 2px; }
+    .es-divided > * + * { border-top: 1px solid var(--es-border); }
+    .es-divided > .es-setting-row { padding-top: 18px; padding-bottom: 18px; }
+    .es-integration-list { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+    .es-integration-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0; }
+    .es-integration-icon { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--es-surface-2); color: var(--es-ink-2); }
     .es-integration-icon.is-on { background: color-mix(in srgb, var(--es-success) 12%, var(--es-surface)); color: var(--es-success); }
-    .es-integration-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .es-integration-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .es-integration-name { font-weight: 650; font-size: 12.8px; }
-    .es-integration-current { font-size: 11.3px; color: var(--es-ink-2); overflow-wrap: anywhere; }
-    .es-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .es-tool {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      border: 1px solid var(--es-border); border-radius: 12px; padding: 11px 12px; background: var(--es-surface);
-      opacity: 0.72; transition: opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
-    }
-    .es-tool.is-on {
-      opacity: 1; border-color: color-mix(in srgb, var(--es-brand) 24%, var(--es-border));
-      background: color-mix(in srgb, var(--es-brand) 2.5%, var(--es-surface));
-    }
-    .es-tool-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .es-tool-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .es-tool-name { font-weight: 650; font-size: 12.8px; }
-    .es-tool-desc { margin: 0; color: var(--es-ink-2); font-size: 11.5px; line-height: 1.5; }
-    .es-foot { display: flex; align-items: flex-start; gap: 6px; padding: 2px 4px 0; color: var(--es-ink-2); font-size: 11.3px; line-height: 1.5; }
-    .es-foot svg { flex-shrink: 0; margin-top: 2px; color: var(--es-success); }
-    .es-root--center { align-items: center; justify-content: center; padding: 32px; }
-    .es-state-box {
-      display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
-      padding: 24px 26px; border: 1px solid var(--es-border); background: var(--es-surface);
-      border-radius: 16px; color: var(--es-ink-2); max-width: 460px;
-    }
-    .es-state-box code { font-size: 11.5px; max-width: 100%; overflow-wrap: anywhere; }
-    .es-state-box--error strong { color: var(--es-ink); font-size: 14px; }
+    .es-integration-main { display: flex; align-items: center; gap: 10px; flex: 1 1 180px; min-width: 0; flex-wrap: wrap; }
+    .es-integration-name { font-size: 15.5px; font-weight: 620; }
+    .es-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .es-tool { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border-radius: 14px; border: 1px solid var(--es-border); background: var(--es-surface); }
+    .es-tool.is-on { border-color: color-mix(in srgb, var(--es-brand) 22%, var(--es-border)); }
+    .es-tool-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .es-tool-name { font-size: 15.5px; line-height: 1.45; font-weight: 640; }
+    .es-tool-desc { margin: 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.58; }
+
+    .es-setting-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; min-width: 0; }
+    .es-setting-icon { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--es-brand-soft); color: var(--es-brand); }
+    .es-setting-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .es-setting-title { font-size: 15.5px; line-height: 1.45; font-weight: 650; }
+    .es-setting-desc { margin: 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.6; max-width: 72ch; }
+    .es-setting-state { margin: 2px 0 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.55; }
+    .es-setting-state.is-on { color: var(--es-success); }
+    .es-cache-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; color: var(--es-ink-2); font-size: 14px; }
+
+    .es-reset-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--es-surface-2); }
+    .es-reset-copy { min-width: 0; flex: 1 1 320px; }
+    .es-reset-title { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 680; }
+    .es-reset-desc { margin: 4px 0 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.6; max-width: 66ch; }
+    .es-reset-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .es-state-box { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-width: 460px; padding: 28px; border-radius: 18px; border: 1px solid var(--es-border); background: var(--es-surface); color: var(--es-ink-2); font-size: 15px; }
+    .es-state-box strong { color: var(--es-ink); font-size: 18px; }
+    .es-state-box code { font-size: 13.5px; overflow-wrap: anywhere; }
+
     .es-root--embed { height: auto; background: transparent; }
-    .es-summary {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      border: 1px solid var(--es-border); border-radius: 14px; background: var(--es-surface);
-      padding: 14px 16px; color: var(--es-ink);
+    .es-summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 6px 2px; }
+    .es-summary-main { display: flex; align-items: flex-start; gap: 14px; min-width: 0; flex: 1 1 320px; }
+    .es-summary-mark { display: inline-flex; flex-shrink: 0; }
+    .es-summary-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .es-summary-title { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
+    .es-summary-desc { margin: 0; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.6; max-width: 68ch; }
+    .es-summary-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .es-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--es-ink-2); font-size: 13.5px; line-height: 1.4; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--es-border); background: var(--es-surface-2); }
+    .es-chip.is-on { color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 24%, var(--es-border)); background: color-mix(in srgb, var(--es-success) 7%, var(--es-surface)); }
+
+    @media (max-width: 900px) {
+      .es-shell { padding: 22px 20px 36px; }
+      .es-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .es-choice-grid { grid-template-columns: 1fr; }
+      .es-choice { min-height: 0; }
+      .es-strategy-list { grid-template-columns: 1fr; }
     }
-    .es-summary-main { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1 1 320px; }
-    .es-summary-mark { width: 34px; height: 34px; flex-shrink: 0; display: inline-flex; }
-    .es-summary-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .es-summary-title { margin: 0; font-size: 14px; font-weight: 660; }
-    .es-summary-desc { margin: 0; color: var(--es-ink-2); font-size: 12.2px; line-height: 1.5; }
-    .es-summary-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
-    @media (max-width: 760px) {
-      .es-shell { padding-left: 14px; padding-right: 14px; }
-      .es-mode-grid, .es-engine-grid, .es-tool-grid, .es-form-grid, .es-form-grid--three, .es-form-grid--four { grid-template-columns: 1fr; }
-      .es-card { padding: 15px 14px; border-radius: 14px; }
-      .es-head-actions { width: 100%; margin-left: 0; justify-content: flex-start; }
-      .es-header { gap: 10px; }
-      .es-integration-row { flex-wrap: wrap; }
-      .es-integration-row > button { margin-left: 43px; }
-      .es-cache-row { flex-wrap: wrap; }
-      .es-option-row { flex-wrap: wrap; }
-      .es-option-row > .es-toggle, .es-option-row > .es-inline-select { margin-left: 41px; }
-      .es-order-name { min-width: 5.5em; }
-    }
-    @media (max-width: 480px) {
-      .es-title { font-size: 19px; }
-      .es-engine { flex-direction: column; }
-      .es-engine-side { flex-direction: row; align-items: center; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .es-root *, .es-root *::before, .es-root *::after { transition-duration: 0.01ms !important; }
-      .es-spin { animation-duration: 2.4s; }
+    @media (max-width: 720px) {
+      .es-shell { padding: 18px 14px 30px; gap: 14px; }
+      .es-title { font-size: 23px; }
+      .es-hero { padding: 22px 18px; border-radius: 18px; }
+      .es-hero-title { font-size: 22px; }
+      .es-hero-top { gap: 12px; }
+      .es-hero-icon { width: 44px; height: 44px; border-radius: 13px; }
+      .es-card { padding: 18px 16px; border-radius: 16px; }
+      .es-section-inner { padding: 4px 16px 20px; }
+      .es-root .es-section-trigger { padding: 14px 16px; gap: 12px; min-height: 70px; }
+      .es-section-icon { width: 36px; height: 36px; border-radius: 11px; }
+      .es-source-grid, .es-tool-grid, .es-grid--2, .es-grid--3 { grid-template-columns: 1fr; }
+      .es-source { padding: 14px; }
+      .es-panel { padding: 14px 16px; }
+      .es-setting-row { gap: 12px; }
+      .es-setting-icon { width: 36px; height: 36px; border-radius: 11px; }
+      .es-head-actions { justify-content: flex-start; }
+      .es-summary { align-items: flex-start; }
     }
     `;
 
@@ -17850,8 +21016,8 @@ window.__ModuleLoader__.load({
     function cloneSettings(settings) {
       return JSON.parse(JSON.stringify(settings));
     }
-    function BrandMark({ size = 36 }) {
-      return /* @__PURE__ */ (0, import_react48.createElement)("svg", { width: size, height: size, viewBox: "0 0 36 36", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react48.createElement)("defs", null, /* @__PURE__ */ (0, import_react48.createElement)("linearGradient", { id: "es-mark-gradient", x1: "4", y1: "2", x2: "32", y2: "34", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ (0, import_react48.createElement)("stop", { stopColor: "#3B82F6" }), /* @__PURE__ */ (0, import_react48.createElement)("stop", { offset: "0.55", stopColor: "#2563EB" }), /* @__PURE__ */ (0, import_react48.createElement)("stop", { offset: "1", stopColor: "#06B6D4" }))), /* @__PURE__ */ (0, import_react48.createElement)("rect", { x: "2", y: "2", width: "32", height: "32", rx: "10", fill: "url(#es-mark-gradient)" }), /* @__PURE__ */ (0, import_react48.createElement)("circle", { cx: "16.2", cy: "16.2", r: "6.8", stroke: "white", strokeWidth: "2.6" }), /* @__PURE__ */ (0, import_react48.createElement)("path", { d: "M21.4 21.4L28.2 28.2", stroke: "white", strokeWidth: "3.2", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react48.createElement)("path", { d: "M16.2 11.8L17.35 14.95L20.5 16.1L17.35 17.25L16.2 20.4L15.05 17.25L11.9 16.1L15.05 14.95L16.2 11.8Z", fill: "white" }));
+    function BrandMark({ size = 42 }) {
+      return /* @__PURE__ */ (0, import_react57.createElement)("svg", { width: size, height: size, viewBox: "0 0 36 36", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react57.createElement)("defs", null, /* @__PURE__ */ (0, import_react57.createElement)("linearGradient", { id: "es-mark-gradient", x1: "4", y1: "2", x2: "32", y2: "34", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ (0, import_react57.createElement)("stop", { stopColor: "#3B82F6" }), /* @__PURE__ */ (0, import_react57.createElement)("stop", { offset: "0.55", stopColor: "#2563EB" }), /* @__PURE__ */ (0, import_react57.createElement)("stop", { offset: "1", stopColor: "#06B6D4" }))), /* @__PURE__ */ (0, import_react57.createElement)("rect", { x: "2", y: "2", width: "32", height: "32", rx: "10", fill: "url(#es-mark-gradient)" }), /* @__PURE__ */ (0, import_react57.createElement)("circle", { cx: "16.2", cy: "16.2", r: "6.8", stroke: "white", strokeWidth: "2.6" }), /* @__PURE__ */ (0, import_react57.createElement)("path", { d: "M21.4 21.4L28.2 28.2", stroke: "white", strokeWidth: "3.2", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react57.createElement)("path", { d: "M16.2 11.8L17.35 14.95L20.5 16.1L17.35 17.25L16.2 20.4L15.05 17.25L11.9 16.1L15.05 14.95L16.2 11.8Z", fill: "white" }));
     }
     function resolveLang(localeId, uiLang) {
       if (uiLang === "zh" || uiLang === "en") return uiLang;
@@ -17861,30 +21027,34 @@ window.__ModuleLoader__.load({
       if (typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("zh")) return "zh";
       return "en";
     }
+    function errorText(error) {
+      return error instanceof Error ? error.message : String(error);
+    }
     function EasySearchApp({ localeId }) {
-      const [state, setState] = (0, import_react48.useState)(null);
-      const [saved, setSaved] = (0, import_react48.useState)(null);
-      const [draft, setDraft] = (0, import_react48.useState)(null);
-      const [loading, setLoading] = (0, import_react48.useState)(true);
-      const [loadError, setLoadError] = (0, import_react48.useState)("");
-      const [message, setMessage] = (0, import_react48.useState)(null);
-      const [saving, setSaving] = (0, import_react48.useState)(false);
-      const [providerBusy, setProviderBusy] = (0, import_react48.useState)(false);
-      const [clearing, setClearing] = (0, import_react48.useState)(false);
-      const [testing, setTesting] = (0, import_react48.useState)(false);
-      const [resetArmed, setResetArmed] = (0, import_react48.useState)(false);
-      const [tab, setTab] = (0, import_react48.useState)("search");
-      const [tests, setTests] = (0, import_react48.useState)({});
-      const [testSummary, setTestSummary] = (0, import_react48.useState)("");
+      const [state, setState] = (0, import_react57.useState)(null);
+      const [saved, setSaved] = (0, import_react57.useState)(null);
+      const [draft, setDraft] = (0, import_react57.useState)(null);
+      const [loading, setLoading] = (0, import_react57.useState)(true);
+      const [loadError, setLoadError] = (0, import_react57.useState)("");
+      const [message, setMessage] = (0, import_react57.useState)(null);
+      const [saving, setSaving] = (0, import_react57.useState)(false);
+      const [providerBusy, setProviderBusy] = (0, import_react57.useState)(false);
+      const [clearing, setClearing] = (0, import_react57.useState)(false);
+      const [testing, setTesting] = (0, import_react57.useState)(false);
+      const [quickTesting, setQuickTesting] = (0, import_react57.useState)(false);
+      const [resetArmed, setResetArmed] = (0, import_react57.useState)(false);
+      const [tab, setTab] = (0, import_react57.useState)("home");
+      const [tests, setTests] = (0, import_react57.useState)({});
+      const [testSummary, setTestSummary] = (0, import_react57.useState)("");
       const lang = resolveLang(localeId, draft?.uiLang ?? state?.settings.uiLang);
       const t = copyFor(lang);
-      const adopt = (0, import_react48.useCallback)((next) => {
+      const adopt = (0, import_react57.useCallback)((next) => {
         setState(next);
         const snapshot = cloneSettings(next.settings);
         setSaved(snapshot);
         setDraft(cloneSettings(snapshot));
       }, []);
-      const load = (0, import_react48.useCallback)(async (signal) => {
+      const load = (0, import_react57.useCallback)(async (signal) => {
         setLoading(true);
         setLoadError("");
         try {
@@ -17892,44 +21062,47 @@ window.__ModuleLoader__.load({
           adopt(next);
         } catch (error) {
           if (error?.name === "AbortError") return;
-          setLoadError(error?.message || String(error));
+          setLoadError(errorText(error));
         } finally {
           setLoading(false);
         }
       }, [adopt]);
-      (0, import_react48.useEffect)(() => {
+      (0, import_react57.useEffect)(() => {
         const controller = new AbortController();
         void load(controller.signal);
         return () => controller.abort();
       }, [load]);
-      (0, import_react48.useEffect)(() => {
-        if (!message || message.kind !== "success") return void 0;
-        const timer = window.setTimeout(() => setMessage(null), 4500);
+      (0, import_react57.useEffect)(() => {
+        if (!message || message.kind === "error") return void 0;
+        const timer = window.setTimeout(() => setMessage(null), 5e3);
         return () => window.clearTimeout(timer);
       }, [message]);
-      (0, import_react48.useEffect)(() => {
+      (0, import_react57.useEffect)(() => {
         if (!resetArmed) return void 0;
-        const timer = window.setTimeout(() => setResetArmed(false), 5e3);
+        const timer = window.setTimeout(() => setResetArmed(false), 6e3);
         return () => window.clearTimeout(timer);
       }, [resetArmed]);
-      const dirtyPatch = (0, import_react48.useMemo)(
+      const dirtyPatch = (0, import_react57.useMemo)(
         () => saved && draft ? diffSettings(saved, draft) : {},
         [saved, draft]
       );
       const dirty = Object.keys(dirtyPatch).length > 0;
-      const patchDraft = (0, import_react48.useCallback)((patch) => {
+      const patchDraft = (0, import_react57.useCallback)((patch) => {
         if (!state?.writable) return;
         setDraft((current) => current ? { ...current, ...patch } : current);
         setResetArmed(false);
       }, [state?.writable]);
       const say = (kind, text) => setMessage({ kind, text });
-      async function saveDraft({ silent = false } = {}) {
+      function discardDraft() {
+        if (!saved) return;
+        setDraft(cloneSettings(saved));
+        setResetArmed(false);
+        say("info", t.discardDone);
+      }
+      async function saveDraft() {
         if (!state || !draft || !saved || !state.writable) return false;
         const patch = diffSettings(saved, draft);
-        if (Object.keys(patch).length === 0) {
-          if (!silent) say("info", t.savedHint);
-          return true;
-        }
+        if (Object.keys(patch).length === 0) return true;
         if (draft.enabledEngines.length === 0) {
           say("error", t.noEnabled);
           return false;
@@ -17938,10 +21111,10 @@ window.__ModuleLoader__.load({
         try {
           const next = await saveSettings(patch, state.revision);
           adopt(next);
-          if (!silent) say("success", t.saveSuccess);
+          say("success", t.saveSuccess);
           return true;
         } catch (error) {
-          say("error", `${t.saveError}: ${error?.message || String(error)}`);
+          say("error", `${t.saveError}\uFF1A${errorText(error)}`);
           return false;
         } finally {
           setSaving(false);
@@ -17960,7 +21133,7 @@ window.__ModuleLoader__.load({
           adopt(next);
           say("success", t.resetSuccess);
         } catch (error) {
-          say("error", `${t.resetError}: ${error?.message || String(error)}`);
+          say("error", `${t.resetError}\uFF1A${errorText(error)}`);
         } finally {
           setSaving(false);
         }
@@ -17982,7 +21155,33 @@ window.__ModuleLoader__.load({
           adopt(next);
           say("success", t.providerSuccess);
         } catch (error) {
-          say("error", `${t.providerError}: ${error?.message || String(error)}`);
+          say("error", `${t.providerError}\uFF1A${errorText(error)}`);
+        } finally {
+          setProviderBusy(false);
+        }
+      }
+      async function handleConnectAll() {
+        if (!state || !draft || !saved || providerBusy) return;
+        const payload = {};
+        if (!state.integration.searchIntegrated) payload.search = "easy-search";
+        if (!state.integration.fetchIntegrated) payload.fetch = "easy-search";
+        if (Object.keys(payload).length === 0) return;
+        setProviderBusy(true);
+        try {
+          const patch = diffSettings(saved, draft);
+          if (Object.keys(patch).length > 0) {
+            if (draft.enabledEngines.length === 0) {
+              say("error", t.noEnabled);
+              return;
+            }
+            const savedState = await saveSettings(patch, state.revision);
+            adopt(savedState);
+          }
+          const next = await setWebProvider(payload);
+          adopt(next);
+          say("success", t.connectSuccess);
+        } catch (error) {
+          say("error", `${t.providerError}\uFF1A${errorText(error)}`);
         } finally {
           setProviderBusy(false);
         }
@@ -17995,7 +21194,7 @@ window.__ModuleLoader__.load({
           setState((current) => current ? { ...current, cacheSize: next.cacheSize, engines: next.engines } : current);
           say("success", t.cacheCleared);
         } catch (error) {
-          say("error", `${t.cacheError}: ${error?.message || String(error)}`);
+          say("error", `${t.cacheError}\uFF1A${errorText(error)}`);
         } finally {
           setClearing(false);
         }
@@ -18017,50 +21216,66 @@ window.__ModuleLoader__.load({
             for (const item of result.results) next[item.engine] = item;
             return next;
           });
-          setTestSummary(t.search.testPassed(result.ok, result.tested));
+          setTestSummary(t.sources.testPassed(result.ok, result.tested));
         } catch (error) {
           setTests((current) => {
             const next = { ...current };
             for (const id3 of engines) if (next[id3] === "pending") delete next[id3];
             return next;
           });
-          say("error", `${t.testError}: ${error?.message || String(error)}`);
+          say("error", `${t.testError}\uFF1A${errorText(error)}`);
         } finally {
           setTesting(false);
         }
       }
-      const styleNode = /* @__PURE__ */ (0, import_react48.createElement)("style", null, CSS + BEUI_CSS);
+      async function handleQuickTest() {
+        if (quickTesting || !state || !draft) return;
+        const enabled = new Set(draft.enabledEngines);
+        const preferred = ["bing", "anysearch", "ddg", "exa", "tavily"].filter((id3) => enabled.has(id3));
+        const picks = (preferred.length > 0 ? preferred : [...draft.enabledEngines]).slice(0, 3);
+        if (picks.length === 0) {
+          say("error", t.noEnabled);
+          return;
+        }
+        setQuickTesting(true);
+        try {
+          const result = await runEngineTest({ engines: picks, query: "DeepSeek Harness" });
+          say(result.ok > 0 ? "success" : "error", result.ok > 0 ? t.home.testOk : t.home.testFail);
+        } catch (error) {
+          say("error", `${t.testError}\uFF1A${errorText(error)}`);
+        } finally {
+          setQuickTesting(false);
+        }
+      }
+      const styleNode = /* @__PURE__ */ (0, import_react57.createElement)("style", null, CSS2 + BEUI_CSS);
       if (loading && !state) {
-        return /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-root es-root--center" }, styleNode, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-state-box", role: "status" }, /* @__PURE__ */ (0, import_react48.createElement)(LoaderCircle, { size: 22, className: "es-spin", "aria-hidden": "true" }), /* @__PURE__ */ (0, import_react48.createElement)("span", null, t.loading)));
+        return /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-root es-root--center" }, styleNode, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-state-box", role: "status" }, /* @__PURE__ */ (0, import_react57.createElement)(LoaderCircle, { size: 26, className: "es-spin", "aria-hidden": "true" }), /* @__PURE__ */ (0, import_react57.createElement)("span", null, t.loading)));
       }
       if (!state || !draft || !saved) {
-        return /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-root es-root--center" }, styleNode, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-state-box es-state-box--error", role: "alert" }, /* @__PURE__ */ (0, import_react48.createElement)("strong", null, t.loadError), loadError ? /* @__PURE__ */ (0, import_react48.createElement)("code", null, loadError) : null, /* @__PURE__ */ (0, import_react48.createElement)(Button, { variant: "primary", size: "sm", onClick: () => void load() }, /* @__PURE__ */ (0, import_react48.createElement)(RefreshCw, { size: 13, "aria-hidden": "true" }), t.retry)));
+        return /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-root es-root--center" }, styleNode, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-state-box es-state-box--error", role: "alert" }, /* @__PURE__ */ (0, import_react57.createElement)("strong", null, t.loadError), loadError ? /* @__PURE__ */ (0, import_react57.createElement)("code", null, loadError) : null, /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "primary", size: "md", onClick: () => void load() }, /* @__PURE__ */ (0, import_react57.createElement)(RefreshCw, { size: 16, "aria-hidden": "true" }), t.retry)));
       }
-      const integration = state.integration;
-      const searchStatus = integration.searchIntegrated ? t.integration.integrated : integration.searchState === "native" ? t.integration.native : integration.searchState === "native-auto" ? t.integration.nativeAuto : t.integration.external;
-      const fetchStatus = integration.fetchIntegrated ? t.integration.integrated : integration.fetchState === "native" ? t.integration.native : t.integration.external;
-      return /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-root" }, styleNode, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-scroll" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-shell" }, /* @__PURE__ */ (0, import_react48.createElement)("header", { className: "es-header" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-brand" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-brand-mark" }, /* @__PURE__ */ (0, import_react48.createElement)(BrandMark, { size: 38 })), /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-brand-copy" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-title-row" }, /* @__PURE__ */ (0, import_react48.createElement)("h1", { className: "es-title" }, t.brand), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-version" }, t.version(state.version))), /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-tagline" }, t.tagline))), /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-head-actions" }, dirty ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-unsaved", role: "status" }, t.unsaved) : null, resetArmed ? /* @__PURE__ */ (0, import_react48.createElement)(import_react48.Fragment, null, /* @__PURE__ */ (0, import_react48.createElement)(Button, { variant: "ghost", size: "sm", disabled: saving, onClick: () => setResetArmed(false) }, t.cancelReset), /* @__PURE__ */ (0, import_react48.createElement)(Button, { variant: "secondary", size: "sm", disabled: saving, onClick: () => void handleReset() }, t.confirmReset)) : /* @__PURE__ */ (0, import_react48.createElement)(
-        Button,
+      return /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-root" }, styleNode, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-scroll" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-shell" }, /* @__PURE__ */ (0, import_react57.createElement)("header", { className: "es-header" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-brand" }, /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-brand-mark" }, /* @__PURE__ */ (0, import_react57.createElement)(BrandMark, null)), /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-brand-copy" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-title-row" }, /* @__PURE__ */ (0, import_react57.createElement)("h1", { className: "es-title" }, t.brand), /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-version" }, t.version(state.version))), /* @__PURE__ */ (0, import_react57.createElement)("p", { className: "es-tagline" }, t.tagline))), /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-head-actions" }, dirty ? /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-unsaved", role: "status" }, t.unsaved) : null, dirty ? /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "ghost", size: "md", disabled: saving || !state.writable, onClick: discardDraft }, /* @__PURE__ */ (0, import_react57.createElement)(Undo2, { size: 16, "aria-hidden": "true" }), t.discard) : null, dirty ? /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "primary", size: "md", disabled: saving || !state.writable, onClick: () => void saveDraft() }, saving ? /* @__PURE__ */ (0, import_react57.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react57.createElement)(Save, { size: 16, "aria-hidden": "true" }), saving ? t.saving : t.save) : null)), !state.writable ? /* @__PURE__ */ (0, import_react57.createElement)("p", { className: "es-inline-warning" }, t.readOnly) : null, message ? /* @__PURE__ */ (0, import_react57.createElement)(
+        Message,
         {
-          variant: "outline",
-          size: "sm",
-          disabled: saving || !state.writable,
-          onClick: () => void handleReset()
-        },
-        /* @__PURE__ */ (0, import_react48.createElement)(RefreshCw, { size: 13, "aria-hidden": "true" }),
-        t.reset
-      ), /* @__PURE__ */ (0, import_react48.createElement)(
-        Button,
+          kind: message.kind,
+          text: message.text,
+          onClose: () => setMessage(null),
+          closeLabel: t.close
+        }
+      ) : null, /* @__PURE__ */ (0, import_react57.createElement)(Tabs, { value: tab, onValueChange: setTab, variant: "segment", className: "es-tabs-root" }, /* @__PURE__ */ (0, import_react57.createElement)(TabsList, { className: "es-tabs-list", wrapperClassName: "es-tabs-list-wrap" }, /* @__PURE__ */ (0, import_react57.createElement)(TabsTrigger, { value: "home", className: "es-tab-trigger", icon: /* @__PURE__ */ (0, import_react57.createElement)(Sparkles, { size: 16, "aria-hidden": "true" }) }, t.tabs.home), /* @__PURE__ */ (0, import_react57.createElement)(TabsTrigger, { value: "advanced", className: "es-tab-trigger", icon: /* @__PURE__ */ (0, import_react57.createElement)(SlidersHorizontal, { size: 16, "aria-hidden": "true" }) }, t.tabs.advanced)), /* @__PURE__ */ (0, import_react57.createElement)(TabsContent, { value: "home", className: "es-tab-panel" }, /* @__PURE__ */ (0, import_react57.createElement)(
+        HomeTab,
         {
-          variant: "primary",
-          size: "sm",
-          disabled: saving || !dirty || !state.writable,
-          onClick: () => void saveDraft()
-        },
-        saving ? /* @__PURE__ */ (0, import_react48.createElement)(LoaderCircle, { size: 13, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react48.createElement)(Save, { size: 13, "aria-hidden": "true" }),
-        saving ? t.saving : t.save
-      ))), /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-meta-row" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: `es-chip${integration.searchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-chip-dot", "aria-hidden": "true" }), "web_search \xB7 ", searchStatus), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: `es-chip${integration.fetchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-chip-dot", "aria-hidden": "true" }), "web_fetch \xB7 ", fetchStatus), !state.writable ? /* @__PURE__ */ (0, import_react48.createElement)(Badge, { tone: "warn" }, t.readOnly) : null), message ? /* @__PURE__ */ (0, import_react48.createElement)(Message, { kind: message.kind, text: message.text, onClose: () => setMessage(null) }) : null, /* @__PURE__ */ (0, import_react48.createElement)(Tabs, { value: tab, onValueChange: setTab, variant: "segment", className: "es-tabs-root" }, /* @__PURE__ */ (0, import_react48.createElement)(TabsList, { className: "es-tabs-list", wrapperClassName: "es-tabs-list-wrap" }, /* @__PURE__ */ (0, import_react48.createElement)(TabsTrigger, { value: "search", className: "es-tab-trigger", icon: /* @__PURE__ */ (0, import_react48.createElement)(Search, { size: 14, "aria-hidden": "true" }) }, t.tabs.search), /* @__PURE__ */ (0, import_react48.createElement)(TabsTrigger, { value: "tools", className: "es-tab-trigger", icon: /* @__PURE__ */ (0, import_react48.createElement)(Wrench, { size: 14, "aria-hidden": "true" }) }, t.tabs.tools), /* @__PURE__ */ (0, import_react48.createElement)(TabsTrigger, { value: "prefs", className: "es-tab-trigger", icon: /* @__PURE__ */ (0, import_react48.createElement)(SlidersHorizontal, { size: 14, "aria-hidden": "true" }) }, t.tabs.prefs)), /* @__PURE__ */ (0, import_react48.createElement)(TabsContent, { value: "search", className: "es-tab-panel" }, /* @__PURE__ */ (0, import_react48.createElement)(
-        SearchTab,
+          t,
+          state,
+          draft,
+          providerBusy,
+          quickTesting,
+          onConnect: () => void handleConnectAll(),
+          onTest: () => void handleQuickTest(),
+          onOpenAdvanced: () => setTab("advanced")
+        }
+      )), /* @__PURE__ */ (0, import_react57.createElement)(TabsContent, { value: "advanced", className: "es-tab-panel" }, /* @__PURE__ */ (0, import_react57.createElement)(
+        AdvancedTab,
         {
           lang,
           t,
@@ -18070,41 +21285,27 @@ window.__ModuleLoader__.load({
           tests,
           testing,
           testSummary,
-          onTest: (engines) => void handleTest(engines)
-        }
-      )), /* @__PURE__ */ (0, import_react48.createElement)(TabsContent, { value: "tools", className: "es-tab-panel" }, /* @__PURE__ */ (0, import_react48.createElement)(
-        ToolsTab,
-        {
-          lang,
-          t,
-          state,
-          draft,
-          patchDraft,
+          onTest: (engines) => void handleTest(engines),
           providerBusy,
-          onProvider: (kind, action) => void handleProvider(kind, action)
-        }
-      )), /* @__PURE__ */ (0, import_react48.createElement)(TabsContent, { value: "prefs", className: "es-tab-panel" }, /* @__PURE__ */ (0, import_react48.createElement)(
-        PrefsTab,
-        {
-          lang,
-          t,
-          state,
-          draft,
-          patchDraft,
+          onProvider: (kind, action) => void handleProvider(kind, action),
           clearing,
-          onClearCache: () => void handleClearCache()
+          onClearCache: () => void handleClearCache(),
+          saving,
+          resetArmed,
+          onReset: () => void handleReset(),
+          onCancelReset: () => setResetArmed(false)
         }
-      ))), /* @__PURE__ */ (0, import_react48.createElement)("footer", { className: "es-foot" }, /* @__PURE__ */ (0, import_react48.createElement)(CircleCheck, { size: 13, "aria-hidden": "true" }), /* @__PURE__ */ (0, import_react48.createElement)("span", null, t.prefs.footerNote)))));
+      ))))));
     }
 
     // src/client/PluginSummary.tsx
-    var import_react49 = require("react");
+    var import_react58 = require("react");
     function BrandMark2({ size = 30 }) {
-      return /* @__PURE__ */ (0, import_react49.createElement)("svg", { width: size, height: size, viewBox: "0 0 36 36", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react49.createElement)("defs", null, /* @__PURE__ */ (0, import_react49.createElement)("linearGradient", { id: "es-summary-gradient", x1: "4", y1: "2", x2: "32", y2: "34", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ (0, import_react49.createElement)("stop", { stopColor: "#3B82F6" }), /* @__PURE__ */ (0, import_react49.createElement)("stop", { offset: "0.55", stopColor: "#2563EB" }), /* @__PURE__ */ (0, import_react49.createElement)("stop", { offset: "1", stopColor: "#06B6D4" }))), /* @__PURE__ */ (0, import_react49.createElement)("rect", { x: "2", y: "2", width: "32", height: "32", rx: "10", fill: "url(#es-summary-gradient)" }), /* @__PURE__ */ (0, import_react49.createElement)("circle", { cx: "16.2", cy: "16.2", r: "6.8", stroke: "white", strokeWidth: "2.6" }), /* @__PURE__ */ (0, import_react49.createElement)("path", { d: "M21.4 21.4L28.2 28.2", stroke: "white", strokeWidth: "3.2", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react49.createElement)("path", { d: "M16.2 11.8L17.35 14.95L20.5 16.1L17.35 17.25L16.2 20.4L15.05 17.25L11.9 16.1L15.05 14.95L16.2 11.8Z", fill: "white" }));
+      return /* @__PURE__ */ (0, import_react58.createElement)("svg", { width: size, height: size, viewBox: "0 0 36 36", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react58.createElement)("defs", null, /* @__PURE__ */ (0, import_react58.createElement)("linearGradient", { id: "es-summary-gradient", x1: "4", y1: "2", x2: "32", y2: "34", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ (0, import_react58.createElement)("stop", { stopColor: "#3B82F6" }), /* @__PURE__ */ (0, import_react58.createElement)("stop", { offset: "0.55", stopColor: "#2563EB" }), /* @__PURE__ */ (0, import_react58.createElement)("stop", { offset: "1", stopColor: "#06B6D4" }))), /* @__PURE__ */ (0, import_react58.createElement)("rect", { x: "2", y: "2", width: "32", height: "32", rx: "10", fill: "url(#es-summary-gradient)" }), /* @__PURE__ */ (0, import_react58.createElement)("circle", { cx: "16.2", cy: "16.2", r: "6.8", stroke: "white", strokeWidth: "2.6" }), /* @__PURE__ */ (0, import_react58.createElement)("path", { d: "M21.4 21.4L28.2 28.2", stroke: "white", strokeWidth: "3.2", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react58.createElement)("path", { d: "M16.2 11.8L17.35 14.95L20.5 16.1L17.35 17.25L16.2 20.4L15.05 17.25L11.9 16.1L15.05 14.95L16.2 11.8Z", fill: "white" }));
     }
     function PluginSummary({ localeId, onOpen }) {
-      const [state, setState] = (0, import_react49.useState)(null);
-      (0, import_react49.useEffect)(() => {
+      const [state, setState] = (0, import_react58.useState)(null);
+      (0, import_react58.useEffect)(() => {
         const controller = new AbortController();
         fetchState(controller.signal).then(setState).catch(() => {
         });
@@ -18112,7 +21313,7 @@ window.__ModuleLoader__.load({
       }, []);
       const lang = String(localeId ?? navigator.language ?? "").toLowerCase().startsWith("en") ? "en" : "zh";
       const t = copyFor(lang);
-      return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-root es-root--embed" }, /* @__PURE__ */ (0, import_react49.createElement)("style", null, CSS + BEUI_CSS), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-summary" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-summary-main" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-summary-mark" }, /* @__PURE__ */ (0, import_react49.createElement)(BrandMark2, null)), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-summary-copy" }, /* @__PURE__ */ (0, import_react49.createElement)("h3", { className: "es-summary-title" }, t.brand), /* @__PURE__ */ (0, import_react49.createElement)("p", { className: "es-summary-desc" }, t.embed.summary), state ? /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-summary-chips" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: `es-chip${state.integration.searchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react49.createElement)(Search, { size: 12, "aria-hidden": "true" }), "web_search \xB7 ", state.integration.searchIntegrated ? t.integration.integrated : t.integration.native), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: `es-chip${state.integration.fetchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react49.createElement)(Wrench, { size: 12, "aria-hidden": "true" }), "web_fetch \xB7 ", state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native)) : null)), /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "secondary", size: "sm", onClick: onOpen }, t.embed.open, /* @__PURE__ */ (0, import_react49.createElement)(ArrowUpRight, { size: 14, "aria-hidden": "true" }))));
+      return /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-root es-root--embed" }, /* @__PURE__ */ (0, import_react58.createElement)("style", null, CSS2 + BEUI_CSS), /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary" }, /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-main" }, /* @__PURE__ */ (0, import_react58.createElement)("span", { className: "es-summary-mark" }, /* @__PURE__ */ (0, import_react58.createElement)(BrandMark2, null)), /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-copy" }, /* @__PURE__ */ (0, import_react58.createElement)("h3", { className: "es-summary-title" }, t.brand), /* @__PURE__ */ (0, import_react58.createElement)("p", { className: "es-summary-desc" }, t.embed.summary), state ? /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-chips" }, /* @__PURE__ */ (0, import_react58.createElement)("span", { className: `es-chip${state.integration.searchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react58.createElement)(Search, { size: 14, "aria-hidden": "true" }), "web_search \xB7 ", state.integration.searchIntegrated ? t.integration.integrated : t.integration.native), /* @__PURE__ */ (0, import_react58.createElement)("span", { className: `es-chip${state.integration.fetchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react58.createElement)(Wrench, { size: 14, "aria-hidden": "true" }), "web_fetch \xB7 ", state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native)) : null)), /* @__PURE__ */ (0, import_react58.createElement)(Button, { variant: "secondary", size: "md", onClick: onOpen }, t.embed.open, /* @__PURE__ */ (0, import_react58.createElement)(ArrowUpRight, { size: 16, "aria-hidden": "true" }))));
     }
 
     // src/client/plugin.tsx
@@ -18138,11 +21339,11 @@ window.__ModuleLoader__.load({
       return lang === "zh" ? "\u5C0F\u6D0B Easy Search" : "Easy Search";
     }
     function PanelGlyph({ size = 18 }) {
-      return /* @__PURE__ */ (0, import_react50.createElement)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react50.createElement)("circle", { cx: "10.6", cy: "10.6", r: "6.1", stroke: "currentColor", strokeWidth: "1.9" }), /* @__PURE__ */ (0, import_react50.createElement)("path", { d: "M15.3 15.3L20.2 20.2", stroke: "currentColor", strokeWidth: "2.1", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react50.createElement)("path", { d: "M10.6 7.6L11.45 9.75L13.6 10.6L11.45 11.45L10.6 13.6L9.75 11.45L7.6 10.6L9.75 9.75L10.6 7.6Z", fill: "currentColor" }));
+      return /* @__PURE__ */ (0, import_react59.createElement)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react59.createElement)("circle", { cx: "10.6", cy: "10.6", r: "6.1", stroke: "currentColor", strokeWidth: "1.9" }), /* @__PURE__ */ (0, import_react59.createElement)("path", { d: "M15.3 15.3L20.2 20.2", stroke: "currentColor", strokeWidth: "2.1", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react59.createElement)("path", { d: "M10.6 7.6L11.45 9.75L13.6 10.6L11.45 11.45L10.6 13.6L9.75 11.45L7.6 10.6L9.75 9.75L10.6 7.6Z", fill: "currentColor" }));
     }
     function PanelIcon(props = {}) {
       const size = typeof props === "number" ? props : props?.size ?? 18;
-      return /* @__PURE__ */ (0, import_react50.createElement)(PanelGlyph, { size });
+      return /* @__PURE__ */ (0, import_react59.createElement)(PanelGlyph, { size });
     }
     function createPlugin() {
       return {
@@ -18155,11 +21356,11 @@ window.__ModuleLoader__.load({
             } catch {
             }
           };
-          const Page = () => /* @__PURE__ */ (0, import_react50.createElement)(EasySearchApp, { localeId: getLocaleId() });
-          const Summary = () => /* @__PURE__ */ (0, import_react50.createElement)(PluginSummary, { localeId: getLocaleId(), onOpen: openPanel });
+          const Page = () => /* @__PURE__ */ (0, import_react59.createElement)(EasySearchApp, { localeId: getLocaleId() });
+          const Summary = () => /* @__PURE__ */ (0, import_react59.createElement)(PluginSummary, { localeId: getLocaleId(), onOpen: openPanel });
           const CardSlot = (slotProps) => {
-            if (slotProps?.view === "summary") return /* @__PURE__ */ (0, import_react50.createElement)(Summary, null);
-            return /* @__PURE__ */ (0, import_react50.createElement)(Page, null);
+            if (slotProps?.view === "summary") return /* @__PURE__ */ (0, import_react59.createElement)(Summary, null);
+            return /* @__PURE__ */ (0, import_react59.createElement)(Page, null);
           };
           ctx.slots.inject("sidebar.panellist", () => ctx.slots.register(
             {
@@ -18190,7 +21391,7 @@ window.__ModuleLoader__.load({
                 name: "easy-search",
                 description: () => {
                   const lang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-                  return lang === "zh" ? "\u6253\u5F00\u5C0F\u6D0B Easy Search \u63A7\u5236\u9762\u677F" : "Open Easy Search control panel";
+                  return lang === "zh" ? "\u6253\u5F00 Easy Search \u63A7\u5236\u9762\u677F" : "Open Easy Search control panel";
                 },
                 available: () => true,
                 ui: { kind: "action", run: openPanel }
@@ -18199,7 +21400,7 @@ window.__ModuleLoader__.load({
                 name: "easy-search-engine",
                 description: () => {
                   const lang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-                  return lang === "zh" ? "\u5207\u6362 Easy Search \u7684\u641C\u7D22\u6A21\u5F0F\u6216\u5F15\u64CE" : "Switch Easy Search mode or engine";
+                  return lang === "zh" ? "\u5FEB\u901F\u5207\u6362\u641C\u7D22\u65B9\u5F0F\uFF08\u4FDD\u6301\u81EA\u52A8\u5373\u53EF\uFF09" : "Quickly switch the search approach (automatic suits most questions)";
                 },
                 available: () => true,
                 ui: {
@@ -18211,8 +21412,8 @@ window.__ModuleLoader__.load({
                     const current = state.settings.provider;
                     const engineById = new Map(state.engines.map((engine) => [engine.id, engine]));
                     const base = [
-                      { id: "auto", label: copy.search.auto, detail: copy.search.autoDesc },
-                      { id: "multi", label: copy.search.multi, detail: copy.search.multiDesc }
+                      { id: "auto", label: copy.strategy.auto, detail: copy.strategy.autoDesc },
+                      { id: "multi", label: copy.strategy.multi, detail: copy.strategy.multiDesc }
                     ];
                     const engineRows = state.settings.enabledEngines.map((id3) => {
                       const engine = engineById.get(id3);

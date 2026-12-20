@@ -45,20 +45,20 @@ export function PluginSummary({ localeId, onOpen }: { localeId: string; onOpen: 
             {state ? (
               <div className="es-summary-chips">
                 <span className={`es-chip${state.integration.searchIntegrated ? " is-on" : ""}`}>
-                  <Search size={12} aria-hidden="true" />
+                  <Search size={14} aria-hidden="true" />
                   web_search · {state.integration.searchIntegrated ? t.integration.integrated : t.integration.native}
                 </span>
                 <span className={`es-chip${state.integration.fetchIntegrated ? " is-on" : ""}`}>
-                  <Wrench size={12} aria-hidden="true" />
+                  <Wrench size={14} aria-hidden="true" />
                   web_fetch · {state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native}
                 </span>
               </div>
             ) : null}
           </div>
         </div>
-        <Button variant="secondary" size="sm" onClick={onOpen}>
+        <Button variant="secondary" size="md" onClick={onOpen}>
           {t.embed.open}
-          <ArrowUpRight size={14} aria-hidden="true" />
+          <ArrowUpRight size={16} aria-hidden="true" />
         </Button>
       </div>
     </div>

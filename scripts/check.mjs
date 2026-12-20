@@ -17,6 +17,9 @@ if (!manifest.author?.includes("小洋") || !manifest.author?.includes("shi-Yang
 if (manifest.license !== "MIT") fail("license must be MIT");
 if (!manifest.dsh?.bundle?.patch) fail("dsh.bundle.patch missing");
 if (manifest.dsh?.client?.platform !== "web") fail("dsh.client.platform must be web");
+for (const pkg of ["@radix-ui/react-switch", "@radix-ui/react-radio-group", "@radix-ui/react-collapsible"]) {
+  if (!manifest.devDependencies?.[pkg]) fail(`devDependencies missing UI primitive ${pkg}`);
+}
 for (const pkg of ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-commands"]) {
   if (!manifest.dsh?.client?.inject?.includes(pkg)) fail(`dsh.client.inject missing ${pkg}`);
 }
@@ -151,6 +154,30 @@ for (const rel of [...new Set(files)]) {
 for (const path of ["src/client/styles.ts", "src/client/beui.css"]) {
   const text = read(path);
   if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/.test(text)) fail(`${path}: fixed color literal found; use DSH theme tokens`);
+}
+const panelStyles = read("src/client/styles.ts");
+const fontSizes = [...panelStyles.matchAll(/font-size:\s*([\d.]+)px/g)].map((match) => Number(match[1]));
+if (fontSizes.some((size) => size < 13)) fail("src/client/styles.ts: panel typography must not go below 13px");
+if (/\.es-(?:textarea|toggle)\b|\.es-input\s*[{,:]|resize\s*:/.test(panelStyles)) {
+  fail("src/client/styles.ts: hand-rolled input/textarea/toggle or resizable controls are not allowed");
+}
+const uiLayer = read("src/client/components.tsx");
+for (const dependency of [
+  'from "./beui/components/motion/input.js"',
+  'from "@radix-ui/react-switch"',
+  'from "@radix-ui/react-radio-group"',
+  'from "@radix-ui/react-collapsible"',
+]) {
+  if (!uiLayer.includes(dependency)) fail(`src/client/components.tsx: missing component-library binding ${dependency}`);
+}
+// Project pages must compose the UI layer instead of hand-writing native controls.
+const projectClientFiles = [...walk("src/client").filter((rel) => rel.endsWith(".tsx") && !rel.startsWith("src/client/beui/") && !rel.includes("beui.generated"))];
+for (const rel of projectClientFiles) {
+  const text = readFileSync(resolve(root, rel), "utf8");
+  if (/<(?:button|input|textarea|select)\b/.test(text)) {
+    fail(`${rel}: raw native control found; use the BeUI/Radix wrapper layer`);
+  }
+  if (/size="sm"/.test(text)) fail(`${rel}: small library control size is not allowed in the panel`);
 }
 const panelCss = ["src/client/styles.ts", "src/client/beui.css"].map(read).join("\n");
 const definedTokens = new Set([...panelCss.matchAll(/(--es-[a-z0-9-]+)\s*:/g)].map((match) => match[1]));

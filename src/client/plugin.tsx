@@ -1,5 +1,5 @@
 /** Browser plugin: sidebar entry, main panel, plugin-manager cards and slash commands. */
-import { createElement as h } from "react";
+import { createElement as h, Fragment } from "react";
 import { EasySearchApp } from "./App.js";
 import { PluginSummary } from "./PluginSummary.js";
 import { fetchState, saveSettings } from "./bridge.js";
@@ -100,7 +100,7 @@ export default function createPlugin() {
             name: "easy-search",
             description: () => {
               const lang: UiLang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-              return lang === "zh" ? "打开小洋 Easy Search 控制面板" : "Open Easy Search control panel";
+              return lang === "zh" ? "打开 Easy Search 控制面板" : "Open Easy Search control panel";
             },
             available: () => true,
             ui: { kind: "action", run: openPanel },
@@ -109,7 +109,7 @@ export default function createPlugin() {
             name: "easy-search-engine",
             description: () => {
               const lang: UiLang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-              return lang === "zh" ? "切换 Easy Search 的搜索模式或引擎" : "Switch Easy Search mode or engine";
+              return lang === "zh" ? "快速切换搜索方式（保持自动即可）" : "Quickly switch the search approach (automatic suits most questions)";
             },
             available: () => true,
             ui: {
@@ -121,8 +121,8 @@ export default function createPlugin() {
                 const current = state.settings.provider;
                 const engineById = new Map(state.engines.map((engine) => [engine.id, engine]));
                 const base = [
-                  { id: "auto", label: copy.search.auto, detail: copy.search.autoDesc },
-                  { id: "multi", label: copy.search.multi, detail: copy.search.multiDesc },
+                  { id: "auto", label: copy.strategy.auto, detail: copy.strategy.autoDesc },
+                  { id: "multi", label: copy.strategy.multi, detail: copy.strategy.multiDesc },
                 ];
                 const engineRows = state.settings.enabledEngines.map((id) => {
                   const engine = engineById.get(id);

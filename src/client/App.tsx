@@ -2,14 +2,12 @@ import {
   createElement as h, Fragment, useCallback, useEffect, useMemo, useState,
 } from "react";
 import {
-  CheckCircle2, Loader2, RefreshCw, Save, Search, SlidersHorizontal, Wrench,
+  Loader2, RefreshCw, Save, SlidersHorizontal, Sparkles, Undo2,
 } from "lucide-react";
-import { Button } from "./beui/components/motion/button/base.js";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./beui/components/motion/tabs.js";
-import { Badge, Message, type MessageKind } from "./components.js";
-import { SearchTab } from "./tabs/SearchTab.js";
-import { ToolsTab } from "./tabs/ToolsTab.js";
-import { PrefsTab } from "./tabs/PrefsTab.js";
+import { Button, Message, type MessageKind } from "./components.js";
+import { HomeTab } from "./tabs/HomeTab.js";
+import { AdvancedTab } from "./tabs/AdvancedTab.js";
 import {
   clearCache, diffSettings, fetchState, resetSettings, runEngineTest, saveSettings,
   setWebProvider, type EasyState, type Settings, type TestResult,
@@ -26,7 +24,7 @@ function cloneSettings(settings: Settings): Settings {
   return JSON.parse(JSON.stringify(settings)) as Settings;
 }
 
-function BrandMark({ size = 36 }: { size?: number }) {
+function BrandMark({ size = 42 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
       <defs>
@@ -53,6 +51,10 @@ function resolveLang(localeId: string | undefined, uiLang: string | undefined): 
   return "en";
 }
 
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 export function EasySearchApp({ localeId }: EasySearchAppProps) {
   const [state, setState] = useState<EasyState | null>(null);
   const [saved, setSaved] = useState<Settings | null>(null);
@@ -64,8 +66,9 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
   const [providerBusy, setProviderBusy] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [testing, setTesting] = useState(false);
+  const [quickTesting, setQuickTesting] = useState(false);
   const [resetArmed, setResetArmed] = useState(false);
-  const [tab, setTab] = useState("search");
+  const [tab, setTab] = useState("home");
   const [tests, setTests] = useState<Record<string, TestResult | "pending">>({});
   const [testSummary, setTestSummary] = useState("");
 
@@ -87,7 +90,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
       adopt(next);
     } catch (error) {
       if ((error as Error)?.name === "AbortError") return;
-      setLoadError((error as Error)?.message || String(error));
+      setLoadError(errorText(error));
     } finally {
       setLoading(false);
     }
@@ -100,14 +103,14 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
   }, [load]);
 
   useEffect(() => {
-    if (!message || message.kind !== "success") return undefined;
-    const timer = window.setTimeout(() => setMessage(null), 4500);
+    if (!message || message.kind === "error") return undefined;
+    const timer = window.setTimeout(() => setMessage(null), 5000);
     return () => window.clearTimeout(timer);
   }, [message]);
 
   useEffect(() => {
     if (!resetArmed) return undefined;
-    const timer = window.setTimeout(() => setResetArmed(false), 5000);
+    const timer = window.setTimeout(() => setResetArmed(false), 6000);
     return () => window.clearTimeout(timer);
   }, [resetArmed]);
 
@@ -125,13 +128,17 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
 
   const say = (kind: MessageKind, text: string) => setMessage({ kind, text });
 
-  async function saveDraft({ silent = false }: { silent?: boolean } = {}): Promise<boolean> {
+  function discardDraft() {
+    if (!saved) return;
+    setDraft(cloneSettings(saved));
+    setResetArmed(false);
+    say("info", t.discardDone);
+  }
+
+  async function saveDraft(): Promise<boolean> {
     if (!state || !draft || !saved || !state.writable) return false;
     const patch = diffSettings(saved, draft);
-    if (Object.keys(patch).length === 0) {
-      if (!silent) say("info", t.savedHint);
-      return true;
-    }
+    if (Object.keys(patch).length === 0) return true;
     if (draft.enabledEngines.length === 0) {
       say("error", t.noEnabled);
       return false;
@@ -140,10 +147,10 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
     try {
       const next = await saveSettings(patch, state.revision);
       adopt(next);
-      if (!silent) say("success", t.saveSuccess);
+      say("success", t.saveSuccess);
       return true;
     } catch (error) {
-      say("error", `${t.saveError}: ${(error as Error)?.message || String(error)}`);
+      say("error", `${t.saveError}：${errorText(error)}`);
       return false;
     } finally {
       setSaving(false);
@@ -163,7 +170,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
       adopt(next);
       say("success", t.resetSuccess);
     } catch (error) {
-      say("error", `${t.resetError}: ${(error as Error)?.message || String(error)}`);
+      say("error", `${t.resetError}：${errorText(error)}`);
     } finally {
       setSaving(false);
     }
@@ -186,7 +193,34 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
       adopt(next);
       say("success", t.providerSuccess);
     } catch (error) {
-      say("error", `${t.providerError}: ${(error as Error)?.message || String(error)}`);
+      say("error", `${t.providerError}：${errorText(error)}`);
+    } finally {
+      setProviderBusy(false);
+    }
+  }
+
+  async function handleConnectAll() {
+    if (!state || !draft || !saved || providerBusy) return;
+    const payload: { search?: "easy-search"; fetch?: "easy-search" } = {};
+    if (!state.integration.searchIntegrated) payload.search = "easy-search";
+    if (!state.integration.fetchIntegrated) payload.fetch = "easy-search";
+    if (Object.keys(payload).length === 0) return;
+    setProviderBusy(true);
+    try {
+      const patch = diffSettings(saved, draft);
+      if (Object.keys(patch).length > 0) {
+        if (draft.enabledEngines.length === 0) {
+          say("error", t.noEnabled);
+          return;
+        }
+        const savedState = await saveSettings(patch, state.revision);
+        adopt(savedState);
+      }
+      const next = await setWebProvider(payload);
+      adopt(next);
+      say("success", t.connectSuccess);
+    } catch (error) {
+      say("error", `${t.providerError}：${errorText(error)}`);
     } finally {
       setProviderBusy(false);
     }
@@ -200,7 +234,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
       setState((current) => (current ? { ...current, cacheSize: next.cacheSize, engines: next.engines } : current));
       say("success", t.cacheCleared);
     } catch (error) {
-      say("error", `${t.cacheError}: ${(error as Error)?.message || String(error)}`);
+      say("error", `${t.cacheError}：${errorText(error)}`);
     } finally {
       setClearing(false);
     }
@@ -223,16 +257,36 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
         for (const item of result.results) next[item.engine] = item;
         return next;
       });
-      setTestSummary(t.search.testPassed(result.ok, result.tested));
+      setTestSummary(t.sources.testPassed(result.ok, result.tested));
     } catch (error) {
       setTests((current) => {
         const next = { ...current };
         for (const id of engines) if (next[id] === "pending") delete next[id];
         return next;
       });
-      say("error", `${t.testError}: ${(error as Error)?.message || String(error)}`);
+      say("error", `${t.testError}：${errorText(error)}`);
     } finally {
       setTesting(false);
+    }
+  }
+
+  async function handleQuickTest() {
+    if (quickTesting || !state || !draft) return;
+    const enabled = new Set(draft.enabledEngines);
+    const preferred = ["bing", "anysearch", "ddg", "exa", "tavily"].filter((id) => enabled.has(id));
+    const picks = (preferred.length > 0 ? preferred : [...draft.enabledEngines]).slice(0, 3);
+    if (picks.length === 0) {
+      say("error", t.noEnabled);
+      return;
+    }
+    setQuickTesting(true);
+    try {
+      const result = await runEngineTest({ engines: picks, query: "DeepSeek Harness" });
+      say(result.ok > 0 ? "success" : "error", result.ok > 0 ? t.home.testOk : t.home.testFail);
+    } catch (error) {
+      say("error", `${t.testError}：${errorText(error)}`);
+    } finally {
+      setQuickTesting(false);
     }
   }
 
@@ -243,7 +297,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
       <div className="es-root es-root--center">
         {styleNode}
         <div className="es-state-box" role="status">
-          <Loader2 size={22} className="es-spin" aria-hidden="true" />
+          <Loader2 size={26} className="es-spin" aria-hidden="true" />
           <span>{t.loading}</span>
         </div>
       </div>
@@ -257,28 +311,14 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
         <div className="es-state-box es-state-box--error" role="alert">
           <strong>{t.loadError}</strong>
           {loadError ? <code>{loadError}</code> : null}
-          <Button variant="primary" size="sm" onClick={() => void load()}>
-            <RefreshCw size={13} aria-hidden="true" />
+          <Button variant="primary" size="md" onClick={() => void load()}>
+            <RefreshCw size={16} aria-hidden="true" />
             {t.retry}
           </Button>
         </div>
       </div>
     );
   }
-
-  const integration = state.integration;
-  const searchStatus = integration.searchIntegrated
-    ? t.integration.integrated
-    : integration.searchState === "native"
-      ? t.integration.native
-      : integration.searchState === "native-auto"
-        ? t.integration.nativeAuto
-        : t.integration.external;
-  const fetchStatus = integration.fetchIntegrated
-    ? t.integration.integrated
-    : integration.fetchState === "native"
-      ? t.integration.native
-      : t.integration.external;
 
   return (
     <div className="es-root">
@@ -287,7 +327,7 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
         <div className="es-shell">
           <header className="es-header">
             <div className="es-brand">
-              <span className="es-brand-mark"><BrandMark size={38} /></span>
+              <span className="es-brand-mark"><BrandMark /></span>
               <div className="es-brand-copy">
                 <div className="es-title-row">
                   <h1 className="es-title">{t.brand}</h1>
@@ -298,69 +338,56 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
             </div>
             <div className="es-head-actions">
               {dirty ? <span className="es-unsaved" role="status">{t.unsaved}</span> : null}
-              {resetArmed ? (
-                <>
-                  <Button variant="ghost" size="sm" disabled={saving} onClick={() => setResetArmed(false)}>
-                    {t.cancelReset}
-                  </Button>
-                  <Button variant="secondary" size="sm" disabled={saving} onClick={() => void handleReset()}>
-                    {t.confirmReset}
-                  </Button>
-                </>
-              ) : (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={saving || !state.writable}
-                  onClick={() => void handleReset()}
-                >
-                  <RefreshCw size={13} aria-hidden="true" />
-                  {t.reset}
+              {dirty ? (
+                <Button variant="ghost" size="md" disabled={saving || !state.writable} onClick={discardDraft}>
+                  <Undo2 size={16} aria-hidden="true" />
+                  {t.discard}
                 </Button>
-              )}
-              <Button
-                variant="primary"
-                size="sm"
-                disabled={saving || !dirty || !state.writable}
-                onClick={() => void saveDraft()}
-              >
-                {saving ? <Loader2 size={13} className="es-spin" aria-hidden="true" /> : <Save size={13} aria-hidden="true" />}
-                {saving ? t.saving : t.save}
-              </Button>
+              ) : null}
+              {dirty ? (
+                <Button variant="primary" size="md" disabled={saving || !state.writable} onClick={() => void saveDraft()}>
+                  {saving ? <Loader2 size={16} className="es-spin" aria-hidden="true" /> : <Save size={16} aria-hidden="true" />}
+                  {saving ? t.saving : t.save}
+                </Button>
+              ) : null}
             </div>
           </header>
 
-          <div className="es-meta-row">
-            <span className={`es-chip${integration.searchIntegrated ? " is-on" : ""}`}>
-              <span className="es-chip-dot" aria-hidden="true" />
-              web_search · {searchStatus}
-            </span>
-            <span className={`es-chip${integration.fetchIntegrated ? " is-on" : ""}`}>
-              <span className="es-chip-dot" aria-hidden="true" />
-              web_fetch · {fetchStatus}
-            </span>
-            {!state.writable ? <Badge tone="warn">{t.readOnly}</Badge> : null}
-          </div>
+          {!state.writable ? <p className="es-inline-warning">{t.readOnly}</p> : null}
 
           {message ? (
-            <Message kind={message.kind} text={message.text} onClose={() => setMessage(null)} />
+            <Message
+              kind={message.kind}
+              text={message.text}
+              onClose={() => setMessage(null)}
+              closeLabel={t.close}
+            />
           ) : null}
 
           <Tabs value={tab} onValueChange={setTab} variant="segment" className="es-tabs-root">
             <TabsList className="es-tabs-list" wrapperClassName="es-tabs-list-wrap">
-              <TabsTrigger value="search" className="es-tab-trigger" icon={<Search size={14} aria-hidden="true" />}>
-                {t.tabs.search}
+              <TabsTrigger value="home" className="es-tab-trigger" icon={<Sparkles size={16} aria-hidden="true" />}>
+                {t.tabs.home}
               </TabsTrigger>
-              <TabsTrigger value="tools" className="es-tab-trigger" icon={<Wrench size={14} aria-hidden="true" />}>
-                {t.tabs.tools}
-              </TabsTrigger>
-              <TabsTrigger value="prefs" className="es-tab-trigger" icon={<SlidersHorizontal size={14} aria-hidden="true" />}>
-                {t.tabs.prefs}
+              <TabsTrigger value="advanced" className="es-tab-trigger" icon={<SlidersHorizontal size={16} aria-hidden="true" />}>
+                {t.tabs.advanced}
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="search" className="es-tab-panel">
-              <SearchTab
+            <TabsContent value="home" className="es-tab-panel">
+              <HomeTab
+                t={t}
+                state={state}
+                draft={draft}
+                providerBusy={providerBusy}
+                quickTesting={quickTesting}
+                onConnect={() => void handleConnectAll()}
+                onTest={() => void handleQuickTest()}
+                onOpenAdvanced={() => setTab("advanced")}
+              />
+            </TabsContent>
+            <TabsContent value="advanced" className="es-tab-panel">
+              <AdvancedTab
                 lang={lang}
                 t={t}
                 state={state}
@@ -370,36 +397,17 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
                 testing={testing}
                 testSummary={testSummary}
                 onTest={(engines) => void handleTest(engines)}
-              />
-            </TabsContent>
-            <TabsContent value="tools" className="es-tab-panel">
-              <ToolsTab
-                lang={lang}
-                t={t}
-                state={state}
-                draft={draft}
-                patchDraft={patchDraft}
                 providerBusy={providerBusy}
                 onProvider={(kind, action) => void handleProvider(kind, action)}
-              />
-            </TabsContent>
-            <TabsContent value="prefs" className="es-tab-panel">
-              <PrefsTab
-                lang={lang}
-                t={t}
-                state={state}
-                draft={draft}
-                patchDraft={patchDraft}
                 clearing={clearing}
                 onClearCache={() => void handleClearCache()}
+                saving={saving}
+                resetArmed={resetArmed}
+                onReset={() => void handleReset()}
+                onCancelReset={() => setResetArmed(false)}
               />
             </TabsContent>
           </Tabs>
-
-          <footer className="es-foot">
-            <CheckCircle2 size={13} aria-hidden="true" />
-            <span>{t.prefs.footerNote}</span>
-          </footer>
         </div>
       </div>
     </div>
