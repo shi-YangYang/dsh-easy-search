@@ -40,13 +40,14 @@ dsh plugin --profile desktop add dsh-easy-search
 
 ## 使用
 
-点击侧栏的 **小洋 Easy Search** 打开控制面板。面板分为三个页签：
+点击侧栏的 **小洋 Easy Search** 打开控制面板。日常只需要看 **开始使用**，高级选项全部收在 **高级设置** 里：
 
-- **搜索**：选择智能路由、并发聚合或指定引擎，开关 18 个免费搜索引擎，调整回退顺序并逐个测试引擎。
-- **工具**：管理 11 个内置工具的开关、工具箱模式，以及 DSH 原生 `web_search` / `web_fetch` 的接入状态。
-- **偏好**：设置安全搜索、Bing 市场、搜索语言与界面语言，配置实例地址、代理、缓存、浏览器抓取兜底等参数。
+- **开始使用**：一眼看清当前状态——有多少个可用的免费搜索来源、DSH 自带的搜索和网页读取是否已接通，以及是否需要填密钥（不需要）。需要操作时只有“一键接通”和“测试一下搜索”两个大按钮；其余内容用大白话说明已经替你设置好的四件事：自动选择来源、一个不行自动换下一个、需要时再读取网页正文、看过的网页短暂保存。
+- **高级设置**：默认全部收起，只有确实想调整时才展开。六个分组分别是 **搜索方式**、**搜索来源**、**工具与配合**、**日常偏好**、**网页读取与缓存**、**专家选项**。平时完全不用改；改动后页面顶部才会出现“撤销更改”和“保存设置”，保存前不会影响正在使用的配置。“恢复初始设置”也收在这里，需要二次确认。
 
-首次加载时，插件会自动把未设置或处于默认/旧版值的 `web.searchProvider` 与 `web.fetchProvider` 接到 `easy-search`；已显式选择其他提供方的配置不会被覆盖。之后可在“工具”页一键接入 Easy Search 或交还 DSH 原生提供方。
+搜索模式默认是“自动选择”，18 个免费来源中已选好可直接使用的来源，11 个能力默认全部开启，回退顺序、浏览器补读、匿名备用通道、网页缓存和安全搜索也都有内置策略，不需要小白逐项配置。想微调时：在 **搜索方式** 里改模式或备用顺序；在 **搜索来源** 里开关来源或测试；在 **工具与配合** 里管理 DSH 接入与工具开关；在 **日常偏好** 里改结果过滤、搜索语言和界面语言；在 **网页读取与缓存** 里开关浏览器补读、匿名备用通道、正文整理与缓存；性能数字、自建实例、网络代理、浏览器路径、屏蔽域名、地区与提示语言统一放进默认收起的 **专家选项**。
+
+首次加载时，插件会自动把未设置或处于默认/旧版值的 `web.searchProvider` 与 `web.fetchProvider` 接到 `easy-search`；已显式选择其他提供方的配置不会被覆盖。之后可在 **开始使用** 一键接通，或在 **高级设置 → 工具与配合** 里分别调整搜索与网页读取的接入方式。
 
 ### 原生工具
 
@@ -64,7 +65,7 @@ web_fetch("https://example.com/page")     # DSH 原生 HTTP → 本地浏览器�
 | 命令 | 作用 |
 | --- | --- |
 | `/easy-search` | 打开小洋 Easy Search 控制面板 |
-| `/easy-search-engine` | 弹出搜索模式与已启用引擎列表，选中即切换 |
+| `/easy-search-engine` | 弹出搜索方式与来源的快捷选择；保持“自动选择”即可 |
 
 ### 内置工具
 
@@ -92,7 +93,7 @@ web_fetch("https://example.com/page")     # DSH 原生 HTTP → 本地浏览器�
 - **并发聚合**：`multi` 模式与 `multi_search` 并发查询多个引擎，合并重复 URL 并按域名交错展示，便于交叉验证。
 - **研究证据包**：`research` 抓取页面正文、清理 HTML、写入本地缓存并估算证据质量；`cache_search` 按配置的保留时间（默认 5 分钟，最长 60 分钟）检索正文。
 - **网页抓取增强**：默认复用 DSH 原生 `HttpFetchProvider`；正文过短或遇到验证页时，使用本机已安装的 Chrome / Edge 无头渲染；可显式开启 Parallel 官方匿名抓取兜底（不发送带查询参数的 URL）。
-- **原生控制面板**：使用 DSH 主题 token 与 BeUI 组件，支持浅色/深色主题、移动端布局、键盘操作与即时保存反馈。
+- **面向所有人的原生控制面板**：页面控件基于 BeUI（Button、Tabs、Select、Input）与 Radix UI（Switch、RadioGroup、Collapsible）二次封装，页面不手写原生按钮或输入框；所有输入框使用 BeUI 固定规格，不存在可拖拽缩放的文本框；正文最小 13px，主要说明 14.5–15.5px。默认只展示“开始使用”和一键操作，策略内置、高级选项折叠，支持浅色/深色主题、移动端、键盘操作和明确的保存反馈。
 - **透明的配置归属**：所有配置保存在 DSH profile 的 `easy-search` 命名空间中，可一键恢复默认，不改写 DSH 其他插件配置。
 
 ### 免费搜索引擎
@@ -104,7 +105,7 @@ web_fetch("https://example.com/page")     # DSH 原生 HTTP → 本地浏览器�
 | 中文网页 | 百度网页、360 搜索、搜狗搜索、微信文章、今日头条 |
 | 本地 CLI | Antigravity CLI（需本机安装并已登录，可选 `AGY_MODEL`） |
 
-SearXNG 与 Degoog 需要你在“偏好”中填写自己的实例地址；Antigravity CLI 需要本机安装对应命令。未满足条件的引擎会自动跳过，不会阻塞其他引擎。
+SearXNG 与 Degoog 需要你在 **高级设置 → 专家选项** 里填写自己的实例地址；Antigravity CLI 需要本机安装对应命令。未满足条件的引擎会自动跳过，不会阻塞其他引擎。
 
 ## 配置
 
@@ -122,8 +123,8 @@ SearXNG 与 Degoog 需要你在“偏好”中填写自己的实例地址；Anti
 | `lang` / `uiLang` / `promptLanguage` | `zh` / 自动 / `en` | 搜索语言、界面语言、系统提示语言 |
 | `cache` / `cacheTtl` | `true` / `5` | `research` 正文缓存开关与保留时间（分钟，0–60）；同时限制短时搜索结果缓存 |
 | `multiMaxEngines` / `multiMinSources` / `multiMaxResults` / `searchBudgetMs` | `4` / `2` / `20` / `30000` | 并发引擎上限、最少来源数、默认结果数与搜索时间预算 |
-| `searxngInstances` / `degoogInstances` | `[]` | 自建实例地址（每行一个） |
-| `blockedDomains` | `[]` | 屏蔽域名（每行一个），搜索结果与抓取都会跳过 |
+| `searxngInstances` / `degoogInstances` | `[]` | 自建实例地址（界面中用英文逗号分隔） |
+| `blockedDomains` | `[]` | 屏蔽域名（界面中用英文逗号分隔），搜索结果与抓取都会跳过 |
 | `searchProxy` | 空 | 搜索代理（`http://` / `https://` / `socks5://`），留空使用环境代理 |
 | `browserFetch` / `browserPath` | `true` / 自动 | 浏览器渲染兜底与浏览器路径（经逐跳校验的本机防护代理） |
 | `parallelFetch` | `off` | `keyless` 时启用 Parallel 匿名抓取兜底 |
@@ -149,7 +150,7 @@ npm pack --dry-run  # 查看发布内容
 - `lib/engines/`：引擎目录、免费搜索实现与文本工具。
 - `lib/core/`：路由与服务、抓取提供方、配置校验、桥接鉴权、工具注册。
 - `lib/research.js`、`lib/domain_engines*.js`、`lib/scholar_*.js`：研究、垂直数据与学术工具。
-- `src/client/`：React 控制面板与 vendored BeUI 组件。
+- `src/client/`：React 控制面板；`components.tsx` 是 BeUI + Radix 的项目封装层，`tabs/` 为两个页签及折叠分组，`beui/` 为 vendored BeUI 源码。
 - `scripts/`、`tests/`：构建、发布检查与单元测试。
 
 ## 贡献

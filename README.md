@@ -40,13 +40,14 @@ dsh plugin --profile desktop add dsh-easy-search
 
 ## Usage
 
-Open the panel from the sidebar. It has three tabs:
+Open the panel from the sidebar. Everyday use stays on **Start**; advanced options live under **Advanced**:
 
-- **Search**: choose Smart routing, Concurrent merge or Preferred engine, toggle the 18 free engines, reorder fallbacks and test engines individually.
-- **Tools**: manage the 11 built-in tools, Toolbox mode, and the native DSH `web_search` / `web_fetch` integration.
-- **Preferences**: safe search, Bing market, search/interface language, instances, proxy, cache and browser fetch fallback.
+- **Start**: see the current state at a glance — how many free search sources are ready, whether DSH's own search and page reading are connected, and whether any key is needed (none is). The only buttons are “Connect everything” and “Try a search”. The rest explains, in plain language, the four things already handled for you: choosing sources automatically, moving to the next source when one is busy, reading full pages only when useful, and briefly remembering recently viewed pages.
+- **Advanced**: every group is collapsed by default and opened only when you want to change something. The six groups are **Search approach**, **Search sources**, **Tools & integration**, **Everyday preferences**, **Page reading & cache**, and **Expert options**. Day to day nothing needs changing. After an edit, “Discard changes” and “Save settings” appear at the top; until you save, the active configuration is untouched. “Restore starting settings” is here too and asks for a second confirmation.
 
-On first load, the plugin points an unset `web.searchProvider` / `web.fetchProvider`, or a factory/legacy value, at `easy-search`. An explicitly selected external provider is never overwritten. Use the Tools tab to connect Easy Search again or return to the DSH native provider at any time.
+Auto source selection is the default. A ready-to-use set of sources is already selected from the 18 free sources, all 11 capabilities are on, and fallback order, browser backup reading, the anonymous backup route, page cache and result filtering all have built-in defaults — nobody needs to configure them one by one. When you do want finer control: change the approach or backup order under Search approach; turn sources on/off or test them under Search sources; manage DSH integration and capabilities under Tools & integration; adjust filtering, search language and interface language under Everyday preferences; toggle browser reading, the anonymous backup route, main-text extraction and cache under Page reading & cache. Performance numbers, self-hosted instances, network proxy, browser path, blocked sites, region and instruction language sit together under the collapsed Expert options group.
+
+On first load, the plugin points an unset `web.searchProvider` / `web.fetchProvider`, or a factory/legacy value, at `easy-search`. An explicitly selected external provider is never overwritten. Later, use the one-click button on Start, or adjust search and page reading separately under Advanced → Tools & integration.
 
 ### Native tools
 
@@ -64,7 +65,7 @@ Search results contain source titles, URLs and snippets; full page bodies are fe
 | Command | Effect |
 | --- | --- |
 | `/easy-search` | Open the Easy Search control panel |
-| `/easy-search-engine` | Pop up a picker for search mode and enabled engines; selecting applies immediately |
+| `/easy-search-engine` | Quick picker for the search approach and sources; keeping “Choose automatically” is best for most people |
 
 ### Built-in tools
 
@@ -92,7 +93,7 @@ With **Toolbox mode** on, long-tail tools fold into one `extra_search({ mode, ar
 - **Concurrent merge**: `multi` mode and `multi_search` query several engines at once, deduplicate URLs and interleave by domain for cross-source verification.
 - **Research evidence pack**: `research` fetches and cleans page bodies, stores them in a local cache and estimates evidence quality; `cache_search` searches the configured retention window (default 5 minutes, up to 60).
 - **Fetch enhancement**: reuses DSH's native `HttpFetchProvider`; renders short or challenged pages with local Chrome/Edge; optional Parallel official anonymous fallback never sends URLs with query strings.
-- **Native control panel**: DSH theme tokens and BeUI components, light/dark aware, responsive, keyboard accessible, with immediate save feedback.
+- **Control panel built for everyone**: controls are project wrappers around BeUI (Button, Tabs, Select, Input) and Radix UI (Switch, RadioGroup, Collapsible); pages never hand-write raw buttons or inputs. Every input uses the fixed BeUI field size, so no text area can be dragged or resized; body copy starts at 13px and primary explanations are 14.5–15.5px. The default view shows only Start and one-click actions, with built-in strategies and folded advanced options. Light/dark aware, responsive, keyboard accessible, with clear save feedback.
 - **Clear ownership**: all settings live in the profile's `easy-search` namespace, can be restored to defaults, and never rewrite other plugins' configuration.
 
 ### Free engines
@@ -104,7 +105,7 @@ With **Toolbox mode** on, long-tail tools fold into one `extra_search({ mode, ar
 | Chinese web | Baidu HTML, 360 Search, Sogou, WeChat Articles, Toutiao |
 | Local CLI | Antigravity CLI (local install and sign-in required; optional `AGY_MODEL`) |
 
-SearXNG and Degoog require your own instance URLs in Preferences; Antigravity CLI requires the local command. Unavailable engines are skipped automatically and never block the chain.
+SearXNG and Degoog require your own instance URLs under Advanced → Expert options; Antigravity CLI requires the local command. Unavailable engines are skipped automatically and never block the chain.
 
 ## Configuration
 
@@ -122,8 +123,8 @@ Manage settings in the panel; values are stored on the profile's `easy-search` r
 | `lang` / `uiLang` / `promptLanguage` | `zh` / auto / `en` | Search language, interface language and prompt language |
 | `cache` / `cacheTtl` | `true` / `5` | Research page cache switch and retention in minutes (0–60); also bounds the short-lived search result cache |
 | `multiMaxEngines` / `multiMinSources` / `multiMaxResults` / `searchBudgetMs` | `4` / `2` / `20` / `30000` | Concurrent engine cap, minimum sources, default result limit and total search budget |
-| `searxngInstances` / `degoogInstances` | `[]` | Self-hosted instance URLs (one per line) |
-| `blockedDomains` | `[]` | Domains skipped by search and fetch (one per line) |
+| `searxngInstances` / `degoogInstances` | `[]` | Self-hosted instance URLs (comma-separated in the panel) |
+| `blockedDomains` | `[]` | Domains skipped by search and fetch (comma-separated in the panel) |
 | `searchProxy` | empty | Search proxy (`http://`, `https://`, `socks5://`); empty follows environment proxies |
 | `browserFetch` / `browserPath` | `true` / auto | Browser render fallback and executable selection (runs behind a hop-by-hop validating loopback guard) |
 | `parallelFetch` | `off` | Set `keyless` to enable Parallel anonymous fetch fallback |
@@ -149,7 +150,7 @@ Layout:
 - `lib/engines/`: engine catalog, keyless engine implementations and text helpers.
 - `lib/core/`: routing/search service, fetch provider, settings validation, bridge authentication and tool registration.
 - `lib/research.js`, `lib/domain_engines*.js`, `lib/scholar_*.js`: research, vertical data and scholarly tools.
-- `src/client/`: React control panel and vendored BeUI components.
+- `src/client/`: React control panel; `components.tsx` is the project wrapper layer over BeUI + Radix, `tabs/` holds the two tabs and collapsible groups, and `beui/` contains vendored BeUI sources.
 - `scripts/`, `tests/`: build, release checks and unit tests.
 
 ## Contributing
