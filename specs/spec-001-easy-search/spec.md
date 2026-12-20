@@ -2,7 +2,7 @@
 
 ## 背景
 
-`dsh-easy-search` 当前只有初始许可证。需要基于旧版上游搜索插件的免费能力，删除所有付费 API 与原作者指纹，以「小洋 Easy Search」品牌交付一个可在 DSH 0.3.x 中直接安装使用的插件，并发布到 dsh-market。
+`dsh-easy-search` 当前只有初始许可证。需要基于旧版上游搜索插件的免费能力，删除所有付费 API 与原作者指纹，以「Easy-Search」品牌交付一个可在 DSH 0.3.x 中直接安装使用的插件，并发布到 dsh-market。
 
 ## 目标
 

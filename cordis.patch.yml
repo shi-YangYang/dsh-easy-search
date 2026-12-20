@@ -1,4 +1,4 @@
-# dsh-easy-search — 小洋 Easy Search
+# dsh-easy-search — Easy-Search
 # 只提供免 Key、免付费的搜索与抓取能力；安装后自动接入 DSH 原生
 # web_search / web_fetch（除非用户已在 profile 中显式选择其他提供方）。
 - insert:

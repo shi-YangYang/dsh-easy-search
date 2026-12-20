@@ -229,7 +229,7 @@ for (const file of walk("lib").filter((path) => path.endsWith(".js"))) {
 }
 
 // README structural contract (Standard Readme, banner + badges + license last).
-const readmeIntros = { "README.zh-CN.md": manifest.description, "README.md": "Easy Search by 小洋: keyless multi-engine search, fetch and research tools for DSH with native web_search / web_fetch." };
+const readmeIntros = { "README.zh-CN.md": manifest.description, "README.md": "Easy-Search: keyless multi-engine search, fetch and research tools for DSH with native web_search / web_fetch." };
 for (const path of ["README.md", "README.zh-CN.md"]) {
   const text = read(path);
   if (!/^# dsh-easy-search\b[^\n]*\n\n!\[[^\]]+\]\([^)]+\)/.test(text)) fail(`${path}: title must name dsh-easy-search and be followed immediately by a banner`);

@@ -50,5 +50,5 @@ DSH 0.3.0-rc.4 的 `web` provider 选择保存在 volatile config ref 中，写�
 ## Consequences
 
 初始接管依赖 DSH HMR 服务的 `executing` 运行时字段；若未来宿主移除该字段，首次接管可能只记录警告，
-用户仍可在面板中点击“接入 Easy Search”完成切换。工具箱切换会触发一次插件重载，面板会自动恢复；
+用户仍可在面板中点击“接入 Easy-Search”完成切换。工具箱切换会触发一次插件重载，面板会自动恢复；
 由于手动选择已先持久化 `webIntegration: false`，重载不会重新覆盖“交还原生”的选择。

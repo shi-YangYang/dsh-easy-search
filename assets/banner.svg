@@ -28,7 +28,7 @@
     <path d="M51 51L66 66" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="round"/>
     <path d="M38 24.5L41 32.2L48.7 35.2L41 38.2L38 45.9L35 38.2L27.3 35.2L35 32.2L38 24.5Z" fill="#FFFFFF"/>
   </g>
-  <text x="184" y="110" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="750" letter-spacing="-1">小洋 Easy Search</text>
+  <text x="184" y="110" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="750" letter-spacing="-1">Easy-Search</text>
   <text x="186" y="148" fill="#AFC4E4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="500">为 DeepSeek Harness 打造的免费搜索与抓取控制面板</text>
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">
     <rect x="184" y="182" width="128" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#93C5FD" stroke-opacity="0.28"/>

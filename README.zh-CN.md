@@ -1,6 +1,6 @@
-# dsh-easy-search — 小洋 Easy Search
+# dsh-easy-search — Easy-Search
 
-![小洋 Easy Search：为 DeepSeek Harness 打造的免费搜索与抓取控制面板](./assets/banner.svg)
+![Easy-Search：为 DeepSeek Harness 打造的免费搜索与抓取控制面板](./assets/banner.svg)
 
 [![GitHub package version](https://img.shields.io/github/package-json/v/shi-YangYang/dsh-easy-search?style=flat-square)](https://github.com/shi-YangYang/dsh-easy-search/blob/main/package.json)
 
@@ -10,13 +10,13 @@
 
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-06b6d4?style=flat-square)](./docs/DETAIL.md)
 
-小洋 Easy Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工具面板，融合原生 web_search / web_fetch。
+Easy-Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工具面板，融合原生 web_search / web_fetch。
 
 [English](./README.md) | 简体中文
 
-![小洋 Easy Search 控制面板](./assets/screenshot.png)
+![Easy-Search 控制面板](./assets/screenshot.png)
 
-![小洋 Easy Search 功能概览](./assets/preview.svg)
+![Easy-Search 功能概览](./assets/preview.svg)
 
 ## 目录
 
@@ -36,11 +36,11 @@
 dsh plugin --profile desktop add dsh-easy-search
 ```
 
-`desktop` 是桌面端 profile；如果你使用其他 profile，把 `desktop` 换成对应名称（例如 `web`）。安装完成后，侧栏会出现 **小洋 Easy Search** 入口。
+`desktop` 是桌面端 profile；如果你使用其他 profile，把 `desktop` 换成对应名称（例如 `web`）。安装完成后，侧栏会出现 **Easy-Search** 入口。
 
 ## 使用
 
-点击侧栏的 **小洋 Easy Search** 打开控制面板。日常只需要看 **开始使用**，高级选项全部收在 **高级设置** 里：
+点击侧栏的 **Easy-Search** 打开控制面板。日常只需要看 **开始使用**，高级选项全部收在 **高级设置** 里：
 
 - **开始使用**：只保留当前状态和必要操作——是否就绪、可用来源数量、是否已接通，以及“测试一下搜索”或“一键接通”。没有说明段落、副标题、策略卡片或提示小字。
 - **高级设置**：默认全部收起，只有六个分组名称：**搜索方式**、**搜索来源**、**工具与配合**、**日常偏好**、**网页读取与缓存**、**专家选项**。展开后只显示控件、字段标签和必要的状态徽标；说明段落、提示小字、分组摘要、子标题和多余卡片已全部移除。改动后页面顶部才会出现“撤销更改”和“保存”，保存前不会影响正在使用的配置；底部只有“恢复初始设置”按钮，点击后二次确认。
@@ -64,7 +64,7 @@ web_fetch("https://example.com/page")     # DSH 原生 HTTP → 本地浏览器�
 
 | 命令 | 作用 |
 | --- | --- |
-| `/easy-search` | 打开小洋 Easy Search 控制面板 |
+| `/easy-search` | 打开 Easy-Search 控制面板 |
 | `/easy-search-engine` | 弹出搜索方式与来源的快捷选择；保持“自动选择”即可 |
 
 ### 内置工具

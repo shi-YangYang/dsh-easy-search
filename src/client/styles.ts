@@ -1,4 +1,4 @@
-/** Easy Search panel styles: DSH theme tokens only; labels and controls, no filler copy. */
+/** Easy-Search panel styles: DSH theme tokens only; labels and controls, no filler copy. */
 export const CSS = `
 .es-root {
   --es-bg: var(--dsw-alias-bg-base);

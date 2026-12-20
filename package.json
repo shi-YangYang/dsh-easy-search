@@ -1,7 +1,7 @@
 {
   "name": "dsh-easy-search",
   "version": "1.0.0",
-  "description": "小洋 Easy Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工具面板，融合原生 web_search / web_fetch。",
+  "description": "Easy-Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工具面板，融合原生 web_search / web_fetch。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

@@ -30,9 +30,8 @@ function localeIdOf(ctx: ClientContextLike): string {
   return typeof navigator !== "undefined" ? navigator.language : "zh-CN";
 }
 
-function panelLabel(localeId: string): string {
-  const lang: UiLang = String(localeId).toLowerCase().startsWith("zh") ? "zh" : "en";
-  return lang === "zh" ? "小洋 Easy Search" : "Easy Search";
+function panelLabel(): string {
+  return "Easy-Search";
 }
 
 function PanelGlyph({ size = 18 }: { size?: number }) {
@@ -73,7 +72,7 @@ export default function createPlugin() {
           name: "sidebar.panellist",
           id: PANEL_ID,
           order: 30,
-          label: () => panelLabel(getLocaleId()),
+          label: () => panelLabel(),
         },
         PanelIcon,
       ));
@@ -100,7 +99,7 @@ export default function createPlugin() {
             name: "easy-search",
             description: () => {
               const lang: UiLang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-              return lang === "zh" ? "打开 Easy Search 控制面板" : "Open Easy Search control panel";
+              return lang === "zh" ? "打开 Easy-Search 控制面板" : "Open Easy-Search control panel";
             },
             available: () => true,
             ui: { kind: "action", run: openPanel },

@@ -1,6 +1,6 @@
-# dsh-easy-search — Easy Search by 小洋
+# dsh-easy-search — Easy-Search
 
-![Easy Search by 小洋: free search and fetch control panel for DeepSeek Harness](./assets/banner.svg)
+![Easy-Search: free search and fetch control panel for DeepSeek Harness](./assets/banner.svg)
 
 [![GitHub package version](https://img.shields.io/github/package-json/v/shi-YangYang/dsh-easy-search?style=flat-square)](https://github.com/shi-YangYang/dsh-easy-search/blob/main/package.json)
 
@@ -10,13 +10,13 @@
 
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-06b6d4?style=flat-square)](./docs/DETAIL.en.md)
 
-Easy Search by 小洋: keyless multi-engine search, fetch and research tools for DSH with native web_search / web_fetch.
+Easy-Search: keyless multi-engine search, fetch and research tools for DSH with native web_search / web_fetch.
 
 English | [简体中文](./README.zh-CN.md)
 
-![Easy Search by 小洋 control panel](./assets/screenshot-en.png)
+![Easy-Search control panel](./assets/screenshot-en.png)
 
-![Easy Search feature overview](./assets/preview-en.svg)
+![Easy-Search feature overview](./assets/preview-en.svg)
 
 ## Table of Contents
 
@@ -36,7 +36,7 @@ Open **Plugins → Discover** in DSH Desktop, search for `dsh-easy-search`, and 
 dsh plugin --profile desktop add dsh-easy-search
 ```
 
-`desktop` is the Desktop profile; replace it with your profile name (for example `web`) when needed. After installation, **Easy Search by 小洋** appears in the sidebar.
+`desktop` is the Desktop profile; replace it with your profile name (for example `web`) when needed. After installation, **Easy-Search** appears in the sidebar.
 
 ## Usage
 
@@ -64,7 +64,7 @@ Search results contain source titles, URLs and snippets; full page bodies are fe
 
 | Command | Effect |
 | --- | --- |
-| `/easy-search` | Open the Easy Search control panel |
+| `/easy-search` | Open the Easy-Search control panel |
 | `/easy-search-engine` | Quick picker for the search approach and sources; keeping “Choose automatically” is best for most people |
 
 ### Built-in tools

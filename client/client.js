@@ -20148,7 +20148,7 @@ window.__ModuleLoader__.load({
     // src/client/copy.ts
     var COPY = {
       zh: {
-        brand: "\u5C0F\u6D0B Easy Search",
+        brand: "Easy-Search",
         version: (v) => `v${v}`,
         tabs: { home: "\u5F00\u59CB\u4F7F\u7528", advanced: "\u9AD8\u7EA7\u8BBE\u7F6E" },
         close: "\u5173\u95ED",
@@ -20210,7 +20210,7 @@ window.__ModuleLoader__.load({
           native: "DSH \u9ED8\u8BA4",
           nativeAuto: "\u81EA\u52A8\u9009\u62E9",
           external: "\u5176\u4ED6\u670D\u52A1",
-          connect: "\u6539\u7528 Easy Search",
+          connect: "\u6539\u7528 Easy-Search",
           restore: "\u6539\u56DE DSH \u9ED8\u8BA4"
         },
         strategy: {
@@ -20304,7 +20304,7 @@ window.__ModuleLoader__.load({
         }
       },
       en: {
-        brand: "Easy Search by \u5C0F\u6D0B",
+        brand: "Easy-Search",
         version: (v) => `v${v}`,
         tabs: { home: "Start", advanced: "Advanced" },
         close: "Close",
@@ -20366,7 +20366,7 @@ window.__ModuleLoader__.load({
           native: "DSH default",
           nativeAuto: "Automatic",
           external: "Another service",
-          connect: "Use Easy Search",
+          connect: "Use Easy-Search",
           restore: "Use DSH default"
         },
         strategy: {
@@ -21054,9 +21054,8 @@ window.__ModuleLoader__.load({
       }
       return typeof navigator !== "undefined" ? navigator.language : "zh-CN";
     }
-    function panelLabel(localeId) {
-      const lang = String(localeId).toLowerCase().startsWith("zh") ? "zh" : "en";
-      return lang === "zh" ? "\u5C0F\u6D0B Easy Search" : "Easy Search";
+    function panelLabel() {
+      return "Easy-Search";
     }
     function PanelGlyph({ size = 18 }) {
       return /* @__PURE__ */ (0, import_react59.createElement)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react59.createElement)("circle", { cx: "10.6", cy: "10.6", r: "6.1", stroke: "currentColor", strokeWidth: "1.9" }), /* @__PURE__ */ (0, import_react59.createElement)("path", { d: "M15.3 15.3L20.2 20.2", stroke: "currentColor", strokeWidth: "2.1", strokeLinecap: "round" }), /* @__PURE__ */ (0, import_react59.createElement)("path", { d: "M10.6 7.6L11.45 9.75L13.6 10.6L11.45 11.45L10.6 13.6L9.75 11.45L7.6 10.6L9.75 9.75L10.6 7.6Z", fill: "currentColor" }));
@@ -21087,7 +21086,7 @@ window.__ModuleLoader__.load({
               name: "sidebar.panellist",
               id: PANEL_ID,
               order: 30,
-              label: () => panelLabel(getLocaleId())
+              label: () => panelLabel()
             },
             PanelIcon
           ));
@@ -21111,7 +21110,7 @@ window.__ModuleLoader__.load({
                 name: "easy-search",
                 description: () => {
                   const lang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-                  return lang === "zh" ? "\u6253\u5F00 Easy Search \u63A7\u5236\u9762\u677F" : "Open Easy Search control panel";
+                  return lang === "zh" ? "\u6253\u5F00 Easy-Search \u63A7\u5236\u9762\u677F" : "Open Easy-Search control panel";
                 },
                 available: () => true,
                 ui: { kind: "action", run: openPanel }

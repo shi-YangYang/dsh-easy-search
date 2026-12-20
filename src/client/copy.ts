@@ -2,7 +2,7 @@
 
 export const COPY = {
   zh: {
-    brand: "小洋 Easy Search",
+    brand: "Easy-Search",
     version: (v: string) => `v${v}`,
     tabs: { home: "开始使用", advanced: "高级设置" },
     close: "关闭",
@@ -64,7 +64,7 @@ export const COPY = {
       native: "DSH 默认",
       nativeAuto: "自动选择",
       external: "其他服务",
-      connect: "改用 Easy Search",
+      connect: "改用 Easy-Search",
       restore: "改回 DSH 默认",
     },
     strategy: {
@@ -158,7 +158,7 @@ export const COPY = {
     },
   },
   en: {
-    brand: "Easy Search by 小洋",
+    brand: "Easy-Search",
     version: (v: string) => `v${v}`,
     tabs: { home: "Start", advanced: "Advanced" },
     close: "Close",
@@ -220,7 +220,7 @@ export const COPY = {
       native: "DSH default",
       nativeAuto: "Automatic",
       external: "Another service",
-      connect: "Use Easy Search",
+      connect: "Use Easy-Search",
       restore: "Use DSH default",
     },
     strategy: {
