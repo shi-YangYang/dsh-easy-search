@@ -38,7 +38,7 @@ const required = [
 for (const path of required) {
   if (!existsSync(resolve(root, path)) || statSync(resolve(root, path)).size === 0) fail(`missing or empty required file: ${path}`);
 }
-for (const entry of ["lib/", "client/", "cordis.patch.yml", "locale/*.json", "docs", "assets/banner.svg", "assets/preview*.svg", "assets/screenshot*.png", "screenshots.json", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+for (const entry of ["lib/", "client/", "cordis.patch.yml", "locale/*.json", "docs", "assets/banner.svg", "assets/preview*.svg", "assets/screenshot*.png", "screenshots.json", "icon.svg", "src/client/beui/LICENSE", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
   if (!manifest.files?.includes(entry)) fail(`package files missing ${entry}`);
 }
 
