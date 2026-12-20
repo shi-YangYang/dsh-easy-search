@@ -80,7 +80,7 @@ test("web-provider bridge persists the manual opt-out before switching providers
     providers: () => ({ search: [], fetch: [] }),
     getConnection: () => ({ admit: () => ({ peer: { id: "owner" } }) }),
     trust: { hosts: [], publicHost: "" },
-    version: "1.0.0",
+    version: "0.1.0",
     logger: { warn() {} },
   });
   const route = routes.find((entry) => entry.path === "/api/easy-search/web-provider");
