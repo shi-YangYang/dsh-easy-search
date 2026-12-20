@@ -4,8 +4,9 @@ import {
 import {
   Loader2, RefreshCw, Save, SlidersHorizontal, Sparkles, Undo2,
 } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./beui/components/motion/tabs.js";
-import { Button, Message, type MessageKind } from "./components.js";
+import {
+  Button, Message, Tabs, TabsList, TabsTrigger, TabsContent, type MessageKind,
+} from "./components.js";
 import { HomeTab } from "./tabs/HomeTab.js";
 import { AdvancedTab } from "./tabs/AdvancedTab.js";
 import {

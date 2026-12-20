@@ -16,8 +16,9 @@ import { Input } from "./beui/components/motion/input.js";
 import {
   Select, SelectTrigger, SelectValue, SelectContent, SelectItem,
 } from "./beui/components/motion/select.js";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./beui/components/motion/tabs.js";
 
-export { Button, Input };
+export { Button, Input, Tabs, TabsList, TabsTrigger, TabsContent };
 
 export type MessageKind = "success" | "error" | "info";
 

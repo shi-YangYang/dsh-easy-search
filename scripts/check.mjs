@@ -163,12 +163,28 @@ if (/\.es-(?:textarea|toggle)\b|\.es-input\s*[{,:]|resize\s*:/.test(panelStyles)
 }
 const uiLayer = read("src/client/components.tsx");
 for (const dependency of [
+  'from "./beui/components/motion/button/base.js"',
+  'from "./beui/components/motion/tabs.js"',
+  'from "./beui/components/motion/select.js"',
   'from "./beui/components/motion/input.js"',
   'from "@radix-ui/react-switch"',
   'from "@radix-ui/react-radio-group"',
   'from "@radix-ui/react-collapsible"',
 ]) {
   if (!uiLayer.includes(dependency)) fail(`src/client/components.tsx: missing component-library binding ${dependency}`);
+}
+const inputBlocks = uiLayer.match(/<Input\b[\s\S]*?\/>/g) ?? [];
+if (inputBlocks.length === 0) fail("src/client/components.tsx: BeUI Input wrapper missing");
+for (const block of inputBlocks) {
+  if (/\b(?:style|className|height)\s*=|classNames=\{\{[^}]*\bfield\s*:/.test(block)) {
+    fail("src/client/components.tsx: input size/style overrides are not allowed");
+  }
+}
+for (const rel of walk("src/client").filter((path) => /\.(?:ts|tsx)$/.test(path) && !path.startsWith("src/client/beui/") && path !== "src/client/components.tsx")) {
+  const text = readFileSync(resolve(root, rel), "utf8");
+  if (/from\s+["'][^"']*\/beui\//.test(text)) {
+    fail(`${rel}: import BeUI components through the project UI layer (src/client/components.tsx)`);
+  }
 }
 // Project pages must compose the UI layer instead of hand-writing native controls.
 const projectClientFiles = [...walk("src/client").filter((rel) => rel.endsWith(".tsx") && !rel.startsWith("src/client/beui/") && !rel.includes("beui.generated"))];

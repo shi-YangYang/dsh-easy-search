@@ -31,10 +31,9 @@ export function HomeTab({
   t, state, draft, providerBusy, quickTesting, onConnect, onTest, onOpenAdvanced,
 }: Props) {
   const home = t.home;
-  const enabledCount = draft.enabledEngines.length;
   const readyCount = readySourceCount(state, draft);
   const integrated = state.integration.fullyIntegrated;
-  const noSources = enabledCount === 0;
+  const noSources = readyCount === 0;
   const ready = integrated && !noSources;
 
   return (

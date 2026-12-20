@@ -432,21 +432,2667 @@ window.__ModuleLoader__.load({
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]);
 
-    // src/client/beui/components/motion/tabs.tsx
-    var import_react31 = require("react");
+    // src/client/components.tsx
+    var import_react48 = require("react");
+
+    // node_modules/.pnpm/@radix-ui+react-switch@1.4.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-switch/dist/index.mjs
+    var React11 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/can-use-dom.mjs
+    var canUseDOM = !!(typeof window !== "undefined" && window.document && window.document.createElement);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/dom.mjs
+    var __defProp2 = Object.defineProperty;
+    var __name = (target, value) => __defProp2(target, "name", { value, configurable: true });
+    function composeEventHandlers(originalEventHandler, ourEventHandler, { checkForDefaultPrevented = true } = {}) {
+      return /* @__PURE__ */ __name(function handleEvent(event) {
+        originalEventHandler?.(event);
+        if (checkForDefaultPrevented === false || !event || !event.defaultPrevented) {
+          return ourEventHandler?.(event);
+        }
+      }, "handleEvent");
+    }
+    __name(composeEventHandlers, "composeEventHandlers");
+    function getOwnerWindow(element) {
+      if (!canUseDOM) {
+        throw new Error("Cannot access window outside of the DOM");
+      }
+      return element?.ownerDocument?.defaultView ?? window;
+    }
+    __name(getOwnerWindow, "getOwnerWindow");
+    function getOwnerDocument(element) {
+      if (!canUseDOM) {
+        throw new Error("Cannot access document outside of the DOM");
+      }
+      return element?.ownerDocument ?? document;
+    }
+    __name(getOwnerDocument, "getOwnerDocument");
+    function getActiveElement(node, activeDescendant = false) {
+      const { activeElement } = getOwnerDocument(node);
+      if (!activeElement?.nodeName) {
+        return null;
+      }
+      if (isFrame(activeElement) && activeElement.contentDocument) {
+        return getActiveElement(activeElement.contentDocument.body, activeDescendant);
+      }
+      if (activeDescendant) {
+        const id3 = activeElement.getAttribute("aria-activedescendant");
+        if (id3) {
+          const element = getOwnerDocument(activeElement).getElementById(id3);
+          if (element) {
+            return element;
+          }
+        }
+      }
+      return activeElement;
+    }
+    __name(getActiveElement, "getActiveElement");
+    function isFrame(element) {
+      return element.tagName === "IFRAME";
+    }
+    __name(isFrame, "isFrame");
+
+    // node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.7_react@19.3.1/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
+    var React = __toESM(require("react"), 1);
+    var __defProp3 = Object.defineProperty;
+    var __name2 = (target, value) => __defProp3(target, "name", { value, configurable: true });
+    function setRef(ref, value) {
+      if (typeof ref === "function") {
+        return ref(value);
+      } else if (ref !== null && ref !== void 0) {
+        ref.current = value;
+      }
+    }
+    __name2(setRef, "setRef");
+    function composeRefs(...refs) {
+      return (node) => {
+        let hasCleanup = false;
+        const cleanups = refs.map((ref) => {
+          const cleanup = setRef(ref, node);
+          if (!hasCleanup && typeof cleanup == "function") {
+            hasCleanup = true;
+          }
+          return cleanup;
+        });
+        if (hasCleanup) {
+          return () => {
+            for (let i = 0; i < cleanups.length; i++) {
+              const cleanup = cleanups[i];
+              if (typeof cleanup == "function") {
+                cleanup();
+              } else {
+                setRef(refs[i], null);
+              }
+            }
+          };
+        }
+      };
+    }
+    __name2(composeRefs, "composeRefs");
+    function useComposedRefs(...refs) {
+      return React.useCallback(composeRefs(...refs), refs);
+    }
+    __name2(useComposedRefs, "useComposedRefs");
+
+    // node_modules/.pnpm/@radix-ui+react-context@1.3.2_react@19.3.1/node_modules/@radix-ui/react-context/dist/index.mjs
+    var React2 = __toESM(require("react"), 1);
+    var import_jsx_runtime = require("react/jsx-runtime");
+    var __defProp4 = Object.defineProperty;
+    var __name3 = (target, value) => __defProp4(target, "name", { value, configurable: true });
+    // @__NO_SIDE_EFFECTS__
+    function createContext2(rootComponentName, defaultContext) {
+      const Context = React2.createContext(defaultContext);
+      Context.displayName = rootComponentName + "Context";
+      const Provider = /* @__PURE__ */ __name3((props) => {
+        const { children, ...context } = props;
+        const value = React2.useMemo(() => context, Object.values(context));
+        return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Context.Provider, { value, children });
+      }, "Provider");
+      Provider.displayName = rootComponentName + "Provider";
+      function useContext22(consumerName, options = {}) {
+        const { optional = false } = options;
+        const context = React2.useContext(Context);
+        if (context) return context;
+        if (defaultContext !== void 0) return defaultContext;
+        if (optional) return void 0;
+        throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
+      }
+      __name3(useContext22, "useContext");
+      return [Provider, useContext22];
+    }
+    __name3(createContext2, "createContext");
+    // @__NO_SIDE_EFFECTS__
+    function createContextScope(scopeName, createContextScopeDeps = []) {
+      let defaultContexts = [];
+      function createContext32(rootComponentName, defaultContext) {
+        const BaseContext = React2.createContext(defaultContext);
+        BaseContext.displayName = rootComponentName + "Context";
+        const index = defaultContexts.length;
+        defaultContexts = [...defaultContexts, defaultContext];
+        const Provider = /* @__PURE__ */ __name3((props) => {
+          const { scope, children, ...context } = props;
+          const Context = scope?.[scopeName]?.[index] || BaseContext;
+          const value = React2.useMemo(() => context, Object.values(context));
+          return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Context.Provider, { value, children });
+        }, "Provider");
+        Provider.displayName = rootComponentName + "Provider";
+        function useContext22(consumerName, scope, options = {}) {
+          const { optional = false } = options;
+          const Context = scope?.[scopeName]?.[index] || BaseContext;
+          const context = React2.useContext(Context);
+          if (context) return context;
+          if (defaultContext !== void 0) return defaultContext;
+          if (optional) return void 0;
+          throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
+        }
+        __name3(useContext22, "useContext");
+        return [Provider, useContext22];
+      }
+      __name3(createContext32, "createContext");
+      const createScope = /* @__PURE__ */ __name3(() => {
+        const scopeContexts = defaultContexts.map((defaultContext) => {
+          return React2.createContext(defaultContext);
+        });
+        return /* @__PURE__ */ __name3(function useScope(scope) {
+          const contexts = scope?.[scopeName] || scopeContexts;
+          return React2.useMemo(
+            () => ({ [`__scope${scopeName}`]: { ...scope, [scopeName]: contexts } }),
+            [scope, contexts]
+          );
+        }, "useScope");
+      }, "createScope");
+      createScope.scopeName = scopeName;
+      return [createContext32, composeContextScopes(createScope, ...createContextScopeDeps)];
+    }
+    __name3(createContextScope, "createContextScope");
+    function composeContextScopes(...scopes) {
+      const baseScope = scopes[0];
+      if (scopes.length === 1) return baseScope;
+      const createScope = /* @__PURE__ */ __name3(() => {
+        const scopeHooks = scopes.map((createScope2) => ({
+          useScope: createScope2(),
+          scopeName: createScope2.scopeName
+        }));
+        return /* @__PURE__ */ __name3(function useComposedScopes(overrideScopes) {
+          const nextScopes = scopeHooks.reduce((nextScopes2, { useScope, scopeName }) => {
+            const scopeProps = useScope(overrideScopes);
+            const currentScope = scopeProps[`__scope${scopeName}`];
+            return { ...nextScopes2, ...currentScope };
+          }, {});
+          return React2.useMemo(() => ({ [`__scope${baseScope.scopeName}`]: nextScopes }), [nextScopes]);
+        }, "useComposedScopes");
+      }, "createScope");
+      createScope.scopeName = baseScope.scopeName;
+      return createScope;
+    }
+    __name3(composeContextScopes, "composeContextScopes");
+
+    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+    var React5 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs
+    var IS_DEVELOPMENT = false;
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/warning.mjs
+    var __defProp5 = Object.defineProperty;
+    var __name4 = (target, value) => __defProp5(target, "name", { value, configurable: true });
+    function warning(condition, message) {
+      if (IS_DEVELOPMENT) {
+        if (condition) {
+          return;
+        }
+        try {
+          console.warn(message);
+          throw new Error(message);
+        } catch {
+        }
+      }
+    }
+    __name4(warning, "warning");
+
+    // node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.6_react@19.3.1/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
+    var React3 = __toESM(require("react"), 1);
+    var useLayoutEffect2 = globalThis?.document ? React3.useLayoutEffect : () => {
+    };
+
+    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+    var React22 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-use-effect-event@0.0.7_react@19.3.1/node_modules/@radix-ui/react-use-effect-event/dist/index.mjs
+    var React4 = __toESM(require("react"), 1);
+    var __defProp6 = Object.defineProperty;
+    var __name5 = (target, value) => __defProp6(target, "name", { value, configurable: true });
+    var useReactEffectEvent = React4[" useEffectEvent ".trim().toString()];
+    var useReactInsertionEffect = React4[" useInsertionEffect ".trim().toString()];
+    function useEffectEvent(callback) {
+      if (typeof useReactEffectEvent === "function") {
+        return useReactEffectEvent(callback);
+      }
+      const ref = React4.useRef(() => {
+        throw new Error("Cannot call an event handler while rendering.");
+      });
+      if (typeof useReactInsertionEffect === "function") {
+        useReactInsertionEffect(() => {
+          ref.current = callback;
+        });
+      } else {
+        useLayoutEffect2(() => {
+          ref.current = callback;
+        });
+      }
+      return React4.useMemo(() => ((...args) => ref.current?.(...args)), []);
+    }
+    __name5(useEffectEvent, "useEffectEvent");
+
+    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+    var __defProp7 = Object.defineProperty;
+    var __name6 = (target, value) => __defProp7(target, "name", { value, configurable: true });
+    var useInsertionEffect = React5[" useInsertionEffect ".trim().toString()] || useLayoutEffect2;
+    function useControllableState({
+      prop,
+      defaultProp,
+      onChange = /* @__PURE__ */ __name6(() => {
+      }, "onChange"),
+      caller
+    }) {
+      const [uncontrolledProp, setUncontrolledProp, onChangeRef] = useUncontrolledState({
+        defaultProp,
+        onChange
+      });
+      const isControlled = prop !== void 0;
+      const value = isControlled ? prop : uncontrolledProp;
+      if (IS_DEVELOPMENT) {
+        const isControlledRef = React5.useRef(prop !== void 0);
+        React5.useEffect(() => {
+          const wasControlled = isControlledRef.current;
+          const from = wasControlled ? "controlled" : "uncontrolled";
+          const to = isControlled ? "controlled" : "uncontrolled";
+          warning(
+            wasControlled === isControlled,
+            `${caller} is changing from ${from} to ${to}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`
+          );
+          isControlledRef.current = isControlled;
+        }, [isControlled, caller]);
+      }
+      const setValue = React5.useCallback(
+        (nextValue) => {
+          if (isControlled) {
+            const value2 = isFunction(nextValue) ? nextValue(prop) : nextValue;
+            if (value2 !== prop) {
+              onChangeRef.current?.(value2);
+            }
+          } else {
+            setUncontrolledProp(nextValue);
+          }
+        },
+        [isControlled, prop, setUncontrolledProp, onChangeRef]
+      );
+      return [value, setValue];
+    }
+    __name6(useControllableState, "useControllableState");
+    function useUncontrolledState({
+      defaultProp,
+      onChange
+    }) {
+      const [value, setValue] = React5.useState(defaultProp);
+      const prevValueRef = React5.useRef(value);
+      const onChangeRef = React5.useRef(onChange);
+      useInsertionEffect(() => {
+        onChangeRef.current = onChange;
+      }, [onChange]);
+      React5.useEffect(() => {
+        if (prevValueRef.current !== value) {
+          onChangeRef.current?.(value);
+          prevValueRef.current = value;
+        }
+      }, [value, prevValueRef]);
+      return [value, setValue, onChangeRef];
+    }
+    __name6(useUncontrolledState, "useUncontrolledState");
+    function isFunction(value) {
+      return typeof value === "function";
+    }
+    __name6(isFunction, "isFunction");
+    var SYNC_STATE = Symbol("RADIX:SYNC_STATE");
+    function useControllableStateReducer(reducer, userArgs, initialArg, init) {
+      const { prop: controlledState, defaultProp, onChange: onChangeProp, caller } = userArgs;
+      const isControlled = controlledState !== void 0;
+      const onChange = useEffectEvent(onChangeProp);
+      if (IS_DEVELOPMENT) {
+        const isControlledRef = React22.useRef(controlledState !== void 0);
+        React22.useEffect(() => {
+          const wasControlled = isControlledRef.current;
+          const from = wasControlled ? "controlled" : "uncontrolled";
+          const to = isControlled ? "controlled" : "uncontrolled";
+          warning(
+            wasControlled === isControlled,
+            `${caller} is changing from ${from} to ${to}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`
+          );
+          isControlledRef.current = isControlled;
+        }, [isControlled, caller]);
+      }
+      const args = [{ ...initialArg, state: defaultProp }];
+      if (init) {
+        args.push(init);
+      }
+      const [internalState, dispatch] = React22.useReducer(
+        (state2, action) => {
+          if (action.type === SYNC_STATE) {
+            return { ...state2, state: action.state };
+          }
+          const next = reducer(state2, action);
+          if (isControlled && !Object.is(next.state, state2.state)) {
+            onChange(next.state);
+          }
+          return next;
+        },
+        ...args
+      );
+      const uncontrolledState = internalState.state;
+      const prevValueRef = React22.useRef(uncontrolledState);
+      React22.useEffect(() => {
+        if (prevValueRef.current !== uncontrolledState) {
+          prevValueRef.current = uncontrolledState;
+          if (!isControlled) {
+            onChange(uncontrolledState);
+          }
+        }
+      }, [uncontrolledState, prevValueRef, isControlled]);
+      const state = React22.useMemo(() => {
+        const isControlled2 = controlledState !== void 0;
+        if (isControlled2) {
+          return { ...internalState, state: controlledState };
+        }
+        return internalState;
+      }, [internalState, controlledState]);
+      React22.useEffect(() => {
+        if (isControlled && !Object.is(controlledState, internalState.state)) {
+          dispatch({ type: SYNC_STATE, state: controlledState });
+        }
+      }, [controlledState, internalState.state, isControlled]);
+      return [state, dispatch];
+    }
+    __name6(useControllableStateReducer, "useControllableStateReducer");
+
+    // node_modules/.pnpm/@radix-ui+react-use-is-hydrated@0.1.5_react@19.3.1/node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs
+    var React23 = __toESM(require("react"), 1);
+    var React6 = __toESM(require("react"), 1);
+    var __defProp8 = Object.defineProperty;
+    var __name7 = (target, value) => __defProp8(target, "name", { value, configurable: true });
+    var _isHydrated = false;
+    function useIsHydrated() {
+      const [isHydrated, setIsHydrated] = React6.useState(_isHydrated);
+      React6.useEffect(() => {
+        if (!_isHydrated) {
+          _isHydrated = true;
+          setIsHydrated(true);
+        }
+      }, []);
+      return isHydrated;
+    }
+    __name7(useIsHydrated, "useIsHydrated");
+    var useReactSyncExternalStore = React23[" useSyncExternalStore ".trim().toString()];
+    function subscribe() {
+      return () => {
+      };
+    }
+    __name7(subscribe, "subscribe");
+    function useIsHydratedModern() {
+      return useReactSyncExternalStore(
+        subscribe,
+        () => true,
+        () => false
+      );
+    }
+    __name7(useIsHydratedModern, "useIsHydratedModern");
+    var useIsHydrated2 = typeof useReactSyncExternalStore === "function" ? useIsHydratedModern : useIsHydrated;
+
+    // node_modules/.pnpm/@radix-ui+react-use-size@1.1.8_react@19.3.1/node_modules/@radix-ui/react-use-size/dist/index.mjs
+    var React7 = __toESM(require("react"), 1);
+    var __defProp9 = Object.defineProperty;
+    var __name8 = (target, value) => __defProp9(target, "name", { value, configurable: true });
+    function useSize(element) {
+      const [size, setSize] = React7.useState(void 0);
+      useLayoutEffect2(() => {
+        if (element) {
+          const initialWidth = element.offsetWidth;
+          const initialHeight = element.offsetHeight;
+          setSize((previousSize) => {
+            if (previousSize && previousSize.width === initialWidth && previousSize.height === initialHeight) {
+              return previousSize;
+            }
+            return { width: initialWidth, height: initialHeight };
+          });
+          let lastWidth = initialWidth;
+          let lastHeight = initialHeight;
+          let rAF = 0;
+          const resizeObserver = new ResizeObserver((entries) => {
+            if (!Array.isArray(entries)) {
+              return;
+            }
+            if (!entries.length) {
+              return;
+            }
+            const entry = entries[0];
+            window.cancelAnimationFrame(rAF);
+            rAF = window.requestAnimationFrame(() => {
+              let width;
+              let height;
+              if ("borderBoxSize" in entry) {
+                const borderSizeEntry = entry["borderBoxSize"];
+                const borderSize = Array.isArray(borderSizeEntry) ? borderSizeEntry[0] : borderSizeEntry;
+                width = borderSize["inlineSize"];
+                height = borderSize["blockSize"];
+              } else {
+                width = element.offsetWidth;
+                height = element.offsetHeight;
+              }
+              if (width === lastWidth && height === lastHeight) {
+                return;
+              }
+              lastWidth = width;
+              lastHeight = height;
+              setSize({ width, height });
+            });
+          });
+          resizeObserver.observe(element, { box: "border-box" });
+          return () => {
+            window.cancelAnimationFrame(rAF);
+            resizeObserver.unobserve(element);
+          };
+        } else {
+          setSize(void 0);
+        }
+      }, [element]);
+      return size;
+    }
+    __name8(useSize, "useSize");
+
+    // node_modules/.pnpm/@radix-ui+react-primitive@2.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-primitive/dist/index.mjs
+    var React10 = __toESM(require("react"), 1);
+    var ReactDOM = __toESM(require("react-dom"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-slot@1.5.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-slot/dist/index.mjs
+    var React9 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/react.mjs
+    var React8 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/type-checking.mjs
+    var __defProp10 = Object.defineProperty;
+    var __name9 = (target, value) => __defProp10(target, "name", { value, configurable: true });
+    function isFunction2(value) {
+      return !(!value || "[object Function]" !== {}.toString.call(value));
+    }
+    __name9(isFunction2, "isFunction");
+    function isPromiseLike(value) {
+      return typeof value === "object" && value !== null && "then" in value;
+    }
+    __name9(isPromiseLike, "isPromiseLike");
+
+    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/react.mjs
+    var __defProp11 = Object.defineProperty;
+    var __name10 = (target, value) => __defProp11(target, "name", { value, configurable: true });
+    var use = React8[" use ".trim().toString()];
+    var REACT_LAZY_TYPE = Symbol.for("react.lazy");
+    function isLazyComponent(element) {
+      return element != null && typeof element === "object" && "$$typeof" in element && element.$$typeof === REACT_LAZY_TYPE && "_payload" in element && isPromiseLike(element._payload);
+    }
+    __name10(isLazyComponent, "isLazyComponent");
+    function useUnwrappedLazy(value) {
+      let unwrapped = value;
+      while (isLazyComponent(unwrapped) && typeof use === "function") {
+        unwrapped = use(unwrapped._payload);
+      }
+      return unwrapped;
+    }
+    __name10(useUnwrappedLazy, "useUnwrappedLazy");
+
+    // node_modules/.pnpm/@radix-ui+react-slot@1.5.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-slot/dist/index.mjs
+    var __defProp12 = Object.defineProperty;
+    var __name11 = (target, value) => __defProp12(target, "name", { value, configurable: true });
+    var use2 = React9[" use ".trim().toString()];
+    // @__NO_SIDE_EFFECTS__
+    function createSlot(ownerName) {
+      const Slot2 = React9.forwardRef((props, forwardedRef) => {
+        let { children, ...slotProps } = props;
+        let slottableElement = null;
+        let hasSlottable = false;
+        const newChildren = [];
+        children = useUnwrappedLazy(children);
+        React9.Children.forEach(children, (maybeSlottable) => {
+          if (isSlottable(maybeSlottable)) {
+            hasSlottable = true;
+            const slottable = maybeSlottable;
+            let child = "child" in slottable.props ? slottable.props.child : slottable.props.children;
+            while (isLazyComponent(child) && typeof use2 === "function") {
+              child = use2(child._payload);
+            }
+            slottableElement = getSlottableElementFromSlottable(slottable, child);
+            newChildren.push(slottableElement?.props?.children);
+          } else {
+            newChildren.push(maybeSlottable);
+          }
+        });
+        if (slottableElement) {
+          slottableElement = React9.cloneElement(slottableElement, void 0, newChildren);
+        } else if (
+          // A `Slottable` was found but it didn't resolve to a single element (e.g.
+          // it wrapped multiple elements, text, or a render-prop `child` that
+          // wasn't an element). Don't fall back to treating the `Slottable` wrapper
+          // itself as the slot target — throw a descriptive error below instead.
+          !hasSlottable && React9.Children.count(children) === 1 && React9.isValidElement(children)
+        ) {
+          slottableElement = children;
+        }
+        const slottableElementRef = slottableElement ? getElementRef(slottableElement) : void 0;
+        const composedRef = useComposedRefs(forwardedRef, slottableElementRef);
+        if (!slottableElement) {
+          if (children || children === 0) {
+            throw new Error(
+              hasSlottable ? createSlottableError(ownerName) : createSlotError(ownerName)
+            );
+          }
+          return children;
+        }
+        const mergedProps = mergeProps(slotProps, slottableElement.props ?? {});
+        if (slottableElement.type !== React9.Fragment) {
+          mergedProps.ref = forwardedRef ? composedRef : slottableElementRef;
+        }
+        return React9.cloneElement(slottableElement, mergedProps);
+      });
+      Slot2.displayName = `${ownerName}.Slot`;
+      return Slot2;
+    }
+    __name11(createSlot, "createSlot");
+    var SLOTTABLE_IDENTIFIER = Symbol.for("radix.slottable");
+    // @__NO_SIDE_EFFECTS__
+    function createSlottable(ownerName) {
+      const Slottable2 = /* @__PURE__ */ __name11((props) => "child" in props ? props.children(props.child) : props.children, "Slottable");
+      Slottable2.displayName = `${ownerName}.Slottable`;
+      Slottable2.__radixId = SLOTTABLE_IDENTIFIER;
+      return Slottable2;
+    }
+    __name11(createSlottable, "createSlottable");
+    var getSlottableElementFromSlottable = /* @__PURE__ */ __name11((slottable, child) => {
+      if ("child" in slottable.props) {
+        if (!React9.isValidElement(child)) return null;
+        return React9.cloneElement(child, void 0, slottable.props.children(child.props.children));
+      }
+      return React9.isValidElement(child) ? child : null;
+    }, "getSlottableElementFromSlottable");
+    function mergeProps(slotProps, childProps) {
+      const overrideProps = { ...childProps };
+      for (const propName in childProps) {
+        const slotPropValue = slotProps[propName];
+        const childPropValue = childProps[propName];
+        const isHandler = /^on[A-Z]/.test(propName);
+        if (isHandler) {
+          if (slotPropValue && childPropValue) {
+            overrideProps[propName] = (...args) => {
+              const result = childPropValue(...args);
+              slotPropValue(...args);
+              return result;
+            };
+          } else if (slotPropValue) {
+            overrideProps[propName] = slotPropValue;
+          }
+        } else if (propName === "style") {
+          overrideProps[propName] = { ...slotPropValue, ...childPropValue };
+        } else if (propName === "className") {
+          overrideProps[propName] = [slotPropValue, childPropValue].filter(Boolean).join(" ");
+        } else if (propName === "aria-describedby") {
+          overrideProps[propName] = concatAriaDescribedby(childPropValue, slotPropValue);
+        }
+      }
+      return { ...slotProps, ...overrideProps };
+    }
+    __name11(mergeProps, "mergeProps");
+    function getElementRef(element) {
+      let getter = Object.getOwnPropertyDescriptor(element.props, "ref")?.get;
+      let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.ref;
+      }
+      getter = Object.getOwnPropertyDescriptor(element, "ref")?.get;
+      mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.props.ref;
+      }
+      return element.props.ref || element.ref;
+    }
+    __name11(getElementRef, "getElementRef");
+    function isSlottable(child) {
+      return React9.isValidElement(child) && typeof child.type === "function" && "__radixId" in child.type && child.type.__radixId === SLOTTABLE_IDENTIFIER;
+    }
+    __name11(isSlottable, "isSlottable");
+    function concatAriaDescribedby(...values) {
+      const ids = /* @__PURE__ */ new Set();
+      for (const value of values) {
+        if (typeof value !== "string") continue;
+        for (const id3 of String(value).trim().split(/\s+/)) {
+          if (id3) ids.add(id3);
+        }
+      }
+      return ids.size > 0 ? Array.from(ids).join(" ") : void 0;
+    }
+    __name11(concatAriaDescribedby, "concatAriaDescribedby");
+    var createSlotError = /* @__PURE__ */ __name11((ownerName) => {
+      return `${ownerName} failed to slot onto its children. Expected a single React element child or \`Slottable\`.`;
+    }, "createSlotError");
+    var createSlottableError = /* @__PURE__ */ __name11((ownerName) => {
+      return `${ownerName} failed to slot onto its \`Slottable\`. Expected \`Slottable\` to receive a single React element child.`;
+    }, "createSlottableError");
+
+    // node_modules/.pnpm/@radix-ui+react-primitive@2.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-primitive/dist/index.mjs
+    var import_jsx_runtime2 = require("react/jsx-runtime");
+    var __defProp13 = Object.defineProperty;
+    var __name12 = (target, value) => __defProp13(target, "name", { value, configurable: true });
+    var NODES = [
+      "a",
+      "button",
+      "div",
+      "form",
+      "h2",
+      "h3",
+      "img",
+      "input",
+      "label",
+      "li",
+      "nav",
+      "ol",
+      "p",
+      "select",
+      "span",
+      "svg",
+      "ul"
+    ];
+    var Primitive = NODES.reduce((primitive, node) => {
+      const Slot = createSlot(`Primitive.${node}`);
+      const Node2 = React10.forwardRef((props, forwardedRef) => {
+        const { asChild, ...primitiveProps } = props;
+        const Comp = asChild ? Slot : node;
+        if (typeof window !== "undefined") {
+          window[Symbol.for("radix-ui")] = true;
+        }
+        return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Comp, { ...primitiveProps, ref: forwardedRef });
+      });
+      Node2.displayName = `Primitive.${node}`;
+      return { ...primitive, [node]: Node2 };
+    }, {});
+    function dispatchDiscreteCustomEvent(target, event) {
+      if (target) ReactDOM.flushSync(() => target.dispatchEvent(event));
+    }
+    __name12(dispatchDiscreteCustomEvent, "dispatchDiscreteCustomEvent");
+
+    // node_modules/.pnpm/@radix-ui+react-switch@1.4.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-switch/dist/index.mjs
+    var import_jsx_runtime3 = require("react/jsx-runtime");
+    var __defProp14 = Object.defineProperty;
+    var __name13 = (target, value) => __defProp14(target, "name", { value, configurable: true });
+    var SWITCH_NAME = "Switch";
+    var [createSwitchContext, createSwitchScope] = createContextScope(SWITCH_NAME);
+    var [SwitchProviderImpl, useSwitchContext] = createSwitchContext(SWITCH_NAME);
+    function SwitchProvider(props) {
+      const {
+        __scopeSwitch,
+        checked: checkedProp,
+        children,
+        defaultChecked,
+        disabled,
+        form,
+        name,
+        onCheckedChange,
+        required,
+        value = "on",
+        // @ts-expect-error
+        internal_do_not_use_render
+      } = props;
+      const [checked, setChecked] = useControllableState({
+        prop: checkedProp,
+        defaultProp: defaultChecked ?? false,
+        onChange: onCheckedChange,
+        caller: SWITCH_NAME
+      });
+      const [control, setControl] = React11.useState(null);
+      const [bubbleInput, setBubbleInput] = React11.useState(null);
+      const [userClick, setUserClick] = React11.useState(null);
+      const isHydrated = useIsHydrated2();
+      const isFormControl = control ? !!form || !!control.closest("form") : (
+        // We set this to true by default so that events bubble to forms without JS (SSR)
+        !isHydrated
+      );
+      const context = {
+        checked,
+        setChecked,
+        disabled,
+        control,
+        setControl,
+        name,
+        form,
+        value,
+        userClick,
+        onUserClick: setUserClick,
+        required,
+        defaultChecked,
+        isFormControl,
+        bubbleInput,
+        setBubbleInput
+      };
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction3(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
+    }
+    __name13(SwitchProvider, "SwitchProvider");
+    var TRIGGER_NAME = "SwitchTrigger";
+    var SwitchTrigger = /* @__PURE__ */ React11.forwardRef(
+      /* @__PURE__ */ __name13(function SwitchTrigger2({ __scopeSwitch, onClick, ...switchProps }, forwardedRef) {
+        const {
+          control,
+          form,
+          value,
+          disabled,
+          checked,
+          required,
+          setControl,
+          setChecked,
+          onUserClick,
+          isFormControl,
+          bubbleInput
+        } = useSwitchContext(TRIGGER_NAME, __scopeSwitch);
+        const composedRefs = useComposedRefs(forwardedRef, setControl);
+        const initialCheckedStateRef = React11.useRef(checked);
+        React11.useEffect(() => {
+          const associatedForm = form ? control?.ownerDocument.getElementById(form) : control?.form;
+          if (associatedForm instanceof HTMLFormElement) {
+            const reset = /* @__PURE__ */ __name13(() => setChecked(initialCheckedStateRef.current), "reset");
+            associatedForm.addEventListener("reset", reset);
+            return () => associatedForm.removeEventListener("reset", reset);
+          }
+        }, [control, form, setChecked]);
+        return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          Primitive.button,
+          {
+            type: "button",
+            role: "switch",
+            "aria-checked": checked,
+            "aria-required": required,
+            "data-state": getState(checked),
+            "data-disabled": disabled ? "" : void 0,
+            disabled,
+            value,
+            ...switchProps,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              const hasConsumerStoppedPropagation = event.isPropagationStopped();
+              onUserClick({ requestedChecked: !checked, hasConsumerStoppedPropagation });
+              setChecked((prevChecked) => !prevChecked);
+              if (bubbleInput && isFormControl) {
+                if (!hasConsumerStoppedPropagation) {
+                  event.stopPropagation();
+                }
+              }
+            })
+          }
+        );
+      }, "SwitchTrigger")
+    );
+    var Switch = /* @__PURE__ */ React11.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name13(function Switch2(props, forwardedRef) {
+        const {
+          __scopeSwitch,
+          name,
+          checked,
+          defaultChecked,
+          required,
+          disabled,
+          value,
+          onCheckedChange,
+          form,
+          ...switchProps
+        } = props;
+        return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          SwitchProvider,
+          {
+            __scopeSwitch,
+            checked,
+            defaultChecked,
+            disabled,
+            required,
+            onCheckedChange,
+            name,
+            form,
+            value,
+            internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                SwitchTrigger,
+                {
+                  ...switchProps,
+                  ref: forwardedRef,
+                  __scopeSwitch
+                }
+              ),
+              isFormControl && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                SwitchBubbleInput,
+                {
+                  __scopeSwitch
+                }
+              )
+            ] })
+          }
+        );
+      }, "Switch")
+    );
+    var THUMB_NAME = "SwitchThumb";
+    var SwitchThumb = /* @__PURE__ */ React11.forwardRef(
+      /* @__PURE__ */ __name13(function SwitchThumb2(props, forwardedRef) {
+        const { __scopeSwitch, ...thumbProps } = props;
+        const context = useSwitchContext(THUMB_NAME, __scopeSwitch);
+        return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          Primitive.span,
+          {
+            "data-state": getState(context.checked),
+            "data-disabled": context.disabled ? "" : void 0,
+            ...thumbProps,
+            ref: forwardedRef
+          }
+        );
+      }, "SwitchThumb")
+    );
+    var BUBBLE_INPUT_NAME = "SwitchBubbleInput";
+    var SwitchBubbleInput = /* @__PURE__ */ React11.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name13(function SwitchBubbleInput2({ __scopeSwitch, onClick, ...props }, forwardedRef) {
+        const {
+          control,
+          userClick,
+          checked,
+          defaultChecked,
+          required,
+          disabled,
+          name,
+          value,
+          form,
+          bubbleInput,
+          setBubbleInput
+        } = useSwitchContext(BUBBLE_INPUT_NAME, __scopeSwitch);
+        const composedRefs = useComposedRefs(forwardedRef, setBubbleInput);
+        const controlSize = useSize(control);
+        const shouldStopClickPropagationRef = React11.useRef(false);
+        const prevCheckedRef = React11.useRef(checked);
+        const handledUserClickRef = React11.useRef(userClick);
+        const pendingUserClickRef = React11.useRef(null);
+        React11.useEffect(() => {
+          const input = bubbleInput;
+          if (!input) return;
+          const inputProto = window.HTMLInputElement.prototype;
+          const descriptor = Object.getOwnPropertyDescriptor(
+            inputProto,
+            "checked"
+          );
+          const setChecked = descriptor.set;
+          if (!setChecked) {
+            return;
+          }
+          const checkedChanged = prevCheckedRef.current !== checked;
+          prevCheckedRef.current = checked;
+          const isNewUserClick = userClick !== null && userClick !== handledUserClickRef.current;
+          handledUserClickRef.current = userClick;
+          if (isNewUserClick) {
+            pendingUserClickRef.current = checkedChanged ? null : userClick;
+            if (checkedChanged) {
+              setChecked.call(input, checked);
+            }
+            input.dispatchEvent(
+              new Event("click", { bubbles: !userClick.hasConsumerStoppedPropagation })
+            );
+          } else if (checkedChanged) {
+            const pendingUserClick = pendingUserClickRef.current;
+            pendingUserClickRef.current = null;
+            const isPendingUserChange = pendingUserClick?.requestedChecked === checked;
+            shouldStopClickPropagationRef.current = true;
+            setChecked.call(input, checked);
+            input.dispatchEvent(
+              new Event("click", {
+                bubbles: !(isPendingUserChange && pendingUserClick.hasConsumerStoppedPropagation)
+              })
+            );
+            shouldStopClickPropagationRef.current = false;
+          }
+        }, [bubbleInput, checked, userClick]);
+        const defaultCheckedRef = React11.useRef(checked);
+        return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          Primitive.input,
+          {
+            type: "checkbox",
+            "aria-hidden": true,
+            defaultChecked: defaultChecked ?? defaultCheckedRef.current,
+            required,
+            disabled,
+            name,
+            value,
+            form,
+            ...props,
+            tabIndex: -1,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              if (shouldStopClickPropagationRef.current) {
+                event.stopPropagation();
+              }
+            }),
+            style: {
+              ...props.style,
+              ...controlSize,
+              position: "absolute",
+              pointerEvents: "none",
+              opacity: 0,
+              margin: 0,
+              // We transform because the input is absolutely positioned but we have
+              // rendered it **after** the button. This pulls it back to sit on top
+              // of the button.
+              transform: "translateX(-100%)"
+            }
+          }
+        );
+      }, "SwitchBubbleInput")
+    );
+    function isFunction3(value) {
+      return typeof value === "function";
+    }
+    __name13(isFunction3, "isFunction");
+    function getState(checked) {
+      return checked ? "checked" : "unchecked";
+    }
+    __name13(getState, "getState");
+
+    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+    var React26 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-roving-focus@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
+    var React16 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-collection@1.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-collection/dist/index.mjs
+    var React12 = __toESM(require("react"), 1);
+    var import_jsx_runtime4 = require("react/jsx-runtime");
+    var React24 = __toESM(require("react"), 1);
+    var import_jsx_runtime5 = require("react/jsx-runtime");
+    var __defProp15 = Object.defineProperty;
+    var __name14 = (target, value) => __defProp15(target, "name", { value, configurable: true });
+    // @__NO_SIDE_EFFECTS__
+    function createCollection(name) {
+      const PROVIDER_NAME = name + "CollectionProvider";
+      const [createCollectionContext, createCollectionScope2] = createContextScope(PROVIDER_NAME);
+      const [CollectionProviderImpl, useCollectionContext] = createCollectionContext(
+        PROVIDER_NAME,
+        { collectionRef: { current: null }, itemMap: /* @__PURE__ */ new Map() }
+      );
+      const CollectionProvider = /* @__PURE__ */ __name14((props) => {
+        const { scope, children } = props;
+        const ref = React12.useRef(null);
+        const itemMap = React12.useRef(/* @__PURE__ */ new Map()).current;
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CollectionProviderImpl, { scope, itemMap, collectionRef: ref, children });
+      }, "CollectionProvider");
+      CollectionProvider.displayName = PROVIDER_NAME;
+      const COLLECTION_SLOT_NAME = name + "CollectionSlot";
+      const CollectionSlotImpl = createSlot(COLLECTION_SLOT_NAME);
+      const CollectionSlot = React12.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children } = props;
+          const context = useCollectionContext(COLLECTION_SLOT_NAME, scope);
+          const composedRefs = useComposedRefs(forwardedRef, context.collectionRef);
+          return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CollectionSlotImpl, { ref: composedRefs, children });
+        }
+      );
+      CollectionSlot.displayName = COLLECTION_SLOT_NAME;
+      const ITEM_SLOT_NAME = name + "CollectionItemSlot";
+      const ITEM_DATA_ATTR = "data-radix-collection-item";
+      const CollectionItemSlotImpl = createSlot(ITEM_SLOT_NAME);
+      const CollectionItemSlot = React12.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children, ...itemData } = props;
+          const ref = React12.useRef(null);
+          const composedRefs = useComposedRefs(forwardedRef, ref);
+          const context = useCollectionContext(ITEM_SLOT_NAME, scope);
+          React12.useEffect(() => {
+            context.itemMap.set(ref, { ref, ...itemData });
+            return () => void context.itemMap.delete(ref);
+          });
+          return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CollectionItemSlotImpl, { ...{ [ITEM_DATA_ATTR]: "" }, ref: composedRefs, children });
+        }
+      );
+      CollectionItemSlot.displayName = ITEM_SLOT_NAME;
+      function useCollection2(scope) {
+        const context = useCollectionContext(name + "CollectionConsumer", scope);
+        const getItems = React12.useCallback(() => {
+          const collectionNode = context.collectionRef.current;
+          if (!collectionNode) return [];
+          const orderedNodes = Array.from(collectionNode.querySelectorAll(`[${ITEM_DATA_ATTR}]`));
+          const items = Array.from(context.itemMap.values());
+          const orderedItems = items.sort(
+            (a, b) => orderedNodes.indexOf(a.ref.current) - orderedNodes.indexOf(b.ref.current)
+          );
+          return orderedItems;
+        }, [context.collectionRef, context.itemMap]);
+        return getItems;
+      }
+      __name14(useCollection2, "useCollection");
+      return [
+        { Provider: CollectionProvider, Slot: CollectionSlot, ItemSlot: CollectionItemSlot },
+        useCollection2,
+        createCollectionScope2
+      ];
+    }
+    __name14(createCollection, "createCollection");
+    var __instantiated = /* @__PURE__ */ new WeakMap();
+    var OrderedDict = class _OrderedDict extends Map {
+      static {
+        __name14(this, "OrderedDict");
+      }
+      #keys;
+      constructor(entries) {
+        super(entries);
+        this.#keys = [...super.keys()];
+        __instantiated.set(this, true);
+      }
+      set(key, value) {
+        if (__instantiated.get(this) && !this.has(key)) {
+          this.#keys.push(key);
+        }
+        super.set(key, value);
+        return this;
+      }
+      /**
+       * Sets a key-value pair so that it ends up at the given index.
+       * - Existing keys are moved
+       * - Negative indices count from the end of the resulting dictionary, so
+       *   inserting at -1 makes the item the last one, -2 the second to last, etc.
+       * - Out-of-range indices are clamped
+       */
+      insert(index, key, value) {
+        const has = this.has(key);
+        const finalSize = has ? this.size : this.size + 1;
+        const relativeIndex = toSafeInteger(index);
+        const targetIndex = relativeIndex >= 0 ? Math.min(relativeIndex, finalSize - 1) : Math.max(finalSize + relativeIndex, 0);
+        if (has ? this.#keys.indexOf(key) === targetIndex : targetIndex === this.size) {
+          this.set(key, value);
+          return this;
+        }
+        const keys = this.#keys.filter((existingKey) => existingKey !== key);
+        keys.splice(targetIndex, 0, key);
+        const entries = keys.map((entryKey) => [
+          entryKey,
+          entryKey === key ? value : this.get(entryKey)
+        ]);
+        this.clear();
+        for (const [entryKey, entryValue] of entries) {
+          this.set(entryKey, entryValue);
+        }
+        return this;
+      }
+      with(index, key, value) {
+        const copy = new _OrderedDict(this);
+        copy.insert(index, key, value);
+        return copy;
+      }
+      before(key) {
+        const index = this.#keys.indexOf(key) - 1;
+        if (index < 0) {
+          return void 0;
+        }
+        return this.entryAt(index);
+      }
+      /**
+       * Sets a new key-value pair at the position before the given key.
+       */
+      setBefore(key, newKey, value) {
+        const index = this.#keys.indexOf(key);
+        if (index === -1) {
+          return this;
+        }
+        const currentIndex = this.#keys.indexOf(newKey);
+        const targetIndex = currentIndex !== -1 && currentIndex < index ? index - 1 : index;
+        return this.insert(targetIndex, newKey, value);
+      }
+      after(key) {
+        let index = this.#keys.indexOf(key);
+        index = index === -1 || index === this.size - 1 ? -1 : index + 1;
+        if (index === -1) {
+          return void 0;
+        }
+        return this.entryAt(index);
+      }
+      /**
+       * Sets a new key-value pair at the position after the given key.
+       */
+      setAfter(key, newKey, value) {
+        const index = this.#keys.indexOf(key);
+        if (index === -1) {
+          return this;
+        }
+        const currentIndex = this.#keys.indexOf(newKey);
+        const targetIndex = currentIndex !== -1 && currentIndex <= index ? index : index + 1;
+        return this.insert(targetIndex, newKey, value);
+      }
+      first() {
+        return this.entryAt(0);
+      }
+      last() {
+        return this.entryAt(-1);
+      }
+      clear() {
+        this.#keys = [];
+        return super.clear();
+      }
+      delete(key) {
+        const deleted = super.delete(key);
+        if (deleted) {
+          this.#keys.splice(this.#keys.indexOf(key), 1);
+        }
+        return deleted;
+      }
+      deleteAt(index) {
+        const key = this.keyAt(index);
+        if (key !== void 0) {
+          return this.delete(key);
+        }
+        return false;
+      }
+      at(index) {
+        const key = at(this.#keys, index);
+        if (key !== void 0) {
+          return this.get(key);
+        }
+      }
+      entryAt(index) {
+        const key = at(this.#keys, index);
+        if (key !== void 0) {
+          return [key, this.get(key)];
+        }
+      }
+      indexOf(key) {
+        return this.#keys.indexOf(key);
+      }
+      keyAt(index) {
+        return at(this.#keys, index);
+      }
+      from(key, offset) {
+        const index = this.indexOf(key);
+        if (index === -1) {
+          return void 0;
+        }
+        let dest = index + offset;
+        if (dest < 0) dest = 0;
+        if (dest >= this.size) dest = this.size - 1;
+        return this.at(dest);
+      }
+      keyFrom(key, offset) {
+        const index = this.indexOf(key);
+        if (index === -1) {
+          return void 0;
+        }
+        let dest = index + offset;
+        if (dest < 0) dest = 0;
+        if (dest >= this.size) dest = this.size - 1;
+        return this.keyAt(dest);
+      }
+      find(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return entry;
+          }
+          index++;
+        }
+        return void 0;
+      }
+      findIndex(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return index;
+          }
+          index++;
+        }
+        return -1;
+      }
+      filter(predicate, thisArg) {
+        const entries = [];
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            entries.push(entry);
+          }
+          index++;
+        }
+        return new _OrderedDict(entries);
+      }
+      map(callbackfn, thisArg) {
+        const entries = [];
+        let index = 0;
+        for (const entry of this) {
+          entries.push([entry[0], Reflect.apply(callbackfn, thisArg, [entry, index, this])]);
+          index++;
+        }
+        return new _OrderedDict(entries);
+      }
+      reduce(...args) {
+        const [callbackfn, initialValue] = args;
+        const hasInitialValue = args.length > 1;
+        if (!hasInitialValue && this.size === 0) {
+          throw new TypeError("Reduce of empty OrderedDict with no initial value");
+        }
+        let index = 0;
+        let accumulator = initialValue;
+        for (const entry of this) {
+          if (index === 0 && !hasInitialValue) {
+            accumulator = entry;
+          } else {
+            accumulator = Reflect.apply(callbackfn, this, [accumulator, entry, index, this]);
+          }
+          index++;
+        }
+        return accumulator;
+      }
+      reduceRight(...args) {
+        const [callbackfn, initialValue] = args;
+        const hasInitialValue = args.length > 1;
+        if (!hasInitialValue && this.size === 0) {
+          throw new TypeError("Reduce of empty OrderedDict with no initial value");
+        }
+        let accumulator = initialValue;
+        for (let index = this.size - 1; index >= 0; index--) {
+          const entry = this.entryAt(index);
+          if (index === this.size - 1 && !hasInitialValue) {
+            accumulator = entry;
+          } else {
+            accumulator = Reflect.apply(callbackfn, this, [accumulator, entry, index, this]);
+          }
+        }
+        return accumulator;
+      }
+      /**
+       * Sorts the dictionary in place. This method mutates the dictionary and
+       * returns a reference to the same object
+       *
+       * @param compareFn Function used to determine the order of the elements. It
+       * is expected to return a negative value if the first argument is less than
+       * the second argument, zero if they're equal, and a positive value otherwise.
+       */
+      sort(compareFn) {
+        if (typeof compareFn !== "function") {
+          throw new TypeError(`OrderedDict.sort requires a compare function`);
+        }
+        const entries = [...this.entries()].sort(compareFn);
+        this.clear();
+        for (const [key, value] of entries) {
+          this.set(key, value);
+        }
+        return this;
+      }
+      /**
+       * Returns a copy of the dictionary with its elements sorted.
+       *
+       * @param compareFn Function used to determine the order of the elements. It
+       * is expected to return a negative value if the first argument is less than
+       * the second argument, zero if they're equal, and a positive value otherwise.
+       */
+      toSorted(compareFn) {
+        if (typeof compareFn !== "function") {
+          throw new TypeError(`OrderedDict.toSorted requires a compare function`);
+        }
+        const entries = [...this.entries()].sort(compareFn);
+        return new _OrderedDict(entries);
+      }
+      toReversed() {
+        const reversed = new _OrderedDict();
+        for (let index = this.size - 1; index >= 0; index--) {
+          const key = this.keyAt(index);
+          const element = this.get(key);
+          reversed.set(key, element);
+        }
+        return reversed;
+      }
+      toSpliced(...args) {
+        const entries = [...this.entries()];
+        entries.splice(...args);
+        return new _OrderedDict(entries);
+      }
+      slice(start, end) {
+        const result = new _OrderedDict();
+        for (const key of this.#keys.slice(start, end)) {
+          result.set(key, this.get(key));
+        }
+        return result;
+      }
+      every(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (!Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return false;
+          }
+          index++;
+        }
+        return true;
+      }
+      some(predicate, thisArg) {
+        let index = 0;
+        for (const entry of this) {
+          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
+            return true;
+          }
+          index++;
+        }
+        return false;
+      }
+    };
+    function at(array, index) {
+      if ("at" in Array.prototype) {
+        return Array.prototype.at.call(array, index);
+      }
+      const actualIndex = toSafeIndex(array, index);
+      return actualIndex === -1 ? void 0 : array[actualIndex];
+    }
+    __name14(at, "at");
+    function toSafeIndex(array, index) {
+      const length = array.length;
+      const relativeIndex = toSafeInteger(index);
+      const actualIndex = relativeIndex >= 0 ? relativeIndex : length + relativeIndex;
+      return actualIndex < 0 || actualIndex >= length ? -1 : actualIndex;
+    }
+    __name14(toSafeIndex, "toSafeIndex");
+    function toSafeInteger(number2) {
+      return number2 !== number2 || number2 === 0 ? 0 : Math.trunc(number2);
+    }
+    __name14(toSafeInteger, "toSafeInteger");
+    // @__NO_SIDE_EFFECTS__
+    function createCollection2(name) {
+      const PROVIDER_NAME = name + "CollectionProvider";
+      const [createCollectionContext, createCollectionScope2] = createContextScope(PROVIDER_NAME);
+      const [CollectionStableContextProvider, useStableCollectionContext] = createCollectionContext(PROVIDER_NAME);
+      CollectionStableContextProvider.displayName = name + "CollectionStableContextProvider";
+      const [CollectionStatefulContextProvider, useStatefulCollectionContext] = createCollectionContext(PROVIDER_NAME);
+      CollectionStatefulContextProvider.displayName = name + "CollectionStatefulContextProvider";
+      const CollectionProvider = /* @__PURE__ */ __name14(({ state, ...props }) => {
+        return state ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CollectionProviderImpl, { ...props, state }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CollectionInit, { ...props });
+      }, "CollectionProvider");
+      CollectionProvider.displayName = PROVIDER_NAME;
+      const CollectionInit = /* @__PURE__ */ __name14((props) => {
+        const state = useInitCollection();
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CollectionProviderImpl, { ...props, state });
+      }, "CollectionInit");
+      CollectionInit.displayName = name + "CollectionInit";
+      const CollectionProviderImpl = /* @__PURE__ */ __name14((props) => {
+        const { scope, children, state } = props;
+        const ref = React24.useRef(null);
+        const [collectionElement, setCollectionElement] = React24.useState(
+          null
+        );
+        const composeRefs3 = useComposedRefs(ref, setCollectionElement);
+        const [collection, setCollection] = state;
+        const registryRef = React24.useRef(
+          new OrderedDict()
+        );
+        const getCollection = React24.useCallback(() => {
+          const registry = registryRef.current;
+          if (!isInDocumentOrder(registry)) {
+            registry.sort(sortByDocumentPosition);
+          }
+          return registry;
+        }, []);
+        React24.useEffect(() => {
+          if (!collectionElement) {
+            return;
+          }
+          const observer2 = getChildListObserver(() => {
+            setCollection((map) => {
+              const sorted = map.toSorted(sortByDocumentPosition);
+              const orderChanged = sorted.some(([key], index) => map.keyAt(index) !== key);
+              return orderChanged ? sorted : map;
+            });
+          });
+          observer2.observe(collectionElement, {
+            childList: true,
+            subtree: true
+          });
+          return () => {
+            observer2.disconnect();
+          };
+        }, [collectionElement, setCollection]);
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          CollectionStableContextProvider,
+          {
+            scope,
+            collectionElementRef: composeRefs3,
+            collectionElementRefObject: ref,
+            getCollection,
+            setCollection,
+            registryRef,
+            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              CollectionStatefulContextProvider,
+              {
+                scope,
+                collectionElement,
+                collection,
+                children
+              }
+            )
+          }
+        );
+      }, "CollectionProviderImpl");
+      CollectionProviderImpl.displayName = name + "CollectionProviderImpl";
+      const COLLECTION_SLOT_NAME = name + "CollectionSlot";
+      const CollectionSlotImpl = createSlot(COLLECTION_SLOT_NAME);
+      const CollectionSlot = React24.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children } = props;
+          const context = useStableCollectionContext(COLLECTION_SLOT_NAME, scope);
+          const composedRefs = useComposedRefs(forwardedRef, context.collectionElementRef);
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CollectionSlotImpl, { ref: composedRefs, children });
+        }
+      );
+      CollectionSlot.displayName = COLLECTION_SLOT_NAME;
+      const ITEM_SLOT_NAME = name + "CollectionItemSlot";
+      const ITEM_DATA_ATTR = "data-radix-collection-item";
+      const CollectionItemSlotImpl = createSlot(ITEM_SLOT_NAME);
+      const CollectionItemSlot = React24.forwardRef(
+        (props, forwardedRef) => {
+          const { scope, children, ...itemData } = props;
+          const ref = React24.useRef(null);
+          const context = useStableCollectionContext(ITEM_SLOT_NAME, scope);
+          const { setCollection, registryRef } = context;
+          const itemDataRef = React24.useRef(itemData);
+          if (!shallowEqual(itemDataRef.current, itemData)) {
+            itemDataRef.current = itemData;
+          }
+          const memoizedItemData = itemDataRef.current;
+          const registerElement = React24.useCallback(
+            (node) => {
+              const registry = registryRef.current;
+              if (node) {
+                registry.set(node, {
+                  ...itemDataRef.current,
+                  element: node
+                });
+              } else if (ref.current) {
+                registry.delete(ref.current);
+              }
+            },
+            [registryRef]
+          );
+          const composedRefs = useComposedRefs(forwardedRef, registerElement, ref);
+          useLayoutEffect2(() => {
+            const node = ref.current;
+            const registry = registryRef.current;
+            if (node && registry.has(node)) {
+              registry.set(node, { ...memoizedItemData, element: node });
+            }
+          }, [memoizedItemData, registryRef]);
+          const registeredRef = React24.useRef(null);
+          React24.useEffect(() => {
+            const element = ref.current;
+            const registered = registeredRef.current;
+            if ((registered?.element ?? null) === element && (!element || registered?.itemData === memoizedItemData)) {
+              return;
+            }
+            registeredRef.current = element ? { element, itemData: memoizedItemData } : null;
+            setCollection((map) => {
+              const next = new OrderedDict(map);
+              if (registered && registered.element !== element) {
+                next.delete(registered.element);
+              }
+              if (element) {
+                next.set(element, { ...memoizedItemData, element });
+              }
+              return next.sort(sortByDocumentPosition);
+            });
+          });
+          React24.useEffect(() => {
+            return () => {
+              const registered = registeredRef.current;
+              registeredRef.current = null;
+              if (!registered) {
+                return;
+              }
+              setCollection((map) => {
+                if (!map.has(registered.element)) {
+                  return map;
+                }
+                const next = new OrderedDict(map);
+                next.delete(registered.element);
+                return next;
+              });
+            };
+          }, [setCollection]);
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CollectionItemSlotImpl, { ...{ [ITEM_DATA_ATTR]: "" }, ref: composedRefs, children });
+        }
+      );
+      CollectionItemSlot.displayName = ITEM_SLOT_NAME;
+      function useInitCollection() {
+        return React24.useState(new OrderedDict());
+      }
+      __name14(useInitCollection, "useInitCollection");
+      function useCollection2(scope) {
+        const { collection } = useStatefulCollectionContext(name + "CollectionConsumer", scope);
+        return collection;
+      }
+      __name14(useCollection2, "useCollection");
+      function useGetCollection(scope) {
+        const { getCollection } = useStableCollectionContext(name + "CollectionConsumer", scope);
+        return getCollection;
+      }
+      __name14(useGetCollection, "useGetCollection");
+      const functions = {
+        createCollectionScope: createCollectionScope2,
+        useCollection: useCollection2,
+        useGetCollection,
+        useInitCollection
+      };
+      return [
+        { Provider: CollectionProvider, Slot: CollectionSlot, ItemSlot: CollectionItemSlot },
+        functions
+      ];
+    }
+    __name14(createCollection2, "createCollection");
+    function shallowEqual(a, b) {
+      if (a === b) return true;
+      if (typeof a !== "object" || typeof b !== "object") return false;
+      if (a == null || b == null) return false;
+      const keysA = Object.keys(a);
+      const keysB = Object.keys(b);
+      if (keysA.length !== keysB.length) return false;
+      for (const key of keysA) {
+        if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+        if (a[key] !== b[key]) return false;
+      }
+      return true;
+    }
+    __name14(shallowEqual, "shallowEqual");
+    function isElementPreceding(a, b) {
+      return !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    }
+    __name14(isElementPreceding, "isElementPreceding");
+    function isInDocumentOrder(dict) {
+      let previous;
+      for (const element of dict.keys()) {
+        if (previous) {
+          const position = previous.compareDocumentPosition(element);
+          if (!(position & Node.DOCUMENT_POSITION_DISCONNECTED) && position & Node.DOCUMENT_POSITION_PRECEDING) {
+            return false;
+          }
+        }
+        previous = element;
+      }
+      return true;
+    }
+    __name14(isInDocumentOrder, "isInDocumentOrder");
+    function sortByDocumentPosition(a, b) {
+      return !a[1].element || !b[1].element ? 0 : isElementPreceding(a[1].element, b[1].element) ? -1 : 1;
+    }
+    __name14(sortByDocumentPosition, "sortByDocumentPosition");
+    function getChildListObserver(callback) {
+      const observer2 = new MutationObserver((mutationsList) => {
+        for (const mutation of mutationsList) {
+          if (mutation.type === "childList") {
+            callback();
+            return;
+          }
+        }
+      });
+      return observer2;
+    }
+    __name14(getChildListObserver, "getChildListObserver");
+
+    // node_modules/.pnpm/@radix-ui+react-id@1.1.7_react@19.3.1/node_modules/@radix-ui/react-id/dist/index.mjs
+    var React13 = __toESM(require("react"), 1);
+    var __defProp16 = Object.defineProperty;
+    var __name15 = (target, value) => __defProp16(target, "name", { value, configurable: true });
+    var useReactId = React13[" useId ".trim().toString()];
+    var count = 0;
+    function useIdModern(deterministicId) {
+      const id3 = useReactId();
+      return deterministicId || `radix-${id3}`;
+    }
+    __name15(useIdModern, "useIdModern");
+    function useIdLegacy(deterministicId) {
+      const [id3, setId] = React13.useState(void 0);
+      useLayoutEffect2(() => {
+        if (!deterministicId) setId((reactId) => reactId ?? String(count++));
+      }, [deterministicId]);
+      return deterministicId || (id3 ? `radix-${id3}` : "");
+    }
+    __name15(useIdLegacy, "useIdLegacy");
+    var useId = typeof useReactId === "function" ? useIdModern : useIdLegacy;
+
+    // node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.7_react@19.3.1/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
+    var React14 = __toESM(require("react"), 1);
+    var __defProp17 = Object.defineProperty;
+    var __name16 = (target, value) => __defProp17(target, "name", { value, configurable: true });
+    var useReactInsertionEffect2 = React14[" useInsertionEffect ".trim().toString()];
+    function useCallbackRef(callback) {
+      const callbackRef = React14.useRef(callback);
+      if (typeof useReactInsertionEffect2 === "function") {
+        useReactInsertionEffect2(() => {
+          callbackRef.current = callback;
+        });
+      } else {
+        useLayoutEffect2(() => {
+          callbackRef.current = callback;
+        });
+      }
+      return React14.useMemo(() => ((...args) => callbackRef.current?.(...args)), []);
+    }
+    __name16(useCallbackRef, "useCallbackRef");
+
+    // node_modules/.pnpm/@radix-ui+react-direction@1.2.2_react@19.3.1/node_modules/@radix-ui/react-direction/dist/index.mjs
+    var React15 = __toESM(require("react"), 1);
+    var import_jsx_runtime6 = require("react/jsx-runtime");
+    var __defProp18 = Object.defineProperty;
+    var __name17 = (target, value) => __defProp18(target, "name", { value, configurable: true });
+    var Direction = {
+      LTR: "ltr",
+      RTL: "rtl"
+    };
+    var DirectionContext = React15.createContext(void 0);
+    function useDirection(localDir) {
+      const globalDir = React15.useContext(DirectionContext);
+      return localDir || globalDir || Direction.LTR;
+    }
+    __name17(useDirection, "useDirection");
+
+    // node_modules/.pnpm/@radix-ui+react-roving-focus@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
+    var import_jsx_runtime7 = require("react/jsx-runtime");
+    var __defProp19 = Object.defineProperty;
+    var __name18 = (target, value) => __defProp19(target, "name", { value, configurable: true });
+    var ENTRY_FOCUS = "rovingFocusGroup.onEntryFocus";
+    var EVENT_OPTIONS = { bubbles: false, cancelable: true };
+    var GROUP_NAME = "RovingFocusGroup";
+    var [Collection, useCollection, createCollectionScope] = createCollection(GROUP_NAME);
+    var [createRovingFocusGroupContext, createRovingFocusGroupScope] = createContextScope(
+      GROUP_NAME,
+      [createCollectionScope]
+    );
+    var Orientation = {
+      Vertical: "vertical",
+      Horizontal: "horizontal"
+    };
+    var Direction2 = {
+      LTR: "ltr",
+      RTL: "rtl"
+    };
+    var [RovingFocusProvider, useRovingFocusContext] = createRovingFocusGroupContext(GROUP_NAME);
+    var RovingFocusGroup = /* @__PURE__ */ React16.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name18(function RovingFocusGroup2(props, forwardedRef) {
+        return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Collection.Provider, { scope: props.__scopeRovingFocusGroup, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Collection.Slot, { scope: props.__scopeRovingFocusGroup, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RovingFocusGroupImpl, { ...props, ref: forwardedRef }) }) });
+      }, "RovingFocusGroup")
+    );
+    var RovingFocusGroupImpl = /* @__PURE__ */ React16.forwardRef(/* @__PURE__ */ __name18(function RovingFocusGroupImpl2(props, forwardedRef) {
+      const {
+        __scopeRovingFocusGroup,
+        orientation,
+        loop = false,
+        dir,
+        currentTabStopId: currentTabStopIdProp,
+        defaultCurrentTabStopId,
+        onCurrentTabStopIdChange,
+        onEntryFocus,
+        preventScrollOnEntryFocus = false,
+        ...groupProps
+      } = props;
+      const ref = React16.useRef(null);
+      const composedRefs = useComposedRefs(forwardedRef, ref);
+      const direction = useDirection(dir);
+      const [currentTabStopId, setCurrentTabStopId] = useControllableState({
+        prop: currentTabStopIdProp,
+        defaultProp: defaultCurrentTabStopId ?? null,
+        onChange: onCurrentTabStopIdChange,
+        caller: GROUP_NAME
+      });
+      const [isTabbingBackOut, setIsTabbingBackOut] = React16.useState(false);
+      const handleEntryFocus = useCallbackRef(onEntryFocus);
+      const getItems = useCollection(__scopeRovingFocusGroup);
+      const isClickFocusRef = React16.useRef(false);
+      const [focusableItemsCount, setFocusableItemsCount] = React16.useState(0);
+      React16.useEffect(() => {
+        const node = ref.current;
+        if (node) {
+          node.addEventListener(ENTRY_FOCUS, handleEntryFocus);
+          return () => node.removeEventListener(ENTRY_FOCUS, handleEntryFocus);
+        }
+      }, [handleEntryFocus]);
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+        RovingFocusProvider,
+        {
+          scope: __scopeRovingFocusGroup,
+          orientation,
+          dir: direction,
+          loop,
+          currentTabStopId,
+          onItemFocus: React16.useCallback(
+            (tabStopId) => setCurrentTabStopId(tabStopId),
+            [setCurrentTabStopId]
+          ),
+          onItemShiftTab: React16.useCallback(() => setIsTabbingBackOut(true), []),
+          onFocusableItemAdd: React16.useCallback(
+            () => setFocusableItemsCount((prevCount) => prevCount + 1),
+            []
+          ),
+          onFocusableItemRemove: React16.useCallback(
+            () => setFocusableItemsCount((prevCount) => prevCount - 1),
+            []
+          ),
+          children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            Primitive.div,
+            {
+              tabIndex: isTabbingBackOut || focusableItemsCount === 0 ? -1 : 0,
+              "data-orientation": orientation,
+              ...groupProps,
+              ref: composedRefs,
+              style: { outline: "none", ...props.style },
+              onMouseDown: composeEventHandlers(props.onMouseDown, () => {
+                isClickFocusRef.current = true;
+              }),
+              onFocus: composeEventHandlers(props.onFocus, (event) => {
+                const isKeyboardFocus = !isClickFocusRef.current;
+                if (event.target === event.currentTarget && isKeyboardFocus && !isTabbingBackOut) {
+                  const entryFocusEvent = new CustomEvent(ENTRY_FOCUS, EVENT_OPTIONS);
+                  event.currentTarget.dispatchEvent(entryFocusEvent);
+                  if (!entryFocusEvent.defaultPrevented) {
+                    const items = getItems().filter((item) => item.focusable);
+                    const activeItem = items.find((item) => item.active);
+                    const currentItem = items.find((item) => item.id === currentTabStopId);
+                    const candidateItems = [activeItem, currentItem, ...items].filter(
+                      Boolean
+                    );
+                    const candidateNodes = candidateItems.map((item) => item.ref.current);
+                    focusFirst(candidateNodes, preventScrollOnEntryFocus);
+                  }
+                }
+                isClickFocusRef.current = false;
+              }),
+              onBlur: composeEventHandlers(props.onBlur, () => setIsTabbingBackOut(false))
+            }
+          )
+        }
+      );
+    }, "RovingFocusGroupImpl"));
+    var ITEM_NAME = "RovingFocusGroupItem";
+    var RovingFocusGroupItem = /* @__PURE__ */ React16.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name18(function RovingFocusGroupItem2(props, forwardedRef) {
+        const {
+          __scopeRovingFocusGroup,
+          focusable = true,
+          active: active2 = false,
+          tabStopId,
+          children,
+          ...itemProps
+        } = props;
+        const autoId = useId();
+        const id3 = tabStopId || autoId;
+        const context = useRovingFocusContext(ITEM_NAME, __scopeRovingFocusGroup);
+        const isCurrentTabStop = context.currentTabStopId === id3;
+        const getItems = useCollection(__scopeRovingFocusGroup);
+        const { onFocusableItemAdd, onFocusableItemRemove, currentTabStopId } = context;
+        const isHydrated = useIsHydrated2();
+        useLayoutEffect2(() => {
+          if (!isHydrated || !focusable) {
+            return;
+          }
+          onFocusableItemAdd();
+          return () => onFocusableItemRemove();
+        }, [isHydrated, focusable, onFocusableItemAdd, onFocusableItemRemove]);
+        React16.useEffect(() => {
+          if (isHydrated || !focusable) {
+            return;
+          }
+          onFocusableItemAdd();
+          return () => onFocusableItemRemove();
+        }, [isHydrated, focusable, onFocusableItemAdd, onFocusableItemRemove]);
+        return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          Collection.ItemSlot,
+          {
+            scope: __scopeRovingFocusGroup,
+            id: id3,
+            focusable,
+            active: active2,
+            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              Primitive.span,
+              {
+                tabIndex: isCurrentTabStop ? 0 : -1,
+                "data-orientation": context.orientation,
+                ...itemProps,
+                ref: forwardedRef,
+                onMouseDown: composeEventHandlers(props.onMouseDown, (event) => {
+                  if (!focusable) event.preventDefault();
+                  else context.onItemFocus(id3);
+                }),
+                onFocus: composeEventHandlers(props.onFocus, () => context.onItemFocus(id3)),
+                onKeyDown: composeEventHandlers(props.onKeyDown, (event) => {
+                  if (event.key === "Tab" && event.shiftKey) {
+                    context.onItemShiftTab();
+                    return;
+                  }
+                  if (event.target !== event.currentTarget) return;
+                  const focusIntent = getFocusIntent(event, context.orientation, context.dir);
+                  if (focusIntent !== void 0) {
+                    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                    event.preventDefault();
+                    const items = getItems().filter((item) => item.focusable);
+                    let candidateNodes = items.map((item) => item.ref.current);
+                    if (focusIntent === "last") candidateNodes.reverse();
+                    else if (focusIntent === "prev" || focusIntent === "next") {
+                      if (focusIntent === "prev") candidateNodes.reverse();
+                      const currentIndex = candidateNodes.indexOf(event.currentTarget);
+                      candidateNodes = context.loop ? wrapArray(candidateNodes, currentIndex + 1) : candidateNodes.slice(currentIndex + 1);
+                    }
+                    setTimeout(() => focusFirst(candidateNodes));
+                  }
+                }),
+                children: typeof children === "function" ? children({ isCurrentTabStop, hasTabStop: currentTabStopId != null }) : children
+              }
+            )
+          }
+        );
+      }, "RovingFocusGroupItem")
+    );
+    var MAP_KEY_TO_FOCUS_INTENT = {
+      ArrowLeft: "prev",
+      ArrowUp: "prev",
+      ArrowRight: "next",
+      ArrowDown: "next",
+      PageUp: "first",
+      Home: "first",
+      PageDown: "last",
+      End: "last"
+    };
+    function getDirectionAwareKey(key, dir) {
+      if (dir !== Direction2.RTL) return key;
+      return key === "ArrowLeft" ? "ArrowRight" : key === "ArrowRight" ? "ArrowLeft" : key;
+    }
+    __name18(getDirectionAwareKey, "getDirectionAwareKey");
+    function getFocusIntent(event, orientation, dir) {
+      const key = getDirectionAwareKey(event.key, dir);
+      if (orientation === Orientation.Vertical && ["ArrowLeft", "ArrowRight"].includes(key)) {
+        return void 0;
+      }
+      if (orientation === Orientation.Horizontal && ["ArrowUp", "ArrowDown"].includes(key)) {
+        return void 0;
+      }
+      return MAP_KEY_TO_FOCUS_INTENT[key];
+    }
+    __name18(getFocusIntent, "getFocusIntent");
+    function focusFirst(candidates, preventScroll = false) {
+      const PREVIOUSLY_FOCUSED_ELEMENT = document.activeElement;
+      for (const candidate of candidates) {
+        if (candidate === PREVIOUSLY_FOCUSED_ELEMENT) return;
+        candidate.focus({ preventScroll });
+        if (document.activeElement !== PREVIOUSLY_FOCUSED_ELEMENT) return;
+      }
+    }
+    __name18(focusFirst, "focusFirst");
+    function wrapArray(array, startIndex) {
+      return array.map((_, index) => array[(startIndex + index) % array.length]);
+    }
+    __name18(wrapArray, "wrapArray");
+
+    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+    var React18 = __toESM(require("react"), 1);
+
+    // node_modules/.pnpm/@radix-ui+react-presence@1.1.15_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-presence/dist/index.mjs
+    var React25 = __toESM(require("react"), 1);
+    var React17 = __toESM(require("react"), 1);
+    var __defProp20 = Object.defineProperty;
+    var __name19 = (target, value) => __defProp20(target, "name", { value, configurable: true });
+    function useStateMachine(initialState, machine) {
+      const [state, setState] = React17.useState(initialState);
+      const stateRef = React17.useRef(state);
+      const send = React17.useCallback(
+        (event) => {
+          const transitions = machine[stateRef.current];
+          const nextState = transitions[event];
+          if (nextState !== void 0) {
+            stateRef.current = nextState;
+            setState(nextState);
+          }
+        },
+        [machine]
+      );
+      return [state, send];
+    }
+    __name19(useStateMachine, "useStateMachine");
+    var Presence = /* @__PURE__ */ __name19((props) => {
+      const { present, children } = props;
+      const presence = usePresence(present);
+      const child = typeof children === "function" ? children({ present: presence.isPresent }) : React25.Children.only(children);
+      const ref = useStableComposedRefs(presence.ref, getElementRef2(child));
+      const forceMount = typeof children === "function";
+      return forceMount || presence.isPresent ? React25.cloneElement(child, { ref }) : null;
+    }, "Presence");
+    var PRESENCE_MACHINE = {
+      mounted: {
+        UNMOUNT: "unmounted",
+        ANIMATION_OUT: "unmountSuspended"
+      },
+      unmountSuspended: {
+        MOUNT: "mounted",
+        ANIMATION_END: "unmounted"
+      },
+      unmounted: {
+        MOUNT: "mounted"
+      }
+    };
+    function usePresence(present) {
+      const [node, setNode] = React25.useState();
+      const stylesRef = React25.useRef(null);
+      const prevPresentRef = React25.useRef(present);
+      const prevAnimationNameRef = React25.useRef("none");
+      const mountAnimationNameRef = React25.useRef(void 0);
+      const initialState = present ? "mounted" : "unmounted";
+      const [state, send] = useStateMachine(initialState, PRESENCE_MACHINE);
+      React25.useEffect(() => {
+        if (state === "mounted") {
+          prevAnimationNameRef.current = mountAnimationNameRef.current ?? getAnimationName(stylesRef.current);
+          mountAnimationNameRef.current = void 0;
+        } else {
+          prevAnimationNameRef.current = "none";
+        }
+      }, [state]);
+      useLayoutEffect2(() => {
+        const styles = stylesRef.current;
+        const wasPresent = prevPresentRef.current;
+        const hasPresentChanged = wasPresent !== present;
+        if (hasPresentChanged) {
+          const prevAnimationName = prevAnimationNameRef.current;
+          const currentAnimationName = getAnimationName(styles);
+          if (present) {
+            mountAnimationNameRef.current = currentAnimationName;
+            send("MOUNT");
+          } else if (currentAnimationName === "none" || styles?.display === "none") {
+            send("UNMOUNT");
+          } else {
+            const isAnimating = prevAnimationName !== currentAnimationName;
+            if (wasPresent && isAnimating) {
+              send("ANIMATION_OUT");
+            } else {
+              send("UNMOUNT");
+            }
+          }
+          prevPresentRef.current = present;
+        }
+      }, [present, send]);
+      useLayoutEffect2(() => {
+        if (node) {
+          let timeoutId;
+          const ownerWindow = node.ownerDocument.defaultView ?? window;
+          const handleAnimationEnd = /* @__PURE__ */ __name19((event) => {
+            const currentAnimationName = getAnimationName(stylesRef.current);
+            const isCurrentAnimation = currentAnimationName.includes(CSS.escape(event.animationName));
+            if (event.target === node && isCurrentAnimation) {
+              send("ANIMATION_END");
+              if (!prevPresentRef.current) {
+                const currentFillMode = node.style.animationFillMode;
+                node.style.animationFillMode = "forwards";
+                timeoutId = ownerWindow.setTimeout(() => {
+                  if (node.style.animationFillMode === "forwards") {
+                    node.style.animationFillMode = currentFillMode;
+                  }
+                });
+              }
+            }
+          }, "handleAnimationEnd");
+          const handleAnimationStart = /* @__PURE__ */ __name19((event) => {
+            if (event.target === node) {
+              prevAnimationNameRef.current = getAnimationName(stylesRef.current);
+            }
+          }, "handleAnimationStart");
+          node.addEventListener("animationstart", handleAnimationStart);
+          node.addEventListener("animationcancel", handleAnimationEnd);
+          node.addEventListener("animationend", handleAnimationEnd);
+          return () => {
+            ownerWindow.clearTimeout(timeoutId);
+            node.removeEventListener("animationstart", handleAnimationStart);
+            node.removeEventListener("animationcancel", handleAnimationEnd);
+            node.removeEventListener("animationend", handleAnimationEnd);
+          };
+        } else {
+          send("ANIMATION_END");
+        }
+      }, [node, send]);
+      return {
+        isPresent: ["mounted", "unmountSuspended"].includes(state),
+        ref: React25.useCallback((node2) => {
+          if (node2) {
+            const styles = getComputedStyle(node2);
+            stylesRef.current = styles;
+            mountAnimationNameRef.current = getAnimationName(styles);
+          } else {
+            stylesRef.current = null;
+          }
+          setNode(node2);
+        }, [])
+      };
+    }
+    __name19(usePresence, "usePresence");
+    function setRef2(ref, value) {
+      if (typeof ref === "function") {
+        return ref(value);
+      } else if (ref !== null && ref !== void 0) {
+        ref.current = value;
+      }
+    }
+    __name19(setRef2, "setRef");
+    function useStableComposedRefs(...refs) {
+      const refsRef = React25.useRef(refs);
+      refsRef.current = refs;
+      const attachedRefsRef = React25.useRef([]);
+      return React25.useCallback((node) => {
+        if (node === null) {
+          const attachedRefs = attachedRefsRef.current;
+          attachedRefsRef.current = [];
+          for (const ref of attachedRefs) {
+            setRef2(ref, null);
+          }
+          return;
+        }
+        const currentRefs = refsRef.current;
+        attachedRefsRef.current = currentRefs;
+        let hasCleanup = false;
+        const cleanups = currentRefs.map((ref) => {
+          const cleanup = setRef2(ref, node);
+          if (!hasCleanup && typeof cleanup === "function") {
+            hasCleanup = true;
+          }
+          return cleanup;
+        });
+        if (hasCleanup) {
+          return () => {
+            attachedRefsRef.current = [];
+            for (let i = 0; i < cleanups.length; i++) {
+              const cleanup = cleanups[i];
+              if (typeof cleanup === "function") {
+                cleanup();
+              } else {
+                setRef2(currentRefs[i], null);
+              }
+            }
+          };
+        }
+      }, []);
+    }
+    __name19(useStableComposedRefs, "useStableComposedRefs");
+    function getAnimationName(styles) {
+      return styles?.animationName || "none";
+    }
+    __name19(getAnimationName, "getAnimationName");
+    function getElementRef2(element) {
+      let getter = Object.getOwnPropertyDescriptor(element.props, "ref")?.get;
+      let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.ref;
+      }
+      getter = Object.getOwnPropertyDescriptor(element, "ref")?.get;
+      mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
+      if (mayWarn) {
+        return element.props.ref;
+      }
+      return element.props.ref || element.ref;
+    }
+    __name19(getElementRef2, "getElementRef");
+
+    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+    var import_jsx_runtime8 = require("react/jsx-runtime");
+    var import_jsx_runtime9 = require("react/jsx-runtime");
+    var __defProp21 = Object.defineProperty;
+    var __name20 = (target, value) => __defProp21(target, "name", { value, configurable: true });
+    var RADIO_NAME = "Radio";
+    var [createRadioContext, createRadioScope] = createContextScope(RADIO_NAME);
+    var [RadioProviderImpl, useRadioContext] = createRadioContext(RADIO_NAME);
+    function RadioProvider(props) {
+      const {
+        __scopeRadio,
+        checked = false,
+        children,
+        disabled,
+        form,
+        name,
+        onCheck,
+        required,
+        value = "on",
+        // @ts-expect-error
+        internal_do_not_use_render
+      } = props;
+      const [control, setControl] = React18.useState(null);
+      const [bubbleInput, setBubbleInput] = React18.useState(null);
+      const [userClick, setUserClick] = React18.useState(null);
+      const isHydrated = useIsHydrated2();
+      const isFormControl = control ? !!form || !!control.closest("form") : (
+        // We set this to true by default so that events bubble to forms without JS (SSR)
+        !isHydrated
+      );
+      const context = {
+        checked,
+        disabled,
+        required,
+        name,
+        form,
+        value,
+        control,
+        setControl,
+        userClick,
+        onUserClick: setUserClick,
+        isFormControl,
+        bubbleInput,
+        setBubbleInput,
+        onCheck: /* @__PURE__ */ __name20(() => onCheck?.(), "onCheck")
+      };
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(RadioProviderImpl, { scope: __scopeRadio, ...context, children: isFunction4(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
+    }
+    __name20(RadioProvider, "RadioProvider");
+    var TRIGGER_NAME2 = "RadioTrigger";
+    var RadioTrigger = /* @__PURE__ */ React18.forwardRef(
+      /* @__PURE__ */ __name20(function RadioTrigger2({ __scopeRadio, onClick, ...radioProps }, forwardedRef) {
+        const {
+          checked,
+          disabled,
+          value,
+          setControl,
+          onCheck,
+          onUserClick,
+          isFormControl,
+          bubbleInput
+        } = useRadioContext(TRIGGER_NAME2, __scopeRadio);
+        const composedRefs = useComposedRefs(forwardedRef, setControl);
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+          Primitive.button,
+          {
+            type: "button",
+            role: "radio",
+            "aria-checked": checked,
+            "data-state": getState2(checked),
+            "data-disabled": disabled ? "" : void 0,
+            disabled,
+            value,
+            ...radioProps,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              const hasConsumerStoppedPropagation = event.isPropagationStopped();
+              if (!checked) {
+                onUserClick({ hasConsumerStoppedPropagation });
+                onCheck();
+              }
+              if (bubbleInput && isFormControl) {
+                if (!hasConsumerStoppedPropagation) {
+                  event.stopPropagation();
+                }
+              }
+            })
+          }
+        );
+      }, "RadioTrigger")
+    );
+    var INDICATOR_NAME = "RadioIndicator";
+    var RadioIndicator = /* @__PURE__ */ React18.forwardRef(
+      /* @__PURE__ */ __name20(function RadioIndicator2(props, forwardedRef) {
+        const { __scopeRadio, forceMount, ...indicatorProps } = props;
+        const context = useRadioContext(INDICATOR_NAME, __scopeRadio);
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Presence, { present: forceMount || context.checked, children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+          Primitive.span,
+          {
+            "data-state": getState2(context.checked),
+            "data-disabled": context.disabled ? "" : void 0,
+            ...indicatorProps,
+            ref: forwardedRef
+          }
+        ) });
+      }, "RadioIndicator")
+    );
+    var BUBBLE_INPUT_NAME2 = "RadioBubbleInput";
+    var RadioBubbleInput = /* @__PURE__ */ React18.forwardRef(
+      /* @__PURE__ */ __name20(function RadioBubbleInput2({ __scopeRadio, onClick, ...props }, forwardedRef) {
+        const {
+          control,
+          checked,
+          required,
+          disabled,
+          name,
+          value,
+          form,
+          bubbleInput,
+          setBubbleInput,
+          userClick
+        } = useRadioContext(BUBBLE_INPUT_NAME2, __scopeRadio);
+        const composedRefs = useComposedRefs(forwardedRef, setBubbleInput);
+        const controlSize = useSize(control);
+        const shouldStopClickPropagationRef = React18.useRef(false);
+        const prevCheckedRef = React18.useRef(checked);
+        const handledUserClickRef = React18.useRef(userClick);
+        const pendingUserClickRef = React18.useRef(null);
+        React18.useEffect(() => {
+          const input = bubbleInput;
+          if (!input) return;
+          const inputProto = window.HTMLInputElement.prototype;
+          const descriptor = Object.getOwnPropertyDescriptor(
+            inputProto,
+            "checked"
+          );
+          const setChecked = descriptor.set;
+          if (!setChecked) return;
+          const checkedChanged = prevCheckedRef.current !== checked;
+          prevCheckedRef.current = checked;
+          const isNewUserClick = userClick !== null && userClick !== handledUserClickRef.current;
+          handledUserClickRef.current = userClick;
+          if (isNewUserClick) {
+            pendingUserClickRef.current = checkedChanged ? null : userClick;
+            if (checkedChanged) {
+              setChecked.call(input, checked);
+            }
+            input.dispatchEvent(
+              new Event("click", { bubbles: !userClick.hasConsumerStoppedPropagation })
+            );
+          } else if (checkedChanged) {
+            const pendingUserClick = pendingUserClickRef.current;
+            pendingUserClickRef.current = null;
+            const isPendingUserChange = checked && pendingUserClick !== null;
+            shouldStopClickPropagationRef.current = true;
+            setChecked.call(input, checked);
+            input.dispatchEvent(
+              new Event("click", {
+                bubbles: !(isPendingUserChange && pendingUserClick.hasConsumerStoppedPropagation)
+              })
+            );
+            shouldStopClickPropagationRef.current = false;
+          }
+        }, [bubbleInput, checked, userClick]);
+        const defaultCheckedRef = React18.useRef(checked);
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+          Primitive.input,
+          {
+            type: "radio",
+            "aria-hidden": true,
+            defaultChecked: defaultCheckedRef.current,
+            required,
+            disabled,
+            name,
+            value,
+            form,
+            ...props,
+            tabIndex: -1,
+            ref: composedRefs,
+            onClick: composeEventHandlers(onClick, (event) => {
+              if (shouldStopClickPropagationRef.current) {
+                event.stopPropagation();
+              }
+            }),
+            style: {
+              ...props.style,
+              ...controlSize,
+              position: "absolute",
+              pointerEvents: "none",
+              opacity: 0,
+              margin: 0,
+              // We transform because the input is absolutely positioned but we have
+              // rendered it **after** the button. This pulls it back to sit on top
+              // of the button.
+              transform: "translateX(-100%)"
+            }
+          }
+        );
+      }, "RadioBubbleInput")
+    );
+    function isFunction4(value) {
+      return typeof value === "function";
+    }
+    __name20(isFunction4, "isFunction");
+    function getState2(checked) {
+      return checked ? "checked" : "unchecked";
+    }
+    __name20(getState2, "getState");
+    var ARROW_KEYS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+    var RADIO_GROUP_NAME = "RadioGroup";
+    var [createRadioGroupContext, createRadioGroupScope] = createContextScope(RADIO_GROUP_NAME, [
+      createRovingFocusGroupScope,
+      createRadioScope
+    ]);
+    var useRovingFocusGroupScope = createRovingFocusGroupScope();
+    var useRadioScope = createRadioScope();
+    var [RadioGroupProvider, useRadioGroupContext] = createRadioGroupContext(RADIO_GROUP_NAME);
+    var RadioGroup = /* @__PURE__ */ React26.forwardRef(
+      /* @__PURE__ */ __name20(function RadioGroup2(props, forwardedRef) {
+        const {
+          __scopeRadioGroup,
+          name,
+          form,
+          defaultValue,
+          value: valueProp,
+          required = false,
+          disabled = false,
+          orientation,
+          dir,
+          loop = true,
+          onValueChange,
+          ...groupProps
+        } = props;
+        const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
+        const direction = useDirection(dir);
+        const [value, setValue] = useControllableState({
+          prop: valueProp,
+          defaultProp: defaultValue ?? null,
+          onChange: onValueChange,
+          caller: RADIO_GROUP_NAME
+        });
+        const [control, setControl] = React26.useState(null);
+        const composedRefs = useComposedRefs(forwardedRef, setControl);
+        const initialValueRef = React26.useRef(value);
+        React26.useEffect(() => {
+          const associatedForm = form ? control?.ownerDocument.getElementById(form) : control?.closest("form");
+          if (associatedForm instanceof HTMLFormElement) {
+            const reset = /* @__PURE__ */ __name20(() => setValue(initialValueRef.current), "reset");
+            associatedForm.addEventListener("reset", reset);
+            return () => associatedForm.removeEventListener("reset", reset);
+          }
+        }, [control, form, setValue]);
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          RadioGroupProvider,
+          {
+            scope: __scopeRadioGroup,
+            name,
+            form,
+            required,
+            disabled,
+            value,
+            onValueChange: setValue,
+            orientation,
+            children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(RovingFocusGroup, { asChild: true, ...rovingFocusGroupScope, dir: direction, loop, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              Primitive.div,
+              {
+                role: "radiogroup",
+                "aria-required": required,
+                "aria-orientation": orientation,
+                "data-orientation": orientation,
+                "aria-disabled": disabled || void 0,
+                "data-disabled": disabled ? "" : void 0,
+                dir: direction,
+                ...groupProps,
+                ref: composedRefs
+              }
+            ) })
+          }
+        );
+      }, "RadioGroup")
+    );
+    var ITEM_PROVIDER_NAME = "RadioGroupItemProvider";
+    var ITEM_TRIGGER_NAME = "RadioGroupItemTrigger";
+    function RadioGroupItemProvider(props) {
+      const {
+        __scopeRadioGroup,
+        value,
+        disabled,
+        children,
+        // @ts-expect-error
+        internal_do_not_use_render
+      } = props;
+      const context = useRadioGroupContext(ITEM_PROVIDER_NAME, __scopeRadioGroup);
+      const radioScope = useRadioScope(__scopeRadioGroup);
+      const isDisabled = context.disabled || disabled;
+      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        RadioProvider,
+        {
+          ...radioScope,
+          checked: context.value === value,
+          disabled: isDisabled,
+          required: context.required,
+          name: context.name,
+          form: context.form,
+          value,
+          onCheck: () => context.onValueChange(value),
+          internal_do_not_use_render,
+          children
+        }
+      );
+    }
+    __name20(RadioGroupItemProvider, "RadioGroupItemProvider");
+    var RadioGroupItemTrigger = /* @__PURE__ */ React26.forwardRef(/* @__PURE__ */ __name20(function RadioGroupItemTrigger2(props, forwardedRef) {
+      const { __scopeRadioGroup, ...triggerProps } = props;
+      const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
+      const radioScope = useRadioScope(__scopeRadioGroup);
+      const { orientation } = useRadioGroupContext(ITEM_TRIGGER_NAME, __scopeRadioGroup);
+      const { checked, disabled } = useRadioContext(ITEM_TRIGGER_NAME, radioScope.__scopeRadio);
+      const ref = React26.useRef(null);
+      const composedRefs = useComposedRefs(forwardedRef, ref);
+      const isArrowKeyPressedRef = React26.useRef(false);
+      React26.useEffect(() => {
+        const handleKeyDown = /* @__PURE__ */ __name20((event) => {
+          if (ARROW_KEYS.includes(event.key)) {
+            isArrowKeyPressedRef.current = true;
+          }
+        }, "handleKeyDown");
+        const handleKeyUp = /* @__PURE__ */ __name20(() => isArrowKeyPressedRef.current = false, "handleKeyUp");
+        document.addEventListener("keydown", handleKeyDown);
+        document.addEventListener("keyup", handleKeyUp);
+        return () => {
+          document.removeEventListener("keydown", handleKeyDown);
+          document.removeEventListener("keyup", handleKeyUp);
+        };
+      }, []);
+      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        RovingFocusGroupItem,
+        {
+          asChild: true,
+          ...rovingFocusGroupScope,
+          focusable: !disabled,
+          active: checked,
+          children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            RadioTrigger,
+            {
+              ...radioScope,
+              "data-orientation": orientation,
+              ...triggerProps,
+              ref: composedRefs,
+              onKeyDown: composeEventHandlers(triggerProps.onKeyDown, (event) => {
+                if (event.key === "Enter") event.preventDefault();
+              }),
+              onFocus: composeEventHandlers(triggerProps.onFocus, () => {
+                if (isArrowKeyPressedRef.current) {
+                  ref.current?.click();
+                }
+              })
+            }
+          )
+        }
+      );
+    }, "RadioGroupItemTrigger"));
+    var RadioGroupItem = /* @__PURE__ */ React26.forwardRef(
+      /* @__PURE__ */ __name20(function RadioGroupItem2(props, forwardedRef) {
+        const { __scopeRadioGroup, value, disabled, ...itemProps } = props;
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          RadioGroupItemProvider,
+          {
+            __scopeRadioGroup,
+            value,
+            disabled,
+            internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                RadioGroupItemTrigger,
+                {
+                  ...itemProps,
+                  ref: forwardedRef,
+                  __scopeRadioGroup
+                }
+              ),
+              isFormControl && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                RadioGroupItemBubbleInput,
+                {
+                  __scopeRadioGroup
+                }
+              )
+            ] })
+          }
+        );
+      }, "RadioGroupItem")
+    );
+    var RadioGroupItemBubbleInput = /* @__PURE__ */ React26.forwardRef(/* @__PURE__ */ __name20(function RadioGroupItemBubbleInput2(props, forwardedRef) {
+      const { __scopeRadioGroup, ...bubbleProps } = props;
+      const radioScope = useRadioScope(__scopeRadioGroup);
+      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(RadioBubbleInput, { ...radioScope, ...bubbleProps, ref: forwardedRef });
+    }, "RadioGroupItemBubbleInput"));
+    var RadioGroupIndicator = /* @__PURE__ */ React26.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name20(function RadioGroupIndicator2(props, forwardedRef) {
+        const { __scopeRadioGroup, ...indicatorProps } = props;
+        const radioScope = useRadioScope(__scopeRadioGroup);
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(RadioIndicator, { ...radioScope, ...indicatorProps, ref: forwardedRef });
+      }, "RadioGroupIndicator")
+    );
+
+    // node_modules/.pnpm/@radix-ui+react-collapsible@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-collapsible/dist/index.mjs
+    var React19 = __toESM(require("react"), 1);
+    var import_jsx_runtime10 = require("react/jsx-runtime");
+    var __defProp22 = Object.defineProperty;
+    var __name21 = (target, value) => __defProp22(target, "name", { value, configurable: true });
+    var COLLAPSIBLE_NAME = "Collapsible";
+    var [createCollapsibleContext, createCollapsibleScope] = createContextScope(COLLAPSIBLE_NAME);
+    var [CollapsibleProvider, useCollapsibleContext] = createCollapsibleContext(COLLAPSIBLE_NAME);
+    var Collapsible = /* @__PURE__ */ React19.forwardRef(
+      /* @__PURE__ */ __name21(function Collapsible2(props, forwardedRef) {
+        const {
+          __scopeCollapsible,
+          open: openProp,
+          defaultOpen,
+          disabled,
+          onOpenChange,
+          ...collapsibleProps
+        } = props;
+        const [open, setOpen] = useControllableState({
+          prop: openProp,
+          defaultProp: defaultOpen ?? false,
+          onChange: onOpenChange,
+          caller: COLLAPSIBLE_NAME
+        });
+        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          CollapsibleProvider,
+          {
+            scope: __scopeCollapsible,
+            disabled,
+            contentId: useId(),
+            open,
+            onOpenToggle: React19.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
+            children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+              Primitive.div,
+              {
+                "data-state": getState3(open),
+                "data-disabled": disabled ? "" : void 0,
+                ...collapsibleProps,
+                ref: forwardedRef
+              }
+            )
+          }
+        );
+      }, "Collapsible")
+    );
+    var TRIGGER_NAME3 = "CollapsibleTrigger";
+    var CollapsibleTrigger = /* @__PURE__ */ React19.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name21(function CollapsibleTrigger2(props, forwardedRef) {
+        const { __scopeCollapsible, ...triggerProps } = props;
+        const context = useCollapsibleContext(TRIGGER_NAME3, __scopeCollapsible);
+        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          Primitive.button,
+          {
+            type: "button",
+            "aria-controls": context.open ? context.contentId : void 0,
+            "aria-expanded": context.open || false,
+            "data-state": getState3(context.open),
+            "data-disabled": context.disabled ? "" : void 0,
+            disabled: context.disabled,
+            ...triggerProps,
+            ref: forwardedRef,
+            onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
+          }
+        );
+      }, "CollapsibleTrigger")
+    );
+    var CONTENT_NAME = "CollapsibleContent";
+    var CollapsibleContent = /* @__PURE__ */ React19.forwardRef(
+      // blank line to reduce diff noise
+      /* @__PURE__ */ __name21(function CollapsibleContent2(props, forwardedRef) {
+        const { forceMount, ...contentProps } = props;
+        const context = useCollapsibleContext(CONTENT_NAME, props.__scopeCollapsible);
+        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Presence, { present: forceMount || context.open, children: ({ present }) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollapsibleContentImpl, { ...contentProps, ref: forwardedRef, present }) });
+      }, "CollapsibleContent")
+    );
+    var CollapsibleContentImpl = /* @__PURE__ */ React19.forwardRef(/* @__PURE__ */ __name21(function CollapsibleContentImpl2(props, forwardedRef) {
+      const { __scopeCollapsible, present, children, ...contentProps } = props;
+      const context = useCollapsibleContext(CONTENT_NAME, __scopeCollapsible);
+      const [isPresent, setIsPresent] = React19.useState(present);
+      const ref = React19.useRef(null);
+      const composedRefs = useComposedRefs(forwardedRef, ref);
+      const heightRef = React19.useRef(void 0);
+      const height = heightRef.current;
+      const widthRef = React19.useRef(void 0);
+      const width = widthRef.current;
+      const isOpen = context.open || isPresent;
+      const isMountAnimationPreventedRef = React19.useRef(isOpen);
+      const originalStylesRef = React19.useRef(void 0);
+      React19.useEffect(() => {
+        const rAF = requestAnimationFrame(() => isMountAnimationPreventedRef.current = false);
+        return () => cancelAnimationFrame(rAF);
+      }, []);
+      useLayoutEffect2(() => {
+        const node = ref.current;
+        if (node) {
+          originalStylesRef.current = originalStylesRef.current || {
+            transitionDuration: node.style.transitionDuration,
+            animationName: node.style.animationName
+          };
+          node.style.transitionDuration = "0s";
+          node.style.animationName = "none";
+          const rect = node.getBoundingClientRect();
+          heightRef.current = rect.height;
+          widthRef.current = rect.width;
+          if (!isMountAnimationPreventedRef.current) {
+            node.style.transitionDuration = originalStylesRef.current.transitionDuration;
+            node.style.animationName = originalStylesRef.current.animationName;
+          }
+          setIsPresent(present);
+        }
+      }, [context.open, present]);
+      return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        Primitive.div,
+        {
+          "data-state": getState3(context.open),
+          "data-disabled": context.disabled ? "" : void 0,
+          id: context.contentId,
+          hidden: !isOpen,
+          ...contentProps,
+          ref: composedRefs,
+          style: {
+            [`--radix-collapsible-content-height`]: height !== void 0 ? `${height}px` : void 0,
+            [`--radix-collapsible-content-width`]: width !== void 0 ? `${width}px` : void 0,
+            ...props.style
+          },
+          children: isOpen && children
+        }
+      );
+    }, "CollapsibleContentImpl"));
+    function getState3(open) {
+      return open ? "open" : "closed";
+    }
+    __name21(getState3, "getState");
+
+    // src/client/beui/components/motion/button/base.tsx
+    var import_react33 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
-    var import_jsx_runtime3 = require("react/jsx-runtime");
-    var import_react12 = require("react");
+    var import_jsx_runtime13 = require("react/jsx-runtime");
+    var import_react13 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
-    var import_react3 = require("react");
-    var LayoutGroupContext = /* @__PURE__ */ (0, import_react3.createContext)({});
+    var import_react4 = require("react");
+    var LayoutGroupContext = /* @__PURE__ */ (0, import_react4.createContext)({});
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-constant.mjs
-    var import_react4 = require("react");
+    var import_react5 = require("react");
     function useConstant(init) {
-      const ref = (0, import_react4.useRef)(null);
+      const ref = (0, import_react5.useRef)(null);
       if (ref.current === null) {
         ref.current = init();
       }
@@ -454,25 +3100,25 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
-    var import_react5 = require("react");
+    var import_react6 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/is-browser.mjs
     var isBrowser = typeof window !== "undefined";
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
-    var useIsomorphicLayoutEffect = isBrowser ? import_react5.useLayoutEffect : import_react5.useEffect;
+    var useIsomorphicLayoutEffect = isBrowser ? import_react6.useLayoutEffect : import_react6.useEffect;
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
-    var import_jsx_runtime2 = require("react/jsx-runtime");
-    var React3 = __toESM(require("react"), 1);
-    var import_react9 = require("react");
+    var import_jsx_runtime12 = require("react/jsx-runtime");
+    var React27 = __toESM(require("react"), 1);
+    var import_react10 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/PresenceContext.mjs
-    var import_react6 = require("react");
-    var PresenceContext = /* @__PURE__ */ (0, import_react6.createContext)(null);
+    var import_react7 = require("react");
+    var PresenceContext = /* @__PURE__ */ (0, import_react7.createContext)(null);
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
-    var import_jsx_runtime = require("react/jsx-runtime");
+    var import_jsx_runtime11 = require("react/jsx-runtime");
 
     // node_modules/.pnpm/motion-utils@14.7.0/node_modules/motion-utils/dist/es/array.mjs
     function addUniqueItem(arr, item) {
@@ -1409,7 +4055,7 @@ window.__ModuleLoader__.load({
       if (isValidPhysics(value, canBeZero))
         return value;
       if (false) {
-        warning(value === void 0 || value === "auto", "Spring stiffness and mass must be positive, damping 0 or greater", "spring-invalid-physics");
+        warning2(value === void 0 || value === "auto", "Spring stiffness and mass must be positive, damping 0 or greater", "spring-invalid-physics");
       }
       return void 0;
     }
@@ -9622,31 +12268,31 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
-    var React2 = __toESM(require("react"), 1);
-    var import_react8 = require("react");
+    var React21 = __toESM(require("react"), 1);
+    var import_react9 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
-    var import_react7 = require("react");
-    var MotionConfigContext = /* @__PURE__ */ (0, import_react7.createContext)({
+    var import_react8 = require("react");
+    var MotionConfigContext = /* @__PURE__ */ (0, import_react8.createContext)({
       transformPagePoint: (p) => p,
       isStatic: false,
       reducedMotion: "never"
     });
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs
-    var React = __toESM(require("react"), 1);
-    function setRef(ref, value) {
+    var React20 = __toESM(require("react"), 1);
+    function setRef3(ref, value) {
       if (typeof ref === "function") {
         return ref(value);
       } else if (ref !== null && ref !== void 0) {
         ref.current = value;
       }
     }
-    function composeRefs(...refs) {
+    function composeRefs2(...refs) {
       return (node) => {
         let hasCleanup = false;
         const cleanups = refs.map((ref) => {
-          const cleanup = setRef(ref, node);
+          const cleanup = setRef3(ref, node);
           if (!hasCleanup && typeof cleanup === "function") {
             hasCleanup = true;
           }
@@ -9659,15 +12305,15 @@ window.__ModuleLoader__.load({
               if (typeof cleanup === "function") {
                 cleanup();
               } else {
-                setRef(refs[i], null);
+                setRef3(refs[i], null);
               }
             }
           };
         }
       };
     }
-    function useComposedRefs(...refs) {
-      return React.useCallback(composeRefs(...refs), refs);
+    function useComposedRefs2(...refs) {
+      return React20.useCallback(composeRefs2(...refs), refs);
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
@@ -9694,7 +12340,7 @@ window.__ModuleLoader__.load({
       const [x, y] = measureScale(element.offsetParent);
       return [left / x, top / y];
     };
-    var PopChildMeasure = class extends React2.Component {
+    var PopChildMeasure = class extends React21.Component {
       getSnapshotBeforeUpdate(prevProps) {
         const element = this.props.getElement();
         if (isHTMLElement(element) && prevProps.isPresent && !this.props.isPresent && this.props.pop !== false) {
@@ -9724,9 +12370,9 @@ window.__ModuleLoader__.load({
       }
     };
     function PopChild({ children, isPresent, anchorX, anchorY, root, pop, popNode }) {
-      const id3 = (0, import_react8.useId)();
-      const ref = (0, import_react8.useRef)(null);
-      const size = (0, import_react8.useRef)({
+      const id3 = (0, import_react9.useId)();
+      const ref = (0, import_react9.useRef)(null);
+      const size = (0, import_react9.useRef)({
         width: 0,
         height: 0,
         top: 0,
@@ -9735,9 +12381,9 @@ window.__ModuleLoader__.load({
         bottom: 0,
         direction: "ltr"
       });
-      const { nonce } = (0, import_react8.useContext)(MotionConfigContext);
+      const { nonce } = (0, import_react9.useContext)(MotionConfigContext);
       const childRef = pop !== false ? children.props?.ref ?? children?.ref : void 0;
-      const composedRef = useComposedRefs(ref, childRef);
+      const composedRef = useComposedRefs2(ref, childRef);
       const getElement = () => ref.current || popNode?.current?.current;
       const insertPopRule = (sheet) => {
         const { width, height, top, left, right, bottom, direction } = size.current;
@@ -9746,7 +12392,7 @@ window.__ModuleLoader__.load({
         const y = anchorY === "bottom" ? `bottom:${bottom}` : `top:${top}`;
         sheet?.insertRule(`[data-motion-pop-id="${id3}"]{position:absolute!important;width:${width}px!important;height:${height}px!important;${x}px!important;${y}px!important}`);
       };
-      (0, import_react8.useInsertionEffect)(() => {
+      (0, import_react9.useInsertionEffect)(() => {
         const { width, height } = size.current;
         const element = getElement();
         if (isPresent || pop === false || !element || !width || !height)
@@ -9785,22 +12431,22 @@ window.__ModuleLoader__.load({
           }
         };
       }, [isPresent]);
-      return (0, import_jsx_runtime.jsx)(PopChildMeasure, { isPresent, getElement, sizeRef: size, pop, children: pop === false ? children : React2.cloneElement(children, { ref: composedRef }) });
+      return (0, import_jsx_runtime11.jsx)(PopChildMeasure, { isPresent, getElement, sizeRef: size, pop, children: pop === false ? children : React21.cloneElement(children, { ref: composedRef }) });
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
     var PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, presenceAffectsLayout, mode, anchorX, anchorY, root }) => {
       const presenceChildren = useConstant(newChildrenMap);
-      const id3 = (0, import_react9.useId)();
-      const popNode = (0, import_react9.useRef)();
-      const isPresentRef = (0, import_react9.useRef)(isPresent);
-      const onExitCompleteRef = (0, import_react9.useRef)(onExitComplete);
+      const id3 = (0, import_react10.useId)();
+      const popNode = (0, import_react10.useRef)();
+      const isPresentRef = (0, import_react10.useRef)(isPresent);
+      const onExitCompleteRef = (0, import_react10.useRef)(onExitComplete);
       useIsomorphicLayoutEffect(() => {
         isPresentRef.current = isPresent;
         onExitCompleteRef.current = onExitComplete;
       });
       let isReusedContext = true;
-      let context = (0, import_react9.useMemo)(() => {
+      let context = (0, import_react10.useMemo)(() => {
         isReusedContext = false;
         return {
           id: id3,
@@ -9830,43 +12476,43 @@ window.__ModuleLoader__.load({
       if (presenceAffectsLayout && isReusedContext) {
         context = { ...context };
       }
-      (0, import_react9.useMemo)(() => {
+      (0, import_react10.useMemo)(() => {
         presenceChildren.forEach((_, key) => presenceChildren.set(key, false));
       }, [isPresent]);
-      React3.useEffect(() => {
+      React27.useEffect(() => {
         !isPresent && !presenceChildren.size && onExitComplete && onExitComplete();
       }, [isPresent]);
-      children = (0, import_jsx_runtime2.jsx)(PopChild, { pop: mode === "popLayout", isPresent, anchorX, anchorY, root, popNode, children });
-      return (0, import_jsx_runtime2.jsx)(PresenceContext.Provider, { value: context, children });
+      children = (0, import_jsx_runtime12.jsx)(PopChild, { pop: mode === "popLayout", isPresent, anchorX, anchorY, root, popNode, children });
+      return (0, import_jsx_runtime12.jsx)(PresenceContext.Provider, { value: context, children });
     };
     function newChildrenMap() {
       return /* @__PURE__ */ new Map();
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
-    var import_react10 = require("react");
-    function usePresence(subscribe2 = true) {
-      const context = (0, import_react10.useContext)(PresenceContext);
+    var import_react11 = require("react");
+    function usePresence2(subscribe2 = true) {
+      const context = (0, import_react11.useContext)(PresenceContext);
       if (context === null)
         return [true, null];
       const { isPresent, onExitComplete, register } = context;
-      const id3 = (0, import_react10.useId)();
-      (0, import_react10.useEffect)(() => {
+      const id3 = (0, import_react11.useId)();
+      (0, import_react11.useEffect)(() => {
         if (subscribe2) {
           return register(id3);
         }
       }, [subscribe2]);
-      const safeToRemove = (0, import_react10.useCallback)(() => subscribe2 && onExitComplete && onExitComplete(id3), [id3, onExitComplete, subscribe2]);
+      const safeToRemove = (0, import_react11.useCallback)(() => subscribe2 && onExitComplete && onExitComplete(id3), [id3, onExitComplete, subscribe2]);
       return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/utils.mjs
-    var import_react11 = require("react");
+    var import_react12 = require("react");
     var getChildKey = (child) => child.key || "";
     function onlyElements(children) {
       const filtered = [];
-      import_react11.Children.forEach(children, (child) => {
-        if ((0, import_react11.isValidElement)(child))
+      import_react12.Children.forEach(children, (child) => {
+        if ((0, import_react12.isValidElement)(child))
           filtered.push(child);
       });
       return filtered;
@@ -9874,21 +12520,21 @@ window.__ModuleLoader__.load({
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
     var AnimatePresence = ({ children, custom, initial = true, onExitComplete, presenceAffectsLayout = true, mode = "sync", propagate = false, anchorX = "left", anchorY = "top", root }) => {
-      const [isParentPresent, safeToRemove] = usePresence(propagate);
-      const presentChildren = (0, import_react12.useMemo)(() => onlyElements(children), [children]);
+      const [isParentPresent, safeToRemove] = usePresence2(propagate);
+      const presentChildren = (0, import_react13.useMemo)(() => onlyElements(children), [children]);
       const presentKeys = propagate && !isParentPresent ? [] : presentChildren.map(getChildKey);
-      const isInitialRender = (0, import_react12.useRef)(true);
+      const isInitialRender = (0, import_react13.useRef)(true);
       const exitComplete = useConstant(() => /* @__PURE__ */ new Map());
-      const exitingComponents = (0, import_react12.useRef)(/* @__PURE__ */ new Set());
-      const [diffedChildren, setDiffedChildren] = (0, import_react12.useState)(presentChildren);
-      const [renderedChildren, setRenderedChildren] = (0, import_react12.useState)(presentChildren);
+      const exitingComponents = (0, import_react13.useRef)(/* @__PURE__ */ new Set());
+      const [diffedChildren, setDiffedChildren] = (0, import_react13.useState)(presentChildren);
+      const [renderedChildren, setRenderedChildren] = (0, import_react13.useState)(presentChildren);
       useIsomorphicLayoutEffect(() => {
         if (propagate && !isParentPresent && !renderedChildren.length) {
           safeToRemove?.();
         }
       }, [isParentPresent, propagate, renderedChildren.length, safeToRemove]);
-      const pendingExitComplete = (0, import_react12.useRef)();
-      (0, import_react12.useEffect)(() => () => {
+      const pendingExitComplete = (0, import_react13.useRef)();
+      (0, import_react13.useEffect)(() => () => {
         const callback = pendingExitComplete.current;
         pendingExitComplete.current = void 0;
         callback?.();
@@ -9932,8 +12578,8 @@ window.__ModuleLoader__.load({
       if (false) {
         console.warn(`You're attempting to animate multiple children within AnimatePresence, but its mode is set to "wait". This will lead to odd visual behaviour.`);
       }
-      const { forceRender } = (0, import_react12.useContext)(LayoutGroupContext);
-      return (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: renderedChildren.map((child) => {
+      const { forceRender } = (0, import_react13.useContext)(LayoutGroupContext);
+      return (0, import_jsx_runtime13.jsx)(import_jsx_runtime13.Fragment, { children: renderedChildren.map((child) => {
         const key = getChildKey(child);
         const isPresent = propagate && !isParentPresent ? false : presentChildren === renderedChildren || presentKeys.includes(key);
         const onExit = () => {
@@ -9958,13 +12604,13 @@ window.__ModuleLoader__.load({
             pendingExitComplete.current = onExitComplete;
           }
         };
-        return (0, import_jsx_runtime3.jsx)(PresenceChild, { isPresent, initial: !isInitialRender.current || initial ? void 0 : false, custom, presenceAffectsLayout, mode, root, onExitComplete: isPresent ? void 0 : onExit, anchorX, anchorY, children: child }, key);
+        return (0, import_jsx_runtime13.jsx)(PresenceChild, { isPresent, initial: !isInitialRender.current || initial ? void 0 : false, custom, presenceAffectsLayout, mode, root, onExitComplete: isPresent ? void 0 : onExit, anchorX, anchorY, children: child }, key);
       }) });
     };
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/LazyContext.mjs
-    var import_react13 = require("react");
-    var LazyContext = /* @__PURE__ */ (0, import_react13.createContext)({
+    var import_react14 = require("react");
+    var LazyContext = /* @__PURE__ */ (0, import_react14.createContext)({
       strict: false
     });
 
@@ -10011,33 +12657,33 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs
-    var import_jsx_runtime4 = require("react/jsx-runtime");
-    var import_react14 = require("react");
+    var import_jsx_runtime14 = require("react/jsx-runtime");
+    var import_react15 = require("react");
     function MotionConfig({ children, ...config }) {
-      const parentConfig = (0, import_react14.useContext)(MotionConfigContext);
+      const parentConfig = (0, import_react15.useContext)(MotionConfigContext);
       config = { ...parentConfig, ...config };
       config.transition = resolveTransition(config.transition, parentConfig.transition);
       config.isStatic = useConstant(() => config.isStatic);
-      const context = (0, import_react14.useMemo)(() => config, [
+      const context = (0, import_react15.useMemo)(() => config, [
         JSON.stringify(config.transition),
         config.transformPagePoint,
         config.reducedMotion,
         config.skipAnimations,
         config.isValidProp
       ]);
-      return (0, import_jsx_runtime4.jsx)(MotionConfigContext.Provider, { value: context, children });
+      return (0, import_jsx_runtime14.jsx)(MotionConfigContext.Provider, { value: context, children });
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/index.mjs
-    var import_jsx_runtime5 = require("react/jsx-runtime");
-    var import_react24 = require("react");
+    var import_jsx_runtime15 = require("react/jsx-runtime");
+    var import_react25 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
-    var import_react15 = require("react");
-    var MotionContext = /* @__PURE__ */ (0, import_react15.createContext)({});
+    var import_react16 = require("react");
+    var MotionContext = /* @__PURE__ */ (0, import_react16.createContext)({});
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
-    var import_react16 = require("react");
+    var import_react17 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
     function getCurrentTreeVariants(props, context) {
@@ -10053,18 +12699,18 @@ window.__ModuleLoader__.load({
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
     function useCreateMotionContext(props) {
-      const { initial, animate: animate2 } = getCurrentTreeVariants(props, (0, import_react16.useContext)(MotionContext));
-      return (0, import_react16.useMemo)(() => ({ initial, animate: animate2 }), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate2)]);
+      const { initial, animate: animate2 } = getCurrentTreeVariants(props, (0, import_react17.useContext)(MotionContext));
+      return (0, import_react17.useMemo)(() => ({ initial, animate: animate2 }), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate2)]);
     }
     function variantLabelsAsDependency(prop) {
       return Array.isArray(prop) ? prop.join(" ") : prop;
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
-    var import_react19 = require("react");
+    var import_react20 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/html/use-props.mjs
-    var import_react17 = require("react");
+    var import_react18 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/html/utils/create-render-state.mjs
     var createHtmlRenderState = () => ({
@@ -10083,7 +12729,7 @@ window.__ModuleLoader__.load({
       }
     }
     function useInitialMotionValues({ transformTemplate }, visualState) {
-      return (0, import_react17.useMemo)(() => {
+      return (0, import_react18.useMemo)(() => {
         const state = createHtmlRenderState();
         buildHTMLStyles(state, visualState, transformTemplate);
         return Object.assign({}, state.vars, state.style);
@@ -10112,7 +12758,7 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
-    var import_react18 = require("react");
+    var import_react19 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
     var createSvgRenderState = () => ({
@@ -10122,7 +12768,7 @@ window.__ModuleLoader__.load({
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
     function useSVGProps(props, visualState, _isStatic, Component3) {
-      const visualProps = (0, import_react18.useMemo)(() => {
+      const visualProps = (0, import_react19.useMemo)(() => {
         const state = createSvgRenderState();
         buildSVGAttrs(state, visualState, isSVGTag(Component3), props.transformTemplate, props.style);
         return {
@@ -10262,17 +12908,17 @@ window.__ModuleLoader__.load({
       const useVisualProps = isSVG ?? isSVGComponent(Component3) ? useSVGProps : useHTMLProps;
       const visualProps = useVisualProps(props, latestValues, isStatic, Component3);
       const filteredProps = filterProps(props, typeof Component3 === "string", forwardMotionProps, isValidProp);
-      const elementProps = Component3 !== import_react19.Fragment ? { ...filteredProps, ...visualProps, ref } : {};
+      const elementProps = Component3 !== import_react20.Fragment ? { ...filteredProps, ...visualProps, ref } : {};
       const { children } = props;
-      const renderedChildren = (0, import_react19.useMemo)(() => isMotionValue(children) ? children.get() : children, [children]);
-      return (0, import_react19.createElement)(Component3, {
+      const renderedChildren = (0, import_react20.useMemo)(() => isMotionValue(children) ? children.get() : children, [children]);
+      return (0, import_react20.createElement)(Component3, {
         ...elementProps,
         children: renderedChildren
       });
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs
-    var import_react20 = require("react");
+    var import_react21 = require("react");
     function makeState({ scrapeMotionValuesFromProps: scrapeMotionValuesFromProps3, createRenderState }, props, context, presenceContext) {
       const state = {
         latestValues: makeLatestValues(props, context, presenceContext, scrapeMotionValuesFromProps3),
@@ -10323,8 +12969,8 @@ window.__ModuleLoader__.load({
       return values;
     }
     var makeUseVisualState = (config) => (props, isStatic) => {
-      const context = (0, import_react20.useContext)(MotionContext);
-      const presenceContext = (0, import_react20.useContext)(PresenceContext);
+      const context = (0, import_react21.useContext)(MotionContext);
+      const presenceContext = (0, import_react21.useContext)(PresenceContext);
       const make = () => makeState(config, props, context, presenceContext);
       return isStatic ? make() : useConstant(make);
     };
@@ -10345,14 +12991,14 @@ window.__ModuleLoader__.load({
     var motionComponentSymbol = /* @__PURE__ */ Symbol.for("motionComponentSymbol");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs
-    var import_react21 = require("react");
+    var import_react22 = require("react");
     function useMotionRef(visualState, visualElement, externalRef) {
-      const externalRefContainer = (0, import_react21.useRef)(externalRef);
-      (0, import_react21.useInsertionEffect)(() => {
+      const externalRefContainer = (0, import_react22.useRef)(externalRef);
+      (0, import_react22.useInsertionEffect)(() => {
         externalRefContainer.current = externalRef;
       });
-      const refCleanup = (0, import_react21.useRef)(null);
-      return (0, import_react21.useCallback)((instance) => {
+      const refCleanup = (0, import_react22.useRef)(null);
+      return (0, import_react22.useCallback)((instance) => {
         if (instance) {
           visualState.onMount?.(instance);
         }
@@ -10379,22 +13025,22 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
-    var import_react23 = require("react");
+    var import_react24 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
-    var import_react22 = require("react");
-    var SwitchLayoutGroupContext = /* @__PURE__ */ (0, import_react22.createContext)({});
+    var import_react23 = require("react");
+    var SwitchLayoutGroupContext = /* @__PURE__ */ (0, import_react23.createContext)({});
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
     function useVisualElement(Component3, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
-      const { visualElement: parent } = (0, import_react23.useContext)(MotionContext);
-      const lazyContext = (0, import_react23.useContext)(LazyContext);
-      const presenceContext = (0, import_react23.useContext)(PresenceContext);
-      const motionConfig = (0, import_react23.useContext)(MotionConfigContext);
+      const { visualElement: parent } = (0, import_react24.useContext)(MotionContext);
+      const lazyContext = (0, import_react24.useContext)(LazyContext);
+      const presenceContext = (0, import_react24.useContext)(PresenceContext);
+      const motionConfig = (0, import_react24.useContext)(MotionConfigContext);
       const reducedMotionConfig = motionConfig.reducedMotion;
       const skipAnimations = motionConfig.skipAnimations;
-      const visualElementRef = (0, import_react23.useRef)(null);
-      const hasMountedOnce = (0, import_react23.useRef)(false);
+      const visualElementRef = (0, import_react24.useRef)(null);
+      const hasMountedOnce = (0, import_react24.useRef)(false);
       createVisualElement = createVisualElement || lazyContext.renderer;
       if (!visualElementRef.current && createVisualElement) {
         visualElementRef.current = createVisualElement(Component3, {
@@ -10412,17 +13058,17 @@ window.__ModuleLoader__.load({
         }
       }
       const visualElement = visualElementRef.current;
-      const initialLayoutGroupConfig = (0, import_react23.useContext)(SwitchLayoutGroupContext);
+      const initialLayoutGroupConfig = (0, import_react24.useContext)(SwitchLayoutGroupContext);
       if (visualElement && !visualElement.projection && ProjectionNodeConstructor && (visualElement.type === "html" || visualElement.type === "svg")) {
         ProjectionNodeConstructor.create(visualElement, props, initialLayoutGroupConfig);
       }
-      (0, import_react23.useInsertionEffect)(() => {
+      (0, import_react24.useInsertionEffect)(() => {
         if (visualElement && visualElement.props !== props) {
           visualElement.update(props, presenceContext);
         }
       });
       const optimisedAppearId = props[optimizedAppearDataAttribute];
-      const wantsHandoff = (0, import_react23.useRef)(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
+      const wantsHandoff = (0, import_react24.useRef)(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
       useIsomorphicLayoutEffect(() => {
         if (!hasMountedOnce.current || !visualElement)
           return;
@@ -10440,7 +13086,7 @@ window.__ModuleLoader__.load({
           visualElement.animationState.animateChanges();
         }
       });
-      (0, import_react23.useEffect)(() => {
+      (0, import_react24.useEffect)(() => {
         if (!visualElement)
           return;
         if (!wantsHandoff.current && visualElement.animationState) {
@@ -10469,7 +13115,7 @@ window.__ModuleLoader__.load({
           props = { ...props, initial: false };
         }
         const configAndProps = {
-          ...(0, import_react24.useContext)(MotionConfigContext),
+          ...(0, import_react25.useContext)(MotionConfigContext),
           ...props,
           layoutId
         };
@@ -10483,19 +13129,19 @@ window.__ModuleLoader__.load({
           if (layoutProjection.isEnabled || context.visualElement?.projection?.options.layoutId)
             MeasureLayout2 = layoutProjection.MeasureLayout;
         }
-        return (0, import_jsx_runtime5.jsxs)(MotionContext.Provider, { value: context, children: [MeasureLayout2 && context.visualElement ? (0, import_jsx_runtime5.jsx)(MeasureLayout2, { visualElement: context.visualElement, ...configAndProps }) : null, useRender(Component3, props, useMotionRef(visualState, context.visualElement, externalRef), visualState, isStatic, forwardMotionProps, isSVG, isValidProp)] });
+        return (0, import_jsx_runtime15.jsxs)(MotionContext.Provider, { value: context, children: [MeasureLayout2 && context.visualElement ? (0, import_jsx_runtime15.jsx)(MeasureLayout2, { visualElement: context.visualElement, ...configAndProps }) : null, useRender(Component3, props, useMotionRef(visualState, context.visualElement, externalRef), visualState, isStatic, forwardMotionProps, isSVG, isValidProp)] });
       }
       MotionDOMComponent.displayName = `motion.${typeof Component3 === "string" ? Component3 : `create(${Component3.displayName ?? Component3.name ?? ""})`}`;
-      const ForwardRefMotionComponent = (0, import_react24.forwardRef)(MotionDOMComponent);
+      const ForwardRefMotionComponent = (0, import_react25.forwardRef)(MotionDOMComponent);
       ForwardRefMotionComponent[motionComponentSymbol] = Component3;
       return ForwardRefMotionComponent;
     }
     function useLayoutId({ layoutId }) {
-      const layoutGroupId = (0, import_react24.useContext)(LayoutGroupContext).id;
+      const layoutGroupId = (0, import_react25.useContext)(LayoutGroupContext).id;
       return layoutGroupId && layoutId !== void 0 ? layoutGroupId + "-" + layoutId : layoutId;
     }
     function useStrictMode(configAndProps, preloadedFeatures) {
-      const isStrict = (0, import_react24.useContext)(LazyContext).strict;
+      const isStrict = (0, import_react25.useContext)(LazyContext).strict;
       if (false) {
         const strictMessage = "You have rendered a `motion` component within a `LazyMotion` component. This will break tree shaking. Import and render a `m` component instead";
         configAndProps.ignoreStrict ? warnOnce(false, strictMessage + '. For Reorder, import it from "motion/react-m"', "lazy-strict-mode") : invariant(false, strictMessage, "lazy-strict-mode");
@@ -10547,11 +13193,11 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
-    var import_react25 = require("react");
+    var import_react26 = require("react");
     var createDomVisualElement = (Component3, options) => {
       const isSVG = options.isSVG ?? isSVGComponent(Component3);
       return isSVG ? new SVGVisualElement(options) : new HTMLVisualElement(options, {
-        allowProjection: Component3 !== import_react25.Fragment
+        allowProjection: Component3 !== import_react26.Fragment
       });
     };
 
@@ -10733,8 +13379,8 @@ window.__ModuleLoader__.load({
     };
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
-    var import_jsx_runtime6 = require("react/jsx-runtime");
-    var import_react26 = require("react");
+    var import_jsx_runtime16 = require("react/jsx-runtime");
+    var import_react27 = require("react");
     var hasTakenAnySnapshot = false;
     var layoutOptions = ({ layout: layout2, layoutDependency, layoutAnchor }) => ({
       layout: layout2,
@@ -10764,7 +13410,7 @@ window.__ModuleLoader__.load({
         }
       };
     };
-    var MeasureLayoutWithContext = class extends import_react26.Component {
+    var MeasureLayoutWithContext = class extends import_react27.Component {
       /**
        * This only mounts projection nodes for components that
        * need measuring, we might want to do it for all components
@@ -10848,9 +13494,9 @@ window.__ModuleLoader__.load({
       }
     };
     function MeasureLayout(props) {
-      const [isPresent, safeToRemove] = usePresence();
-      const layoutGroup = (0, import_react26.useContext)(LayoutGroupContext);
-      return (0, import_jsx_runtime6.jsx)(MeasureLayoutWithContext, { ...props, layoutGroup, switchLayoutGroup: (0, import_react26.useContext)(SwitchLayoutGroupContext), isPresent, safeToRemove });
+      const [isPresent, safeToRemove] = usePresence2();
+      const layoutGroup = (0, import_react27.useContext)(LayoutGroupContext);
+      return (0, import_jsx_runtime16.jsx)(MeasureLayoutWithContext, { ...props, layoutGroup, switchLayoutGroup: (0, import_react27.useContext)(SwitchLayoutGroupContext), isPresent, safeToRemove });
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/motion/features/drag.mjs
@@ -11085,19 +13731,19 @@ window.__ModuleLoader__.load({
     var motion = /* @__PURE__ */ createMotionProxy(featureBundle, createDomVisualElement);
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs
-    var import_react27 = require("react");
+    var import_react28 = require("react");
     function useMotionValueEvent(value, event, callback) {
-      (0, import_react27.useInsertionEffect)(() => value.on(event, callback), [value, event, callback]);
+      (0, import_react28.useInsertionEffect)(() => value.on(event, callback), [value, event, callback]);
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-motion-value.mjs
-    var import_react28 = require("react");
+    var import_react29 = require("react");
     function useMotionValue(initial) {
       const value = useConstant(() => motionValue(initial));
-      const { isStatic } = (0, import_react28.useContext)(MotionConfigContext);
+      const { isStatic } = (0, import_react29.useContext)(MotionConfigContext);
       if (isStatic) {
-        const [, setLatest] = (0, import_react28.useState)(initial);
-        (0, import_react28.useEffect)(() => value.on("change", setLatest), []);
+        const [, setLatest] = (0, import_react29.useState)(initial);
+        (0, import_react29.useEffect)(() => value.on("change", setLatest), []);
       }
       return value;
     }
@@ -11120,7 +13766,7 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-follow-value.mjs
-    var import_react29 = require("react");
+    var import_react30 = require("react");
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-computed.mjs
     function useComputed(compute) {
@@ -11133,13 +13779,13 @@ window.__ModuleLoader__.load({
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/value/use-follow-value.mjs
     function useFollow(source, options, attach) {
-      const { isStatic } = (0, import_react29.useContext)(MotionConfigContext);
+      const { isStatic } = (0, import_react30.useContext)(MotionConfigContext);
       const getFromSource = () => isMotionValue(source) ? source.get() : source;
       if (isStatic) {
         return useComputed(getFromSource);
       }
       const value = useMotionValue(getFromSource());
-      (0, import_react29.useInsertionEffect)(() => {
+      (0, import_react30.useInsertionEffect)(() => {
         return attach(value, source, options);
       }, [value, JSON.stringify(options)]);
       return value;
@@ -11201,10 +13847,10 @@ window.__ModuleLoader__.load({
     }
 
     // node_modules/.pnpm/framer-motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs
-    var import_react30 = require("react");
+    var import_react31 = require("react");
     function useReducedMotion() {
       !hasReducedMotionListener.current && initPrefersReducedMotion();
-      const [shouldReduceMotion] = (0, import_react30.useState)(prefersReducedMotion.current);
+      const [shouldReduceMotion] = (0, import_react31.useState)(prefersReducedMotion.current);
       if (false) {
         warnOnce(shouldReduceMotion !== true, "You have Reduced Motion enabled on your device. Animations may not appear as expected.", "reduced-motion-disabled");
       }
@@ -12082,8 +14728,8 @@ window.__ModuleLoader__.load({
     // node_modules/.pnpm/motion@14.14.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/motion/dist/es/react.mjs
     var motion2 = motion;
 
-    // src/client/beui/components/motion/tabs.tsx
-    var import_react33 = require("react");
+    // src/client/beui/components/motion/button/base.tsx
+    var import_react35 = require("react");
 
     // src/client/beui/lib/ease.ts
     var EASE_OUT = [0.16, 1, 0.3, 1];
@@ -12099,6 +14745,21 @@ window.__ModuleLoader__.load({
       damping: 30,
       mass: 0.55
     };
+
+    // src/client/beui/lib/hooks/use-hover-capable.ts
+    var import_react32 = require("react");
+    function useHoverCapable() {
+      const [canHover, setCanHover] = (0, import_react32.useState)(false);
+      (0, import_react32.useEffect)(() => {
+        if (typeof window === "undefined" || !window.matchMedia) return;
+        const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+        const update = () => setCanHover(mq.matches);
+        update();
+        mq.addEventListener?.("change", update);
+        return () => mq.removeEventListener?.("change", update);
+      }, []);
+      return canHover;
+    }
 
     // node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
     function r(e) {
@@ -15477,10 +18138,763 @@ window.__ModuleLoader__.load({
       return twMerge(clsx(inputs));
     }
 
+    // src/client/beui/components/motion/button/base.tsx
+    var VARIANT_CLASS = {
+      primary: "bg-primary text-primary-foreground hover:bg-primary/90",
+      secondary: "border border-border bg-card text-foreground hover:border-border",
+      ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/60",
+      outline: "border border-border bg-transparent text-foreground hover:bg-muted/60"
+    };
+    var SIZE_CLASS = {
+      sm: "h-8 px-3 text-xs gap-1.5 rounded-full",
+      md: "h-10 px-5 text-sm gap-2 rounded-full",
+      lg: "h-12 px-6 text-base gap-2 rounded-full",
+      icon: "h-8 w-8 rounded-lg"
+    };
+    var Button = (0, import_react35.forwardRef)(
+      function Button2({
+        variant = "primary",
+        size = "md",
+        pressScale = 0.93,
+        ripple = false,
+        className,
+        children,
+        onPointerDown,
+        ...rest
+      }, ref) {
+        const reduce = useReducedMotion();
+        const canHover = useHoverCapable();
+        const [ripples, setRipples] = (0, import_react35.useState)([]);
+        const nextId = (0, import_react35.useRef)(0);
+        const handlePointerDown = (0, import_react35.useCallback)(
+          (event) => {
+            if (ripple && !reduce) {
+              const rect = event.currentTarget.getBoundingClientRect();
+              const size2 = Math.max(rect.width, rect.height) * 2;
+              const id3 = nextId.current++;
+              setRipples((prev) => [
+                ...prev,
+                {
+                  id: id3,
+                  x: event.clientX - rect.left,
+                  y: event.clientY - rect.top,
+                  size: size2
+                }
+              ]);
+            }
+            onPointerDown?.(event);
+          },
+          [ripple, reduce, onPointerDown]
+        );
+        return /* @__PURE__ */ (0, import_react33.createElement)(
+          motion2.button,
+          {
+            ref,
+            type: "button",
+            whileTap: reduce ? void 0 : { scale: pressScale },
+            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
+            transition: SPRING_PRESS,
+            onPointerDown: handlePointerDown,
+            className: cn(
+              "inline-flex items-center justify-center font-medium select-none",
+              "transition-colors",
+              "disabled:pointer-events-none disabled:opacity-50",
+              ripple && "relative overflow-hidden",
+              VARIANT_CLASS[variant],
+              SIZE_CLASS[size],
+              className
+            ),
+            ...rest
+          },
+          ripple && !reduce ? /* @__PURE__ */ (0, import_react33.createElement)("span", { className: "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" }, /* @__PURE__ */ (0, import_react33.createElement)(AnimatePresence, null, ripples.map((r2) => /* @__PURE__ */ (0, import_react33.createElement)(
+            motion2.span,
+            {
+              key: r2.id,
+              className: "absolute rounded-full bg-current",
+              style: {
+                left: r2.x,
+                top: r2.y,
+                width: r2.size,
+                height: r2.size,
+                x: "-50%",
+                y: "-50%"
+              },
+              initial: { scale: 0.05, opacity: 0.3 },
+              animate: { scale: 1, opacity: 0 },
+              exit: { opacity: 0 },
+              transition: { duration: 1.6, ease: EASE_OUT },
+              onAnimationComplete: () => setRipples((prev) => prev.filter((x) => x.id !== r2.id))
+            }
+          )))) : null,
+          children
+        );
+      }
+    );
+    var ButtonLink = (0, import_react35.forwardRef)(
+      function ButtonLink2({
+        variant = "primary",
+        size = "md",
+        pressScale = 0.93,
+        className,
+        children,
+        ...rest
+      }, ref) {
+        const reduce = useReducedMotion();
+        const canHover = useHoverCapable();
+        return /* @__PURE__ */ (0, import_react33.createElement)(
+          motion2.a,
+          {
+            ref,
+            whileTap: reduce ? void 0 : { scale: pressScale },
+            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
+            transition: SPRING_PRESS,
+            className: cn(
+              "inline-flex items-center justify-center font-medium select-none",
+              "transition-colors",
+              VARIANT_CLASS[variant],
+              SIZE_CLASS[size],
+              className
+            ),
+            ...rest
+          },
+          children
+        );
+      }
+    );
+
+    // src/client/beui/components/motion/input.tsx
+    var import_react36 = require("react");
+    var import_react38 = require("react");
+    var Input = (0, import_react38.forwardRef)(function Input2({
+      label: label2,
+      value: valueProp,
+      defaultValue,
+      onChange,
+      onFocus,
+      onBlur,
+      error,
+      reserveErrorLine = false,
+      success,
+      leftIcon,
+      rightIcon,
+      className,
+      classNames,
+      disabled,
+      id: idProp,
+      type,
+      ...rest
+    }, ref) {
+      const reactId = (0, import_react38.useId)();
+      const id3 = idProp ?? reactId;
+      const reduce = useReducedMotion();
+      const controlled = valueProp !== void 0;
+      const [internal, setInternal] = (0, import_react38.useState)(defaultValue ?? "");
+      const value = controlled ? valueProp ?? "" : internal;
+      const [focused, setFocused] = (0, import_react38.useState)(false);
+      const fieldRef = (0, import_react38.useRef)(null);
+      const hasError = Boolean(error);
+      const errorMessage = typeof error === "string" ? error : null;
+      const rightSlot = success ? null : rightIcon;
+      (0, import_react38.useEffect)(() => {
+        if (!fieldRef.current || reduce || !hasError) return;
+        animate(
+          fieldRef.current,
+          { x: [0, -6, 6, -4, 4, -2, 0] },
+          { duration: 0.45 }
+        );
+      }, [hasError, reduce]);
+      const handleChange = (next) => {
+        if (!controlled) setInternal(next);
+        onChange?.(next);
+      };
+      return /* @__PURE__ */ (0, import_react36.createElement)(
+        "div",
+        {
+          className: cn("flex flex-col gap-1.5", className, classNames?.root)
+        },
+        label2 ? /* @__PURE__ */ (0, import_react36.createElement)(
+          "label",
+          {
+            htmlFor: id3,
+            className: cn(
+              "px-1 text-sm font-medium text-foreground",
+              classNames?.label
+            )
+          },
+          label2
+        ) : null,
+        /* @__PURE__ */ (0, import_react36.createElement)(
+          "div",
+          {
+            ref: fieldRef,
+            "data-state": hasError ? "error" : success ? "success" : focused ? "focused" : "idle",
+            className: cn(
+              "relative h-11 overflow-hidden rounded-full border transition-colors duration-200",
+              "border-border",
+              focused && !hasError && "border-foreground/40 ring-2 ring-ring/40",
+              hasError && "border-destructive ring-2 ring-destructive/25",
+              disabled && "opacity-60",
+              classNames?.field
+            )
+          },
+          leftIcon ? /* @__PURE__ */ (0, import_react36.createElement)(
+            "span",
+            {
+              className: cn(
+                "pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 items-center text-muted-foreground [&_svg]:h-4 [&_svg]:w-4",
+                classNames?.leftIcon
+              )
+            },
+            leftIcon
+          ) : null,
+          /* @__PURE__ */ (0, import_react36.createElement)(
+            "input",
+            {
+              ref,
+              id: id3,
+              type,
+              value,
+              disabled,
+              "aria-invalid": hasError || void 0,
+              "aria-describedby": errorMessage ? `${id3}-error` : void 0,
+              ...rest,
+              onChange: (e) => handleChange(e.target.value),
+              onFocus: (event) => {
+                setFocused(true);
+                onFocus?.(event);
+              },
+              onBlur: (event) => {
+                setFocused(false);
+                onBlur?.(event);
+              },
+              className: cn(
+                "peer h-full w-full bg-transparent text-base leading-6 text-foreground caret-foreground outline-none",
+                "placeholder:text-muted-foreground/60",
+                leftIcon ? "pl-10" : "pl-3.5",
+                rightSlot || success ? "pr-10" : "pr-3.5",
+                disabled && "cursor-not-allowed",
+                classNames?.input
+              )
+            }
+          ),
+          success ? /* @__PURE__ */ (0, import_react36.createElement)(
+            motion2.svg,
+            {
+              viewBox: "0 0 24 24",
+              fill: "none",
+              className: cn(
+                "absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-(--color-success)",
+                classNames?.successIcon
+              )
+            },
+            /* @__PURE__ */ (0, import_react36.createElement)(
+              motion2.path,
+              {
+                d: "M5 12.5l4.5 4.5L19 7.5",
+                stroke: "currentColor",
+                strokeWidth: 2.5,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+                initial: reduce ? { pathLength: 1 } : { pathLength: 0 },
+                animate: { pathLength: 1 },
+                transition: { duration: 0.35, ease: "easeOut" }
+              }
+            )
+          ) : rightSlot ? /* @__PURE__ */ (0, import_react36.createElement)(
+            "span",
+            {
+              className: cn(
+                "absolute right-0 top-0 flex h-full items-center text-muted-foreground [&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_svg]:h-4 [&_svg]:w-4",
+                classNames?.rightIcon
+              )
+            },
+            rightSlot
+          ) : null
+        ),
+        /* @__PURE__ */ (0, import_react36.createElement)("div", { className: reserveErrorLine ? "min-h-4" : "contents" }, /* @__PURE__ */ (0, import_react36.createElement)(AnimatePresence, { initial: false }, errorMessage ? /* @__PURE__ */ (0, import_react36.createElement)(
+          motion2.p,
+          {
+            id: `${id3}-error`,
+            role: "alert",
+            initial: reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(4px)" },
+            animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+            exit: reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(4px)" },
+            transition: { duration: 0.2 },
+            className: cn(
+              "px-1 text-xs text-destructive",
+              classNames?.errorMessage
+            )
+          },
+          errorMessage
+        ) : null))
+      );
+    });
+
+    // src/client/beui/components/motion/select.tsx
+    var import_react42 = require("react");
+    var import_react44 = require("react");
+
+    // src/client/beui/lib/hooks/use-listbox.ts
+    var import_react41 = require("react");
+
+    // src/client/beui/lib/hooks/use-on-open.ts
+    var import_react39 = require("react");
+    function useOnOpen(open, start) {
+      const [wasOpen, setWasOpen] = (0, import_react39.useState)(open);
+      if (open !== wasOpen) {
+        setWasOpen(open);
+        if (open) start();
+      }
+    }
+
+    // src/client/beui/lib/hooks/use-row-cursor.ts
+    var import_react40 = require("react");
+    function indexOfCursor(rows, query, cursor) {
+      if (cursor === null || cursor.query !== query) return -1;
+      return rows.findIndex((row) => row.id === cursor.id);
+    }
+    function useRowCursor(rows, query) {
+      const [cursor, setCursor] = (0, import_react40.useState)(null);
+      const latest = (0, import_react40.useRef)({ rows, query });
+      (0, import_react40.useLayoutEffect)(() => {
+        latest.current = { rows, query };
+      });
+      const cursorRow = indexOfCursor(rows, query, cursor);
+      if (cursor !== null && cursorRow < 0) setCursor(null);
+      const moveTo = (0, import_react40.useCallback)(
+        (id3) => setCursor(id3 === null ? null : { id: id3, query: latest.current.query }),
+        []
+      );
+      const moveActive = (0, import_react40.useCallback)((direction) => {
+        const { rows: live, query: liveQuery } = latest.current;
+        const last = live.length - 1;
+        if (last < 0) return;
+        setCursor((current) => {
+          const at2 = Math.max(indexOfCursor(live, liveQuery, current), 0);
+          const next = Math.min(Math.max(at2 + direction, 0), last);
+          return { id: live[next].id, query: liveQuery };
+        });
+      }, []);
+      return { activeIndex: cursorRow < 0 ? 0 : cursorRow, moveTo, moveActive };
+    }
+
+    // src/client/beui/lib/hooks/use-listbox.ts
+    var TYPEAHEAD_MS = 500;
+    function useListbox({
+      open,
+      rows,
+      selected,
+      list
+    }) {
+      const enabled = (0, import_react41.useMemo)(() => rows.filter((row) => !row.disabled), [rows]);
+      const { activeIndex, moveTo, moveActive } = useRowCursor(enabled, "");
+      useOnOpen(
+        open,
+        () => moveTo(enabled.some((row) => row.id === selected) ? selected ?? null : null)
+      );
+      const activeId = enabled[activeIndex]?.id;
+      const typed = (0, import_react41.useRef)({ text: "", at: 0 });
+      const openedOnMount = (0, import_react41.useRef)(open);
+      (0, import_react41.useEffect)(() => {
+        if (!open) openedOnMount.current = false;
+      }, [open]);
+      (0, import_react41.useEffect)(() => {
+        if (!open || activeId === void 0) return;
+        if (openedOnMount.current && !list.current?.contains(document.activeElement))
+          return;
+        const option = Array.from(
+          list.current?.querySelectorAll("[data-listbox-id]") ?? []
+        ).find((element) => element.dataset.listboxId === activeId);
+        option?.focus({ preventScroll: false });
+      }, [open, activeId, list]);
+      const onKeyDown = (event) => {
+        const { key } = event;
+        if (key === "ArrowDown" || key === "ArrowUp") {
+          event.preventDefault();
+          moveActive(key === "ArrowDown" ? 1 : -1);
+        } else if (key === "Home" || key === "End") {
+          event.preventDefault();
+          const row = key === "Home" ? enabled[0] : enabled[enabled.length - 1];
+          if (row) moveTo(row.id);
+        } else if (key.length === 1 && key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          const now2 = Date.now();
+          const char = key.toLowerCase();
+          const text = now2 - typed.current.at < TYPEAHEAD_MS ? typed.current.text + char : char;
+          typed.current = { text, at: now2 };
+          const from = text.length === 1 ? activeIndex + 1 : activeIndex;
+          for (let step = 0; step < enabled.length; step++) {
+            const row = enabled[(from + step) % enabled.length];
+            if (row.label.toLowerCase().startsWith(text)) {
+              moveTo(row.id);
+              break;
+            }
+          }
+        }
+      };
+      return { activeId, onKeyDown };
+    }
+
+    // src/client/beui/components/motion/select.tsx
+    var UNFOLD_SPRING = {
+      type: "spring",
+      visualDuration: 0.2,
+      bounce: 0.12
+    };
+    var UNFOLD_EXIT = { duration: 0.2, ease: EASE_OUT };
+    var RADIUS = 12;
+    var GAP = 8;
+    var LIP = 8;
+    var lerp = (a, b, t) => a + (b - a) * t;
+    var ITEM_VARIANTS = {
+      // A shared short reveal keeps late rows in long, scrolled lists ready with
+      // the surface. Per-index staggering can delay visible rows by over a second.
+      hidden: { opacity: 0, y: -4, transition: { duration: 0.08, ease: EASE_OUT } },
+      show: { opacity: 1, y: 0, transition: { duration: 0.12, ease: EASE_OUT } }
+    };
+    var SelectContext = (0, import_react44.createContext)(null);
+    var ActiveOptionContext = (0, import_react44.createContext)(void 0);
+    function useSelectContext(component) {
+      const ctx = (0, import_react44.useContext)(SelectContext);
+      if (!ctx) throw new Error(`${component} must be used within <Select>`);
+      return ctx;
+    }
+    function Select({
+      value,
+      defaultValue,
+      onValueChange,
+      open: openProp,
+      defaultOpen = false,
+      onOpenChange,
+      disabled = false,
+      className,
+      children
+    }) {
+      const reduce = useReducedMotion() ?? false;
+      const baseId = (0, import_react44.useId)();
+      const rootRef = (0, import_react44.useRef)(null);
+      const [internalOpen, setInternalOpen] = (0, import_react44.useState)(defaultOpen);
+      const [internal, setInternal] = (0, import_react44.useState)(defaultValue);
+      const [labels, setLabels] = (0, import_react44.useState)(/* @__PURE__ */ new Map());
+      const [placement, setPlacement] = (0, import_react44.useState)("bottom");
+      const controlled = value !== void 0;
+      const current = controlled ? value : internal;
+      const openControlled = openProp !== void 0;
+      const open = openControlled ? openProp : internalOpen;
+      const progress2 = useMotionValue(open ? 1 : 0);
+      const setOpen = (0, import_react44.useCallback)(
+        (next) => {
+          if (!openControlled) setInternalOpen(next);
+          onOpenChange?.(next);
+        },
+        [onOpenChange, openControlled]
+      );
+      const close = (0, import_react44.useCallback)(() => {
+        const trigger = document.getElementById(`${baseId}-trigger`);
+        if (rootRef.current?.contains(document.activeElement) && document.activeElement !== trigger)
+          trigger?.focus();
+        setOpen(false);
+      }, [baseId, setOpen]);
+      const select = (0, import_react44.useCallback)(
+        (next) => {
+          if (!controlled) setInternal(next);
+          onValueChange?.(next);
+          close();
+        },
+        [controlled, onValueChange, close]
+      );
+      const register = (0, import_react44.useCallback)((v, label2, disabled2) => {
+        setLabels((m2) => {
+          const entry = m2.get(v);
+          if (entry?.label === label2 && entry.disabled === disabled2) return m2;
+          return new Map(m2).set(v, { label: label2, disabled: disabled2 });
+        });
+      }, []);
+      const unregister = (0, import_react44.useCallback)((v) => {
+        setLabels((m2) => {
+          if (!m2.has(v)) return m2;
+          const next = new Map(m2);
+          next.delete(v);
+          return next;
+        });
+      }, []);
+      (0, import_react44.useEffect)(() => {
+        const animation = animate(
+          progress2,
+          open ? 1 : 0,
+          reduce ? { duration: 0.12 } : open ? UNFOLD_SPRING : UNFOLD_EXIT
+        );
+        return () => animation.stop();
+      }, [open, progress2, reduce]);
+      (0, import_react44.useEffect)(() => {
+        if (!open) return;
+        const onKey = (e) => e.key === "Escape" && close();
+        const onPointer = (e) => {
+          if (rootRef.current && !rootRef.current.contains(e.target))
+            setOpen(false);
+        };
+        window.addEventListener("keydown", onKey);
+        window.addEventListener("pointerdown", onPointer);
+        return () => {
+          window.removeEventListener("keydown", onKey);
+          window.removeEventListener("pointerdown", onPointer);
+        };
+      }, [open, setOpen, close]);
+      const rows = (0, import_react44.useMemo)(
+        () => Array.from(labels, ([id3, entry]) => ({
+          id: id3,
+          label: entry.label,
+          disabled: entry.disabled
+        })),
+        [labels]
+      );
+      const ctx = (0, import_react44.useMemo)(
+        () => ({
+          value: current,
+          open,
+          setOpen,
+          select,
+          register,
+          unregister,
+          labelFor: (v) => v === void 0 ? void 0 : labels.get(v)?.label,
+          rows,
+          close,
+          reduce,
+          progress: progress2,
+          triggerId: `${baseId}-trigger`,
+          listId: `${baseId}-list`,
+          disabled,
+          placement,
+          setPlacement
+        }),
+        [
+          current,
+          open,
+          setOpen,
+          select,
+          register,
+          unregister,
+          labels,
+          rows,
+          close,
+          reduce,
+          progress2,
+          baseId,
+          disabled,
+          placement
+        ]
+      );
+      return /* @__PURE__ */ (0, import_react42.createElement)(SelectContext.Provider, { value: ctx }, /* @__PURE__ */ (0, import_react42.createElement)("div", { ref: rootRef, className: cn("relative", className) }, children));
+    }
+    function SelectTrigger({ className, ariaLabel, children }) {
+      const ctx = useSelectContext("SelectTrigger");
+      const isTop = ctx.placement === "top";
+      const nearRadius = useTransform(
+        ctx.progress,
+        [0, 0.2, 0.4, 1],
+        [RADIUS, 0, 0, RADIUS]
+      );
+      const rotate2 = useTransform(
+        ctx.progress,
+        (p) => ctx.reduce ? ctx.open ? 180 : 0 : Math.min(1, Math.max(0, p)) * 180
+      );
+      return /* @__PURE__ */ (0, import_react42.createElement)(
+        motion2.button,
+        {
+          type: "button",
+          id: ctx.triggerId,
+          disabled: ctx.disabled,
+          "aria-haspopup": "listbox",
+          "aria-expanded": ctx.open,
+          "aria-controls": ctx.listId,
+          "aria-label": ariaLabel,
+          onClick: () => ctx.setOpen(!ctx.open),
+          onKeyDown: (event) => {
+            if (!ctx.open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+              event.preventDefault();
+              ctx.setOpen(true);
+            }
+          },
+          style: {
+            borderTopLeftRadius: ctx.reduce || !isTop ? RADIUS : nearRadius,
+            borderTopRightRadius: ctx.reduce || !isTop ? RADIUS : nearRadius,
+            borderBottomLeftRadius: ctx.reduce || isTop ? RADIUS : nearRadius,
+            borderBottomRightRadius: ctx.reduce || isTop ? RADIUS : nearRadius
+          },
+          className: cn(
+            "relative z-10 flex w-full items-center justify-between gap-2 border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors",
+            "hover:border-(--color-border-strong) focus-visible:ring-2 focus-visible:ring-foreground/20",
+            "disabled:pointer-events-none disabled:opacity-50",
+            className
+          )
+        },
+        children,
+        /* @__PURE__ */ (0, import_react42.createElement)(
+          motion2.span,
+          {
+            "aria-hidden": true,
+            style: { rotate: rotate2 },
+            className: "text-muted-foreground"
+          },
+          /* @__PURE__ */ (0, import_react42.createElement)(ChevronDown, { className: "h-4 w-4" })
+        )
+      );
+    }
+    function SelectValue({ placeholder, className }) {
+      const ctx = useSelectContext("SelectValue");
+      const label2 = ctx.labelFor(ctx.value);
+      return /* @__PURE__ */ (0, import_react42.createElement)(
+        "span",
+        {
+          className: cn(label2 ? "text-foreground" : "text-muted-foreground", className)
+        },
+        label2 ?? placeholder ?? "Select"
+      );
+    }
+    function SelectContent({ className, children }) {
+      const ctx = useSelectContext("SelectContent");
+      const panelRef = (0, import_react44.useRef)(null);
+      const [height, setHeight] = (0, import_react44.useState)(0);
+      const { open, progress: progress2, reduce, setPlacement } = ctx;
+      const { activeId, onKeyDown } = useListbox({
+        open,
+        rows: ctx.rows,
+        selected: ctx.value,
+        list: panelRef
+      });
+      const [exiting, setExiting] = (0, import_react44.useState)(false);
+      const [wasOpen, setWasOpen] = (0, import_react44.useState)(open);
+      if (open !== wasOpen) {
+        setWasOpen(open);
+        if (!open) setExiting(true);
+      }
+      const present = open || exiting;
+      useMotionValueEvent(progress2, "animationComplete", () => {
+        if (progress2.get() === 0) setExiting(false);
+      });
+      (0, import_react44.useLayoutEffect)(() => {
+        const node = panelRef.current;
+        if (!node || !present) return;
+        const measure = () => setHeight(node.offsetHeight);
+        measure();
+        const observer2 = new ResizeObserver(measure);
+        observer2.observe(node);
+        return () => observer2.disconnect();
+      }, [present]);
+      (0, import_react44.useLayoutEffect)(() => {
+        if (!open) return;
+        const trigger = document.getElementById(ctx.triggerId);
+        const node = panelRef.current;
+        if (!trigger || !node) return;
+        const rect = trigger.getBoundingClientRect();
+        const h17 = node.offsetHeight;
+        const below = window.innerHeight - rect.bottom;
+        const above = rect.top;
+        setPlacement(below < h17 + 16 && above > below ? "top" : "bottom");
+      }, [open, ctx.triggerId, setPlacement]);
+      const isTop = ctx.placement === "top";
+      const ready = height > 0 && !reduce;
+      const fromY = ready ? isTop ? GAP : -GAP : 0;
+      const detach = useTransform(progress2, [0.4, 1], [0, 1]);
+      const y = useTransform(detach, (d) => lerp(fromY, 0, d));
+      const nearRadius = useTransform(detach, (d) => ready ? RADIUS * d : RADIUS);
+      const borderRadius = useTransform(
+        nearRadius,
+        (near) => isTop ? `${RADIUS}px ${RADIUS}px ${near}px ${near}px` : `${near}px ${near}px ${RADIUS}px ${RADIUS}px`
+      );
+      const clipPath = useTransform([progress2, nearRadius], ([p, near]) => {
+        if (!ready) return "none";
+        const reveal = Math.min(1, Math.max(0, p));
+        if (reveal === 1) return "none";
+        const hidden = Math.max(0, (height - LIP) * (1 - reveal));
+        const inset = isTop ? `${hidden}px 0 0 0` : `0 0 ${hidden}px 0`;
+        const corners = isTop ? `${RADIUS}px ${RADIUS}px ${near}px ${near}px` : `${near}px ${near}px ${RADIUS}px ${RADIUS}px`;
+        return `inset(${inset} round ${corners})`;
+      });
+      const opacity = useTransform(progress2, reduce ? [0, 1] : [0, 0.12], [0, 1]);
+      return /* @__PURE__ */ (0, import_react42.createElement)(
+        motion2.div,
+        {
+          ref: panelRef,
+          id: ctx.listId,
+          role: "listbox",
+          "aria-labelledby": ctx.triggerId,
+          "aria-hidden": !open,
+          inert: !open,
+          onKeyDown: (event) => {
+            if (event.key === "Tab") ctx.close();
+            else onKeyDown(event);
+          },
+          style: {
+            visibility: present ? void 0 : "hidden",
+            maxHeight: present ? void 0 : 0,
+            borderWidth: present ? void 0 : 0,
+            y,
+            clipPath,
+            borderRadius,
+            opacity,
+            pointerEvents: open ? "auto" : "none",
+            marginTop: isTop ? 0 : GAP,
+            marginBottom: isTop ? GAP : 0
+          },
+          className: cn(
+            "absolute left-0 right-0 z-20 overflow-hidden border border-border bg-background shadow-lg",
+            isTop ? "bottom-full" : "top-full",
+            className
+          )
+        },
+        /* @__PURE__ */ (0, import_react42.createElement)(ActiveOptionContext.Provider, { value: activeId }, /* @__PURE__ */ (0, import_react42.createElement)(
+          motion2.div,
+          {
+            initial: false,
+            animate: open ? "show" : "hidden",
+            className: "p-1"
+          },
+          children
+        ))
+      );
+    }
+    function SelectItem({
+      value,
+      disabled = false,
+      className,
+      children
+    }) {
+      const ctx = useSelectContext("SelectItem");
+      const activeId = (0, import_react44.useContext)(ActiveOptionContext);
+      const selected = ctx.value === value;
+      const label2 = typeof children === "string" ? children : value;
+      (0, import_react44.useLayoutEffect)(() => {
+        ctx.register(value, label2, disabled);
+      }, [ctx.register, value, label2, disabled]);
+      (0, import_react44.useLayoutEffect)(() => () => ctx.unregister(value), [ctx.unregister, value]);
+      return /* @__PURE__ */ (0, import_react42.createElement)(motion2.div, { variants: ctx.reduce ? void 0 : ITEM_VARIANTS }, /* @__PURE__ */ (0, import_react42.createElement)(
+        "button",
+        {
+          type: "button",
+          role: "option",
+          "aria-selected": selected,
+          disabled,
+          tabIndex: activeId === value ? 0 : -1,
+          "data-listbox-id": value,
+          onClick: () => ctx.select(value),
+          className: cn(
+            "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm outline-none transition-colors",
+            selected ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted",
+            "disabled:pointer-events-none disabled:opacity-50",
+            className
+          )
+        },
+        children,
+        selected ? /* @__PURE__ */ (0, import_react42.createElement)(Check, { className: "h-3.5 w-3.5 shrink-0" }) : null
+      ));
+    }
+
     // src/client/beui/components/motion/tabs.tsx
-    var TabsCtx = (0, import_react33.createContext)(null);
+    var import_react45 = require("react");
+    var import_react47 = require("react");
+    var TabsCtx = (0, import_react47.createContext)(null);
     function useTabs() {
-      const ctx = (0, import_react33.useContext)(TabsCtx);
+      const ctx = (0, import_react47.useContext)(TabsCtx);
       if (!ctx) throw new Error("Tabs.* must be used inside <Tabs>");
       return ctx;
     }
@@ -15499,12 +18913,12 @@ window.__ModuleLoader__.load({
       children,
       className
     }) {
-      const [internal, setInternal] = (0, import_react33.useState)(defaultValue ?? "");
-      const layoutId = (0, import_react33.useId)();
+      const [internal, setInternal] = (0, import_react47.useState)(defaultValue ?? "");
+      const layoutId = (0, import_react47.useId)();
       const reduce = useReducedMotion();
       const controlled = value !== void 0;
       const current = controlled ? value : internal;
-      const setValue = (0, import_react33.useCallback)(
+      const setValue = (0, import_react47.useCallback)(
         (v) => {
           if (!controlled) setInternal(v);
           onValueChange?.(v);
@@ -15515,13 +18929,13 @@ window.__ModuleLoader__.load({
       const y = useSpring(0, transition);
       const width = useSpring(0, transition);
       const height = useSpring(0, transition);
-      const track = (0, import_react33.useMemo)(() => ({ x, y, width, height }), [x, y, width, height]);
-      const [placed, setPlaced] = (0, import_react33.useState)(false);
-      const [tabs, setTabs] = (0, import_react33.useState)(/* @__PURE__ */ new Map());
-      const registerTab = (0, import_react33.useCallback)((tab, disabled) => {
+      const track = (0, import_react47.useMemo)(() => ({ x, y, width, height }), [x, y, width, height]);
+      const [placed, setPlaced] = (0, import_react47.useState)(false);
+      const [tabs, setTabs] = (0, import_react47.useState)(/* @__PURE__ */ new Map());
+      const registerTab = (0, import_react47.useCallback)((tab, disabled) => {
         setTabs((map) => map.get(tab) === disabled ? map : new Map(map).set(tab, disabled));
       }, []);
-      const unregisterTab = (0, import_react33.useCallback)((tab) => {
+      const unregisterTab = (0, import_react47.useCallback)((tab) => {
         setTabs((map) => {
           if (!map.has(tab)) return map;
           const next = new Map(map);
@@ -15529,11 +18943,11 @@ window.__ModuleLoader__.load({
           return next;
         });
       }, []);
-      const [panels, setPanels] = (0, import_react33.useState)(/* @__PURE__ */ new Set());
-      const registerPanel = (0, import_react33.useCallback)((panel) => {
+      const [panels, setPanels] = (0, import_react47.useState)(/* @__PURE__ */ new Set());
+      const registerPanel = (0, import_react47.useCallback)((panel) => {
         setPanels((set) => set.has(panel) ? set : new Set(set).add(panel));
       }, []);
-      const unregisterPanel = (0, import_react33.useCallback)((panel) => {
+      const unregisterPanel = (0, import_react47.useCallback)((panel) => {
         setPanels((set) => {
           if (!set.has(panel)) return set;
           const next = new Set(set);
@@ -15546,10 +18960,10 @@ window.__ModuleLoader__.load({
         const enabled = Array.from(tabs).filter(([, disabled]) => !disabled);
         tabStop = enabled.some(([tab]) => tab === current) ? current : enabled[0]?.[0] ?? "";
       }
-      const baseId = (0, import_react33.useId)();
-      const tabId = (0, import_react33.useCallback)((tab) => `${baseId}-tab-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
-      const panelId = (0, import_react33.useCallback)((tab) => `${baseId}-panel-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
-      const contextValue = (0, import_react33.useMemo)(
+      const baseId = (0, import_react47.useId)();
+      const tabId = (0, import_react47.useCallback)((tab) => `${baseId}-tab-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
+      const panelId = (0, import_react47.useCallback)((tab) => `${baseId}-panel-${tab.replace(/[^\w-]/g, "_")}`, [baseId]);
+      const contextValue = (0, import_react47.useMemo)(
         () => ({
           value: current,
           setValue,
@@ -15570,7 +18984,7 @@ window.__ModuleLoader__.load({
         }),
         [current, icons, layoutId, setValue, variant, track, placed, tabStop, registerTab, unregisterTab, panels, registerPanel, unregisterPanel, tabId, panelId]
       );
-      return /* @__PURE__ */ (0, import_react31.createElement)(MotionConfig, { transition: reduce ? { duration: 0 } : transition }, /* @__PURE__ */ (0, import_react31.createElement)(TabsCtx.Provider, { value: contextValue }, /* @__PURE__ */ (0, import_react31.createElement)(motion2.div, { layoutRoot: true, className }, children)));
+      return /* @__PURE__ */ (0, import_react45.createElement)(MotionConfig, { transition: reduce ? { duration: 0 } : transition }, /* @__PURE__ */ (0, import_react45.createElement)(TabsCtx.Provider, { value: contextValue }, /* @__PURE__ */ (0, import_react45.createElement)(motion2.div, { layoutRoot: true, className }, children)));
     }
     var listClasses = {
       pill: "inline-flex items-center gap-1 rounded-full bg-card p-1",
@@ -15587,12 +19001,12 @@ window.__ModuleLoader__.load({
       const { variant, value, icons, track, placed, setPlaced } = useTabs();
       const reduce = useReducedMotion();
       const tracked = icons === "selected" && variant !== "underline";
-      const rootRef = (0, import_react33.useRef)(null);
-      const viewportRef = (0, import_react33.useRef)(null);
-      const listRef = (0, import_react33.useRef)(null);
-      const viewportId = (0, import_react33.useId)();
-      const [edges, setEdges] = (0, import_react33.useState)({ overflow: false, left: false, right: false });
-      const measure = (0, import_react33.useCallback)(() => {
+      const rootRef = (0, import_react47.useRef)(null);
+      const viewportRef = (0, import_react47.useRef)(null);
+      const listRef = (0, import_react47.useRef)(null);
+      const viewportId = (0, import_react47.useId)();
+      const [edges, setEdges] = (0, import_react47.useState)({ overflow: false, left: false, right: false });
+      const measure = (0, import_react47.useCallback)(() => {
         const root = rootRef.current;
         const viewport = viewportRef.current;
         if (!root || !viewport) return;
@@ -15603,7 +19017,7 @@ window.__ModuleLoader__.load({
         const next = { overflow, left: fromLeft > 1, right: fromLeft < max - 1 };
         setEdges((previous) => previous.overflow === next.overflow && previous.left === next.left && previous.right === next.right ? previous : next);
       }, []);
-      const reveal = (0, import_react33.useCallback)((tab) => {
+      const reveal = (0, import_react47.useCallback)((tab) => {
         const viewport = viewportRef.current;
         if (!viewport || !tab) return;
         const frame2 = viewport.getBoundingClientRect();
@@ -15616,7 +19030,7 @@ window.__ModuleLoader__.load({
         const delta = item.left < left ? item.left - left : item.right > right ? item.right - right : 0;
         if (delta) viewport.scrollBy({ left: delta, behavior: reduce ? "instant" : "smooth" });
       }, [reduce]);
-      (0, import_react33.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         const root = rootRef.current;
         const viewport = viewportRef.current;
         const list = listRef.current;
@@ -15636,14 +19050,14 @@ window.__ModuleLoader__.load({
           viewport.removeEventListener("scroll", measure);
         };
       }, [measure, reveal]);
-      (0, import_react33.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         void children;
         void value;
         void edges.overflow;
         measure();
         reveal(listRef.current?.querySelector('[role="tab"][aria-selected="true"]') ?? null);
       }, [children, value, edges.overflow, measure, reveal]);
-      (0, import_react33.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         if (!tracked) return;
         const list = listRef.current;
         if (!list) return;
@@ -15681,7 +19095,7 @@ window.__ModuleLoader__.load({
         for (const tab of list.querySelectorAll('[role="tab"]')) if (tab.parentElement) observer2.observe(tab.parentElement);
         return () => observer2.disconnect();
       }, [tracked, value, children, reduce, track, setPlaced]);
-      (0, import_react33.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         if (variant === "underline") return;
         const list = listRef.current;
         if (!list) return;
@@ -15753,7 +19167,7 @@ window.__ModuleLoader__.load({
       };
       const controlClass = "absolute inset-y-0 z-20 inline-flex w-9 items-center justify-center text-foreground transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-0";
       const surfaceClass = variant === "pill" ? "rounded-full bg-card" : variant === "segment" ? "rounded-lg bg-card" : "";
-      return /* @__PURE__ */ (0, import_react31.createElement)("div", { ref: rootRef, className: cn("relative isolate flex w-full max-w-full min-w-0 items-center", edges.overflow && surfaceClass, wrapperClassName) }, edges.overflow && /* @__PURE__ */ (0, import_react31.createElement)("button", { type: "button", "aria-label": "Scroll tabs left", "aria-controls": viewportId, disabled: !edges.left, onClick: () => scroll(-1), className: cn(controlClass, "left-0 rounded-l-full") }, /* @__PURE__ */ (0, import_react31.createElement)(ChevronLeft, { size: 20, "aria-hidden": "true" })), /* @__PURE__ */ (0, import_react31.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)("div", { ref: rootRef, className: cn("relative isolate flex w-full max-w-full min-w-0 items-center", edges.overflow && surfaceClass, wrapperClassName) }, edges.overflow && /* @__PURE__ */ (0, import_react45.createElement)("button", { type: "button", "aria-label": "Scroll tabs left", "aria-controls": viewportId, disabled: !edges.left, onClick: () => scroll(-1), className: cn(controlClass, "left-0 rounded-l-full") }, /* @__PURE__ */ (0, import_react45.createElement)(ChevronLeft, { size: 20, "aria-hidden": "true" })), /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.div,
         {
           ref: viewportRef,
@@ -15767,17 +19181,17 @@ window.__ModuleLoader__.load({
             if (event.target instanceof HTMLElement && event.target.getAttribute("role") === "tab") reveal(event.target);
           }
         },
-        /* @__PURE__ */ (0, import_react31.createElement)("div", { ...props, ref: listRef, role: "tablist", onKeyDown: onListKeyDown, className: cn(listClasses[variant], "w-max", tracked && "relative", className) }, children)
-      ), edges.overflow && edges.left && /* @__PURE__ */ (0, import_react31.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 left-0 z-10 w-10 rounded-l-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_right,black,transparent)]" }), edges.overflow && edges.right && /* @__PURE__ */ (0, import_react31.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 right-0 z-10 w-10 rounded-r-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_left,black,transparent)]" }), edges.overflow && /* @__PURE__ */ (0, import_react31.createElement)("button", { type: "button", "aria-label": "Scroll tabs right", "aria-controls": viewportId, disabled: !edges.right, onClick: () => scroll(1), className: cn(controlClass, "right-0 rounded-r-full") }, /* @__PURE__ */ (0, import_react31.createElement)(ChevronRight, { size: 20, "aria-hidden": "true" })));
+        /* @__PURE__ */ (0, import_react45.createElement)("div", { ...props, ref: listRef, role: "tablist", onKeyDown: onListKeyDown, className: cn(listClasses[variant], "w-max", tracked && "relative", className) }, children)
+      ), edges.overflow && edges.left && /* @__PURE__ */ (0, import_react45.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 left-0 z-10 w-10 rounded-l-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_right,black,transparent)]" }), edges.overflow && edges.right && /* @__PURE__ */ (0, import_react45.createElement)("span", { "aria-hidden": "true", className: "pointer-events-none absolute inset-y-0 right-0 z-10 w-10 rounded-r-[inherit] backdrop-blur-[2px] [mask-image:linear-gradient(to_left,black,transparent)]" }), edges.overflow && /* @__PURE__ */ (0, import_react45.createElement)("button", { type: "button", "aria-label": "Scroll tabs right", "aria-controls": viewportId, disabled: !edges.right, onClick: () => scroll(1), className: cn(controlClass, "right-0 rounded-r-full") }, /* @__PURE__ */ (0, import_react45.createElement)(ChevronRight, { size: 20, "aria-hidden": "true" })));
     }
     var ICON_GAP = 6;
     function TriggerIcon({ icon, active: active2 }) {
       const { icons } = useTabs();
       const reduce = useReducedMotion();
       if (icons === "always") {
-        return /* @__PURE__ */ (0, import_react31.createElement)("span", { "aria-hidden": "true", className: "mr-1.5 inline-flex shrink-0 items-center" }, icon);
+        return /* @__PURE__ */ (0, import_react45.createElement)("span", { "aria-hidden": "true", className: "mr-1.5 inline-flex shrink-0 items-center" }, icon);
       }
-      return /* @__PURE__ */ (0, import_react31.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.span,
         {
           "aria-hidden": "true",
@@ -15821,19 +19235,19 @@ window.__ModuleLoader__.load({
       } = useTabs();
       const active2 = current === value;
       const disabled = Boolean(props.disabled);
-      (0, import_react33.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         registerTab(value, disabled);
       }, [registerTab, value, disabled]);
-      (0, import_react33.useLayoutEffect)(() => () => unregisterTab(value), [unregisterTab, value]);
+      (0, import_react47.useLayoutEffect)(() => () => unregisterTab(value), [unregisterTab, value]);
       const a11y = {
         id: tabId(value),
         "aria-controls": panels.has(value) ? panelId(value) : void 0,
         tabIndex: !disabled && (tabStop === null || tabStop === value) ? 0 : -1
       };
-      const content = icon ? /* @__PURE__ */ (0, import_react31.createElement)(import_react31.Fragment, null, /* @__PURE__ */ (0, import_react31.createElement)(TriggerIcon, { icon, active: active2 }), children) : children;
-      const [initialClip] = (0, import_react33.useState)(() => active2 ? "inset(0)" : "inset(0 100% 0 0)");
+      const content = icon ? /* @__PURE__ */ (0, import_react45.createElement)(import_react45.Fragment, null, /* @__PURE__ */ (0, import_react45.createElement)(TriggerIcon, { icon, active: active2 }), children) : children;
+      const [initialClip] = (0, import_react47.useState)(() => active2 ? "inset(0)" : "inset(0 100% 0 0)");
       if (variant === "underline") {
-        return /* @__PURE__ */ (0, import_react31.createElement)(
+        return /* @__PURE__ */ (0, import_react45.createElement)(
           "button",
           {
             ...a11y,
@@ -15852,7 +19266,7 @@ window.__ModuleLoader__.load({
             )
           },
           content,
-          active2 ? /* @__PURE__ */ (0, import_react31.createElement)(
+          active2 ? /* @__PURE__ */ (0, import_react45.createElement)(
             motion2.span,
             {
               layoutId,
@@ -15867,7 +19281,7 @@ window.__ModuleLoader__.load({
       }
       const radius = variant === "pill" ? "rounded-full" : "rounded-md";
       const tracked = icons === "selected" && placed;
-      return /* @__PURE__ */ (0, import_react31.createElement)("div", { className: cn("shrink-0", !tracked && "relative") }, active2 && tracked ? /* @__PURE__ */ (0, import_react31.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)("div", { className: cn("shrink-0", !tracked && "relative") }, active2 && tracked ? /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.span,
         {
           key: "tracked",
@@ -15875,7 +19289,7 @@ window.__ModuleLoader__.load({
           style: { ...track, borderRadius: variant === "pill" ? 9999 : 8 },
           className: cn("absolute top-0 left-0 bg-primary", radius, indicatorClassName)
         }
-      ) : active2 ? /* @__PURE__ */ (0, import_react31.createElement)(
+      ) : active2 ? /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.span,
         {
           key: "layout",
@@ -15889,7 +19303,7 @@ window.__ModuleLoader__.load({
             indicatorClassName
           )
         }
-      ) : null, /* @__PURE__ */ (0, import_react31.createElement)(
+      ) : null, /* @__PURE__ */ (0, import_react45.createElement)(
         "button",
         {
           ...a11y,
@@ -15910,7 +19324,7 @@ window.__ModuleLoader__.load({
           )
         },
         content,
-        /* @__PURE__ */ (0, import_react31.createElement)(
+        /* @__PURE__ */ (0, import_react45.createElement)(
           "span",
           {
             "data-tabs-label": "",
@@ -15927,7 +19341,7 @@ window.__ModuleLoader__.load({
       const { value: current, registerPanel, unregisterPanel, tabId, panelId } = useTabs();
       const reduce = useReducedMotion();
       const active2 = current === value;
-      (0, import_react33.useLayoutEffect)(() => {
+      (0, import_react47.useLayoutEffect)(() => {
         registerPanel(value);
         return () => unregisterPanel(value);
       }, [registerPanel, unregisterPanel, value]);
@@ -15937,9 +19351,9 @@ window.__ModuleLoader__.load({
         "aria-labelledby": tabId(value)
       };
       if (!active2) {
-        return /* @__PURE__ */ (0, import_react31.createElement)("div", { ...a11y, hidden: true, className }, children);
+        return /* @__PURE__ */ (0, import_react45.createElement)("div", { ...a11y, hidden: true, className }, children);
       }
-      return /* @__PURE__ */ (0, import_react31.createElement)(
+      return /* @__PURE__ */ (0, import_react45.createElement)(
         motion2.div,
         {
           ...a11y,
@@ -15952,3422 +19366,6 @@ window.__ModuleLoader__.load({
         },
         children
       );
-    }
-
-    // src/client/components.tsx
-    var import_react48 = require("react");
-
-    // node_modules/.pnpm/@radix-ui+react-switch@1.4.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-switch/dist/index.mjs
-    var React14 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/can-use-dom.mjs
-    var canUseDOM = !!(typeof window !== "undefined" && window.document && window.document.createElement);
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/dom.mjs
-    var __defProp2 = Object.defineProperty;
-    var __name = (target, value) => __defProp2(target, "name", { value, configurable: true });
-    function composeEventHandlers(originalEventHandler, ourEventHandler, { checkForDefaultPrevented = true } = {}) {
-      return /* @__PURE__ */ __name(function handleEvent(event) {
-        originalEventHandler?.(event);
-        if (checkForDefaultPrevented === false || !event || !event.defaultPrevented) {
-          return ourEventHandler?.(event);
-        }
-      }, "handleEvent");
-    }
-    __name(composeEventHandlers, "composeEventHandlers");
-    function getOwnerWindow(element) {
-      if (!canUseDOM) {
-        throw new Error("Cannot access window outside of the DOM");
-      }
-      return element?.ownerDocument?.defaultView ?? window;
-    }
-    __name(getOwnerWindow, "getOwnerWindow");
-    function getOwnerDocument(element) {
-      if (!canUseDOM) {
-        throw new Error("Cannot access document outside of the DOM");
-      }
-      return element?.ownerDocument ?? document;
-    }
-    __name(getOwnerDocument, "getOwnerDocument");
-    function getActiveElement(node, activeDescendant = false) {
-      const { activeElement } = getOwnerDocument(node);
-      if (!activeElement?.nodeName) {
-        return null;
-      }
-      if (isFrame(activeElement) && activeElement.contentDocument) {
-        return getActiveElement(activeElement.contentDocument.body, activeDescendant);
-      }
-      if (activeDescendant) {
-        const id3 = activeElement.getAttribute("aria-activedescendant");
-        if (id3) {
-          const element = getOwnerDocument(activeElement).getElementById(id3);
-          if (element) {
-            return element;
-          }
-        }
-      }
-      return activeElement;
-    }
-    __name(getActiveElement, "getActiveElement");
-    function isFrame(element) {
-      return element.tagName === "IFRAME";
-    }
-    __name(isFrame, "isFrame");
-
-    // node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.7_react@19.3.1/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
-    var React4 = __toESM(require("react"), 1);
-    var __defProp3 = Object.defineProperty;
-    var __name2 = (target, value) => __defProp3(target, "name", { value, configurable: true });
-    function setRef2(ref, value) {
-      if (typeof ref === "function") {
-        return ref(value);
-      } else if (ref !== null && ref !== void 0) {
-        ref.current = value;
-      }
-    }
-    __name2(setRef2, "setRef");
-    function composeRefs2(...refs) {
-      return (node) => {
-        let hasCleanup = false;
-        const cleanups = refs.map((ref) => {
-          const cleanup = setRef2(ref, node);
-          if (!hasCleanup && typeof cleanup == "function") {
-            hasCleanup = true;
-          }
-          return cleanup;
-        });
-        if (hasCleanup) {
-          return () => {
-            for (let i = 0; i < cleanups.length; i++) {
-              const cleanup = cleanups[i];
-              if (typeof cleanup == "function") {
-                cleanup();
-              } else {
-                setRef2(refs[i], null);
-              }
-            }
-          };
-        }
-      };
-    }
-    __name2(composeRefs2, "composeRefs");
-    function useComposedRefs2(...refs) {
-      return React4.useCallback(composeRefs2(...refs), refs);
-    }
-    __name2(useComposedRefs2, "useComposedRefs");
-
-    // node_modules/.pnpm/@radix-ui+react-context@1.3.2_react@19.3.1/node_modules/@radix-ui/react-context/dist/index.mjs
-    var React5 = __toESM(require("react"), 1);
-    var import_jsx_runtime7 = require("react/jsx-runtime");
-    var __defProp4 = Object.defineProperty;
-    var __name3 = (target, value) => __defProp4(target, "name", { value, configurable: true });
-    // @__NO_SIDE_EFFECTS__
-    function createContext22(rootComponentName, defaultContext) {
-      const Context = React5.createContext(defaultContext);
-      Context.displayName = rootComponentName + "Context";
-      const Provider = /* @__PURE__ */ __name3((props) => {
-        const { children, ...context } = props;
-        const value = React5.useMemo(() => context, Object.values(context));
-        return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Context.Provider, { value, children });
-      }, "Provider");
-      Provider.displayName = rootComponentName + "Provider";
-      function useContext22(consumerName, options = {}) {
-        const { optional = false } = options;
-        const context = React5.useContext(Context);
-        if (context) return context;
-        if (defaultContext !== void 0) return defaultContext;
-        if (optional) return void 0;
-        throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
-      }
-      __name3(useContext22, "useContext");
-      return [Provider, useContext22];
-    }
-    __name3(createContext22, "createContext");
-    // @__NO_SIDE_EFFECTS__
-    function createContextScope(scopeName, createContextScopeDeps = []) {
-      let defaultContexts = [];
-      function createContext32(rootComponentName, defaultContext) {
-        const BaseContext = React5.createContext(defaultContext);
-        BaseContext.displayName = rootComponentName + "Context";
-        const index = defaultContexts.length;
-        defaultContexts = [...defaultContexts, defaultContext];
-        const Provider = /* @__PURE__ */ __name3((props) => {
-          const { scope, children, ...context } = props;
-          const Context = scope?.[scopeName]?.[index] || BaseContext;
-          const value = React5.useMemo(() => context, Object.values(context));
-          return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Context.Provider, { value, children });
-        }, "Provider");
-        Provider.displayName = rootComponentName + "Provider";
-        function useContext22(consumerName, scope, options = {}) {
-          const { optional = false } = options;
-          const Context = scope?.[scopeName]?.[index] || BaseContext;
-          const context = React5.useContext(Context);
-          if (context) return context;
-          if (defaultContext !== void 0) return defaultContext;
-          if (optional) return void 0;
-          throw new Error(`\`${consumerName}\` must be used within \`${rootComponentName}\``);
-        }
-        __name3(useContext22, "useContext");
-        return [Provider, useContext22];
-      }
-      __name3(createContext32, "createContext");
-      const createScope = /* @__PURE__ */ __name3(() => {
-        const scopeContexts = defaultContexts.map((defaultContext) => {
-          return React5.createContext(defaultContext);
-        });
-        return /* @__PURE__ */ __name3(function useScope(scope) {
-          const contexts = scope?.[scopeName] || scopeContexts;
-          return React5.useMemo(
-            () => ({ [`__scope${scopeName}`]: { ...scope, [scopeName]: contexts } }),
-            [scope, contexts]
-          );
-        }, "useScope");
-      }, "createScope");
-      createScope.scopeName = scopeName;
-      return [createContext32, composeContextScopes(createScope, ...createContextScopeDeps)];
-    }
-    __name3(createContextScope, "createContextScope");
-    function composeContextScopes(...scopes) {
-      const baseScope = scopes[0];
-      if (scopes.length === 1) return baseScope;
-      const createScope = /* @__PURE__ */ __name3(() => {
-        const scopeHooks = scopes.map((createScope2) => ({
-          useScope: createScope2(),
-          scopeName: createScope2.scopeName
-        }));
-        return /* @__PURE__ */ __name3(function useComposedScopes(overrideScopes) {
-          const nextScopes = scopeHooks.reduce((nextScopes2, { useScope, scopeName }) => {
-            const scopeProps = useScope(overrideScopes);
-            const currentScope = scopeProps[`__scope${scopeName}`];
-            return { ...nextScopes2, ...currentScope };
-          }, {});
-          return React5.useMemo(() => ({ [`__scope${baseScope.scopeName}`]: nextScopes }), [nextScopes]);
-        }, "useComposedScopes");
-      }, "createScope");
-      createScope.scopeName = baseScope.scopeName;
-      return createScope;
-    }
-    __name3(composeContextScopes, "composeContextScopes");
-
-    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
-    var React8 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs
-    var IS_DEVELOPMENT = false;
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/warning.mjs
-    var __defProp5 = Object.defineProperty;
-    var __name4 = (target, value) => __defProp5(target, "name", { value, configurable: true });
-    function warning2(condition, message) {
-      if (IS_DEVELOPMENT) {
-        if (condition) {
-          return;
-        }
-        try {
-          console.warn(message);
-          throw new Error(message);
-        } catch {
-        }
-      }
-    }
-    __name4(warning2, "warning");
-
-    // node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.6_react@19.3.1/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
-    var React6 = __toESM(require("react"), 1);
-    var useLayoutEffect22 = globalThis?.document ? React6.useLayoutEffect : () => {
-    };
-
-    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
-    var React22 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+react-use-effect-event@0.0.7_react@19.3.1/node_modules/@radix-ui/react-use-effect-event/dist/index.mjs
-    var React7 = __toESM(require("react"), 1);
-    var __defProp6 = Object.defineProperty;
-    var __name5 = (target, value) => __defProp6(target, "name", { value, configurable: true });
-    var useReactEffectEvent = React7[" useEffectEvent ".trim().toString()];
-    var useReactInsertionEffect = React7[" useInsertionEffect ".trim().toString()];
-    function useEffectEvent(callback) {
-      if (typeof useReactEffectEvent === "function") {
-        return useReactEffectEvent(callback);
-      }
-      const ref = React7.useRef(() => {
-        throw new Error("Cannot call an event handler while rendering.");
-      });
-      if (typeof useReactInsertionEffect === "function") {
-        useReactInsertionEffect(() => {
-          ref.current = callback;
-        });
-      } else {
-        useLayoutEffect22(() => {
-          ref.current = callback;
-        });
-      }
-      return React7.useMemo(() => ((...args) => ref.current?.(...args)), []);
-    }
-    __name5(useEffectEvent, "useEffectEvent");
-
-    // node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
-    var __defProp7 = Object.defineProperty;
-    var __name6 = (target, value) => __defProp7(target, "name", { value, configurable: true });
-    var useInsertionEffect6 = React8[" useInsertionEffect ".trim().toString()] || useLayoutEffect22;
-    function useControllableState({
-      prop,
-      defaultProp,
-      onChange = /* @__PURE__ */ __name6(() => {
-      }, "onChange"),
-      caller
-    }) {
-      const [uncontrolledProp, setUncontrolledProp, onChangeRef] = useUncontrolledState({
-        defaultProp,
-        onChange
-      });
-      const isControlled = prop !== void 0;
-      const value = isControlled ? prop : uncontrolledProp;
-      if (IS_DEVELOPMENT) {
-        const isControlledRef = React8.useRef(prop !== void 0);
-        React8.useEffect(() => {
-          const wasControlled = isControlledRef.current;
-          const from = wasControlled ? "controlled" : "uncontrolled";
-          const to = isControlled ? "controlled" : "uncontrolled";
-          warning2(
-            wasControlled === isControlled,
-            `${caller} is changing from ${from} to ${to}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`
-          );
-          isControlledRef.current = isControlled;
-        }, [isControlled, caller]);
-      }
-      const setValue = React8.useCallback(
-        (nextValue) => {
-          if (isControlled) {
-            const value2 = isFunction(nextValue) ? nextValue(prop) : nextValue;
-            if (value2 !== prop) {
-              onChangeRef.current?.(value2);
-            }
-          } else {
-            setUncontrolledProp(nextValue);
-          }
-        },
-        [isControlled, prop, setUncontrolledProp, onChangeRef]
-      );
-      return [value, setValue];
-    }
-    __name6(useControllableState, "useControllableState");
-    function useUncontrolledState({
-      defaultProp,
-      onChange
-    }) {
-      const [value, setValue] = React8.useState(defaultProp);
-      const prevValueRef = React8.useRef(value);
-      const onChangeRef = React8.useRef(onChange);
-      useInsertionEffect6(() => {
-        onChangeRef.current = onChange;
-      }, [onChange]);
-      React8.useEffect(() => {
-        if (prevValueRef.current !== value) {
-          onChangeRef.current?.(value);
-          prevValueRef.current = value;
-        }
-      }, [value, prevValueRef]);
-      return [value, setValue, onChangeRef];
-    }
-    __name6(useUncontrolledState, "useUncontrolledState");
-    function isFunction(value) {
-      return typeof value === "function";
-    }
-    __name6(isFunction, "isFunction");
-    var SYNC_STATE = Symbol("RADIX:SYNC_STATE");
-    function useControllableStateReducer(reducer, userArgs, initialArg, init) {
-      const { prop: controlledState, defaultProp, onChange: onChangeProp, caller } = userArgs;
-      const isControlled = controlledState !== void 0;
-      const onChange = useEffectEvent(onChangeProp);
-      if (IS_DEVELOPMENT) {
-        const isControlledRef = React22.useRef(controlledState !== void 0);
-        React22.useEffect(() => {
-          const wasControlled = isControlledRef.current;
-          const from = wasControlled ? "controlled" : "uncontrolled";
-          const to = isControlled ? "controlled" : "uncontrolled";
-          warning2(
-            wasControlled === isControlled,
-            `${caller} is changing from ${from} to ${to}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`
-          );
-          isControlledRef.current = isControlled;
-        }, [isControlled, caller]);
-      }
-      const args = [{ ...initialArg, state: defaultProp }];
-      if (init) {
-        args.push(init);
-      }
-      const [internalState, dispatch] = React22.useReducer(
-        (state2, action) => {
-          if (action.type === SYNC_STATE) {
-            return { ...state2, state: action.state };
-          }
-          const next = reducer(state2, action);
-          if (isControlled && !Object.is(next.state, state2.state)) {
-            onChange(next.state);
-          }
-          return next;
-        },
-        ...args
-      );
-      const uncontrolledState = internalState.state;
-      const prevValueRef = React22.useRef(uncontrolledState);
-      React22.useEffect(() => {
-        if (prevValueRef.current !== uncontrolledState) {
-          prevValueRef.current = uncontrolledState;
-          if (!isControlled) {
-            onChange(uncontrolledState);
-          }
-        }
-      }, [uncontrolledState, prevValueRef, isControlled]);
-      const state = React22.useMemo(() => {
-        const isControlled2 = controlledState !== void 0;
-        if (isControlled2) {
-          return { ...internalState, state: controlledState };
-        }
-        return internalState;
-      }, [internalState, controlledState]);
-      React22.useEffect(() => {
-        if (isControlled && !Object.is(controlledState, internalState.state)) {
-          dispatch({ type: SYNC_STATE, state: controlledState });
-        }
-      }, [controlledState, internalState.state, isControlled]);
-      return [state, dispatch];
-    }
-    __name6(useControllableStateReducer, "useControllableStateReducer");
-
-    // node_modules/.pnpm/@radix-ui+react-use-is-hydrated@0.1.5_react@19.3.1/node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs
-    var React23 = __toESM(require("react"), 1);
-    var React9 = __toESM(require("react"), 1);
-    var __defProp8 = Object.defineProperty;
-    var __name7 = (target, value) => __defProp8(target, "name", { value, configurable: true });
-    var _isHydrated = false;
-    function useIsHydrated() {
-      const [isHydrated, setIsHydrated] = React9.useState(_isHydrated);
-      React9.useEffect(() => {
-        if (!_isHydrated) {
-          _isHydrated = true;
-          setIsHydrated(true);
-        }
-      }, []);
-      return isHydrated;
-    }
-    __name7(useIsHydrated, "useIsHydrated");
-    var useReactSyncExternalStore = React23[" useSyncExternalStore ".trim().toString()];
-    function subscribe() {
-      return () => {
-      };
-    }
-    __name7(subscribe, "subscribe");
-    function useIsHydratedModern() {
-      return useReactSyncExternalStore(
-        subscribe,
-        () => true,
-        () => false
-      );
-    }
-    __name7(useIsHydratedModern, "useIsHydratedModern");
-    var useIsHydrated2 = typeof useReactSyncExternalStore === "function" ? useIsHydratedModern : useIsHydrated;
-
-    // node_modules/.pnpm/@radix-ui+react-use-size@1.1.8_react@19.3.1/node_modules/@radix-ui/react-use-size/dist/index.mjs
-    var React10 = __toESM(require("react"), 1);
-    var __defProp9 = Object.defineProperty;
-    var __name8 = (target, value) => __defProp9(target, "name", { value, configurable: true });
-    function useSize(element) {
-      const [size, setSize] = React10.useState(void 0);
-      useLayoutEffect22(() => {
-        if (element) {
-          const initialWidth = element.offsetWidth;
-          const initialHeight = element.offsetHeight;
-          setSize((previousSize) => {
-            if (previousSize && previousSize.width === initialWidth && previousSize.height === initialHeight) {
-              return previousSize;
-            }
-            return { width: initialWidth, height: initialHeight };
-          });
-          let lastWidth = initialWidth;
-          let lastHeight = initialHeight;
-          let rAF = 0;
-          const resizeObserver = new ResizeObserver((entries) => {
-            if (!Array.isArray(entries)) {
-              return;
-            }
-            if (!entries.length) {
-              return;
-            }
-            const entry = entries[0];
-            window.cancelAnimationFrame(rAF);
-            rAF = window.requestAnimationFrame(() => {
-              let width;
-              let height;
-              if ("borderBoxSize" in entry) {
-                const borderSizeEntry = entry["borderBoxSize"];
-                const borderSize = Array.isArray(borderSizeEntry) ? borderSizeEntry[0] : borderSizeEntry;
-                width = borderSize["inlineSize"];
-                height = borderSize["blockSize"];
-              } else {
-                width = element.offsetWidth;
-                height = element.offsetHeight;
-              }
-              if (width === lastWidth && height === lastHeight) {
-                return;
-              }
-              lastWidth = width;
-              lastHeight = height;
-              setSize({ width, height });
-            });
-          });
-          resizeObserver.observe(element, { box: "border-box" });
-          return () => {
-            window.cancelAnimationFrame(rAF);
-            resizeObserver.unobserve(element);
-          };
-        } else {
-          setSize(void 0);
-        }
-      }, [element]);
-      return size;
-    }
-    __name8(useSize, "useSize");
-
-    // node_modules/.pnpm/@radix-ui+react-primitive@2.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-primitive/dist/index.mjs
-    var React13 = __toESM(require("react"), 1);
-    var ReactDOM = __toESM(require("react-dom"), 1);
-
-    // node_modules/.pnpm/@radix-ui+react-slot@1.5.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-slot/dist/index.mjs
-    var React12 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/react.mjs
-    var React11 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/type-checking.mjs
-    var __defProp10 = Object.defineProperty;
-    var __name9 = (target, value) => __defProp10(target, "name", { value, configurable: true });
-    function isFunction2(value) {
-      return !(!value || "[object Function]" !== {}.toString.call(value));
-    }
-    __name9(isFunction2, "isFunction");
-    function isPromiseLike(value) {
-      return typeof value === "object" && value !== null && "then" in value;
-    }
-    __name9(isPromiseLike, "isPromiseLike");
-
-    // node_modules/.pnpm/@radix-ui+utils@0.0.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/utils/dist/react.mjs
-    var __defProp11 = Object.defineProperty;
-    var __name10 = (target, value) => __defProp11(target, "name", { value, configurable: true });
-    var use = React11[" use ".trim().toString()];
-    var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-    function isLazyComponent(element) {
-      return element != null && typeof element === "object" && "$$typeof" in element && element.$$typeof === REACT_LAZY_TYPE && "_payload" in element && isPromiseLike(element._payload);
-    }
-    __name10(isLazyComponent, "isLazyComponent");
-    function useUnwrappedLazy(value) {
-      let unwrapped = value;
-      while (isLazyComponent(unwrapped) && typeof use === "function") {
-        unwrapped = use(unwrapped._payload);
-      }
-      return unwrapped;
-    }
-    __name10(useUnwrappedLazy, "useUnwrappedLazy");
-
-    // node_modules/.pnpm/@radix-ui+react-slot@1.5.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-slot/dist/index.mjs
-    var __defProp12 = Object.defineProperty;
-    var __name11 = (target, value) => __defProp12(target, "name", { value, configurable: true });
-    var use2 = React12[" use ".trim().toString()];
-    // @__NO_SIDE_EFFECTS__
-    function createSlot(ownerName) {
-      const Slot2 = React12.forwardRef((props, forwardedRef) => {
-        let { children, ...slotProps } = props;
-        let slottableElement = null;
-        let hasSlottable = false;
-        const newChildren = [];
-        children = useUnwrappedLazy(children);
-        React12.Children.forEach(children, (maybeSlottable) => {
-          if (isSlottable(maybeSlottable)) {
-            hasSlottable = true;
-            const slottable = maybeSlottable;
-            let child = "child" in slottable.props ? slottable.props.child : slottable.props.children;
-            while (isLazyComponent(child) && typeof use2 === "function") {
-              child = use2(child._payload);
-            }
-            slottableElement = getSlottableElementFromSlottable(slottable, child);
-            newChildren.push(slottableElement?.props?.children);
-          } else {
-            newChildren.push(maybeSlottable);
-          }
-        });
-        if (slottableElement) {
-          slottableElement = React12.cloneElement(slottableElement, void 0, newChildren);
-        } else if (
-          // A `Slottable` was found but it didn't resolve to a single element (e.g.
-          // it wrapped multiple elements, text, or a render-prop `child` that
-          // wasn't an element). Don't fall back to treating the `Slottable` wrapper
-          // itself as the slot target — throw a descriptive error below instead.
-          !hasSlottable && React12.Children.count(children) === 1 && React12.isValidElement(children)
-        ) {
-          slottableElement = children;
-        }
-        const slottableElementRef = slottableElement ? getElementRef(slottableElement) : void 0;
-        const composedRef = useComposedRefs2(forwardedRef, slottableElementRef);
-        if (!slottableElement) {
-          if (children || children === 0) {
-            throw new Error(
-              hasSlottable ? createSlottableError(ownerName) : createSlotError(ownerName)
-            );
-          }
-          return children;
-        }
-        const mergedProps = mergeProps(slotProps, slottableElement.props ?? {});
-        if (slottableElement.type !== React12.Fragment) {
-          mergedProps.ref = forwardedRef ? composedRef : slottableElementRef;
-        }
-        return React12.cloneElement(slottableElement, mergedProps);
-      });
-      Slot2.displayName = `${ownerName}.Slot`;
-      return Slot2;
-    }
-    __name11(createSlot, "createSlot");
-    var SLOTTABLE_IDENTIFIER = Symbol.for("radix.slottable");
-    // @__NO_SIDE_EFFECTS__
-    function createSlottable(ownerName) {
-      const Slottable2 = /* @__PURE__ */ __name11((props) => "child" in props ? props.children(props.child) : props.children, "Slottable");
-      Slottable2.displayName = `${ownerName}.Slottable`;
-      Slottable2.__radixId = SLOTTABLE_IDENTIFIER;
-      return Slottable2;
-    }
-    __name11(createSlottable, "createSlottable");
-    var getSlottableElementFromSlottable = /* @__PURE__ */ __name11((slottable, child) => {
-      if ("child" in slottable.props) {
-        if (!React12.isValidElement(child)) return null;
-        return React12.cloneElement(child, void 0, slottable.props.children(child.props.children));
-      }
-      return React12.isValidElement(child) ? child : null;
-    }, "getSlottableElementFromSlottable");
-    function mergeProps(slotProps, childProps) {
-      const overrideProps = { ...childProps };
-      for (const propName in childProps) {
-        const slotPropValue = slotProps[propName];
-        const childPropValue = childProps[propName];
-        const isHandler = /^on[A-Z]/.test(propName);
-        if (isHandler) {
-          if (slotPropValue && childPropValue) {
-            overrideProps[propName] = (...args) => {
-              const result = childPropValue(...args);
-              slotPropValue(...args);
-              return result;
-            };
-          } else if (slotPropValue) {
-            overrideProps[propName] = slotPropValue;
-          }
-        } else if (propName === "style") {
-          overrideProps[propName] = { ...slotPropValue, ...childPropValue };
-        } else if (propName === "className") {
-          overrideProps[propName] = [slotPropValue, childPropValue].filter(Boolean).join(" ");
-        } else if (propName === "aria-describedby") {
-          overrideProps[propName] = concatAriaDescribedby(childPropValue, slotPropValue);
-        }
-      }
-      return { ...slotProps, ...overrideProps };
-    }
-    __name11(mergeProps, "mergeProps");
-    function getElementRef(element) {
-      let getter = Object.getOwnPropertyDescriptor(element.props, "ref")?.get;
-      let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
-      if (mayWarn) {
-        return element.ref;
-      }
-      getter = Object.getOwnPropertyDescriptor(element, "ref")?.get;
-      mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
-      if (mayWarn) {
-        return element.props.ref;
-      }
-      return element.props.ref || element.ref;
-    }
-    __name11(getElementRef, "getElementRef");
-    function isSlottable(child) {
-      return React12.isValidElement(child) && typeof child.type === "function" && "__radixId" in child.type && child.type.__radixId === SLOTTABLE_IDENTIFIER;
-    }
-    __name11(isSlottable, "isSlottable");
-    function concatAriaDescribedby(...values) {
-      const ids = /* @__PURE__ */ new Set();
-      for (const value of values) {
-        if (typeof value !== "string") continue;
-        for (const id3 of String(value).trim().split(/\s+/)) {
-          if (id3) ids.add(id3);
-        }
-      }
-      return ids.size > 0 ? Array.from(ids).join(" ") : void 0;
-    }
-    __name11(concatAriaDescribedby, "concatAriaDescribedby");
-    var createSlotError = /* @__PURE__ */ __name11((ownerName) => {
-      return `${ownerName} failed to slot onto its children. Expected a single React element child or \`Slottable\`.`;
-    }, "createSlotError");
-    var createSlottableError = /* @__PURE__ */ __name11((ownerName) => {
-      return `${ownerName} failed to slot onto its \`Slottable\`. Expected \`Slottable\` to receive a single React element child.`;
-    }, "createSlottableError");
-
-    // node_modules/.pnpm/@radix-ui+react-primitive@2.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-primitive/dist/index.mjs
-    var import_jsx_runtime8 = require("react/jsx-runtime");
-    var __defProp13 = Object.defineProperty;
-    var __name12 = (target, value) => __defProp13(target, "name", { value, configurable: true });
-    var NODES = [
-      "a",
-      "button",
-      "div",
-      "form",
-      "h2",
-      "h3",
-      "img",
-      "input",
-      "label",
-      "li",
-      "nav",
-      "ol",
-      "p",
-      "select",
-      "span",
-      "svg",
-      "ul"
-    ];
-    var Primitive = NODES.reduce((primitive, node) => {
-      const Slot = createSlot(`Primitive.${node}`);
-      const Node2 = React13.forwardRef((props, forwardedRef) => {
-        const { asChild, ...primitiveProps } = props;
-        const Comp = asChild ? Slot : node;
-        if (typeof window !== "undefined") {
-          window[Symbol.for("radix-ui")] = true;
-        }
-        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Comp, { ...primitiveProps, ref: forwardedRef });
-      });
-      Node2.displayName = `Primitive.${node}`;
-      return { ...primitive, [node]: Node2 };
-    }, {});
-    function dispatchDiscreteCustomEvent(target, event) {
-      if (target) ReactDOM.flushSync(() => target.dispatchEvent(event));
-    }
-    __name12(dispatchDiscreteCustomEvent, "dispatchDiscreteCustomEvent");
-
-    // node_modules/.pnpm/@radix-ui+react-switch@1.4.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-switch/dist/index.mjs
-    var import_jsx_runtime9 = require("react/jsx-runtime");
-    var __defProp14 = Object.defineProperty;
-    var __name13 = (target, value) => __defProp14(target, "name", { value, configurable: true });
-    var SWITCH_NAME = "Switch";
-    var [createSwitchContext, createSwitchScope] = createContextScope(SWITCH_NAME);
-    var [SwitchProviderImpl, useSwitchContext] = createSwitchContext(SWITCH_NAME);
-    function SwitchProvider(props) {
-      const {
-        __scopeSwitch,
-        checked: checkedProp,
-        children,
-        defaultChecked,
-        disabled,
-        form,
-        name,
-        onCheckedChange,
-        required,
-        value = "on",
-        // @ts-expect-error
-        internal_do_not_use_render
-      } = props;
-      const [checked, setChecked] = useControllableState({
-        prop: checkedProp,
-        defaultProp: defaultChecked ?? false,
-        onChange: onCheckedChange,
-        caller: SWITCH_NAME
-      });
-      const [control, setControl] = React14.useState(null);
-      const [bubbleInput, setBubbleInput] = React14.useState(null);
-      const [userClick, setUserClick] = React14.useState(null);
-      const isHydrated = useIsHydrated2();
-      const isFormControl = control ? !!form || !!control.closest("form") : (
-        // We set this to true by default so that events bubble to forms without JS (SSR)
-        !isHydrated
-      );
-      const context = {
-        checked,
-        setChecked,
-        disabled,
-        control,
-        setControl,
-        name,
-        form,
-        value,
-        userClick,
-        onUserClick: setUserClick,
-        required,
-        defaultChecked,
-        isFormControl,
-        bubbleInput,
-        setBubbleInput
-      };
-      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction3(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
-    }
-    __name13(SwitchProvider, "SwitchProvider");
-    var TRIGGER_NAME = "SwitchTrigger";
-    var SwitchTrigger = /* @__PURE__ */ React14.forwardRef(
-      /* @__PURE__ */ __name13(function SwitchTrigger2({ __scopeSwitch, onClick, ...switchProps }, forwardedRef) {
-        const {
-          control,
-          form,
-          value,
-          disabled,
-          checked,
-          required,
-          setControl,
-          setChecked,
-          onUserClick,
-          isFormControl,
-          bubbleInput
-        } = useSwitchContext(TRIGGER_NAME, __scopeSwitch);
-        const composedRefs = useComposedRefs2(forwardedRef, setControl);
-        const initialCheckedStateRef = React14.useRef(checked);
-        React14.useEffect(() => {
-          const associatedForm = form ? control?.ownerDocument.getElementById(form) : control?.form;
-          if (associatedForm instanceof HTMLFormElement) {
-            const reset = /* @__PURE__ */ __name13(() => setChecked(initialCheckedStateRef.current), "reset");
-            associatedForm.addEventListener("reset", reset);
-            return () => associatedForm.removeEventListener("reset", reset);
-          }
-        }, [control, form, setChecked]);
-        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          Primitive.button,
-          {
-            type: "button",
-            role: "switch",
-            "aria-checked": checked,
-            "aria-required": required,
-            "data-state": getState(checked),
-            "data-disabled": disabled ? "" : void 0,
-            disabled,
-            value,
-            ...switchProps,
-            ref: composedRefs,
-            onClick: composeEventHandlers(onClick, (event) => {
-              const hasConsumerStoppedPropagation = event.isPropagationStopped();
-              onUserClick({ requestedChecked: !checked, hasConsumerStoppedPropagation });
-              setChecked((prevChecked) => !prevChecked);
-              if (bubbleInput && isFormControl) {
-                if (!hasConsumerStoppedPropagation) {
-                  event.stopPropagation();
-                }
-              }
-            })
-          }
-        );
-      }, "SwitchTrigger")
-    );
-    var Switch = /* @__PURE__ */ React14.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name13(function Switch2(props, forwardedRef) {
-        const {
-          __scopeSwitch,
-          name,
-          checked,
-          defaultChecked,
-          required,
-          disabled,
-          value,
-          onCheckedChange,
-          form,
-          ...switchProps
-        } = props;
-        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          SwitchProvider,
-          {
-            __scopeSwitch,
-            checked,
-            defaultChecked,
-            disabled,
-            required,
-            onCheckedChange,
-            name,
-            form,
-            value,
-            internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-                SwitchTrigger,
-                {
-                  ...switchProps,
-                  ref: forwardedRef,
-                  __scopeSwitch
-                }
-              ),
-              isFormControl && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-                SwitchBubbleInput,
-                {
-                  __scopeSwitch
-                }
-              )
-            ] })
-          }
-        );
-      }, "Switch")
-    );
-    var THUMB_NAME = "SwitchThumb";
-    var SwitchThumb = /* @__PURE__ */ React14.forwardRef(
-      /* @__PURE__ */ __name13(function SwitchThumb2(props, forwardedRef) {
-        const { __scopeSwitch, ...thumbProps } = props;
-        const context = useSwitchContext(THUMB_NAME, __scopeSwitch);
-        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          Primitive.span,
-          {
-            "data-state": getState(context.checked),
-            "data-disabled": context.disabled ? "" : void 0,
-            ...thumbProps,
-            ref: forwardedRef
-          }
-        );
-      }, "SwitchThumb")
-    );
-    var BUBBLE_INPUT_NAME = "SwitchBubbleInput";
-    var SwitchBubbleInput = /* @__PURE__ */ React14.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name13(function SwitchBubbleInput2({ __scopeSwitch, onClick, ...props }, forwardedRef) {
-        const {
-          control,
-          userClick,
-          checked,
-          defaultChecked,
-          required,
-          disabled,
-          name,
-          value,
-          form,
-          bubbleInput,
-          setBubbleInput
-        } = useSwitchContext(BUBBLE_INPUT_NAME, __scopeSwitch);
-        const composedRefs = useComposedRefs2(forwardedRef, setBubbleInput);
-        const controlSize = useSize(control);
-        const shouldStopClickPropagationRef = React14.useRef(false);
-        const prevCheckedRef = React14.useRef(checked);
-        const handledUserClickRef = React14.useRef(userClick);
-        const pendingUserClickRef = React14.useRef(null);
-        React14.useEffect(() => {
-          const input = bubbleInput;
-          if (!input) return;
-          const inputProto = window.HTMLInputElement.prototype;
-          const descriptor = Object.getOwnPropertyDescriptor(
-            inputProto,
-            "checked"
-          );
-          const setChecked = descriptor.set;
-          if (!setChecked) {
-            return;
-          }
-          const checkedChanged = prevCheckedRef.current !== checked;
-          prevCheckedRef.current = checked;
-          const isNewUserClick = userClick !== null && userClick !== handledUserClickRef.current;
-          handledUserClickRef.current = userClick;
-          if (isNewUserClick) {
-            pendingUserClickRef.current = checkedChanged ? null : userClick;
-            if (checkedChanged) {
-              setChecked.call(input, checked);
-            }
-            input.dispatchEvent(
-              new Event("click", { bubbles: !userClick.hasConsumerStoppedPropagation })
-            );
-          } else if (checkedChanged) {
-            const pendingUserClick = pendingUserClickRef.current;
-            pendingUserClickRef.current = null;
-            const isPendingUserChange = pendingUserClick?.requestedChecked === checked;
-            shouldStopClickPropagationRef.current = true;
-            setChecked.call(input, checked);
-            input.dispatchEvent(
-              new Event("click", {
-                bubbles: !(isPendingUserChange && pendingUserClick.hasConsumerStoppedPropagation)
-              })
-            );
-            shouldStopClickPropagationRef.current = false;
-          }
-        }, [bubbleInput, checked, userClick]);
-        const defaultCheckedRef = React14.useRef(checked);
-        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          Primitive.input,
-          {
-            type: "checkbox",
-            "aria-hidden": true,
-            defaultChecked: defaultChecked ?? defaultCheckedRef.current,
-            required,
-            disabled,
-            name,
-            value,
-            form,
-            ...props,
-            tabIndex: -1,
-            ref: composedRefs,
-            onClick: composeEventHandlers(onClick, (event) => {
-              if (shouldStopClickPropagationRef.current) {
-                event.stopPropagation();
-              }
-            }),
-            style: {
-              ...props.style,
-              ...controlSize,
-              position: "absolute",
-              pointerEvents: "none",
-              opacity: 0,
-              margin: 0,
-              // We transform because the input is absolutely positioned but we have
-              // rendered it **after** the button. This pulls it back to sit on top
-              // of the button.
-              transform: "translateX(-100%)"
-            }
-          }
-        );
-      }, "SwitchBubbleInput")
-    );
-    function isFunction3(value) {
-      return typeof value === "function";
-    }
-    __name13(isFunction3, "isFunction");
-    function getState(checked) {
-      return checked ? "checked" : "unchecked";
-    }
-    __name13(getState, "getState");
-
-    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
-    var React26 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+react-roving-focus@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
-    var React19 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+react-collection@1.2.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-collection/dist/index.mjs
-    var React15 = __toESM(require("react"), 1);
-    var import_jsx_runtime10 = require("react/jsx-runtime");
-    var React24 = __toESM(require("react"), 1);
-    var import_jsx_runtime11 = require("react/jsx-runtime");
-    var __defProp15 = Object.defineProperty;
-    var __name14 = (target, value) => __defProp15(target, "name", { value, configurable: true });
-    // @__NO_SIDE_EFFECTS__
-    function createCollection(name) {
-      const PROVIDER_NAME = name + "CollectionProvider";
-      const [createCollectionContext, createCollectionScope2] = createContextScope(PROVIDER_NAME);
-      const [CollectionProviderImpl, useCollectionContext] = createCollectionContext(
-        PROVIDER_NAME,
-        { collectionRef: { current: null }, itemMap: /* @__PURE__ */ new Map() }
-      );
-      const CollectionProvider = /* @__PURE__ */ __name14((props) => {
-        const { scope, children } = props;
-        const ref = React15.useRef(null);
-        const itemMap = React15.useRef(/* @__PURE__ */ new Map()).current;
-        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollectionProviderImpl, { scope, itemMap, collectionRef: ref, children });
-      }, "CollectionProvider");
-      CollectionProvider.displayName = PROVIDER_NAME;
-      const COLLECTION_SLOT_NAME = name + "CollectionSlot";
-      const CollectionSlotImpl = createSlot(COLLECTION_SLOT_NAME);
-      const CollectionSlot = React15.forwardRef(
-        (props, forwardedRef) => {
-          const { scope, children } = props;
-          const context = useCollectionContext(COLLECTION_SLOT_NAME, scope);
-          const composedRefs = useComposedRefs2(forwardedRef, context.collectionRef);
-          return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollectionSlotImpl, { ref: composedRefs, children });
-        }
-      );
-      CollectionSlot.displayName = COLLECTION_SLOT_NAME;
-      const ITEM_SLOT_NAME = name + "CollectionItemSlot";
-      const ITEM_DATA_ATTR = "data-radix-collection-item";
-      const CollectionItemSlotImpl = createSlot(ITEM_SLOT_NAME);
-      const CollectionItemSlot = React15.forwardRef(
-        (props, forwardedRef) => {
-          const { scope, children, ...itemData } = props;
-          const ref = React15.useRef(null);
-          const composedRefs = useComposedRefs2(forwardedRef, ref);
-          const context = useCollectionContext(ITEM_SLOT_NAME, scope);
-          React15.useEffect(() => {
-            context.itemMap.set(ref, { ref, ...itemData });
-            return () => void context.itemMap.delete(ref);
-          });
-          return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CollectionItemSlotImpl, { ...{ [ITEM_DATA_ATTR]: "" }, ref: composedRefs, children });
-        }
-      );
-      CollectionItemSlot.displayName = ITEM_SLOT_NAME;
-      function useCollection2(scope) {
-        const context = useCollectionContext(name + "CollectionConsumer", scope);
-        const getItems = React15.useCallback(() => {
-          const collectionNode = context.collectionRef.current;
-          if (!collectionNode) return [];
-          const orderedNodes = Array.from(collectionNode.querySelectorAll(`[${ITEM_DATA_ATTR}]`));
-          const items = Array.from(context.itemMap.values());
-          const orderedItems = items.sort(
-            (a, b) => orderedNodes.indexOf(a.ref.current) - orderedNodes.indexOf(b.ref.current)
-          );
-          return orderedItems;
-        }, [context.collectionRef, context.itemMap]);
-        return getItems;
-      }
-      __name14(useCollection2, "useCollection");
-      return [
-        { Provider: CollectionProvider, Slot: CollectionSlot, ItemSlot: CollectionItemSlot },
-        useCollection2,
-        createCollectionScope2
-      ];
-    }
-    __name14(createCollection, "createCollection");
-    var __instantiated = /* @__PURE__ */ new WeakMap();
-    var OrderedDict = class _OrderedDict extends Map {
-      static {
-        __name14(this, "OrderedDict");
-      }
-      #keys;
-      constructor(entries) {
-        super(entries);
-        this.#keys = [...super.keys()];
-        __instantiated.set(this, true);
-      }
-      set(key, value) {
-        if (__instantiated.get(this) && !this.has(key)) {
-          this.#keys.push(key);
-        }
-        super.set(key, value);
-        return this;
-      }
-      /**
-       * Sets a key-value pair so that it ends up at the given index.
-       * - Existing keys are moved
-       * - Negative indices count from the end of the resulting dictionary, so
-       *   inserting at -1 makes the item the last one, -2 the second to last, etc.
-       * - Out-of-range indices are clamped
-       */
-      insert(index, key, value) {
-        const has = this.has(key);
-        const finalSize = has ? this.size : this.size + 1;
-        const relativeIndex = toSafeInteger(index);
-        const targetIndex = relativeIndex >= 0 ? Math.min(relativeIndex, finalSize - 1) : Math.max(finalSize + relativeIndex, 0);
-        if (has ? this.#keys.indexOf(key) === targetIndex : targetIndex === this.size) {
-          this.set(key, value);
-          return this;
-        }
-        const keys = this.#keys.filter((existingKey) => existingKey !== key);
-        keys.splice(targetIndex, 0, key);
-        const entries = keys.map((entryKey) => [
-          entryKey,
-          entryKey === key ? value : this.get(entryKey)
-        ]);
-        this.clear();
-        for (const [entryKey, entryValue] of entries) {
-          this.set(entryKey, entryValue);
-        }
-        return this;
-      }
-      with(index, key, value) {
-        const copy = new _OrderedDict(this);
-        copy.insert(index, key, value);
-        return copy;
-      }
-      before(key) {
-        const index = this.#keys.indexOf(key) - 1;
-        if (index < 0) {
-          return void 0;
-        }
-        return this.entryAt(index);
-      }
-      /**
-       * Sets a new key-value pair at the position before the given key.
-       */
-      setBefore(key, newKey, value) {
-        const index = this.#keys.indexOf(key);
-        if (index === -1) {
-          return this;
-        }
-        const currentIndex = this.#keys.indexOf(newKey);
-        const targetIndex = currentIndex !== -1 && currentIndex < index ? index - 1 : index;
-        return this.insert(targetIndex, newKey, value);
-      }
-      after(key) {
-        let index = this.#keys.indexOf(key);
-        index = index === -1 || index === this.size - 1 ? -1 : index + 1;
-        if (index === -1) {
-          return void 0;
-        }
-        return this.entryAt(index);
-      }
-      /**
-       * Sets a new key-value pair at the position after the given key.
-       */
-      setAfter(key, newKey, value) {
-        const index = this.#keys.indexOf(key);
-        if (index === -1) {
-          return this;
-        }
-        const currentIndex = this.#keys.indexOf(newKey);
-        const targetIndex = currentIndex !== -1 && currentIndex <= index ? index : index + 1;
-        return this.insert(targetIndex, newKey, value);
-      }
-      first() {
-        return this.entryAt(0);
-      }
-      last() {
-        return this.entryAt(-1);
-      }
-      clear() {
-        this.#keys = [];
-        return super.clear();
-      }
-      delete(key) {
-        const deleted = super.delete(key);
-        if (deleted) {
-          this.#keys.splice(this.#keys.indexOf(key), 1);
-        }
-        return deleted;
-      }
-      deleteAt(index) {
-        const key = this.keyAt(index);
-        if (key !== void 0) {
-          return this.delete(key);
-        }
-        return false;
-      }
-      at(index) {
-        const key = at(this.#keys, index);
-        if (key !== void 0) {
-          return this.get(key);
-        }
-      }
-      entryAt(index) {
-        const key = at(this.#keys, index);
-        if (key !== void 0) {
-          return [key, this.get(key)];
-        }
-      }
-      indexOf(key) {
-        return this.#keys.indexOf(key);
-      }
-      keyAt(index) {
-        return at(this.#keys, index);
-      }
-      from(key, offset) {
-        const index = this.indexOf(key);
-        if (index === -1) {
-          return void 0;
-        }
-        let dest = index + offset;
-        if (dest < 0) dest = 0;
-        if (dest >= this.size) dest = this.size - 1;
-        return this.at(dest);
-      }
-      keyFrom(key, offset) {
-        const index = this.indexOf(key);
-        if (index === -1) {
-          return void 0;
-        }
-        let dest = index + offset;
-        if (dest < 0) dest = 0;
-        if (dest >= this.size) dest = this.size - 1;
-        return this.keyAt(dest);
-      }
-      find(predicate, thisArg) {
-        let index = 0;
-        for (const entry of this) {
-          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
-            return entry;
-          }
-          index++;
-        }
-        return void 0;
-      }
-      findIndex(predicate, thisArg) {
-        let index = 0;
-        for (const entry of this) {
-          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
-            return index;
-          }
-          index++;
-        }
-        return -1;
-      }
-      filter(predicate, thisArg) {
-        const entries = [];
-        let index = 0;
-        for (const entry of this) {
-          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
-            entries.push(entry);
-          }
-          index++;
-        }
-        return new _OrderedDict(entries);
-      }
-      map(callbackfn, thisArg) {
-        const entries = [];
-        let index = 0;
-        for (const entry of this) {
-          entries.push([entry[0], Reflect.apply(callbackfn, thisArg, [entry, index, this])]);
-          index++;
-        }
-        return new _OrderedDict(entries);
-      }
-      reduce(...args) {
-        const [callbackfn, initialValue] = args;
-        const hasInitialValue = args.length > 1;
-        if (!hasInitialValue && this.size === 0) {
-          throw new TypeError("Reduce of empty OrderedDict with no initial value");
-        }
-        let index = 0;
-        let accumulator = initialValue;
-        for (const entry of this) {
-          if (index === 0 && !hasInitialValue) {
-            accumulator = entry;
-          } else {
-            accumulator = Reflect.apply(callbackfn, this, [accumulator, entry, index, this]);
-          }
-          index++;
-        }
-        return accumulator;
-      }
-      reduceRight(...args) {
-        const [callbackfn, initialValue] = args;
-        const hasInitialValue = args.length > 1;
-        if (!hasInitialValue && this.size === 0) {
-          throw new TypeError("Reduce of empty OrderedDict with no initial value");
-        }
-        let accumulator = initialValue;
-        for (let index = this.size - 1; index >= 0; index--) {
-          const entry = this.entryAt(index);
-          if (index === this.size - 1 && !hasInitialValue) {
-            accumulator = entry;
-          } else {
-            accumulator = Reflect.apply(callbackfn, this, [accumulator, entry, index, this]);
-          }
-        }
-        return accumulator;
-      }
-      /**
-       * Sorts the dictionary in place. This method mutates the dictionary and
-       * returns a reference to the same object
-       *
-       * @param compareFn Function used to determine the order of the elements. It
-       * is expected to return a negative value if the first argument is less than
-       * the second argument, zero if they're equal, and a positive value otherwise.
-       */
-      sort(compareFn) {
-        if (typeof compareFn !== "function") {
-          throw new TypeError(`OrderedDict.sort requires a compare function`);
-        }
-        const entries = [...this.entries()].sort(compareFn);
-        this.clear();
-        for (const [key, value] of entries) {
-          this.set(key, value);
-        }
-        return this;
-      }
-      /**
-       * Returns a copy of the dictionary with its elements sorted.
-       *
-       * @param compareFn Function used to determine the order of the elements. It
-       * is expected to return a negative value if the first argument is less than
-       * the second argument, zero if they're equal, and a positive value otherwise.
-       */
-      toSorted(compareFn) {
-        if (typeof compareFn !== "function") {
-          throw new TypeError(`OrderedDict.toSorted requires a compare function`);
-        }
-        const entries = [...this.entries()].sort(compareFn);
-        return new _OrderedDict(entries);
-      }
-      toReversed() {
-        const reversed = new _OrderedDict();
-        for (let index = this.size - 1; index >= 0; index--) {
-          const key = this.keyAt(index);
-          const element = this.get(key);
-          reversed.set(key, element);
-        }
-        return reversed;
-      }
-      toSpliced(...args) {
-        const entries = [...this.entries()];
-        entries.splice(...args);
-        return new _OrderedDict(entries);
-      }
-      slice(start, end) {
-        const result = new _OrderedDict();
-        for (const key of this.#keys.slice(start, end)) {
-          result.set(key, this.get(key));
-        }
-        return result;
-      }
-      every(predicate, thisArg) {
-        let index = 0;
-        for (const entry of this) {
-          if (!Reflect.apply(predicate, thisArg, [entry, index, this])) {
-            return false;
-          }
-          index++;
-        }
-        return true;
-      }
-      some(predicate, thisArg) {
-        let index = 0;
-        for (const entry of this) {
-          if (Reflect.apply(predicate, thisArg, [entry, index, this])) {
-            return true;
-          }
-          index++;
-        }
-        return false;
-      }
-    };
-    function at(array, index) {
-      if ("at" in Array.prototype) {
-        return Array.prototype.at.call(array, index);
-      }
-      const actualIndex = toSafeIndex(array, index);
-      return actualIndex === -1 ? void 0 : array[actualIndex];
-    }
-    __name14(at, "at");
-    function toSafeIndex(array, index) {
-      const length = array.length;
-      const relativeIndex = toSafeInteger(index);
-      const actualIndex = relativeIndex >= 0 ? relativeIndex : length + relativeIndex;
-      return actualIndex < 0 || actualIndex >= length ? -1 : actualIndex;
-    }
-    __name14(toSafeIndex, "toSafeIndex");
-    function toSafeInteger(number2) {
-      return number2 !== number2 || number2 === 0 ? 0 : Math.trunc(number2);
-    }
-    __name14(toSafeInteger, "toSafeInteger");
-    // @__NO_SIDE_EFFECTS__
-    function createCollection2(name) {
-      const PROVIDER_NAME = name + "CollectionProvider";
-      const [createCollectionContext, createCollectionScope2] = createContextScope(PROVIDER_NAME);
-      const [CollectionStableContextProvider, useStableCollectionContext] = createCollectionContext(PROVIDER_NAME);
-      CollectionStableContextProvider.displayName = name + "CollectionStableContextProvider";
-      const [CollectionStatefulContextProvider, useStatefulCollectionContext] = createCollectionContext(PROVIDER_NAME);
-      CollectionStatefulContextProvider.displayName = name + "CollectionStatefulContextProvider";
-      const CollectionProvider = /* @__PURE__ */ __name14(({ state, ...props }) => {
-        return state ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionProviderImpl, { ...props, state }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionInit, { ...props });
-      }, "CollectionProvider");
-      CollectionProvider.displayName = PROVIDER_NAME;
-      const CollectionInit = /* @__PURE__ */ __name14((props) => {
-        const state = useInitCollection();
-        return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionProviderImpl, { ...props, state });
-      }, "CollectionInit");
-      CollectionInit.displayName = name + "CollectionInit";
-      const CollectionProviderImpl = /* @__PURE__ */ __name14((props) => {
-        const { scope, children, state } = props;
-        const ref = React24.useRef(null);
-        const [collectionElement, setCollectionElement] = React24.useState(
-          null
-        );
-        const composeRefs3 = useComposedRefs2(ref, setCollectionElement);
-        const [collection, setCollection] = state;
-        const registryRef = React24.useRef(
-          new OrderedDict()
-        );
-        const getCollection = React24.useCallback(() => {
-          const registry = registryRef.current;
-          if (!isInDocumentOrder(registry)) {
-            registry.sort(sortByDocumentPosition);
-          }
-          return registry;
-        }, []);
-        React24.useEffect(() => {
-          if (!collectionElement) {
-            return;
-          }
-          const observer2 = getChildListObserver(() => {
-            setCollection((map) => {
-              const sorted = map.toSorted(sortByDocumentPosition);
-              const orderChanged = sorted.some(([key], index) => map.keyAt(index) !== key);
-              return orderChanged ? sorted : map;
-            });
-          });
-          observer2.observe(collectionElement, {
-            childList: true,
-            subtree: true
-          });
-          return () => {
-            observer2.disconnect();
-          };
-        }, [collectionElement, setCollection]);
-        return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-          CollectionStableContextProvider,
-          {
-            scope,
-            collectionElementRef: composeRefs3,
-            collectionElementRefObject: ref,
-            getCollection,
-            setCollection,
-            registryRef,
-            children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-              CollectionStatefulContextProvider,
-              {
-                scope,
-                collectionElement,
-                collection,
-                children
-              }
-            )
-          }
-        );
-      }, "CollectionProviderImpl");
-      CollectionProviderImpl.displayName = name + "CollectionProviderImpl";
-      const COLLECTION_SLOT_NAME = name + "CollectionSlot";
-      const CollectionSlotImpl = createSlot(COLLECTION_SLOT_NAME);
-      const CollectionSlot = React24.forwardRef(
-        (props, forwardedRef) => {
-          const { scope, children } = props;
-          const context = useStableCollectionContext(COLLECTION_SLOT_NAME, scope);
-          const composedRefs = useComposedRefs2(forwardedRef, context.collectionElementRef);
-          return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionSlotImpl, { ref: composedRefs, children });
-        }
-      );
-      CollectionSlot.displayName = COLLECTION_SLOT_NAME;
-      const ITEM_SLOT_NAME = name + "CollectionItemSlot";
-      const ITEM_DATA_ATTR = "data-radix-collection-item";
-      const CollectionItemSlotImpl = createSlot(ITEM_SLOT_NAME);
-      const CollectionItemSlot = React24.forwardRef(
-        (props, forwardedRef) => {
-          const { scope, children, ...itemData } = props;
-          const ref = React24.useRef(null);
-          const context = useStableCollectionContext(ITEM_SLOT_NAME, scope);
-          const { setCollection, registryRef } = context;
-          const itemDataRef = React24.useRef(itemData);
-          if (!shallowEqual(itemDataRef.current, itemData)) {
-            itemDataRef.current = itemData;
-          }
-          const memoizedItemData = itemDataRef.current;
-          const registerElement = React24.useCallback(
-            (node) => {
-              const registry = registryRef.current;
-              if (node) {
-                registry.set(node, {
-                  ...itemDataRef.current,
-                  element: node
-                });
-              } else if (ref.current) {
-                registry.delete(ref.current);
-              }
-            },
-            [registryRef]
-          );
-          const composedRefs = useComposedRefs2(forwardedRef, registerElement, ref);
-          useLayoutEffect22(() => {
-            const node = ref.current;
-            const registry = registryRef.current;
-            if (node && registry.has(node)) {
-              registry.set(node, { ...memoizedItemData, element: node });
-            }
-          }, [memoizedItemData, registryRef]);
-          const registeredRef = React24.useRef(null);
-          React24.useEffect(() => {
-            const element = ref.current;
-            const registered = registeredRef.current;
-            if ((registered?.element ?? null) === element && (!element || registered?.itemData === memoizedItemData)) {
-              return;
-            }
-            registeredRef.current = element ? { element, itemData: memoizedItemData } : null;
-            setCollection((map) => {
-              const next = new OrderedDict(map);
-              if (registered && registered.element !== element) {
-                next.delete(registered.element);
-              }
-              if (element) {
-                next.set(element, { ...memoizedItemData, element });
-              }
-              return next.sort(sortByDocumentPosition);
-            });
-          });
-          React24.useEffect(() => {
-            return () => {
-              const registered = registeredRef.current;
-              registeredRef.current = null;
-              if (!registered) {
-                return;
-              }
-              setCollection((map) => {
-                if (!map.has(registered.element)) {
-                  return map;
-                }
-                const next = new OrderedDict(map);
-                next.delete(registered.element);
-                return next;
-              });
-            };
-          }, [setCollection]);
-          return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(CollectionItemSlotImpl, { ...{ [ITEM_DATA_ATTR]: "" }, ref: composedRefs, children });
-        }
-      );
-      CollectionItemSlot.displayName = ITEM_SLOT_NAME;
-      function useInitCollection() {
-        return React24.useState(new OrderedDict());
-      }
-      __name14(useInitCollection, "useInitCollection");
-      function useCollection2(scope) {
-        const { collection } = useStatefulCollectionContext(name + "CollectionConsumer", scope);
-        return collection;
-      }
-      __name14(useCollection2, "useCollection");
-      function useGetCollection(scope) {
-        const { getCollection } = useStableCollectionContext(name + "CollectionConsumer", scope);
-        return getCollection;
-      }
-      __name14(useGetCollection, "useGetCollection");
-      const functions = {
-        createCollectionScope: createCollectionScope2,
-        useCollection: useCollection2,
-        useGetCollection,
-        useInitCollection
-      };
-      return [
-        { Provider: CollectionProvider, Slot: CollectionSlot, ItemSlot: CollectionItemSlot },
-        functions
-      ];
-    }
-    __name14(createCollection2, "createCollection");
-    function shallowEqual(a, b) {
-      if (a === b) return true;
-      if (typeof a !== "object" || typeof b !== "object") return false;
-      if (a == null || b == null) return false;
-      const keysA = Object.keys(a);
-      const keysB = Object.keys(b);
-      if (keysA.length !== keysB.length) return false;
-      for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
-        if (a[key] !== b[key]) return false;
-      }
-      return true;
-    }
-    __name14(shallowEqual, "shallowEqual");
-    function isElementPreceding(a, b) {
-      return !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
-    }
-    __name14(isElementPreceding, "isElementPreceding");
-    function isInDocumentOrder(dict) {
-      let previous;
-      for (const element of dict.keys()) {
-        if (previous) {
-          const position = previous.compareDocumentPosition(element);
-          if (!(position & Node.DOCUMENT_POSITION_DISCONNECTED) && position & Node.DOCUMENT_POSITION_PRECEDING) {
-            return false;
-          }
-        }
-        previous = element;
-      }
-      return true;
-    }
-    __name14(isInDocumentOrder, "isInDocumentOrder");
-    function sortByDocumentPosition(a, b) {
-      return !a[1].element || !b[1].element ? 0 : isElementPreceding(a[1].element, b[1].element) ? -1 : 1;
-    }
-    __name14(sortByDocumentPosition, "sortByDocumentPosition");
-    function getChildListObserver(callback) {
-      const observer2 = new MutationObserver((mutationsList) => {
-        for (const mutation of mutationsList) {
-          if (mutation.type === "childList") {
-            callback();
-            return;
-          }
-        }
-      });
-      return observer2;
-    }
-    __name14(getChildListObserver, "getChildListObserver");
-
-    // node_modules/.pnpm/@radix-ui+react-id@1.1.7_react@19.3.1/node_modules/@radix-ui/react-id/dist/index.mjs
-    var React16 = __toESM(require("react"), 1);
-    var __defProp16 = Object.defineProperty;
-    var __name15 = (target, value) => __defProp16(target, "name", { value, configurable: true });
-    var useReactId = React16[" useId ".trim().toString()];
-    var count = 0;
-    function useIdModern(deterministicId) {
-      const id3 = useReactId();
-      return deterministicId || `radix-${id3}`;
-    }
-    __name15(useIdModern, "useIdModern");
-    function useIdLegacy(deterministicId) {
-      const [id3, setId] = React16.useState(void 0);
-      useLayoutEffect22(() => {
-        if (!deterministicId) setId((reactId) => reactId ?? String(count++));
-      }, [deterministicId]);
-      return deterministicId || (id3 ? `radix-${id3}` : "");
-    }
-    __name15(useIdLegacy, "useIdLegacy");
-    var useId5 = typeof useReactId === "function" ? useIdModern : useIdLegacy;
-
-    // node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.7_react@19.3.1/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
-    var React17 = __toESM(require("react"), 1);
-    var __defProp17 = Object.defineProperty;
-    var __name16 = (target, value) => __defProp17(target, "name", { value, configurable: true });
-    var useReactInsertionEffect2 = React17[" useInsertionEffect ".trim().toString()];
-    function useCallbackRef(callback) {
-      const callbackRef = React17.useRef(callback);
-      if (typeof useReactInsertionEffect2 === "function") {
-        useReactInsertionEffect2(() => {
-          callbackRef.current = callback;
-        });
-      } else {
-        useLayoutEffect22(() => {
-          callbackRef.current = callback;
-        });
-      }
-      return React17.useMemo(() => ((...args) => callbackRef.current?.(...args)), []);
-    }
-    __name16(useCallbackRef, "useCallbackRef");
-
-    // node_modules/.pnpm/@radix-ui+react-direction@1.2.2_react@19.3.1/node_modules/@radix-ui/react-direction/dist/index.mjs
-    var React18 = __toESM(require("react"), 1);
-    var import_jsx_runtime12 = require("react/jsx-runtime");
-    var __defProp18 = Object.defineProperty;
-    var __name17 = (target, value) => __defProp18(target, "name", { value, configurable: true });
-    var Direction = {
-      LTR: "ltr",
-      RTL: "rtl"
-    };
-    var DirectionContext = React18.createContext(void 0);
-    function useDirection(localDir) {
-      const globalDir = React18.useContext(DirectionContext);
-      return localDir || globalDir || Direction.LTR;
-    }
-    __name17(useDirection, "useDirection");
-
-    // node_modules/.pnpm/@radix-ui+react-roving-focus@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
-    var import_jsx_runtime13 = require("react/jsx-runtime");
-    var __defProp19 = Object.defineProperty;
-    var __name18 = (target, value) => __defProp19(target, "name", { value, configurable: true });
-    var ENTRY_FOCUS = "rovingFocusGroup.onEntryFocus";
-    var EVENT_OPTIONS = { bubbles: false, cancelable: true };
-    var GROUP_NAME = "RovingFocusGroup";
-    var [Collection, useCollection, createCollectionScope] = createCollection(GROUP_NAME);
-    var [createRovingFocusGroupContext, createRovingFocusGroupScope] = createContextScope(
-      GROUP_NAME,
-      [createCollectionScope]
-    );
-    var Orientation = {
-      Vertical: "vertical",
-      Horizontal: "horizontal"
-    };
-    var Direction2 = {
-      LTR: "ltr",
-      RTL: "rtl"
-    };
-    var [RovingFocusProvider, useRovingFocusContext] = createRovingFocusGroupContext(GROUP_NAME);
-    var RovingFocusGroup = /* @__PURE__ */ React19.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name18(function RovingFocusGroup2(props, forwardedRef) {
-        return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Collection.Provider, { scope: props.__scopeRovingFocusGroup, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Collection.Slot, { scope: props.__scopeRovingFocusGroup, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(RovingFocusGroupImpl, { ...props, ref: forwardedRef }) }) });
-      }, "RovingFocusGroup")
-    );
-    var RovingFocusGroupImpl = /* @__PURE__ */ React19.forwardRef(/* @__PURE__ */ __name18(function RovingFocusGroupImpl2(props, forwardedRef) {
-      const {
-        __scopeRovingFocusGroup,
-        orientation,
-        loop = false,
-        dir,
-        currentTabStopId: currentTabStopIdProp,
-        defaultCurrentTabStopId,
-        onCurrentTabStopIdChange,
-        onEntryFocus,
-        preventScrollOnEntryFocus = false,
-        ...groupProps
-      } = props;
-      const ref = React19.useRef(null);
-      const composedRefs = useComposedRefs2(forwardedRef, ref);
-      const direction = useDirection(dir);
-      const [currentTabStopId, setCurrentTabStopId] = useControllableState({
-        prop: currentTabStopIdProp,
-        defaultProp: defaultCurrentTabStopId ?? null,
-        onChange: onCurrentTabStopIdChange,
-        caller: GROUP_NAME
-      });
-      const [isTabbingBackOut, setIsTabbingBackOut] = React19.useState(false);
-      const handleEntryFocus = useCallbackRef(onEntryFocus);
-      const getItems = useCollection(__scopeRovingFocusGroup);
-      const isClickFocusRef = React19.useRef(false);
-      const [focusableItemsCount, setFocusableItemsCount] = React19.useState(0);
-      React19.useEffect(() => {
-        const node = ref.current;
-        if (node) {
-          node.addEventListener(ENTRY_FOCUS, handleEntryFocus);
-          return () => node.removeEventListener(ENTRY_FOCUS, handleEntryFocus);
-        }
-      }, [handleEntryFocus]);
-      return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-        RovingFocusProvider,
-        {
-          scope: __scopeRovingFocusGroup,
-          orientation,
-          dir: direction,
-          loop,
-          currentTabStopId,
-          onItemFocus: React19.useCallback(
-            (tabStopId) => setCurrentTabStopId(tabStopId),
-            [setCurrentTabStopId]
-          ),
-          onItemShiftTab: React19.useCallback(() => setIsTabbingBackOut(true), []),
-          onFocusableItemAdd: React19.useCallback(
-            () => setFocusableItemsCount((prevCount) => prevCount + 1),
-            []
-          ),
-          onFocusableItemRemove: React19.useCallback(
-            () => setFocusableItemsCount((prevCount) => prevCount - 1),
-            []
-          ),
-          children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            Primitive.div,
-            {
-              tabIndex: isTabbingBackOut || focusableItemsCount === 0 ? -1 : 0,
-              "data-orientation": orientation,
-              ...groupProps,
-              ref: composedRefs,
-              style: { outline: "none", ...props.style },
-              onMouseDown: composeEventHandlers(props.onMouseDown, () => {
-                isClickFocusRef.current = true;
-              }),
-              onFocus: composeEventHandlers(props.onFocus, (event) => {
-                const isKeyboardFocus = !isClickFocusRef.current;
-                if (event.target === event.currentTarget && isKeyboardFocus && !isTabbingBackOut) {
-                  const entryFocusEvent = new CustomEvent(ENTRY_FOCUS, EVENT_OPTIONS);
-                  event.currentTarget.dispatchEvent(entryFocusEvent);
-                  if (!entryFocusEvent.defaultPrevented) {
-                    const items = getItems().filter((item) => item.focusable);
-                    const activeItem = items.find((item) => item.active);
-                    const currentItem = items.find((item) => item.id === currentTabStopId);
-                    const candidateItems = [activeItem, currentItem, ...items].filter(
-                      Boolean
-                    );
-                    const candidateNodes = candidateItems.map((item) => item.ref.current);
-                    focusFirst(candidateNodes, preventScrollOnEntryFocus);
-                  }
-                }
-                isClickFocusRef.current = false;
-              }),
-              onBlur: composeEventHandlers(props.onBlur, () => setIsTabbingBackOut(false))
-            }
-          )
-        }
-      );
-    }, "RovingFocusGroupImpl"));
-    var ITEM_NAME = "RovingFocusGroupItem";
-    var RovingFocusGroupItem = /* @__PURE__ */ React19.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name18(function RovingFocusGroupItem2(props, forwardedRef) {
-        const {
-          __scopeRovingFocusGroup,
-          focusable = true,
-          active: active2 = false,
-          tabStopId,
-          children,
-          ...itemProps
-        } = props;
-        const autoId = useId5();
-        const id3 = tabStopId || autoId;
-        const context = useRovingFocusContext(ITEM_NAME, __scopeRovingFocusGroup);
-        const isCurrentTabStop = context.currentTabStopId === id3;
-        const getItems = useCollection(__scopeRovingFocusGroup);
-        const { onFocusableItemAdd, onFocusableItemRemove, currentTabStopId } = context;
-        const isHydrated = useIsHydrated2();
-        useLayoutEffect22(() => {
-          if (!isHydrated || !focusable) {
-            return;
-          }
-          onFocusableItemAdd();
-          return () => onFocusableItemRemove();
-        }, [isHydrated, focusable, onFocusableItemAdd, onFocusableItemRemove]);
-        React19.useEffect(() => {
-          if (isHydrated || !focusable) {
-            return;
-          }
-          onFocusableItemAdd();
-          return () => onFocusableItemRemove();
-        }, [isHydrated, focusable, onFocusableItemAdd, onFocusableItemRemove]);
-        return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-          Collection.ItemSlot,
-          {
-            scope: __scopeRovingFocusGroup,
-            id: id3,
-            focusable,
-            active: active2,
-            children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              Primitive.span,
-              {
-                tabIndex: isCurrentTabStop ? 0 : -1,
-                "data-orientation": context.orientation,
-                ...itemProps,
-                ref: forwardedRef,
-                onMouseDown: composeEventHandlers(props.onMouseDown, (event) => {
-                  if (!focusable) event.preventDefault();
-                  else context.onItemFocus(id3);
-                }),
-                onFocus: composeEventHandlers(props.onFocus, () => context.onItemFocus(id3)),
-                onKeyDown: composeEventHandlers(props.onKeyDown, (event) => {
-                  if (event.key === "Tab" && event.shiftKey) {
-                    context.onItemShiftTab();
-                    return;
-                  }
-                  if (event.target !== event.currentTarget) return;
-                  const focusIntent = getFocusIntent(event, context.orientation, context.dir);
-                  if (focusIntent !== void 0) {
-                    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-                    event.preventDefault();
-                    const items = getItems().filter((item) => item.focusable);
-                    let candidateNodes = items.map((item) => item.ref.current);
-                    if (focusIntent === "last") candidateNodes.reverse();
-                    else if (focusIntent === "prev" || focusIntent === "next") {
-                      if (focusIntent === "prev") candidateNodes.reverse();
-                      const currentIndex = candidateNodes.indexOf(event.currentTarget);
-                      candidateNodes = context.loop ? wrapArray(candidateNodes, currentIndex + 1) : candidateNodes.slice(currentIndex + 1);
-                    }
-                    setTimeout(() => focusFirst(candidateNodes));
-                  }
-                }),
-                children: typeof children === "function" ? children({ isCurrentTabStop, hasTabStop: currentTabStopId != null }) : children
-              }
-            )
-          }
-        );
-      }, "RovingFocusGroupItem")
-    );
-    var MAP_KEY_TO_FOCUS_INTENT = {
-      ArrowLeft: "prev",
-      ArrowUp: "prev",
-      ArrowRight: "next",
-      ArrowDown: "next",
-      PageUp: "first",
-      Home: "first",
-      PageDown: "last",
-      End: "last"
-    };
-    function getDirectionAwareKey(key, dir) {
-      if (dir !== Direction2.RTL) return key;
-      return key === "ArrowLeft" ? "ArrowRight" : key === "ArrowRight" ? "ArrowLeft" : key;
-    }
-    __name18(getDirectionAwareKey, "getDirectionAwareKey");
-    function getFocusIntent(event, orientation, dir) {
-      const key = getDirectionAwareKey(event.key, dir);
-      if (orientation === Orientation.Vertical && ["ArrowLeft", "ArrowRight"].includes(key)) {
-        return void 0;
-      }
-      if (orientation === Orientation.Horizontal && ["ArrowUp", "ArrowDown"].includes(key)) {
-        return void 0;
-      }
-      return MAP_KEY_TO_FOCUS_INTENT[key];
-    }
-    __name18(getFocusIntent, "getFocusIntent");
-    function focusFirst(candidates, preventScroll = false) {
-      const PREVIOUSLY_FOCUSED_ELEMENT = document.activeElement;
-      for (const candidate of candidates) {
-        if (candidate === PREVIOUSLY_FOCUSED_ELEMENT) return;
-        candidate.focus({ preventScroll });
-        if (document.activeElement !== PREVIOUSLY_FOCUSED_ELEMENT) return;
-      }
-    }
-    __name18(focusFirst, "focusFirst");
-    function wrapArray(array, startIndex) {
-      return array.map((_, index) => array[(startIndex + index) % array.length]);
-    }
-    __name18(wrapArray, "wrapArray");
-
-    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
-    var React21 = __toESM(require("react"), 1);
-
-    // node_modules/.pnpm/@radix-ui+react-presence@1.1.15_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-presence/dist/index.mjs
-    var React25 = __toESM(require("react"), 1);
-    var React20 = __toESM(require("react"), 1);
-    var __defProp20 = Object.defineProperty;
-    var __name19 = (target, value) => __defProp20(target, "name", { value, configurable: true });
-    function useStateMachine(initialState, machine) {
-      const [state, setState] = React20.useState(initialState);
-      const stateRef = React20.useRef(state);
-      const send = React20.useCallback(
-        (event) => {
-          const transitions = machine[stateRef.current];
-          const nextState = transitions[event];
-          if (nextState !== void 0) {
-            stateRef.current = nextState;
-            setState(nextState);
-          }
-        },
-        [machine]
-      );
-      return [state, send];
-    }
-    __name19(useStateMachine, "useStateMachine");
-    var Presence = /* @__PURE__ */ __name19((props) => {
-      const { present, children } = props;
-      const presence = usePresence2(present);
-      const child = typeof children === "function" ? children({ present: presence.isPresent }) : React25.Children.only(children);
-      const ref = useStableComposedRefs(presence.ref, getElementRef2(child));
-      const forceMount = typeof children === "function";
-      return forceMount || presence.isPresent ? React25.cloneElement(child, { ref }) : null;
-    }, "Presence");
-    var PRESENCE_MACHINE = {
-      mounted: {
-        UNMOUNT: "unmounted",
-        ANIMATION_OUT: "unmountSuspended"
-      },
-      unmountSuspended: {
-        MOUNT: "mounted",
-        ANIMATION_END: "unmounted"
-      },
-      unmounted: {
-        MOUNT: "mounted"
-      }
-    };
-    function usePresence2(present) {
-      const [node, setNode] = React25.useState();
-      const stylesRef = React25.useRef(null);
-      const prevPresentRef = React25.useRef(present);
-      const prevAnimationNameRef = React25.useRef("none");
-      const mountAnimationNameRef = React25.useRef(void 0);
-      const initialState = present ? "mounted" : "unmounted";
-      const [state, send] = useStateMachine(initialState, PRESENCE_MACHINE);
-      React25.useEffect(() => {
-        if (state === "mounted") {
-          prevAnimationNameRef.current = mountAnimationNameRef.current ?? getAnimationName(stylesRef.current);
-          mountAnimationNameRef.current = void 0;
-        } else {
-          prevAnimationNameRef.current = "none";
-        }
-      }, [state]);
-      useLayoutEffect22(() => {
-        const styles = stylesRef.current;
-        const wasPresent = prevPresentRef.current;
-        const hasPresentChanged = wasPresent !== present;
-        if (hasPresentChanged) {
-          const prevAnimationName = prevAnimationNameRef.current;
-          const currentAnimationName = getAnimationName(styles);
-          if (present) {
-            mountAnimationNameRef.current = currentAnimationName;
-            send("MOUNT");
-          } else if (currentAnimationName === "none" || styles?.display === "none") {
-            send("UNMOUNT");
-          } else {
-            const isAnimating = prevAnimationName !== currentAnimationName;
-            if (wasPresent && isAnimating) {
-              send("ANIMATION_OUT");
-            } else {
-              send("UNMOUNT");
-            }
-          }
-          prevPresentRef.current = present;
-        }
-      }, [present, send]);
-      useLayoutEffect22(() => {
-        if (node) {
-          let timeoutId;
-          const ownerWindow = node.ownerDocument.defaultView ?? window;
-          const handleAnimationEnd = /* @__PURE__ */ __name19((event) => {
-            const currentAnimationName = getAnimationName(stylesRef.current);
-            const isCurrentAnimation = currentAnimationName.includes(CSS.escape(event.animationName));
-            if (event.target === node && isCurrentAnimation) {
-              send("ANIMATION_END");
-              if (!prevPresentRef.current) {
-                const currentFillMode = node.style.animationFillMode;
-                node.style.animationFillMode = "forwards";
-                timeoutId = ownerWindow.setTimeout(() => {
-                  if (node.style.animationFillMode === "forwards") {
-                    node.style.animationFillMode = currentFillMode;
-                  }
-                });
-              }
-            }
-          }, "handleAnimationEnd");
-          const handleAnimationStart = /* @__PURE__ */ __name19((event) => {
-            if (event.target === node) {
-              prevAnimationNameRef.current = getAnimationName(stylesRef.current);
-            }
-          }, "handleAnimationStart");
-          node.addEventListener("animationstart", handleAnimationStart);
-          node.addEventListener("animationcancel", handleAnimationEnd);
-          node.addEventListener("animationend", handleAnimationEnd);
-          return () => {
-            ownerWindow.clearTimeout(timeoutId);
-            node.removeEventListener("animationstart", handleAnimationStart);
-            node.removeEventListener("animationcancel", handleAnimationEnd);
-            node.removeEventListener("animationend", handleAnimationEnd);
-          };
-        } else {
-          send("ANIMATION_END");
-        }
-      }, [node, send]);
-      return {
-        isPresent: ["mounted", "unmountSuspended"].includes(state),
-        ref: React25.useCallback((node2) => {
-          if (node2) {
-            const styles = getComputedStyle(node2);
-            stylesRef.current = styles;
-            mountAnimationNameRef.current = getAnimationName(styles);
-          } else {
-            stylesRef.current = null;
-          }
-          setNode(node2);
-        }, [])
-      };
-    }
-    __name19(usePresence2, "usePresence");
-    function setRef3(ref, value) {
-      if (typeof ref === "function") {
-        return ref(value);
-      } else if (ref !== null && ref !== void 0) {
-        ref.current = value;
-      }
-    }
-    __name19(setRef3, "setRef");
-    function useStableComposedRefs(...refs) {
-      const refsRef = React25.useRef(refs);
-      refsRef.current = refs;
-      const attachedRefsRef = React25.useRef([]);
-      return React25.useCallback((node) => {
-        if (node === null) {
-          const attachedRefs = attachedRefsRef.current;
-          attachedRefsRef.current = [];
-          for (const ref of attachedRefs) {
-            setRef3(ref, null);
-          }
-          return;
-        }
-        const currentRefs = refsRef.current;
-        attachedRefsRef.current = currentRefs;
-        let hasCleanup = false;
-        const cleanups = currentRefs.map((ref) => {
-          const cleanup = setRef3(ref, node);
-          if (!hasCleanup && typeof cleanup === "function") {
-            hasCleanup = true;
-          }
-          return cleanup;
-        });
-        if (hasCleanup) {
-          return () => {
-            attachedRefsRef.current = [];
-            for (let i = 0; i < cleanups.length; i++) {
-              const cleanup = cleanups[i];
-              if (typeof cleanup === "function") {
-                cleanup();
-              } else {
-                setRef3(currentRefs[i], null);
-              }
-            }
-          };
-        }
-      }, []);
-    }
-    __name19(useStableComposedRefs, "useStableComposedRefs");
-    function getAnimationName(styles) {
-      return styles?.animationName || "none";
-    }
-    __name19(getAnimationName, "getAnimationName");
-    function getElementRef2(element) {
-      let getter = Object.getOwnPropertyDescriptor(element.props, "ref")?.get;
-      let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
-      if (mayWarn) {
-        return element.ref;
-      }
-      getter = Object.getOwnPropertyDescriptor(element, "ref")?.get;
-      mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
-      if (mayWarn) {
-        return element.props.ref;
-      }
-      return element.props.ref || element.ref;
-    }
-    __name19(getElementRef2, "getElementRef");
-
-    // node_modules/.pnpm/@radix-ui+react-radio-group@1.5.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-radio-group/dist/index.mjs
-    var import_jsx_runtime14 = require("react/jsx-runtime");
-    var import_jsx_runtime15 = require("react/jsx-runtime");
-    var __defProp21 = Object.defineProperty;
-    var __name20 = (target, value) => __defProp21(target, "name", { value, configurable: true });
-    var RADIO_NAME = "Radio";
-    var [createRadioContext, createRadioScope] = createContextScope(RADIO_NAME);
-    var [RadioProviderImpl, useRadioContext] = createRadioContext(RADIO_NAME);
-    function RadioProvider(props) {
-      const {
-        __scopeRadio,
-        checked = false,
-        children,
-        disabled,
-        form,
-        name,
-        onCheck,
-        required,
-        value = "on",
-        // @ts-expect-error
-        internal_do_not_use_render
-      } = props;
-      const [control, setControl] = React21.useState(null);
-      const [bubbleInput, setBubbleInput] = React21.useState(null);
-      const [userClick, setUserClick] = React21.useState(null);
-      const isHydrated = useIsHydrated2();
-      const isFormControl = control ? !!form || !!control.closest("form") : (
-        // We set this to true by default so that events bubble to forms without JS (SSR)
-        !isHydrated
-      );
-      const context = {
-        checked,
-        disabled,
-        required,
-        name,
-        form,
-        value,
-        control,
-        setControl,
-        userClick,
-        onUserClick: setUserClick,
-        isFormControl,
-        bubbleInput,
-        setBubbleInput,
-        onCheck: /* @__PURE__ */ __name20(() => onCheck?.(), "onCheck")
-      };
-      return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(RadioProviderImpl, { scope: __scopeRadio, ...context, children: isFunction4(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
-    }
-    __name20(RadioProvider, "RadioProvider");
-    var TRIGGER_NAME2 = "RadioTrigger";
-    var RadioTrigger = /* @__PURE__ */ React21.forwardRef(
-      /* @__PURE__ */ __name20(function RadioTrigger2({ __scopeRadio, onClick, ...radioProps }, forwardedRef) {
-        const {
-          checked,
-          disabled,
-          value,
-          setControl,
-          onCheck,
-          onUserClick,
-          isFormControl,
-          bubbleInput
-        } = useRadioContext(TRIGGER_NAME2, __scopeRadio);
-        const composedRefs = useComposedRefs2(forwardedRef, setControl);
-        return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-          Primitive.button,
-          {
-            type: "button",
-            role: "radio",
-            "aria-checked": checked,
-            "data-state": getState2(checked),
-            "data-disabled": disabled ? "" : void 0,
-            disabled,
-            value,
-            ...radioProps,
-            ref: composedRefs,
-            onClick: composeEventHandlers(onClick, (event) => {
-              const hasConsumerStoppedPropagation = event.isPropagationStopped();
-              if (!checked) {
-                onUserClick({ hasConsumerStoppedPropagation });
-                onCheck();
-              }
-              if (bubbleInput && isFormControl) {
-                if (!hasConsumerStoppedPropagation) {
-                  event.stopPropagation();
-                }
-              }
-            })
-          }
-        );
-      }, "RadioTrigger")
-    );
-    var INDICATOR_NAME = "RadioIndicator";
-    var RadioIndicator = /* @__PURE__ */ React21.forwardRef(
-      /* @__PURE__ */ __name20(function RadioIndicator2(props, forwardedRef) {
-        const { __scopeRadio, forceMount, ...indicatorProps } = props;
-        const context = useRadioContext(INDICATOR_NAME, __scopeRadio);
-        return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Presence, { present: forceMount || context.checked, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-          Primitive.span,
-          {
-            "data-state": getState2(context.checked),
-            "data-disabled": context.disabled ? "" : void 0,
-            ...indicatorProps,
-            ref: forwardedRef
-          }
-        ) });
-      }, "RadioIndicator")
-    );
-    var BUBBLE_INPUT_NAME2 = "RadioBubbleInput";
-    var RadioBubbleInput = /* @__PURE__ */ React21.forwardRef(
-      /* @__PURE__ */ __name20(function RadioBubbleInput2({ __scopeRadio, onClick, ...props }, forwardedRef) {
-        const {
-          control,
-          checked,
-          required,
-          disabled,
-          name,
-          value,
-          form,
-          bubbleInput,
-          setBubbleInput,
-          userClick
-        } = useRadioContext(BUBBLE_INPUT_NAME2, __scopeRadio);
-        const composedRefs = useComposedRefs2(forwardedRef, setBubbleInput);
-        const controlSize = useSize(control);
-        const shouldStopClickPropagationRef = React21.useRef(false);
-        const prevCheckedRef = React21.useRef(checked);
-        const handledUserClickRef = React21.useRef(userClick);
-        const pendingUserClickRef = React21.useRef(null);
-        React21.useEffect(() => {
-          const input = bubbleInput;
-          if (!input) return;
-          const inputProto = window.HTMLInputElement.prototype;
-          const descriptor = Object.getOwnPropertyDescriptor(
-            inputProto,
-            "checked"
-          );
-          const setChecked = descriptor.set;
-          if (!setChecked) return;
-          const checkedChanged = prevCheckedRef.current !== checked;
-          prevCheckedRef.current = checked;
-          const isNewUserClick = userClick !== null && userClick !== handledUserClickRef.current;
-          handledUserClickRef.current = userClick;
-          if (isNewUserClick) {
-            pendingUserClickRef.current = checkedChanged ? null : userClick;
-            if (checkedChanged) {
-              setChecked.call(input, checked);
-            }
-            input.dispatchEvent(
-              new Event("click", { bubbles: !userClick.hasConsumerStoppedPropagation })
-            );
-          } else if (checkedChanged) {
-            const pendingUserClick = pendingUserClickRef.current;
-            pendingUserClickRef.current = null;
-            const isPendingUserChange = checked && pendingUserClick !== null;
-            shouldStopClickPropagationRef.current = true;
-            setChecked.call(input, checked);
-            input.dispatchEvent(
-              new Event("click", {
-                bubbles: !(isPendingUserChange && pendingUserClick.hasConsumerStoppedPropagation)
-              })
-            );
-            shouldStopClickPropagationRef.current = false;
-          }
-        }, [bubbleInput, checked, userClick]);
-        const defaultCheckedRef = React21.useRef(checked);
-        return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-          Primitive.input,
-          {
-            type: "radio",
-            "aria-hidden": true,
-            defaultChecked: defaultCheckedRef.current,
-            required,
-            disabled,
-            name,
-            value,
-            form,
-            ...props,
-            tabIndex: -1,
-            ref: composedRefs,
-            onClick: composeEventHandlers(onClick, (event) => {
-              if (shouldStopClickPropagationRef.current) {
-                event.stopPropagation();
-              }
-            }),
-            style: {
-              ...props.style,
-              ...controlSize,
-              position: "absolute",
-              pointerEvents: "none",
-              opacity: 0,
-              margin: 0,
-              // We transform because the input is absolutely positioned but we have
-              // rendered it **after** the button. This pulls it back to sit on top
-              // of the button.
-              transform: "translateX(-100%)"
-            }
-          }
-        );
-      }, "RadioBubbleInput")
-    );
-    function isFunction4(value) {
-      return typeof value === "function";
-    }
-    __name20(isFunction4, "isFunction");
-    function getState2(checked) {
-      return checked ? "checked" : "unchecked";
-    }
-    __name20(getState2, "getState");
-    var ARROW_KEYS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
-    var RADIO_GROUP_NAME = "RadioGroup";
-    var [createRadioGroupContext, createRadioGroupScope] = createContextScope(RADIO_GROUP_NAME, [
-      createRovingFocusGroupScope,
-      createRadioScope
-    ]);
-    var useRovingFocusGroupScope = createRovingFocusGroupScope();
-    var useRadioScope = createRadioScope();
-    var [RadioGroupProvider, useRadioGroupContext] = createRadioGroupContext(RADIO_GROUP_NAME);
-    var RadioGroup = /* @__PURE__ */ React26.forwardRef(
-      /* @__PURE__ */ __name20(function RadioGroup2(props, forwardedRef) {
-        const {
-          __scopeRadioGroup,
-          name,
-          form,
-          defaultValue,
-          value: valueProp,
-          required = false,
-          disabled = false,
-          orientation,
-          dir,
-          loop = true,
-          onValueChange,
-          ...groupProps
-        } = props;
-        const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
-        const direction = useDirection(dir);
-        const [value, setValue] = useControllableState({
-          prop: valueProp,
-          defaultProp: defaultValue ?? null,
-          onChange: onValueChange,
-          caller: RADIO_GROUP_NAME
-        });
-        const [control, setControl] = React26.useState(null);
-        const composedRefs = useComposedRefs2(forwardedRef, setControl);
-        const initialValueRef = React26.useRef(value);
-        React26.useEffect(() => {
-          const associatedForm = form ? control?.ownerDocument.getElementById(form) : control?.closest("form");
-          if (associatedForm instanceof HTMLFormElement) {
-            const reset = /* @__PURE__ */ __name20(() => setValue(initialValueRef.current), "reset");
-            associatedForm.addEventListener("reset", reset);
-            return () => associatedForm.removeEventListener("reset", reset);
-          }
-        }, [control, form, setValue]);
-        return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-          RadioGroupProvider,
-          {
-            scope: __scopeRadioGroup,
-            name,
-            form,
-            required,
-            disabled,
-            value,
-            onValueChange: setValue,
-            orientation,
-            children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RovingFocusGroup, { asChild: true, ...rovingFocusGroupScope, dir: direction, loop, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-              Primitive.div,
-              {
-                role: "radiogroup",
-                "aria-required": required,
-                "aria-orientation": orientation,
-                "data-orientation": orientation,
-                "aria-disabled": disabled || void 0,
-                "data-disabled": disabled ? "" : void 0,
-                dir: direction,
-                ...groupProps,
-                ref: composedRefs
-              }
-            ) })
-          }
-        );
-      }, "RadioGroup")
-    );
-    var ITEM_PROVIDER_NAME = "RadioGroupItemProvider";
-    var ITEM_TRIGGER_NAME = "RadioGroupItemTrigger";
-    function RadioGroupItemProvider(props) {
-      const {
-        __scopeRadioGroup,
-        value,
-        disabled,
-        children,
-        // @ts-expect-error
-        internal_do_not_use_render
-      } = props;
-      const context = useRadioGroupContext(ITEM_PROVIDER_NAME, __scopeRadioGroup);
-      const radioScope = useRadioScope(__scopeRadioGroup);
-      const isDisabled = context.disabled || disabled;
-      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-        RadioProvider,
-        {
-          ...radioScope,
-          checked: context.value === value,
-          disabled: isDisabled,
-          required: context.required,
-          name: context.name,
-          form: context.form,
-          value,
-          onCheck: () => context.onValueChange(value),
-          internal_do_not_use_render,
-          children
-        }
-      );
-    }
-    __name20(RadioGroupItemProvider, "RadioGroupItemProvider");
-    var RadioGroupItemTrigger = /* @__PURE__ */ React26.forwardRef(/* @__PURE__ */ __name20(function RadioGroupItemTrigger2(props, forwardedRef) {
-      const { __scopeRadioGroup, ...triggerProps } = props;
-      const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
-      const radioScope = useRadioScope(__scopeRadioGroup);
-      const { orientation } = useRadioGroupContext(ITEM_TRIGGER_NAME, __scopeRadioGroup);
-      const { checked, disabled } = useRadioContext(ITEM_TRIGGER_NAME, radioScope.__scopeRadio);
-      const ref = React26.useRef(null);
-      const composedRefs = useComposedRefs2(forwardedRef, ref);
-      const isArrowKeyPressedRef = React26.useRef(false);
-      React26.useEffect(() => {
-        const handleKeyDown = /* @__PURE__ */ __name20((event) => {
-          if (ARROW_KEYS.includes(event.key)) {
-            isArrowKeyPressedRef.current = true;
-          }
-        }, "handleKeyDown");
-        const handleKeyUp = /* @__PURE__ */ __name20(() => isArrowKeyPressedRef.current = false, "handleKeyUp");
-        document.addEventListener("keydown", handleKeyDown);
-        document.addEventListener("keyup", handleKeyUp);
-        return () => {
-          document.removeEventListener("keydown", handleKeyDown);
-          document.removeEventListener("keyup", handleKeyUp);
-        };
-      }, []);
-      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-        RovingFocusGroupItem,
-        {
-          asChild: true,
-          ...rovingFocusGroupScope,
-          focusable: !disabled,
-          active: checked,
-          children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-            RadioTrigger,
-            {
-              ...radioScope,
-              "data-orientation": orientation,
-              ...triggerProps,
-              ref: composedRefs,
-              onKeyDown: composeEventHandlers(triggerProps.onKeyDown, (event) => {
-                if (event.key === "Enter") event.preventDefault();
-              }),
-              onFocus: composeEventHandlers(triggerProps.onFocus, () => {
-                if (isArrowKeyPressedRef.current) {
-                  ref.current?.click();
-                }
-              })
-            }
-          )
-        }
-      );
-    }, "RadioGroupItemTrigger"));
-    var RadioGroupItem = /* @__PURE__ */ React26.forwardRef(
-      /* @__PURE__ */ __name20(function RadioGroupItem2(props, forwardedRef) {
-        const { __scopeRadioGroup, value, disabled, ...itemProps } = props;
-        return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-          RadioGroupItemProvider,
-          {
-            __scopeRadioGroup,
-            value,
-            disabled,
-            internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-                RadioGroupItemTrigger,
-                {
-                  ...itemProps,
-                  ref: forwardedRef,
-                  __scopeRadioGroup
-                }
-              ),
-              isFormControl && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-                RadioGroupItemBubbleInput,
-                {
-                  __scopeRadioGroup
-                }
-              )
-            ] })
-          }
-        );
-      }, "RadioGroupItem")
-    );
-    var RadioGroupItemBubbleInput = /* @__PURE__ */ React26.forwardRef(/* @__PURE__ */ __name20(function RadioGroupItemBubbleInput2(props, forwardedRef) {
-      const { __scopeRadioGroup, ...bubbleProps } = props;
-      const radioScope = useRadioScope(__scopeRadioGroup);
-      return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RadioBubbleInput, { ...radioScope, ...bubbleProps, ref: forwardedRef });
-    }, "RadioGroupItemBubbleInput"));
-    var RadioGroupIndicator = /* @__PURE__ */ React26.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name20(function RadioGroupIndicator2(props, forwardedRef) {
-        const { __scopeRadioGroup, ...indicatorProps } = props;
-        const radioScope = useRadioScope(__scopeRadioGroup);
-        return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(RadioIndicator, { ...radioScope, ...indicatorProps, ref: forwardedRef });
-      }, "RadioGroupIndicator")
-    );
-
-    // node_modules/.pnpm/@radix-ui+react-collapsible@1.2.6_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@radix-ui/react-collapsible/dist/index.mjs
-    var React27 = __toESM(require("react"), 1);
-    var import_jsx_runtime16 = require("react/jsx-runtime");
-    var __defProp22 = Object.defineProperty;
-    var __name21 = (target, value) => __defProp22(target, "name", { value, configurable: true });
-    var COLLAPSIBLE_NAME = "Collapsible";
-    var [createCollapsibleContext, createCollapsibleScope] = createContextScope(COLLAPSIBLE_NAME);
-    var [CollapsibleProvider, useCollapsibleContext] = createCollapsibleContext(COLLAPSIBLE_NAME);
-    var Collapsible = /* @__PURE__ */ React27.forwardRef(
-      /* @__PURE__ */ __name21(function Collapsible2(props, forwardedRef) {
-        const {
-          __scopeCollapsible,
-          open: openProp,
-          defaultOpen,
-          disabled,
-          onOpenChange,
-          ...collapsibleProps
-        } = props;
-        const [open, setOpen] = useControllableState({
-          prop: openProp,
-          defaultProp: defaultOpen ?? false,
-          onChange: onOpenChange,
-          caller: COLLAPSIBLE_NAME
-        });
-        return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-          CollapsibleProvider,
-          {
-            scope: __scopeCollapsible,
-            disabled,
-            contentId: useId5(),
-            open,
-            onOpenToggle: React27.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen]),
-            children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-              Primitive.div,
-              {
-                "data-state": getState3(open),
-                "data-disabled": disabled ? "" : void 0,
-                ...collapsibleProps,
-                ref: forwardedRef
-              }
-            )
-          }
-        );
-      }, "Collapsible")
-    );
-    var TRIGGER_NAME3 = "CollapsibleTrigger";
-    var CollapsibleTrigger = /* @__PURE__ */ React27.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name21(function CollapsibleTrigger2(props, forwardedRef) {
-        const { __scopeCollapsible, ...triggerProps } = props;
-        const context = useCollapsibleContext(TRIGGER_NAME3, __scopeCollapsible);
-        return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-          Primitive.button,
-          {
-            type: "button",
-            "aria-controls": context.open ? context.contentId : void 0,
-            "aria-expanded": context.open || false,
-            "data-state": getState3(context.open),
-            "data-disabled": context.disabled ? "" : void 0,
-            disabled: context.disabled,
-            ...triggerProps,
-            ref: forwardedRef,
-            onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
-          }
-        );
-      }, "CollapsibleTrigger")
-    );
-    var CONTENT_NAME = "CollapsibleContent";
-    var CollapsibleContent = /* @__PURE__ */ React27.forwardRef(
-      // blank line to reduce diff noise
-      /* @__PURE__ */ __name21(function CollapsibleContent2(props, forwardedRef) {
-        const { forceMount, ...contentProps } = props;
-        const context = useCollapsibleContext(CONTENT_NAME, props.__scopeCollapsible);
-        return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Presence, { present: forceMount || context.open, children: ({ present }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(CollapsibleContentImpl, { ...contentProps, ref: forwardedRef, present }) });
-      }, "CollapsibleContent")
-    );
-    var CollapsibleContentImpl = /* @__PURE__ */ React27.forwardRef(/* @__PURE__ */ __name21(function CollapsibleContentImpl2(props, forwardedRef) {
-      const { __scopeCollapsible, present, children, ...contentProps } = props;
-      const context = useCollapsibleContext(CONTENT_NAME, __scopeCollapsible);
-      const [isPresent, setIsPresent] = React27.useState(present);
-      const ref = React27.useRef(null);
-      const composedRefs = useComposedRefs2(forwardedRef, ref);
-      const heightRef = React27.useRef(void 0);
-      const height = heightRef.current;
-      const widthRef = React27.useRef(void 0);
-      const width = widthRef.current;
-      const isOpen = context.open || isPresent;
-      const isMountAnimationPreventedRef = React27.useRef(isOpen);
-      const originalStylesRef = React27.useRef(void 0);
-      React27.useEffect(() => {
-        const rAF = requestAnimationFrame(() => isMountAnimationPreventedRef.current = false);
-        return () => cancelAnimationFrame(rAF);
-      }, []);
-      useLayoutEffect22(() => {
-        const node = ref.current;
-        if (node) {
-          originalStylesRef.current = originalStylesRef.current || {
-            transitionDuration: node.style.transitionDuration,
-            animationName: node.style.animationName
-          };
-          node.style.transitionDuration = "0s";
-          node.style.animationName = "none";
-          const rect = node.getBoundingClientRect();
-          heightRef.current = rect.height;
-          widthRef.current = rect.width;
-          if (!isMountAnimationPreventedRef.current) {
-            node.style.transitionDuration = originalStylesRef.current.transitionDuration;
-            node.style.animationName = originalStylesRef.current.animationName;
-          }
-          setIsPresent(present);
-        }
-      }, [context.open, present]);
-      return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-        Primitive.div,
-        {
-          "data-state": getState3(context.open),
-          "data-disabled": context.disabled ? "" : void 0,
-          id: context.contentId,
-          hidden: !isOpen,
-          ...contentProps,
-          ref: composedRefs,
-          style: {
-            [`--radix-collapsible-content-height`]: height !== void 0 ? `${height}px` : void 0,
-            [`--radix-collapsible-content-width`]: width !== void 0 ? `${width}px` : void 0,
-            ...props.style
-          },
-          children: isOpen && children
-        }
-      );
-    }, "CollapsibleContentImpl"));
-    function getState3(open) {
-      return open ? "open" : "closed";
-    }
-    __name21(getState3, "getState");
-
-    // src/client/beui/components/motion/button/base.tsx
-    var import_react36 = require("react");
-    var import_react38 = require("react");
-
-    // src/client/beui/lib/hooks/use-hover-capable.ts
-    var import_react35 = require("react");
-    function useHoverCapable() {
-      const [canHover, setCanHover] = (0, import_react35.useState)(false);
-      (0, import_react35.useEffect)(() => {
-        if (typeof window === "undefined" || !window.matchMedia) return;
-        const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-        const update = () => setCanHover(mq.matches);
-        update();
-        mq.addEventListener?.("change", update);
-        return () => mq.removeEventListener?.("change", update);
-      }, []);
-      return canHover;
-    }
-
-    // src/client/beui/components/motion/button/base.tsx
-    var VARIANT_CLASS = {
-      primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-      secondary: "border border-border bg-card text-foreground hover:border-border",
-      ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/60",
-      outline: "border border-border bg-transparent text-foreground hover:bg-muted/60"
-    };
-    var SIZE_CLASS = {
-      sm: "h-8 px-3 text-xs gap-1.5 rounded-full",
-      md: "h-10 px-5 text-sm gap-2 rounded-full",
-      lg: "h-12 px-6 text-base gap-2 rounded-full",
-      icon: "h-8 w-8 rounded-lg"
-    };
-    var Button = (0, import_react38.forwardRef)(
-      function Button2({
-        variant = "primary",
-        size = "md",
-        pressScale = 0.93,
-        ripple = false,
-        className,
-        children,
-        onPointerDown,
-        ...rest
-      }, ref) {
-        const reduce = useReducedMotion();
-        const canHover = useHoverCapable();
-        const [ripples, setRipples] = (0, import_react38.useState)([]);
-        const nextId = (0, import_react38.useRef)(0);
-        const handlePointerDown = (0, import_react38.useCallback)(
-          (event) => {
-            if (ripple && !reduce) {
-              const rect = event.currentTarget.getBoundingClientRect();
-              const size2 = Math.max(rect.width, rect.height) * 2;
-              const id3 = nextId.current++;
-              setRipples((prev) => [
-                ...prev,
-                {
-                  id: id3,
-                  x: event.clientX - rect.left,
-                  y: event.clientY - rect.top,
-                  size: size2
-                }
-              ]);
-            }
-            onPointerDown?.(event);
-          },
-          [ripple, reduce, onPointerDown]
-        );
-        return /* @__PURE__ */ (0, import_react36.createElement)(
-          motion2.button,
-          {
-            ref,
-            type: "button",
-            whileTap: reduce ? void 0 : { scale: pressScale },
-            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
-            transition: SPRING_PRESS,
-            onPointerDown: handlePointerDown,
-            className: cn(
-              "inline-flex items-center justify-center font-medium select-none",
-              "transition-colors",
-              "disabled:pointer-events-none disabled:opacity-50",
-              ripple && "relative overflow-hidden",
-              VARIANT_CLASS[variant],
-              SIZE_CLASS[size],
-              className
-            ),
-            ...rest
-          },
-          ripple && !reduce ? /* @__PURE__ */ (0, import_react36.createElement)("span", { className: "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" }, /* @__PURE__ */ (0, import_react36.createElement)(AnimatePresence, null, ripples.map((r2) => /* @__PURE__ */ (0, import_react36.createElement)(
-            motion2.span,
-            {
-              key: r2.id,
-              className: "absolute rounded-full bg-current",
-              style: {
-                left: r2.x,
-                top: r2.y,
-                width: r2.size,
-                height: r2.size,
-                x: "-50%",
-                y: "-50%"
-              },
-              initial: { scale: 0.05, opacity: 0.3 },
-              animate: { scale: 1, opacity: 0 },
-              exit: { opacity: 0 },
-              transition: { duration: 1.6, ease: EASE_OUT },
-              onAnimationComplete: () => setRipples((prev) => prev.filter((x) => x.id !== r2.id))
-            }
-          )))) : null,
-          children
-        );
-      }
-    );
-    var ButtonLink = (0, import_react38.forwardRef)(
-      function ButtonLink2({
-        variant = "primary",
-        size = "md",
-        pressScale = 0.93,
-        className,
-        children,
-        ...rest
-      }, ref) {
-        const reduce = useReducedMotion();
-        const canHover = useHoverCapable();
-        return /* @__PURE__ */ (0, import_react36.createElement)(
-          motion2.a,
-          {
-            ref,
-            whileTap: reduce ? void 0 : { scale: pressScale },
-            whileHover: reduce || !canHover ? void 0 : { scale: 1.02 },
-            transition: SPRING_PRESS,
-            className: cn(
-              "inline-flex items-center justify-center font-medium select-none",
-              "transition-colors",
-              VARIANT_CLASS[variant],
-              SIZE_CLASS[size],
-              className
-            ),
-            ...rest
-          },
-          children
-        );
-      }
-    );
-
-    // src/client/beui/components/motion/input.tsx
-    var import_react39 = require("react");
-    var import_react41 = require("react");
-    var Input = (0, import_react41.forwardRef)(function Input2({
-      label: label2,
-      value: valueProp,
-      defaultValue,
-      onChange,
-      onFocus,
-      onBlur,
-      error,
-      reserveErrorLine = false,
-      success,
-      leftIcon,
-      rightIcon,
-      className,
-      classNames,
-      disabled,
-      id: idProp,
-      type,
-      ...rest
-    }, ref) {
-      const reactId = (0, import_react41.useId)();
-      const id3 = idProp ?? reactId;
-      const reduce = useReducedMotion();
-      const controlled = valueProp !== void 0;
-      const [internal, setInternal] = (0, import_react41.useState)(defaultValue ?? "");
-      const value = controlled ? valueProp ?? "" : internal;
-      const [focused, setFocused] = (0, import_react41.useState)(false);
-      const fieldRef = (0, import_react41.useRef)(null);
-      const hasError = Boolean(error);
-      const errorMessage = typeof error === "string" ? error : null;
-      const rightSlot = success ? null : rightIcon;
-      (0, import_react41.useEffect)(() => {
-        if (!fieldRef.current || reduce || !hasError) return;
-        animate(
-          fieldRef.current,
-          { x: [0, -6, 6, -4, 4, -2, 0] },
-          { duration: 0.45 }
-        );
-      }, [hasError, reduce]);
-      const handleChange = (next) => {
-        if (!controlled) setInternal(next);
-        onChange?.(next);
-      };
-      return /* @__PURE__ */ (0, import_react39.createElement)(
-        "div",
-        {
-          className: cn("flex flex-col gap-1.5", className, classNames?.root)
-        },
-        label2 ? /* @__PURE__ */ (0, import_react39.createElement)(
-          "label",
-          {
-            htmlFor: id3,
-            className: cn(
-              "px-1 text-sm font-medium text-foreground",
-              classNames?.label
-            )
-          },
-          label2
-        ) : null,
-        /* @__PURE__ */ (0, import_react39.createElement)(
-          "div",
-          {
-            ref: fieldRef,
-            "data-state": hasError ? "error" : success ? "success" : focused ? "focused" : "idle",
-            className: cn(
-              "relative h-11 overflow-hidden rounded-full border transition-colors duration-200",
-              "border-border",
-              focused && !hasError && "border-foreground/40 ring-2 ring-ring/40",
-              hasError && "border-destructive ring-2 ring-destructive/25",
-              disabled && "opacity-60",
-              classNames?.field
-            )
-          },
-          leftIcon ? /* @__PURE__ */ (0, import_react39.createElement)(
-            "span",
-            {
-              className: cn(
-                "pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 items-center text-muted-foreground [&_svg]:h-4 [&_svg]:w-4",
-                classNames?.leftIcon
-              )
-            },
-            leftIcon
-          ) : null,
-          /* @__PURE__ */ (0, import_react39.createElement)(
-            "input",
-            {
-              ref,
-              id: id3,
-              type,
-              value,
-              disabled,
-              "aria-invalid": hasError || void 0,
-              "aria-describedby": errorMessage ? `${id3}-error` : void 0,
-              ...rest,
-              onChange: (e) => handleChange(e.target.value),
-              onFocus: (event) => {
-                setFocused(true);
-                onFocus?.(event);
-              },
-              onBlur: (event) => {
-                setFocused(false);
-                onBlur?.(event);
-              },
-              className: cn(
-                "peer h-full w-full bg-transparent text-base leading-6 text-foreground caret-foreground outline-none",
-                "placeholder:text-muted-foreground/60",
-                leftIcon ? "pl-10" : "pl-3.5",
-                rightSlot || success ? "pr-10" : "pr-3.5",
-                disabled && "cursor-not-allowed",
-                classNames?.input
-              )
-            }
-          ),
-          success ? /* @__PURE__ */ (0, import_react39.createElement)(
-            motion2.svg,
-            {
-              viewBox: "0 0 24 24",
-              fill: "none",
-              className: cn(
-                "absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-(--color-success)",
-                classNames?.successIcon
-              )
-            },
-            /* @__PURE__ */ (0, import_react39.createElement)(
-              motion2.path,
-              {
-                d: "M5 12.5l4.5 4.5L19 7.5",
-                stroke: "currentColor",
-                strokeWidth: 2.5,
-                strokeLinecap: "round",
-                strokeLinejoin: "round",
-                initial: reduce ? { pathLength: 1 } : { pathLength: 0 },
-                animate: { pathLength: 1 },
-                transition: { duration: 0.35, ease: "easeOut" }
-              }
-            )
-          ) : rightSlot ? /* @__PURE__ */ (0, import_react39.createElement)(
-            "span",
-            {
-              className: cn(
-                "absolute right-0 top-0 flex h-full items-center text-muted-foreground [&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_svg]:h-4 [&_svg]:w-4",
-                classNames?.rightIcon
-              )
-            },
-            rightSlot
-          ) : null
-        ),
-        /* @__PURE__ */ (0, import_react39.createElement)("div", { className: reserveErrorLine ? "min-h-4" : "contents" }, /* @__PURE__ */ (0, import_react39.createElement)(AnimatePresence, { initial: false }, errorMessage ? /* @__PURE__ */ (0, import_react39.createElement)(
-          motion2.p,
-          {
-            id: `${id3}-error`,
-            role: "alert",
-            initial: reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(4px)" },
-            animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-            exit: reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(4px)" },
-            transition: { duration: 0.2 },
-            className: cn(
-              "px-1 text-xs text-destructive",
-              classNames?.errorMessage
-            )
-          },
-          errorMessage
-        ) : null))
-      );
-    });
-
-    // src/client/beui/components/motion/select.tsx
-    var import_react45 = require("react");
-    var import_react47 = require("react");
-
-    // src/client/beui/lib/hooks/use-listbox.ts
-    var import_react44 = require("react");
-
-    // src/client/beui/lib/hooks/use-on-open.ts
-    var import_react42 = require("react");
-    function useOnOpen(open, start) {
-      const [wasOpen, setWasOpen] = (0, import_react42.useState)(open);
-      if (open !== wasOpen) {
-        setWasOpen(open);
-        if (open) start();
-      }
-    }
-
-    // src/client/beui/lib/hooks/use-row-cursor.ts
-    var import_react43 = require("react");
-    function indexOfCursor(rows, query, cursor) {
-      if (cursor === null || cursor.query !== query) return -1;
-      return rows.findIndex((row) => row.id === cursor.id);
-    }
-    function useRowCursor(rows, query) {
-      const [cursor, setCursor] = (0, import_react43.useState)(null);
-      const latest = (0, import_react43.useRef)({ rows, query });
-      (0, import_react43.useLayoutEffect)(() => {
-        latest.current = { rows, query };
-      });
-      const cursorRow = indexOfCursor(rows, query, cursor);
-      if (cursor !== null && cursorRow < 0) setCursor(null);
-      const moveTo = (0, import_react43.useCallback)(
-        (id3) => setCursor(id3 === null ? null : { id: id3, query: latest.current.query }),
-        []
-      );
-      const moveActive = (0, import_react43.useCallback)((direction) => {
-        const { rows: live, query: liveQuery } = latest.current;
-        const last = live.length - 1;
-        if (last < 0) return;
-        setCursor((current) => {
-          const at2 = Math.max(indexOfCursor(live, liveQuery, current), 0);
-          const next = Math.min(Math.max(at2 + direction, 0), last);
-          return { id: live[next].id, query: liveQuery };
-        });
-      }, []);
-      return { activeIndex: cursorRow < 0 ? 0 : cursorRow, moveTo, moveActive };
-    }
-
-    // src/client/beui/lib/hooks/use-listbox.ts
-    var TYPEAHEAD_MS = 500;
-    function useListbox({
-      open,
-      rows,
-      selected,
-      list
-    }) {
-      const enabled = (0, import_react44.useMemo)(() => rows.filter((row) => !row.disabled), [rows]);
-      const { activeIndex, moveTo, moveActive } = useRowCursor(enabled, "");
-      useOnOpen(
-        open,
-        () => moveTo(enabled.some((row) => row.id === selected) ? selected ?? null : null)
-      );
-      const activeId = enabled[activeIndex]?.id;
-      const typed = (0, import_react44.useRef)({ text: "", at: 0 });
-      const openedOnMount = (0, import_react44.useRef)(open);
-      (0, import_react44.useEffect)(() => {
-        if (!open) openedOnMount.current = false;
-      }, [open]);
-      (0, import_react44.useEffect)(() => {
-        if (!open || activeId === void 0) return;
-        if (openedOnMount.current && !list.current?.contains(document.activeElement))
-          return;
-        const option = Array.from(
-          list.current?.querySelectorAll("[data-listbox-id]") ?? []
-        ).find((element) => element.dataset.listboxId === activeId);
-        option?.focus({ preventScroll: false });
-      }, [open, activeId, list]);
-      const onKeyDown = (event) => {
-        const { key } = event;
-        if (key === "ArrowDown" || key === "ArrowUp") {
-          event.preventDefault();
-          moveActive(key === "ArrowDown" ? 1 : -1);
-        } else if (key === "Home" || key === "End") {
-          event.preventDefault();
-          const row = key === "Home" ? enabled[0] : enabled[enabled.length - 1];
-          if (row) moveTo(row.id);
-        } else if (key.length === 1 && key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey) {
-          const now2 = Date.now();
-          const char = key.toLowerCase();
-          const text = now2 - typed.current.at < TYPEAHEAD_MS ? typed.current.text + char : char;
-          typed.current = { text, at: now2 };
-          const from = text.length === 1 ? activeIndex + 1 : activeIndex;
-          for (let step = 0; step < enabled.length; step++) {
-            const row = enabled[(from + step) % enabled.length];
-            if (row.label.toLowerCase().startsWith(text)) {
-              moveTo(row.id);
-              break;
-            }
-          }
-        }
-      };
-      return { activeId, onKeyDown };
-    }
-
-    // src/client/beui/components/motion/select.tsx
-    var UNFOLD_SPRING = {
-      type: "spring",
-      visualDuration: 0.2,
-      bounce: 0.12
-    };
-    var UNFOLD_EXIT = { duration: 0.2, ease: EASE_OUT };
-    var RADIUS = 12;
-    var GAP = 8;
-    var LIP = 8;
-    var lerp = (a, b, t) => a + (b - a) * t;
-    var ITEM_VARIANTS = {
-      // A shared short reveal keeps late rows in long, scrolled lists ready with
-      // the surface. Per-index staggering can delay visible rows by over a second.
-      hidden: { opacity: 0, y: -4, transition: { duration: 0.08, ease: EASE_OUT } },
-      show: { opacity: 1, y: 0, transition: { duration: 0.12, ease: EASE_OUT } }
-    };
-    var SelectContext = (0, import_react47.createContext)(null);
-    var ActiveOptionContext = (0, import_react47.createContext)(void 0);
-    function useSelectContext(component) {
-      const ctx = (0, import_react47.useContext)(SelectContext);
-      if (!ctx) throw new Error(`${component} must be used within <Select>`);
-      return ctx;
-    }
-    function Select({
-      value,
-      defaultValue,
-      onValueChange,
-      open: openProp,
-      defaultOpen = false,
-      onOpenChange,
-      disabled = false,
-      className,
-      children
-    }) {
-      const reduce = useReducedMotion() ?? false;
-      const baseId = (0, import_react47.useId)();
-      const rootRef = (0, import_react47.useRef)(null);
-      const [internalOpen, setInternalOpen] = (0, import_react47.useState)(defaultOpen);
-      const [internal, setInternal] = (0, import_react47.useState)(defaultValue);
-      const [labels, setLabels] = (0, import_react47.useState)(/* @__PURE__ */ new Map());
-      const [placement, setPlacement] = (0, import_react47.useState)("bottom");
-      const controlled = value !== void 0;
-      const current = controlled ? value : internal;
-      const openControlled = openProp !== void 0;
-      const open = openControlled ? openProp : internalOpen;
-      const progress2 = useMotionValue(open ? 1 : 0);
-      const setOpen = (0, import_react47.useCallback)(
-        (next) => {
-          if (!openControlled) setInternalOpen(next);
-          onOpenChange?.(next);
-        },
-        [onOpenChange, openControlled]
-      );
-      const close = (0, import_react47.useCallback)(() => {
-        const trigger = document.getElementById(`${baseId}-trigger`);
-        if (rootRef.current?.contains(document.activeElement) && document.activeElement !== trigger)
-          trigger?.focus();
-        setOpen(false);
-      }, [baseId, setOpen]);
-      const select = (0, import_react47.useCallback)(
-        (next) => {
-          if (!controlled) setInternal(next);
-          onValueChange?.(next);
-          close();
-        },
-        [controlled, onValueChange, close]
-      );
-      const register = (0, import_react47.useCallback)((v, label2, disabled2) => {
-        setLabels((m2) => {
-          const entry = m2.get(v);
-          if (entry?.label === label2 && entry.disabled === disabled2) return m2;
-          return new Map(m2).set(v, { label: label2, disabled: disabled2 });
-        });
-      }, []);
-      const unregister = (0, import_react47.useCallback)((v) => {
-        setLabels((m2) => {
-          if (!m2.has(v)) return m2;
-          const next = new Map(m2);
-          next.delete(v);
-          return next;
-        });
-      }, []);
-      (0, import_react47.useEffect)(() => {
-        const animation = animate(
-          progress2,
-          open ? 1 : 0,
-          reduce ? { duration: 0.12 } : open ? UNFOLD_SPRING : UNFOLD_EXIT
-        );
-        return () => animation.stop();
-      }, [open, progress2, reduce]);
-      (0, import_react47.useEffect)(() => {
-        if (!open) return;
-        const onKey = (e) => e.key === "Escape" && close();
-        const onPointer = (e) => {
-          if (rootRef.current && !rootRef.current.contains(e.target))
-            setOpen(false);
-        };
-        window.addEventListener("keydown", onKey);
-        window.addEventListener("pointerdown", onPointer);
-        return () => {
-          window.removeEventListener("keydown", onKey);
-          window.removeEventListener("pointerdown", onPointer);
-        };
-      }, [open, setOpen, close]);
-      const rows = (0, import_react47.useMemo)(
-        () => Array.from(labels, ([id3, entry]) => ({
-          id: id3,
-          label: entry.label,
-          disabled: entry.disabled
-        })),
-        [labels]
-      );
-      const ctx = (0, import_react47.useMemo)(
-        () => ({
-          value: current,
-          open,
-          setOpen,
-          select,
-          register,
-          unregister,
-          labelFor: (v) => v === void 0 ? void 0 : labels.get(v)?.label,
-          rows,
-          close,
-          reduce,
-          progress: progress2,
-          triggerId: `${baseId}-trigger`,
-          listId: `${baseId}-list`,
-          disabled,
-          placement,
-          setPlacement
-        }),
-        [
-          current,
-          open,
-          setOpen,
-          select,
-          register,
-          unregister,
-          labels,
-          rows,
-          close,
-          reduce,
-          progress2,
-          baseId,
-          disabled,
-          placement
-        ]
-      );
-      return /* @__PURE__ */ (0, import_react45.createElement)(SelectContext.Provider, { value: ctx }, /* @__PURE__ */ (0, import_react45.createElement)("div", { ref: rootRef, className: cn("relative", className) }, children));
-    }
-    function SelectTrigger({ className, ariaLabel, children }) {
-      const ctx = useSelectContext("SelectTrigger");
-      const isTop = ctx.placement === "top";
-      const nearRadius = useTransform(
-        ctx.progress,
-        [0, 0.2, 0.4, 1],
-        [RADIUS, 0, 0, RADIUS]
-      );
-      const rotate2 = useTransform(
-        ctx.progress,
-        (p) => ctx.reduce ? ctx.open ? 180 : 0 : Math.min(1, Math.max(0, p)) * 180
-      );
-      return /* @__PURE__ */ (0, import_react45.createElement)(
-        motion2.button,
-        {
-          type: "button",
-          id: ctx.triggerId,
-          disabled: ctx.disabled,
-          "aria-haspopup": "listbox",
-          "aria-expanded": ctx.open,
-          "aria-controls": ctx.listId,
-          "aria-label": ariaLabel,
-          onClick: () => ctx.setOpen(!ctx.open),
-          onKeyDown: (event) => {
-            if (!ctx.open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
-              event.preventDefault();
-              ctx.setOpen(true);
-            }
-          },
-          style: {
-            borderTopLeftRadius: ctx.reduce || !isTop ? RADIUS : nearRadius,
-            borderTopRightRadius: ctx.reduce || !isTop ? RADIUS : nearRadius,
-            borderBottomLeftRadius: ctx.reduce || isTop ? RADIUS : nearRadius,
-            borderBottomRightRadius: ctx.reduce || isTop ? RADIUS : nearRadius
-          },
-          className: cn(
-            "relative z-10 flex w-full items-center justify-between gap-2 border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors",
-            "hover:border-(--color-border-strong) focus-visible:ring-2 focus-visible:ring-foreground/20",
-            "disabled:pointer-events-none disabled:opacity-50",
-            className
-          )
-        },
-        children,
-        /* @__PURE__ */ (0, import_react45.createElement)(
-          motion2.span,
-          {
-            "aria-hidden": true,
-            style: { rotate: rotate2 },
-            className: "text-muted-foreground"
-          },
-          /* @__PURE__ */ (0, import_react45.createElement)(ChevronDown, { className: "h-4 w-4" })
-        )
-      );
-    }
-    function SelectValue({ placeholder, className }) {
-      const ctx = useSelectContext("SelectValue");
-      const label2 = ctx.labelFor(ctx.value);
-      return /* @__PURE__ */ (0, import_react45.createElement)(
-        "span",
-        {
-          className: cn(label2 ? "text-foreground" : "text-muted-foreground", className)
-        },
-        label2 ?? placeholder ?? "Select"
-      );
-    }
-    function SelectContent({ className, children }) {
-      const ctx = useSelectContext("SelectContent");
-      const panelRef = (0, import_react47.useRef)(null);
-      const [height, setHeight] = (0, import_react47.useState)(0);
-      const { open, progress: progress2, reduce, setPlacement } = ctx;
-      const { activeId, onKeyDown } = useListbox({
-        open,
-        rows: ctx.rows,
-        selected: ctx.value,
-        list: panelRef
-      });
-      const [exiting, setExiting] = (0, import_react47.useState)(false);
-      const [wasOpen, setWasOpen] = (0, import_react47.useState)(open);
-      if (open !== wasOpen) {
-        setWasOpen(open);
-        if (!open) setExiting(true);
-      }
-      const present = open || exiting;
-      useMotionValueEvent(progress2, "animationComplete", () => {
-        if (progress2.get() === 0) setExiting(false);
-      });
-      (0, import_react47.useLayoutEffect)(() => {
-        const node = panelRef.current;
-        if (!node || !present) return;
-        const measure = () => setHeight(node.offsetHeight);
-        measure();
-        const observer2 = new ResizeObserver(measure);
-        observer2.observe(node);
-        return () => observer2.disconnect();
-      }, [present]);
-      (0, import_react47.useLayoutEffect)(() => {
-        if (!open) return;
-        const trigger = document.getElementById(ctx.triggerId);
-        const node = panelRef.current;
-        if (!trigger || !node) return;
-        const rect = trigger.getBoundingClientRect();
-        const h17 = node.offsetHeight;
-        const below = window.innerHeight - rect.bottom;
-        const above = rect.top;
-        setPlacement(below < h17 + 16 && above > below ? "top" : "bottom");
-      }, [open, ctx.triggerId, setPlacement]);
-      const isTop = ctx.placement === "top";
-      const ready = height > 0 && !reduce;
-      const fromY = ready ? isTop ? GAP : -GAP : 0;
-      const detach = useTransform(progress2, [0.4, 1], [0, 1]);
-      const y = useTransform(detach, (d) => lerp(fromY, 0, d));
-      const nearRadius = useTransform(detach, (d) => ready ? RADIUS * d : RADIUS);
-      const borderRadius = useTransform(
-        nearRadius,
-        (near) => isTop ? `${RADIUS}px ${RADIUS}px ${near}px ${near}px` : `${near}px ${near}px ${RADIUS}px ${RADIUS}px`
-      );
-      const clipPath = useTransform([progress2, nearRadius], ([p, near]) => {
-        if (!ready) return "none";
-        const reveal = Math.min(1, Math.max(0, p));
-        if (reveal === 1) return "none";
-        const hidden = Math.max(0, (height - LIP) * (1 - reveal));
-        const inset = isTop ? `${hidden}px 0 0 0` : `0 0 ${hidden}px 0`;
-        const corners = isTop ? `${RADIUS}px ${RADIUS}px ${near}px ${near}px` : `${near}px ${near}px ${RADIUS}px ${RADIUS}px`;
-        return `inset(${inset} round ${corners})`;
-      });
-      const opacity = useTransform(progress2, reduce ? [0, 1] : [0, 0.12], [0, 1]);
-      return /* @__PURE__ */ (0, import_react45.createElement)(
-        motion2.div,
-        {
-          ref: panelRef,
-          id: ctx.listId,
-          role: "listbox",
-          "aria-labelledby": ctx.triggerId,
-          "aria-hidden": !open,
-          inert: !open,
-          onKeyDown: (event) => {
-            if (event.key === "Tab") ctx.close();
-            else onKeyDown(event);
-          },
-          style: {
-            visibility: present ? void 0 : "hidden",
-            maxHeight: present ? void 0 : 0,
-            borderWidth: present ? void 0 : 0,
-            y,
-            clipPath,
-            borderRadius,
-            opacity,
-            pointerEvents: open ? "auto" : "none",
-            marginTop: isTop ? 0 : GAP,
-            marginBottom: isTop ? GAP : 0
-          },
-          className: cn(
-            "absolute left-0 right-0 z-20 overflow-hidden border border-border bg-background shadow-lg",
-            isTop ? "bottom-full" : "top-full",
-            className
-          )
-        },
-        /* @__PURE__ */ (0, import_react45.createElement)(ActiveOptionContext.Provider, { value: activeId }, /* @__PURE__ */ (0, import_react45.createElement)(
-          motion2.div,
-          {
-            initial: false,
-            animate: open ? "show" : "hidden",
-            className: "p-1"
-          },
-          children
-        ))
-      );
-    }
-    function SelectItem({
-      value,
-      disabled = false,
-      className,
-      children
-    }) {
-      const ctx = useSelectContext("SelectItem");
-      const activeId = (0, import_react47.useContext)(ActiveOptionContext);
-      const selected = ctx.value === value;
-      const label2 = typeof children === "string" ? children : value;
-      (0, import_react47.useLayoutEffect)(() => {
-        ctx.register(value, label2, disabled);
-      }, [ctx.register, value, label2, disabled]);
-      (0, import_react47.useLayoutEffect)(() => () => ctx.unregister(value), [ctx.unregister, value]);
-      return /* @__PURE__ */ (0, import_react45.createElement)(motion2.div, { variants: ctx.reduce ? void 0 : ITEM_VARIANTS }, /* @__PURE__ */ (0, import_react45.createElement)(
-        "button",
-        {
-          type: "button",
-          role: "option",
-          "aria-selected": selected,
-          disabled,
-          tabIndex: activeId === value ? 0 : -1,
-          "data-listbox-id": value,
-          onClick: () => ctx.select(value),
-          className: cn(
-            "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm outline-none transition-colors",
-            selected ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted",
-            "disabled:pointer-events-none disabled:opacity-50",
-            className
-          )
-        },
-        children,
-        selected ? /* @__PURE__ */ (0, import_react45.createElement)(Check, { className: "h-3.5 w-3.5 shrink-0" }) : null
-      ));
     }
 
     // src/client/components.tsx
@@ -19604,10 +19602,9 @@ window.__ModuleLoader__.load({
       onOpenAdvanced
     }) {
       const home = t.home;
-      const enabledCount = draft.enabledEngines.length;
       const readyCount = readySourceCount(state, draft);
       const integrated = state.integration.fullyIntegrated;
-      const noSources = enabledCount === 0;
+      const noSources = readyCount === 0;
       const ready = integrated && !noSources;
       return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react49.createElement)("section", { className: `es-hero${ready ? " is-ready" : " is-pending"}`, "aria-labelledby": "es-home-title" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-top" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-hero-icon", "aria-hidden": "true" }, ready ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 26 }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 26 })), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-copy" }, /* @__PURE__ */ (0, import_react49.createElement)("h2", { id: "es-home-title", className: "es-hero-title" }, noSources ? home.noSourcesTitle : ready ? home.readyTitle : home.almostTitle), /* @__PURE__ */ (0, import_react49.createElement)("p", { className: "es-hero-desc" }, noSources ? home.noSourcesDesc : ready ? home.readyDesc : home.almostDesc))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-actions" }, noSources ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", onClick: onOpenAdvanced }, home.goAdvanced) : /* @__PURE__ */ (0, import_react49.createElement)(import_react49.Fragment, null, !integrated ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", disabled: providerBusy, onClick: onConnect }, providerBusy ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 18, "aria-hidden": "true" }), providerBusy ? home.connecting : home.connect) : null, /* @__PURE__ */ (0, import_react49.createElement)(
         Button,
@@ -20292,7 +20289,7 @@ window.__ModuleLoader__.load({
           testOk: "\u6D4B\u8BD5\u5B8C\u6210\uFF1A\u641C\u7D22\u6B63\u5E38\uFF0C\u5DF2\u7ECF\u80FD\u627E\u5230\u7ED3\u679C\u3002",
           testFail: "\u8FD9\u6B21\u6CA1\u6709\u627E\u5230\u7ED3\u679C\uFF0C\u53EF\u4EE5\u7A0D\u540E\u518D\u8BD5\u4E00\u6B21\u3002",
           noSourcesTitle: "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684\u641C\u7D22\u6765\u6E90",
-          noSourcesDesc: "\u5148\u5230\u9AD8\u7EA7\u8BBE\u7F6E\u91CC\u542F\u7528\u81F3\u5C11\u4E00\u4E2A\u6765\u6E90\uFF0C\u518D\u56DE\u6765\u6D4B\u8BD5\u3002",
+          noSourcesDesc: "\u5148\u5230\u9AD8\u7EA7\u8BBE\u7F6E\u91CC\u5F00\u542F\u4E00\u4E2A\u53EF\u76F4\u63A5\u4F7F\u7528\u7684\u6765\u6E90\uFF1B\u5982\u679C\u8981\u4F7F\u7528\u81EA\u5DF1\u7684\u5B9E\u4F8B\uFF0C\u8BF7\u5148\u5728\u201C\u4E13\u5BB6\u9009\u9879\u201D\u91CC\u586B\u597D\u5730\u5740\u3002",
           goAdvanced: "\u53BB\u542F\u7528\u641C\u7D22\u6765\u6E90",
           status: {
             sources: (n) => `\u6709 ${n} \u4E2A\u641C\u7D22\u6765\u6E90\u53EF\u7528`,
@@ -20392,7 +20389,7 @@ window.__ModuleLoader__.load({
         toolCopy: {
           advanced_search: { name: "\u9AD8\u7EA7\u641C\u7D22", desc: "\u6309\u65F6\u95F4\u6216\u6307\u5B9A\u6765\u6E90\u641C\u7D22\u7F51\u9875\u3002" },
           multi_search: { name: "\u591A\u6765\u6E90\u4E00\u8D77\u641C", desc: "\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF0C\u5408\u5E76\u91CD\u590D\u7ED3\u679C\u3002" },
-          platform_search: { name: "\u7AD9\u5185\u641C\u7D22", desc: "\u5728 GitHub\u3001\u77E5\u4E4E\u3001B \u7AD9\u3001Reddit \u7B49\u5E73\u53F0\u5185\u67E5\u627E\u5185\u5BB9\u3002" },
+          platform_search: { name: "\u7AD9\u5185\u641C\u7D22", desc: "\u5728 GitHub\u3001V2EX\u3001B \u7AD9\u3001Reddit \u7B49\u652F\u6301\u7684\u5E73\u53F0\u5185\u67E5\u627E\u5185\u5BB9\u3002" },
           video_search: { name: "\u89C6\u9891\u641C\u7D22", desc: "\u67E5\u627E\u89C6\u9891\u94FE\u63A5\u548C\u76F8\u5173\u8BF4\u660E\u3002" },
           weather: { name: "\u5929\u6C14", desc: "\u67E5\u8BE2\u5F53\u524D\u5929\u6C14\u548C\u672A\u6765\u51E0\u5929\u7684\u9884\u62A5\u3002" },
           free_search_test: { name: "\u6765\u6E90\u68C0\u67E5", desc: "\u68C0\u67E5\u5DF2\u5F00\u542F\u7684\u641C\u7D22\u6765\u6E90\u662F\u5426\u53EF\u7528\u3002" },
@@ -20448,7 +20445,7 @@ window.__ModuleLoader__.load({
           cacheTtl: "\u7F51\u9875\u8BB0\u4F4F\u591A\u4E45\uFF08\u5206\u949F\uFF09",
           cacheTtlHint: "0\u201360 \u5206\u949F\uFF1B\u586B 0 \u7B49\u540C\u4E8E\u5173\u95ED\u7F13\u5B58\u3002\u9ED8\u8BA4 5 \u5206\u949F\u3002",
           networkTitle: "\u81EA\u5EFA\u670D\u52A1\u4E0E\u7F51\u7EDC",
-          networkDesc: "\u53EA\u6709\u4F7F\u7528\u81EA\u5DF1\u7684 SearXNG / Degoog\u3001\u9700\u8981\u4EE3\u7406\uFF0C\u6216\u8981\u9650\u5236\u67D0\u4E9B\u7F51\u7AD9\u65F6\u624D\u7528\u4FEE\u6539\u3002",
+          networkDesc: "\u53EA\u6709\u4F7F\u7528\u81EA\u5DF1\u7684 SearXNG / Degoog\u3001\u9700\u8981\u4EE3\u7406\uFF0C\u6216\u8981\u9650\u5236\u67D0\u4E9B\u7F51\u7AD9\u65F6\u624D\u9700\u8981\u4FEE\u6539\u3002",
           searxng: "SearXNG \u5B9E\u4F8B\u5730\u5740",
           degoog: "Degoog \u5B9E\u4F8B\u5730\u5740",
           instancesHint: "\u591A\u4E2A\u5730\u5740\u7528\u82F1\u6587\u9017\u53F7\u9694\u5F00\u3002\u7559\u7A7A\u65F6\uFF0C\u5BF9\u5E94\u6765\u6E90\u4F1A\u81EA\u52A8\u8DF3\u8FC7\u3002",
@@ -20509,7 +20506,7 @@ window.__ModuleLoader__.load({
           testOk: "Test complete: search works and results are coming back.",
           testFail: "No results came back this time. Please try again later.",
           noSourcesTitle: "No search source is available yet",
-          noSourcesDesc: "Turn on at least one source in Advanced settings, then come back to test.",
+          noSourcesDesc: "Turn on a ready-to-use source in Advanced settings; if you use your own instance, add its address under Expert options first.",
           goAdvanced: "Turn on a search source",
           status: {
             sources: (n) => `${n} search source${n === 1 ? "" : "s"} ready`,
@@ -20598,7 +20595,7 @@ window.__ModuleLoader__.load({
           desc: "Every capability is on by default and used only when relevant. Turn one off only if you want to hide it from the assistant.",
           capabilitiesTitle: "Available capabilities",
           toolboxTitle: "Compact tool list",
-          toolboxDesc: "Gives the assistant one entry point and lets it pick the right capability on demand. Usually leave this off; turn it on when the tool list is very long or context space is tight.",
+          toolboxDesc: "Gives the assistant one entry point and lets it pick the right capability on demand. Usually leave this off; turn it on when there is a lot to offer and room is limited.",
           toolboxBadge: "Compact",
           turnOn: (name) => `Turn on ${name}`,
           turnOff: (name) => `Turn off ${name}`,
@@ -20823,7 +20820,9 @@ window.__ModuleLoader__.load({
     .es-home-note { color: var(--es-ink-2); font-size: 14px; line-height: 1.6; }
 
     .es-sections { display: flex; flex-direction: column; gap: 12px; }
-    .es-section { border-radius: 18px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: clip; }
+    .es-section { position: relative; border-radius: 18px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: visible; }
+    .es-section[data-state="open"] { z-index: 5; }
+    .es-section:has([role="listbox"][aria-hidden="false"]) { z-index: 80; }
     .es-root .es-section-trigger {
       width: 100%; min-height: 76px; height: auto; padding: 16px 20px; border-radius: 18px;
       display: flex; align-items: center; justify-content: flex-start; gap: 14px; text-align: left;
@@ -20839,7 +20838,7 @@ window.__ModuleLoader__.load({
     .es-section-summary { font-size: 14px; line-height: 1.5; font-weight: 450; color: var(--es-ink-2); overflow-wrap: anywhere; }
     .es-section-chevron { flex-shrink: 0; color: var(--es-ink-2); transition: transform 180ms ease; }
     .es-section[data-state="open"] > .es-section-trigger .es-section-chevron { transform: rotate(180deg); }
-    .es-section-content { overflow: hidden; }
+    .es-section-content { overflow: visible; }
     .es-section-content[data-state="open"] { animation: es-reveal 180ms ease-out; }
     @keyframes es-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
     .es-section-inner { padding: 4px 22px 24px; border-top: 1px solid var(--es-border); }

@@ -7,7 +7,8 @@
 ## Decision
 
 - **项目 UI 层严格基于组件库二次开发**：`src/client/components.tsx` 只从 BeUI 引入 Button、Tabs、Select、Input，从 Radix UI primitives 引入 Switch、RadioGroup、Collapsible，再封装为项目的 `Button` / `TextInput` / `NumberInput` / `ListInput` / `SelectField` / `Switch` / `RadioCards` / `Section`。页面与页签只组合这些封装，不出现手写 `<button>`、`<input>`、`<textarea>`、`<select>`。
-- **固定尺寸**：所有文本、数字、列表输入统一使用 BeUI `Input` 的固定高度与圆角；彻底移除 `<textarea>`，列表（实例、屏蔽域名）改为固定高度单行 Input + 英文逗号分隔；不覆盖控件高度/内边距的自定义尺寸类，按钮不使用 `size="sm"`，只用库的默认、大号或图标规格。
+- **固定尺寸**：所有文本、数字、列表输入统一使用 BeUI `Input` 的固定高度与圆角；彻底移除 `<textarea>`，列表（实例、屏蔽域名）改为固定高度单行 Input + 英文逗号分隔；输入/选择控件不覆盖高度与内边距的自定义尺寸类（折叠分组标题由 BeUI Button 二次封装并全组统一），按钮不使用 `size="sm"`，只用库的默认、大号或图标规格。
+- **浮动菜单不受折叠裁切**：折叠分组和内容区域不得设置 `overflow: clip/hidden`；打开的 Select 所在分组提升层级（含 `:has([role=listbox][aria-hidden=false])`），确保 BeUI 字段内绝对定位菜单在桌面与 430px 窄屏均完整显示并可鼠标命中。
 - **可读排版**：主线说明 15px、卡片标题 17–19px、首屏标题 25px，正文与提示不低于 13px；手写 CSS 只引用 DSH 语义 Token，无固定色值、无小字。
 - **两层信息架构**：`开始使用` 首屏只有“是否准备好”的状态、一个大主操作（一键接通或测试一下搜索）和四条已经内置的策略说明；搜索方式、来源管理、工具开关、工具箱、偏好、网页读取与缓存全部收进 `高级设置` 的六个默认折叠分组。
 - **策略内置，高级可控**：默认自动选择来源、自动回退、自动浏览器补读、匿名备用通道开关默认关闭、缓存开启、11 个工具默认开启；高级设置保留原有全部能力，恢复默认移入高级设置底部并二次确认；只有存在改动时才在页头显示“撤销更改 / 保存设置”。

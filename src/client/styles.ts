@@ -128,7 +128,9 @@ export const CSS = `
 .es-home-note { color: var(--es-ink-2); font-size: 14px; line-height: 1.6; }
 
 .es-sections { display: flex; flex-direction: column; gap: 12px; }
-.es-section { border-radius: 18px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: clip; }
+.es-section { position: relative; border-radius: 18px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: visible; }
+.es-section[data-state="open"] { z-index: 5; }
+.es-section:has([role="listbox"][aria-hidden="false"]) { z-index: 80; }
 .es-root .es-section-trigger {
   width: 100%; min-height: 76px; height: auto; padding: 16px 20px; border-radius: 18px;
   display: flex; align-items: center; justify-content: flex-start; gap: 14px; text-align: left;
@@ -144,7 +146,7 @@ export const CSS = `
 .es-section-summary { font-size: 14px; line-height: 1.5; font-weight: 450; color: var(--es-ink-2); overflow-wrap: anywhere; }
 .es-section-chevron { flex-shrink: 0; color: var(--es-ink-2); transition: transform 180ms ease; }
 .es-section[data-state="open"] > .es-section-trigger .es-section-chevron { transform: rotate(180deg); }
-.es-section-content { overflow: hidden; }
+.es-section-content { overflow: visible; }
 .es-section-content[data-state="open"] { animation: es-reveal 180ms ease-out; }
 @keyframes es-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .es-section-inner { padding: 4px 22px 24px; border-top: 1px solid var(--es-border); }

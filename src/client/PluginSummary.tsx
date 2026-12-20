@@ -1,6 +1,6 @@
 import { createElement as h, Fragment, useEffect, useState } from "react";
 import { ArrowUpRight, Search, Wrench } from "lucide-react";
-import { Button } from "./beui/components/motion/button/base.js";
+import { Button } from "./components.js";
 import { fetchState, type EasyState } from "./bridge.js";
 import { copyFor, type UiLang } from "./copy.js";
 import { CSS } from "./styles.js";
