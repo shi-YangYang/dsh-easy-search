@@ -24,9 +24,9 @@
 
 ## 接口变化
 
-- 新增 npm 包 `dsh-easy-search`，入口导出 `apply`、`inject`、`Config`、`name`。
+- 新增 npm 包 `@shi-yangyang/dsh-easy-search`（初版计划用非作用域名；因 npm 名称近似策略改为作用域包，见 Decision 0008），入口导出 `apply`、`inject`、`Config`、`name`。
 - 新增提供方 id `easy-search`（搜索与抓取两个独立注册表）。
-- 新增配置命名空间条目 `id: easy-search`、`name: dsh-easy-search`。
+- 新增配置命名空间条目 `id: easy-search`；插件行 `name` 与发布包一致，初版计划用 `dsh-easy-search`，最终为 `@shi-yangyang/dsh-easy-search`（见 Decision 0008）。
 - 新增命令 `/easy-search`、`/easy-search-engine`。
 - 新增 HTTP 桥 `/api/easy-search/*`。
 
