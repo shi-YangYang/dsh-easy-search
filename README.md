@@ -30,11 +30,13 @@ English | [简体中文](./README.zh-CN.md)
 
 ## Install
 
-Open **Plugins → Discover** in DSH Desktop, search for `dsh-easy-search`, and install it. From a terminal, use the DSH CLI:
+Open **Plugins → Discover** in DSH Desktop, search for **Easy-Search**, and install it. From a terminal, use the DSH CLI:
 
 ```bash
-dsh plugin --profile desktop add dsh-easy-search
+dsh plugin --profile desktop add @shi-yangyang/dsh-easy-search
 ```
+
+The npm package is published as `@shi-yangyang/dsh-easy-search` (npm requires a scope to avoid confusion with an existing similar unscoped name); the GitHub repository, plugin ID and commands keep the `dsh-easy-search` / `easy-search` technical identifiers.
 
 `desktop` is the Desktop profile; replace it with your profile name (for example `web`) when needed. After installation, **Easy-Search** appears in the sidebar.
 

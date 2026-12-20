@@ -30,11 +30,13 @@ Easy-Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工�
 
 ## 安装
 
-在 DSH Desktop 中打开 **插件 → 发现**，搜索 `dsh-easy-search` 并安装；也可以在终端使用 DSH CLI：
+在 DSH Desktop 中打开 **插件 → 发现**，搜索 **Easy-Search** 并安装；也可以在终端使用 DSH CLI：
 
 ```bash
-dsh plugin --profile desktop add dsh-easy-search
+dsh plugin --profile desktop add @shi-yangyang/dsh-easy-search
 ```
+
+npm 上的包名是 `@shi-yangyang/dsh-easy-search`（npm 要求使用作用域，避免与已有的近似包名冲突）；GitHub 仓库、插件 ID 和命令仍保持 `dsh-easy-search` / `easy-search` 技术标识。
 
 `desktop` 是桌面端 profile；如果你使用其他 profile，把 `desktop` 换成对应名称（例如 `web`）。安装完成后，侧栏会出现 **Easy-Search** 入口。
 

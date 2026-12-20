@@ -2,6 +2,8 @@
 
 ## Context
 
+> 后续变更：npm 注册表因与现有 `dsh-easysearch` 名称近似而拒绝非作用域 `dsh-easy-search`（E403）；Decision 0008 将 npm 发布名改为 `@shi-yangyang/dsh-easy-search`，GitHub 仓库、插件 ID、命令与命名空间仍保持下文约定。
+
 用户询问为什么产品叫“小洋 Easy Search”，并指出直接叫 `Easy-Search` 即可。复查历史：`0003-panel-and-brand.md` 当初把作者署名“小洋”写进产品名，是为了做个人品牌区分；这不是 DSH 平台、免费能力或技术上的要求。控制面板标题、侧栏、插件摘要、插件市场标题、命令帮助和文档都沿用了这个前缀，增加了不必要的个人标签。
 
 ## Decision

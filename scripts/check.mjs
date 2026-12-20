@@ -12,7 +12,8 @@ const fail = (message) => problems.push(message);
 const read = (path) => readFileSync(resolve(root, path), "utf8");
 
 const manifest = JSON.parse(read("package.json"));
-if (manifest.name !== "dsh-easy-search") fail("package name must be dsh-easy-search");
+if (manifest.name !== "@shi-yangyang/dsh-easy-search") fail("package name must be @shi-yangyang/dsh-easy-search");
+if (!/name:\s*['"]@shi-yangyang\/dsh-easy-search['"]/.test(read("cordis.patch.yml"))) fail("cordis.patch.yml plugin row name must match the scoped package name");
 if (!manifest.author?.includes("小洋") || !manifest.author?.includes("shi-YangYang")) fail("author must be 小洋 (shi-YangYang)");
 if (manifest.license !== "MIT") fail("license must be MIT");
 if (!manifest.dsh?.bundle?.patch) fail("dsh.bundle.patch missing");
@@ -85,7 +86,7 @@ for (const lang of ["zh", "en"]) {
 
 // Built client wrapper.
 const client = read("client/client.js");
-if (!client.startsWith(`window.__ModuleLoader__.load({\n  id: "dsh-easy-search"`)) fail("client bundle wrapper is missing or has the wrong id");
+if (!client.startsWith(`window.__ModuleLoader__.load({\n  id: ${JSON.stringify(manifest.name)}`)) fail("client bundle wrapper is missing or has the wrong id");
 if (client.includes("__ES_BEUI_CSS__")) fail("client bundle still contains the CSS placeholder");
 if (!client.includes("window.__ModuleLoader__.load") || !client.includes('require("react")')) fail("client bundle does not consume host React");
 

@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: "dsh-easy-search",
+  id: "@shi-yangyang/dsh-easy-search",
   factory(require) {
     const module = { exports: {} }
     const exports = module.exports

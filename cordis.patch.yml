@@ -3,7 +3,7 @@
 # web_search / web_fetch（除非用户已在 profile 中显式选择其他提供方）。
 - insert:
     - id: easy-search
-      name: dsh-easy-search
+      name: '@shi-yangyang/dsh-easy-search'
       config:
         provider: auto
         enabledEngines:

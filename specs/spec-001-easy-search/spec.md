@@ -58,10 +58,10 @@
 
 ### F5 品牌与发布
 
-- 包名 `dsh-easy-search`，MIT 许可证，权利人为「小洋 (shi-YangYang)」。
+- npm 包名 `@shi-yangyang/dsh-easy-search`（npm 因名称近似拒绝非作用域 `dsh-easy-search`），仓库名与插件 ID 仍为 `dsh-easy-search`；MIT 许可证，权利人为「小洋 (shi-YangYang)」。
 - 源文件、产物、文档与元数据中不得出现上游包名、作者、仓库 URL、旧配置/命令名或旧问题编号痕迹；英文短语 `free search` 仅允许出现在普通描述中。
 - 提供 `icon.svg`、`assets/banner.svg`、`docs/DETAIL.md` 与中文详情图、真实控制面板截图、英文 `README.md` 与 `README.zh-CN.md`。
-- 推送 GitHub `main`；在 npm 凭据有效时发布 `dsh-easy-search`；向 dsh-market 的收录仓库提交 PR。
+- 推送 GitHub `main`；发布 npm 公开包 `@shi-yangyang/dsh-easy-search@0.1.0`；向 dsh-market 的收录仓库提交 PR（含插件详情主图）。
 
 ## 边界条件
 
