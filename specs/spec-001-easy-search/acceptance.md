@@ -3,7 +3,7 @@
 ## Result
 PASS
 
-历史记录：首轮验收 FAIL（原生选择持久化、工具独立开关、缓存语义、浏览器 SSRF、残留指纹、Token 与本地化素材），多轮返工后由独立验收 Agent 复验 `be42c3c` PASS。随后用户反馈组件库、输入框尺寸、字号与小白化问题，界面在 `c839f36`、`42afefd`、`68c1ac6` 重构；独立验收在 `68c1ac6` 发现下拉裁切等 4 项问题，`0224485` 修复后复验 PASS。用户继续反馈“解释性小字和 title 还是多，去掉”，`809df3d`、`fccf905` 完成极简重构；独立验收在 `fccf905` 发现未接通首屏双按钮、预览 SVG 推广脚注、静态检查绕过及测试汇总语言残留 4 项问题，返工提交 `2ed33aa` 修复后，由新的独立验收 Agent 复验 **PASS**（无阻塞缺陷，Required Rework：无）。最终代码验收基线为 `2ed33aa`；其后仅更新本验收记录。
+历史记录：首轮验收 FAIL（原生选择持久化、工具独立开关、缓存语义、浏览器 SSRF、残留指纹、Token 与本地化素材），多轮返工后由独立验收 Agent 复验 `be42c3c` PASS。随后用户反馈组件库、输入框尺寸、字号与小白化问题，界面在 `c839f36`、`42afefd`、`68c1ac6` 重构；独立验收在 `68c1ac6` 发现下拉裁切等 4 项问题，`0224485` 修复后复验 PASS。用户继续反馈“解释性小字和 title 还是多，去掉”，`809df3d`、`fccf905` 完成极简重构；独立验收在 `fccf905` 发现未接通首屏双按钮、预览 SVG 推广脚注、静态检查绕过及测试汇总语言残留 4 项问题，返工提交 `2ed33aa` 修复后，由新的独立验收 Agent 复验 **PASS**。用户随后询问为何产品名为“小洋 Easy Search”，要求直接叫 `Easy-Search`；`012f6c0` 将全部可见产品名统一为 **`Easy-Search`**，由新的独立验收 Agent 复验 **PASS**（无真实缺陷，Required Rework：无）。最终代码验收基线为 `012f6c0`；其后仅更新本验收记录。
 
 ## Spec Coverage
 
@@ -16,7 +16,7 @@ PASS
 | F4 高级设置与专家选项 | 通过 | 默认全部收起时只有六个单行分组（图标 + 名称 + 箭头）及底部“恢复初始设置”按钮，无摘要、lead、恢复标题/说明；展开后只保留控件、字段标签和必要事实徽标/错误反馈：单选只留名称与图标；来源为 18 项扁平名称/开关/测试（保留待配置、冷却倒计时、测试结果），无引擎描述、推荐徽标或分组小标题；工具只有接入状态与操作、工具名称与开关、精简工具列表名称；日常偏好仅三个下拉字段；网页读取仅四个开关行、缓存数量与清空按钮；专家选项无嵌套子分组、说明或提示，12 个字段直接平铺为网格。恢复默认只有一个按钮，第一次点击变为“取消 / 确认恢复”。 |
 | F4 组件库与排版 | 通过 | `components.tsx` 是唯一项目 UI 封装层，统一导出 BeUI Button/Input/Tabs/Select 与 Radix Switch/RadioGroup/Collapsible；页面只从 `components.js` 取 UI。无原生 `button/input/textarea/select`、无 `size="sm"`；运行态无 textarea/原生 select，10 个输入统一为 BeUI 固定规格 42px 高且不可缩放；所有手写色值走 DSH Token，可见叶子文字最小计算字号 13px。 |
 | F4 下拉与文案一致性 | 通过 | 六个分组全部展开时，结果过滤/搜索语言/界面语言/搜索地区 Bing/给模型的说明语言五个下拉的选项均以真实鼠标中心命中并成功选择，位于视口内且无遮挡。测试汇总保存结构化 `{ok,tested}`，按当前界面语言格式化：中文“可用 1 / 1” → English“1 of 1 available” → 撤销回中文。中英文 `copy.ts` 各 129 个叶子键集合一致且无未使用键；内嵌摘要只保留品牌、两项状态与打开按钮，斜杠命令只保留选项名称与当前标记。 |
-| F5 品牌与发布 | 通过（开发与 GitHub 交付） | MIT，作者小洋 (shi-YangYang)，品牌素材、双语详情、双语 README、四张 2880×2080 极简真实截图、`screenshots.json`、中英文极简预览 SVG（1200×600，仅品牌/页签/状态/单按钮/状态行，无推广脚注）完整。`npm pack --dry-run --ignore-scripts --json` 为 79 个文件，包含构建客户端、四张截图、双语预览、双语 README、第三方声明、根许可证与 BeUI 许可证。GitHub `main` 已推送；npm 与市场收录受外部条件阻塞，见 Issues。 |
+| F5 品牌与发布 | 通过（开发与 GitHub 交付） | 产品显示名统一为 `Easy-Search`；MIT，作者与版权仍署名小洋 (shi-YangYang)。品牌素材、双语详情、双语 README、四张 2880×2080 极简真实截图（侧栏和标题均为 `Easy-Search`）、`screenshots.json`、中英文极简预览 SVG（1200×600，仅品牌/页签/状态/单按钮/状态行，无推广脚注）完整。`npm pack --dry-run --ignore-scripts --json` 为 79 个文件，包含构建客户端、四张截图、双语预览、双语 README、第三方声明、根许可证与 BeUI 许可证。GitHub `main` 已推送；npm 与市场收录受外部条件阻塞，见 Issues。 |
 
 ### 本轮极简返工闭环
 
@@ -39,6 +39,14 @@ PASS
 - 折叠下拉：去掉 `.es-section`/内容 `overflow: clip/hidden`，打开分组 `z-index:5`，含打开列表的祖先经 `:has()` 提到 `z-index:80`；桌面与 430px 真实鼠标选项命中全部通过。
 - 主题与素材：明暗主题仅 DSH Token；四张真实截图与双语预览随极简界面重新生成。
 
+### 产品名调整（Easy-Search）验收
+
+- 原因：最初 `0003-panel-and-brand.md` 把作者署名“小洋”写进产品名属于个人品牌选择，不是 DSH 平台、免费能力或技术要求。用户要求直接叫 `Easy-Search` 后，Decision `0007-easy-search-product-name.md` 记录改名理由、范围与兼容边界，并在 `0003` 标注后续变更。
+- 统一范围：中英文控制面板标题、侧栏入口、插件摘要、双层 locale 标题、斜杠命令帮助、插件注册与抓取提供方显示标题、中英文模型提示、README/详情/规格/使命、Banner、两版预览 SVG、四张真实截图全部改为 `Easy-Search`，不再保留旧显示名或中英文两套署名式品牌。
+- 保留边界：`package.json.author`、`LICENSE` 版权、双语 README 许可证行与 Banner 底部署名继续保留作者“小洋 (shi-YangYang)”；技术标识 npm 包名/仓库/插件 ID `dsh-easy-search`、命名空间 `easy-search`、命令 `/easy-search` 与 `/easy-search-engine`、`EASY_SEARCH_*` 环境变量及缓存目录不变，避免破坏已有安装、配置、链接与命令。
+- 实机验证：隔离 DSH Web 中英文面板标题与侧栏均为 `Easy-Search`，中文显示“已经准备好了”、英文显示“You're all set / Start / Advanced / Try a search”；插件列表、详情标题与英文宿主列表均为新名；真实调用中英文 `buildSystemPrompt` 的标题与面板称呼均为 `Easy-Search`；控制台与页面错误为 0。
+- 扫描结果：全部跟踪文本、SVG 与构建产物无残留旧显示名；仅作者/版权署名、上一轮验收作者记录及 Decision 0007 的历史说明/放弃方案引用旧称，均属允许语境。后端只改标题、提示字面量与注释，功能逻辑、桥接路由与配置结构不变。
+
 ## Validation
 
 - Risk Level: S3
@@ -50,7 +58,8 @@ PASS
   - 独立验收 Agent 实机（隔离 DSH Web + Playwright）：完整回归 172 项断言 + 定向复验 27 项断言全部通过；覆盖快捷测试接线、策略保存/撤销、来源/工具/网页开关撤销、单来源测试与汇总语言、列表地址保存为数组、恢复默认二次确认及取消、三态首屏主操作唯一、一键接通恢复、五个下拉真实鼠标中心命中并选择、界面语言切换/撤销、1440×1040 与 430×900 无横向溢出、零 console/page error、无原生 select/textarea、10 个输入框高度 42px 不可缩放、最小可见字号 13px。
   - 独立验收代码扫描：中英文 `copy.ts` 各 129 个叶子键集合一致且无未使用键；11 个 `toolCopy` 键与 `TOOL_IDS` 对应；渲染文本和源码无残留解释性 helper 类/段落/副标题；四张截图为当前极简界面，双语预览文本与尺寸已核对。
   - 后端回归范围：`3f58fa5..2ed33aa` 对 `lib/`、`locale/`、`cordis.patch.yml`、`tests/`、`package.json`、`pnpm-lock.yaml` 无差异，未改免费范围、工具、桥接、缓存或原生接入生产逻辑。早期 DSH Desktop 0.3.0-rc.4 原生 `web_search` / `web_fetch` 实调成功记录仍有效。
-  - Git：最终代码基线 `2ed33aa` 已推送至 `origin/main`；工作区干净。
+  - Git：上一轮极简界面代码基线 `2ed33aa` 已推送至 `origin/main`；当时工作区干净。
+  - 产品名调整复验（`012f6c0`）：`node --test tests/*.test.js` 49 pass；`node scripts/check.mjs` 通过；连续两次 `node scripts/build-client.mjs` 均为 907,643 bytes，SHA-256 均为 `be3affdccc2a6716e39e731d0a19237a2aef3821073a65c02cd8eac480d9849d`；`npm pack --dry-run --ignore-scripts --json` 为 79 个文件、928,424 bytes（解包 2,103,817 bytes）；独立验收 Agent 实机与全仓扫描结论 PASS，Required Rework 无。
 
 ## Issues
 
