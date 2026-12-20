@@ -19,7 +19,7 @@
 - 源码目录：`src/client/`，构建产物：`client/client.js`。
 - UI：React 19（宿主页面提供运行时）、vendored BeUI 组件（Button / Tabs / Select / Input，MIT）与 Radix UI primitives（Switch / RadioGroup / Collapsible，MIT，见 `THIRD_PARTY_NOTICES.md`）、Tailwind CSS 4、lucide-react。
 - 组件边界：`src/client/components.tsx` 是唯一项目 UI 封装层；页面（`App.tsx`、`tabs/*`）只组合这些封装，不直接手写原生 `button` / `input` / `textarea` / `select`，也不直接导入 `beui/`。输入框固定使用 BeUI 规格，不允许自定义尺寸或拖拽缩放；按钮只用库的默认、大号或图标规格，不使用 `size="sm"`；折叠分组标题由 BeUI Button 二次封装并统一高度与内边距。
-- 信息架构：默认“开始使用”页展示状态、主操作和内置策略；“高级设置”为默认收起的折叠分组；控件尺寸、间距与字号由 `styles.ts` 的 DSH 语义 Token 统一管理，正文字号 ≥ 13px。
+- 信息架构：只保留控件标签、主操作和必要状态，不放解释性小字、说明段落、分组摘要或冗余标题。默认“开始使用”页只有状态、主操作和来源数/接通状态；“高级设置”为六个默认收起的单行分组，展开后只显示控件与字段标签，重置只有按钮加二次确认；专家选项直接平铺字段网格，无嵌套子标题。控件尺寸、间距与字号由 `styles.ts` 的 DSH 语义 Token 统一管理，文字不小于 13px。
 - 构建：esbuild + `@tailwindcss/cli`，由 `scripts/build-client.mjs` 包装为 DSH `window.__ModuleLoader__.load` 模块。
 - 样式：只使用 `--dsw-alias-*` 主题 Token 语义，不写死明暗主题颜色。
 
