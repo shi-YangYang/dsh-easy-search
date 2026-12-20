@@ -17,6 +17,15 @@ if (!manifest.author?.includes("小洋") || !manifest.author?.includes("shi-Yang
 if (manifest.license !== "MIT") fail("license must be MIT");
 if (!manifest.dsh?.bundle?.patch) fail("dsh.bundle.patch missing");
 if (manifest.dsh?.client?.platform !== "web") fail("dsh.client.platform must be web");
+const versionSource = read("lib/version.js");
+const runtimeVersion = versionSource.match(/export const PACKAGE_VERSION = "([^"]+)";/)?.[1];
+if (!runtimeVersion || runtimeVersion !== manifest.version) {
+  fail(`lib/version.js PACKAGE_VERSION (${runtimeVersion || "missing"}) must match package.json version (${manifest.version})`);
+}
+if (!/import \{ PACKAGE_VERSION \} from "\.\/version\.js";/.test(read("lib/index.js"))) fail("lib/index.js must derive PACKAGE_VERSION from lib/version.js");
+if (!/import \{ PACKAGE_VERSION \} from "\.\.\/version\.js";/.test(read("lib/core/bridge.js")) || /version = "[^"]+"/.test(read("lib/core/bridge.js"))) {
+  fail("lib/core/bridge.js default version must derive from PACKAGE_VERSION");
+}
 for (const pkg of ["@radix-ui/react-switch", "@radix-ui/react-radio-group", "@radix-ui/react-collapsible"]) {
   if (!manifest.devDependencies?.[pkg]) fail(`devDependencies missing UI primitive ${pkg}`);
 }
@@ -126,6 +135,13 @@ function walk(dir, out = []) {
 }
 
 const files = [];
+for (const rel of [...walk("lib")].filter((path) => path.endsWith(".js") && path !== "lib/version.js")) {
+  const text = read(rel);
+  if (/dsh-easy-search\/\d/.test(text)) fail(`${rel}: hard-coded first-party User-Agent version; derive it from PACKAGE_VERSION`);
+  if (/dsh-easy-search\/\$\{PACKAGE_VERSION\}/.test(text) && !/import \{ PACKAGE_VERSION \} from ["'][^"']*version\.js["']/.test(text)) {
+    fail(`${rel}: first-party User-Agent must import PACKAGE_VERSION from version.js`);
+  }
+}
 for (const part of ["lib", "src", "tests", "scripts", "locale", "docs", "assets", "client"]) {
   if (existsSync(resolve(root, part))) {
     for (const child of readdirSync(resolve(root, part))) {
