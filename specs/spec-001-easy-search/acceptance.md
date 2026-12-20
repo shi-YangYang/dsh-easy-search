@@ -3,7 +3,7 @@
 ## Result
 PASS
 
-历史记录：首轮验收 FAIL（原生选择持久化、工具独立开关、缓存语义、浏览器 SSRF、残留指纹、Token 与本地化素材），多轮返工后由独立验收 Agent 复验 `be42c3c` PASS。随后用户反馈组件库、输入框尺寸、字号与小白化问题，界面在 `c839f36`、`42afefd`、`68c1ac6` 重构；独立验收在 `68c1ac6` 发现下拉裁切等 4 项问题，`0224485` 修复后复验 PASS。用户继续反馈“解释性小字和 title 还是多，去掉”，`809df3d`、`fccf905` 完成极简重构；独立验收在 `fccf905` 发现未接通首屏双按钮、预览 SVG 推广脚注、静态检查绕过及测试汇总语言残留 4 项问题，返工提交 `2ed33aa` 修复后，由新的独立验收 Agent 复验 **PASS**。用户随后询问为何产品名为“小洋 Easy Search”，要求直接叫 `Easy-Search`；`012f6c0` 将全部可见产品名统一为 **`Easy-Search`**，由新的独立验收 Agent 复验 **PASS**（无真实缺陷，Required Rework：无）。最终代码验收基线为 `012f6c0`；其后仅更新本验收记录。
+历史记录：首轮验收 FAIL（原生选择持久化、工具独立开关、缓存语义、浏览器 SSRF、残留指纹、Token 与本地化素材），多轮返工后由独立验收 Agent 复验 `be42c3c` PASS。随后用户反馈组件库、输入框尺寸、字号与小白化问题，界面在 `c839f36`、`42afefd`、`68c1ac6` 重构；独立验收在 `68c1ac6` 发现下拉裁切等 4 项问题，`0224485` 修复后复验 PASS。用户继续反馈“解释性小字和 title 还是多，去掉”，`809df3d`、`fccf905` 完成极简重构；独立验收在 `fccf905` 发现未接通首屏双按钮、预览 SVG 推广脚注、静态检查绕过及测试汇总语言残留 4 项问题，返工提交 `2ed33aa` 修复后，由新的独立验收 Agent 复验 **PASS**。用户随后询问为何产品名为“小洋 Easy Search”，要求直接叫 `Easy-Search`；`012f6c0` 将全部可见产品名统一为 **`Easy-Search`**，由新的独立验收 Agent 复验 **PASS**。用户再要求将初代版本定为 **v0.1.0** 并完成提交、推送、npm 发布与插件市场上架（PR 附图）；`78f4e5b` 将 manifest、运行时版本常量、测试 fixture 与真实截图统一到 v0.1.0 并推送，npm 发布因本机凭据 E401/E404 外部阻塞，市场 PR #24774 已更新提交描述与图片并等待仓库年龄门槛/CI/维护者合并。独立验收在 `78f4e5b` 发现 7 个文件 8 处首方出站 User-Agent 仍自称 `dsh-easy-search/1.0`；`2611bdd` 新增 `lib/version.js` 单一常量、所有 UA 由 `PACKAGE_VERSION` 派生并在 `scripts/check.mjs` 固化版本一致性检查，由新的独立验收 Agent 复验 **PASS**（无阻塞缺陷，Required Rework：无）。当前最终代码基线为 `2611bdd`。
 
 ## Spec Coverage
 
@@ -60,12 +60,16 @@ PASS
   - 后端回归范围：`3f58fa5..2ed33aa` 对 `lib/`、`locale/`、`cordis.patch.yml`、`tests/`、`package.json`、`pnpm-lock.yaml` 无差异，未改免费范围、工具、桥接、缓存或原生接入生产逻辑。早期 DSH Desktop 0.3.0-rc.4 原生 `web_search` / `web_fetch` 实调成功记录仍有效。
   - Git：上一轮极简界面代码基线 `2ed33aa` 已推送至 `origin/main`；当时工作区干净。
   - 产品名调整复验（`012f6c0`）：`node --test tests/*.test.js` 49 pass；`node scripts/check.mjs` 通过；连续两次 `node scripts/build-client.mjs` 均为 907,643 bytes，SHA-256 均为 `be3affdccc2a6716e39e731d0a19237a2aef3821073a65c02cd8eac480d9849d`；`npm pack --dry-run --ignore-scripts --json` 为 79 个文件、928,424 bytes（解包 2,103,817 bytes）；独立验收 Agent 实机与全仓扫描结论 PASS，Required Rework 无。
+  - 初代版本 v0.1.0（`78f4e5b`）：`package.json.version`、`lib/index.js` 的 `PACKAGE_VERSION`、`lib/core/bridge.js` 默认版本与 `tests/bridge.test.js` fixture 统一为 `0.1.0`；截图刷新后 Home 中英文与 Preferences 显示 `v0.1.0`（Tools 截图标题滚出视口，画面无版本变化）；`node --test tests/*.test.js` 49 pass；`node scripts/check.mjs` 通过；两次 `node scripts/build-client.mjs` 均 907,643 bytes、SHA-256 `be3affdccc2a6716e39e731d0a19237a2aef3821073a65c02cd8eac480d9849d`；`npm pack --dry-run --ignore-scripts --json` 为 `dsh-easy-search@0.1.0`、79 个文件、928,720 bytes（解包 2,104,014 bytes）。隔离 DSH Web 中英文界面实测标题 `Easy-Search`、版本 `v0.1.0`、无 console 报错。
+  - 首方 UA 版本修复（`2611bdd`）：新增 `lib/version.js` 单一 `PACKAGE_VERSION="0.1.0"`，`lib/index.js` 再导出、`lib/core/bridge.js` 默认版本与 7 个文件 8 处出站 User-Agent 全部由该常量派生；实导 `PARALLEL_USER_AGENT` 为 `dsh-easy-search/0.1.0 (+https://github.com/shi-YangYang/dsh-easy-search)`，全 `lib/` 无硬编码自产旧版本或 `/1.0`。`scripts/check.mjs` 增加 package/version.js 对齐、index/bridge 取值来源、禁止硬编码自产 UA、UA 模板必须导入 PACKAGE_VERSION 的检查，并在 `/tmp` 副本负向验证两类错误均被拒绝。`node --test tests/*.test.js` 49 pass；`node scripts/check.mjs` 通过；两次构建 907,643 bytes、SHA-256 仍为 `be3affdccc2a6716e39e731d0a19237a2aef3821073a65c02cd8eac480d9849d`；最终 `npm pack --dry-run --ignore-scripts --json` 为 `dsh-easy-search@0.1.0`、80 个文件（新增 `lib/version.js`）、928,941 bytes（解包 2,104,695 bytes）。
+  - npm 发布：在 `78f4e5b` 实际执行 `npm publish --access public` 并完成打包（`dsh-easy-search-0.1.0.tgz`，当时 79 文件，928.7 kB），但 npm 返回 `E404`（本机 token `npm whoami` 返回 `E401`，无发布权限），没有生成公开版本；最终 `2611bdd` 包含版本修复与 `lib/version.js`，需在有效 npm 发布凭据下重试，不虚报已发布。
+  - 插件市场 PR：#24774 的 fork 分支 `add-dsh-easy-search` 已通过 GitHub contents API 更新 `data/plugins/shi-YangYang__dsh-easy-search.yml` 到 Easy-Search / 18 来源 / 11 工具描述（commit `e9f1c58521cc2fa89d8d6fe64e2dd2cfac38588c`）；PR 正文已更新并嵌入主图 `![Easy-Search control panel](https://raw.githubusercontent.com/shi-YangYang/dsh-easy-search/main/assets/screenshot.png)`（即 README/插件详情与 `screenshots.json` 第一张主图）。远端 main 的 `assets/screenshot.png` blob SHA 与本地一致（`4504cb3ca769e005575e9243d4a3a326f0a4997c`），`package.json@main` 为 `dsh-easy-search@0.1.0`。截至 2026-12-20T11:22Z CI check 为 IN_PROGRESS（随后仍以线上为准）；仓库创建于 `2026-12-19T15:45:41Z`，年龄门槛到 `2026-12-20T15:45:41Z` UTC 才满足，合并由维护者完成。
 
 ## Issues
 
-无阻塞代码缺陷；独立验收无其他真实功能缺陷。外部交付状态（最近查询记录，本轮未重新尝试发布）：
-- npm：此前 `npm whoami` 返回 E401、`npm publish --access public` 返回 E404（无发布权限），`dsh-easy-search@1.0.0` 尚未发布；需有效发布权限后重试。
-- dsh-market：PR https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24774 在 2026-12-20T07:58Z 查询为 `OPEN`、`MERGEABLE`、`mergeStateStatus=UNSTABLE`；`PR check` SUCCESS、`Submission gate` FAILURE（未读到失败日志，原因未核实）。仓库创建于 2026-12-19T15:45:41Z，24 小时年龄门槛到 2026-12-20T15:45:41Z 才满足；需仓库侧后续复核，不属于插件代码失败。
+无阻塞代码缺陷；独立验收无其他真实功能缺陷。外部交付状态（2026-12-20T11:22Z 查询与执行记录）：
+- npm：在 `78f4e5b` 实际执行 `npm publish --access public` 返回 E404，`npm whoami` 返回 E401；打包成功但 `dsh-easy-search@0.1.0` 尚未发布到 registry，需要在有效 npm 凭据下重试（最终 `2611bdd` 包含首方 UA 版本修复，打包 80 文件）。错误属于本机 token 无效/无发布权限，不是包清单或打包失败。
+- dsh-market：PR https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24774 已更新为 `OPEN`、`MERGEABLE`；新 head `e9f1c58521cc2fa89d8d6fe64e2dd2cfac38588c`，PR body 含主图；CI `check` 当前 IN_PROGRESS，`Submission gate` 需等仓库满 24 小时（`2026-12-20T15:45:41Z` UTC，即北京时间 23:45）后自动重跑；最终合并上架由仓库维护者执行，插件代码侧无待处理失败（`2611bdd` 的版本一致性修复已推送 main）。
 - 外部免费引擎可能限流、反爬或调整接口；插件通过回退、冷却与诊断呈现降级，不将其视为全部实时可用保证。
 
 ## Regression Risks
