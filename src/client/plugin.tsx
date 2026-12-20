@@ -109,7 +109,7 @@ export default function createPlugin() {
             name: "easy-search-engine",
             description: () => {
               const lang: UiLang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-              return lang === "zh" ? "快速切换搜索方式（保持自动即可）" : "Quickly switch the search approach (automatic suits most questions)";
+              return lang === "zh" ? "快速选择搜索方式" : "Quickly choose a search approach";
             },
             available: () => true,
             ui: {
@@ -121,8 +121,8 @@ export default function createPlugin() {
                 const current = state.settings.provider;
                 const engineById = new Map(state.engines.map((engine) => [engine.id, engine]));
                 const base = [
-                  { id: "auto", label: copy.strategy.auto, detail: copy.strategy.autoDesc },
-                  { id: "multi", label: copy.strategy.multi, detail: copy.strategy.multiDesc },
+                  { id: "auto", label: copy.strategy.auto },
+                  { id: "multi", label: copy.strategy.multi },
                 ];
                 const engineRows = state.settings.enabledEngines.map((id) => {
                   const engine = engineById.get(id);
@@ -133,7 +133,14 @@ export default function createPlugin() {
                     active: id === current,
                   };
                 });
-                return [...base.map((item) => ({ ...item, active: item.id === current, detail: item.id === current ? (lang === "zh" ? "当前" : "Current") : item.detail })), ...engineRows];
+                return [
+                  ...base.map((item) => ({
+                    ...item,
+                    active: item.id === current,
+                    detail: item.id === current ? (lang === "zh" ? "当前" : "Current") : undefined,
+                  })),
+                  ...engineRows,
+                ];
               },
               onSelect: async (option: any) => {
                 const id = String(option?.id ?? "");

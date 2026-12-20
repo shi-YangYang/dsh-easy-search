@@ -4,14 +4,6 @@ import { Badge, Button, Switch } from "../components.js";
 import type { EasyState, EngineMeta, Settings, TestResult } from "../bridge.js";
 import type { UiLang } from "../copy.js";
 
-const GROUP_ORDER = ["general", "ai", "cn", "local"] as const;
-const GROUP_LABELS: Record<string, { zh: string; en: string }> = {
-  general: { zh: "通用搜索", en: "General search" },
-  ai: { zh: "AI 搜索", en: "AI search" },
-  cn: { zh: "中文网页", en: "Chinese pages" },
-  local: { zh: "本机工具", en: "Local tools" },
-};
-
 interface Props {
   lang: UiLang;
   t: any;
@@ -28,10 +20,6 @@ function engineLabel(engine: EngineMeta, lang: UiLang): string {
   return lang === "zh" ? engine.labelZh || engine.label : engine.label;
 }
 
-function engineDesc(engine: EngineMeta, lang: UiLang): string {
-  return lang === "zh" ? engine.desc : engine.descEn || engine.desc;
-}
-
 function needsSetup(engine: EngineMeta, draft: Settings): boolean {
   if (engine.id === "degoog") return (draft.degoogInstances ?? []).length === 0;
   if (engine.id === "searxng") return (draft.searxngInstances ?? []).length === 0;
@@ -43,7 +31,6 @@ export function SourcesSection({
 }: Props) {
   const s = t.sources;
   const enabled = new Set(draft.enabledEngines);
-  const defaults = new Set(state.defaults.enabledEngines);
   const enabledCount = draft.enabledEngines.length;
 
   const toggleEngine = (id: string) => {
@@ -58,13 +45,11 @@ export function SourcesSection({
     const result = tests[engine.id];
     const pending = result === "pending";
     const setupMissing = needsSetup(engine, draft);
-    const setupHint = engine.setup === "cli" ? s.cliHint : setupMissing ? s.instanceHint : "";
     return (
       <article key={engine.id} className={`es-source${on ? " is-on" : ""}`}>
         <div className="es-source-main">
           <div className="es-source-head">
             <span className="es-source-name">{engineLabel(engine, lang)}</span>
-            {defaults.has(engine.id) ? <Badge tone="brand">{s.defaultBadge}</Badge> : null}
             {setupMissing ? <Badge tone="warn">{s.unconfiguredBadge}</Badge> : null}
             {engine.cooling ? (
               <Badge tone="warn" icon={<Clock3 size={14} aria-hidden="true" />}>
@@ -72,8 +57,6 @@ export function SourcesSection({
               </Badge>
             ) : null}
           </div>
-          <p className="es-source-desc">{engineDesc(engine, lang)}</p>
-          {setupHint ? <p className="es-source-hint">{setupHint}</p> : null}
           {result && result !== "pending" ? (
             <p className={`es-test-result ${result.ok ? "is-ok" : "is-fail"}`} role="status">
               {result.ok
@@ -105,7 +88,6 @@ export function SourcesSection({
 
   return (
     <div className="es-stack">
-      <p className="es-section-lead">{s.desc}</p>
       <div className="es-section-toolbar">
         <span className="es-toolbar-count">{s.enabledCount(enabledCount, state.engines.length)}</span>
         <div className="es-toolbar-actions">
@@ -122,19 +104,7 @@ export function SourcesSection({
         </div>
       </div>
       {enabledCount === 0 ? <p className="es-inline-warning" role="alert">{t.noEnabled}</p> : null}
-      <div className="es-source-groups">
-        {GROUP_ORDER.map((group) => {
-          const engines = state.engines.filter((engine) => engine.group === group);
-          if (engines.length === 0) return null;
-          const labels = GROUP_LABELS[group];
-          return (
-            <div key={group} className="es-source-group">
-              <div className="es-group-label">{labels[lang]}</div>
-              <div className="es-source-grid">{engines.map(renderEngine)}</div>
-            </div>
-          );
-        })}
-      </div>
+      <div className="es-source-grid">{state.engines.map(renderEngine)}</div>
     </div>
   );
 }

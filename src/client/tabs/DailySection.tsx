@@ -10,7 +10,6 @@ export function DailySection({ t, draft, patchDraft }: {
   const d = t.daily;
   return (
     <div className="es-stack">
-      <p className="es-section-lead">{d.desc}</p>
       <div className="es-grid es-grid--3">
         <SelectField
           label={d.safeSearch}

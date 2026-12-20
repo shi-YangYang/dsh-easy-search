@@ -194,6 +194,10 @@ for (const rel of projectClientFiles) {
     fail(`${rel}: raw native control found; use the BeUI/Radix wrapper layer`);
   }
   if (/size="sm"/.test(text)) fail(`${rel}: small library control size is not allowed in the panel`);
+  if (/es-(?:hint|section-lead|tab-lead|section-summary|tool-desc|setting-desc|setting-state|source-desc|source-hint|choice-desc|strategy-(?:list|item|icon|copy|title|desc)|card\b|tagline|subsection|group-label|home-note|hero-desc)\b/.test(text)) {
+    fail(`${rel}: explanatory helper text or redundant section summary markup is not allowed in the panel`);
+  }
+  if (/\b(?:hint|summary)=\{/.test(text)) fail(`${rel}: explanatory hint/summary props are not allowed in the panel`);
 }
 const panelCss = ["src/client/styles.ts", "src/client/beui.css"].map(read).join("\n");
 const definedTokens = new Set([...panelCss.matchAll(/(--es-[a-z0-9-]+)\s*:/g)].map((match) => match[1]));

@@ -41,7 +41,6 @@ export function PluginSummary({ localeId, onOpen }: { localeId: string; onOpen: 
           <span className="es-summary-mark"><BrandMark /></span>
           <div className="es-summary-copy">
             <h3 className="es-summary-title">{t.brand}</h3>
-            <p className="es-summary-desc">{t.embed.summary}</p>
             {state ? (
               <div className="es-summary-chips">
                 <span className={`es-chip${state.integration.searchIntegrated ? " is-on" : ""}`}>

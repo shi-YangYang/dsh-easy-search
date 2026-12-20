@@ -51,32 +51,6 @@ export function Message({
   );
 }
 
-export function Card({
-  title, desc, actions, children, className = "", tone = "default",
-}: {
-  title?: string;
-  desc?: string;
-  actions?: ReactNode;
-  children?: ReactNode;
-  className?: string;
-  tone?: "default" | "soft";
-}) {
-  return (
-    <section className={`es-card${tone === "soft" ? " es-card--soft" : ""}${className ? ` ${className}` : ""}`}>
-      {title || desc || actions ? (
-        <header className="es-card-head">
-          <div className="es-card-heading">
-            {title ? <h2 className="es-card-title">{title}</h2> : null}
-            {desc ? <p className="es-card-desc">{desc}</p> : null}
-          </div>
-          {actions ? <div className="es-card-actions">{actions}</div> : null}
-        </header>
-      ) : null}
-      {children}
-    </section>
-  );
-}
-
 export function Badge({
   children, tone = "neutral", icon,
 }: {
@@ -120,7 +94,7 @@ export function RadioCards({
 }: {
   value: string;
   onValueChange: (next: string) => void;
-  options: { value: string; title: string; desc: string; icon: ReactNode }[];
+  options: { value: string; title: string; icon: ReactNode }[];
   ariaLabel: string;
 }) {
   return (
@@ -135,7 +109,6 @@ export function RadioCards({
           <span className="es-choice-icon" aria-hidden="true">{option.icon}</span>
           <span className="es-choice-copy">
             <span className="es-choice-title">{option.title}</span>
-            <span className="es-choice-desc">{option.desc}</span>
           </span>
           <RadioGroupPrimitive.Indicator className="es-choice-indicator" aria-hidden="true">
             <Check size={14} strokeWidth={3} />
@@ -148,10 +121,9 @@ export function RadioCards({
 
 /** Radix Collapsible with a BeUI Button trigger. */
 export function Section({
-  title, summary, icon, defaultOpen = false, children,
+  title, icon, defaultOpen = false, children,
 }: {
   title: string;
-  summary?: string;
   icon?: ReactNode;
   defaultOpen?: boolean;
   children: ReactNode;
@@ -163,7 +135,6 @@ export function Section({
           {icon ? <span className="es-section-icon" aria-hidden="true">{icon}</span> : null}
           <span className="es-section-heading">
             <span className="es-section-title">{title}</span>
-            {summary ? <span className="es-section-summary">{summary}</span> : null}
           </span>
           <ChevronDown size={18} className="es-section-chevron" aria-hidden="true" />
         </Button>
@@ -177,11 +148,10 @@ export function Section({
 
 /** BeUI Input, fixed library size; label and hint share the same Field shell. */
 export function TextInput({
-  label, hint, value, onChange, placeholder, disabled = false, type = "text",
+  label, value, onChange, placeholder, disabled = false, type = "text",
   inputMode, min, max, step, spellCheck = false, autoComplete = "off",
 }: {
   label: string;
-  hint?: string;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -211,17 +181,15 @@ export function TextInput({
         autoComplete={autoComplete}
         classNames={{ label: "es-input-label", input: "es-input-control" }}
       />
-      {hint ? <p className="es-hint">{hint}</p> : null}
     </div>
   );
 }
 
 /** Numeric BeUI Input; value conversion stays in the project wrapper. */
 export function NumberInput({
-  label, hint, value, onChange, min, max, disabled = false,
+  label, value, onChange, min, max, disabled = false,
 }: {
   label: string;
-  hint?: string;
   value: number;
   onChange: (value: number) => void;
   min: number;
@@ -232,7 +200,6 @@ export function NumberInput({
   return (
     <TextInput
       label={label}
-      hint={hint}
       value={shown}
       type="number"
       inputMode="numeric"
@@ -250,10 +217,9 @@ export function NumberInput({
 
 /** Comma/newline list input with a single-line BeUI Input and local draft text. */
 export function ListInput({
-  label, hint, value, onChange, placeholder, disabled = false,
+  label, value, onChange, placeholder, disabled = false,
 }: {
   label: string;
-  hint?: string;
   value: string[];
   onChange: (value: string[]) => void;
   placeholder?: string;
@@ -271,7 +237,6 @@ export function ListInput({
   return (
     <TextInput
       label={label}
-      hint={hint}
       value={text}
       placeholder={placeholder}
       disabled={disabled}
@@ -310,10 +275,9 @@ export function SettingSelect({
 }
 
 export function SelectField({
-  label, hint, value, onChange, options, disabled = false,
+  label, value, onChange, options, disabled = false,
 }: {
   label: string;
-  hint?: string;
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
@@ -329,7 +293,6 @@ export function SelectField({
         ariaLabel={label}
         disabled={disabled}
       />
-      {hint ? <p className="es-hint">{hint}</p> : null}
     </div>
   );
 }

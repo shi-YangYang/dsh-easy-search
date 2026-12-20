@@ -218,19 +218,6 @@ window.__ModuleLoader__.load({
       ["path", { d: "M16 17H8", key: "z1uh3a" }]
     ]);
 
-    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/gauge.js
-    var Gauge = createLucideIcon("Gauge", [
-      ["path", { d: "m12 14 4-4", key: "9kzdfg" }],
-      ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
-    ]);
-
-    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/history.js
-    var History = createLucideIcon("History", [
-      ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
-      ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
-      ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
-    ]);
-
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/languages.js
     var Languages = createLucideIcon("Languages", [
       ["path", { d: "m5 8 6 6", key: "1wu5hv" }],
@@ -286,15 +273,6 @@ window.__ModuleLoader__.load({
       ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2", key: "48i651" }],
       ["line", { x1: "8", x2: "16", y1: "21", y2: "21", key: "1svkeh" }],
       ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
-    ]);
-
-    // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/network.js
-    var Network = createLucideIcon("Network", [
-      ["rect", { x: "16", y: "16", width: "6", height: "6", rx: "1", key: "4q2zg0" }],
-      ["rect", { x: "2", y: "16", width: "6", height: "6", rx: "1", key: "8cvhb9" }],
-      ["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1", key: "1egb70" }],
-      ["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3", key: "1jsf9p" }],
-      ["path", { d: "M12 12V8", key: "2874zd" }]
     ]);
 
     // node_modules/.pnpm/lucide-react@0.468.0_react@19.3.1/node_modules/lucide-react/dist/esm/icons/plug-zap.js
@@ -19389,16 +19367,6 @@ window.__ModuleLoader__.load({
         /* @__PURE__ */ (0, import_react48.createElement)(X, { size: 16, "aria-hidden": "true" })
       ) : null);
     }
-    function Card({
-      title,
-      desc,
-      actions,
-      children,
-      className = "",
-      tone = "default"
-    }) {
-      return /* @__PURE__ */ (0, import_react48.createElement)("section", { className: `es-card${tone === "soft" ? " es-card--soft" : ""}${className ? ` ${className}` : ""}` }, title || desc || actions ? /* @__PURE__ */ (0, import_react48.createElement)("header", { className: "es-card-head" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-card-heading" }, title ? /* @__PURE__ */ (0, import_react48.createElement)("h2", { className: "es-card-title" }, title) : null, desc ? /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-card-desc" }, desc) : null), actions ? /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-card-actions" }, actions) : null) : null, children);
-    }
     function Badge({
       children,
       tone = "neutral",
@@ -19438,21 +19406,19 @@ window.__ModuleLoader__.load({
           onValueChange,
           "aria-label": ariaLabel
         },
-        options.map((option) => /* @__PURE__ */ (0, import_react48.createElement)(RadioGroupItem, { key: option.value, value: option.value, className: "es-choice" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-icon", "aria-hidden": "true" }, option.icon), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-copy" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-title" }, option.title), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-desc" }, option.desc)), /* @__PURE__ */ (0, import_react48.createElement)(RadioGroupIndicator, { className: "es-choice-indicator", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react48.createElement)(Check, { size: 14, strokeWidth: 3 }))))
+        options.map((option) => /* @__PURE__ */ (0, import_react48.createElement)(RadioGroupItem, { key: option.value, value: option.value, className: "es-choice" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-icon", "aria-hidden": "true" }, option.icon), /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-copy" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-choice-title" }, option.title)), /* @__PURE__ */ (0, import_react48.createElement)(RadioGroupIndicator, { className: "es-choice-indicator", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react48.createElement)(Check, { size: 14, strokeWidth: 3 }))))
       );
     }
     function Section({
       title,
-      summary,
       icon,
       defaultOpen = false,
       children
     }) {
-      return /* @__PURE__ */ (0, import_react48.createElement)(Collapsible, { defaultOpen, className: "es-section" }, /* @__PURE__ */ (0, import_react48.createElement)(CollapsibleTrigger, { asChild: true }, /* @__PURE__ */ (0, import_react48.createElement)(Button, { variant: "ghost", size: "md", className: "es-section-trigger" }, icon ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-icon", "aria-hidden": "true" }, icon) : null, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-heading" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-title" }, title), summary ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-summary" }, summary) : null), /* @__PURE__ */ (0, import_react48.createElement)(ChevronDown, { size: 18, className: "es-section-chevron", "aria-hidden": "true" }))), /* @__PURE__ */ (0, import_react48.createElement)(CollapsibleContent, { className: "es-section-content" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-section-inner" }, children)));
+      return /* @__PURE__ */ (0, import_react48.createElement)(Collapsible, { defaultOpen, className: "es-section" }, /* @__PURE__ */ (0, import_react48.createElement)(CollapsibleTrigger, { asChild: true }, /* @__PURE__ */ (0, import_react48.createElement)(Button, { variant: "ghost", size: "md", className: "es-section-trigger" }, icon ? /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-icon", "aria-hidden": "true" }, icon) : null, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-heading" }, /* @__PURE__ */ (0, import_react48.createElement)("span", { className: "es-section-title" }, title)), /* @__PURE__ */ (0, import_react48.createElement)(ChevronDown, { size: 18, className: "es-section-chevron", "aria-hidden": "true" }))), /* @__PURE__ */ (0, import_react48.createElement)(CollapsibleContent, { className: "es-section-content" }, /* @__PURE__ */ (0, import_react48.createElement)("div", { className: "es-section-inner" }, children)));
     }
     function TextInput({
       label: label2,
-      hint,
       value,
       onChange,
       placeholder,
@@ -19482,11 +19448,10 @@ window.__ModuleLoader__.load({
           autoComplete,
           classNames: { label: "es-input-label", input: "es-input-control" }
         }
-      ), hint ? /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-hint" }, hint) : null);
+      ));
     }
     function NumberInput({
       label: label2,
-      hint,
       value,
       onChange,
       min,
@@ -19498,7 +19463,6 @@ window.__ModuleLoader__.load({
         TextInput,
         {
           label: label2,
-          hint,
           value: shown,
           type: "number",
           inputMode: "numeric",
@@ -19515,7 +19479,6 @@ window.__ModuleLoader__.load({
     }
     function ListInput({
       label: label2,
-      hint,
       value,
       onChange,
       placeholder,
@@ -19534,7 +19497,6 @@ window.__ModuleLoader__.load({
         TextInput,
         {
           label: label2,
-          hint,
           value: text,
           placeholder,
           disabled,
@@ -19559,7 +19521,6 @@ window.__ModuleLoader__.load({
     }
     function SelectField({
       label: label2,
-      hint,
       value,
       onChange,
       options,
@@ -19574,7 +19535,7 @@ window.__ModuleLoader__.load({
           ariaLabel: label2,
           disabled
         }
-      ), hint ? /* @__PURE__ */ (0, import_react48.createElement)("p", { className: "es-hint" }, hint) : null);
+      ));
     }
     function asList(value) {
       return [...new Set(value.split(/\r?\n|,\s*/).map((item) => item.trim()).filter(Boolean))];
@@ -19582,7 +19543,6 @@ window.__ModuleLoader__.load({
 
     // src/client/tabs/HomeTab.tsx
     var import_react49 = require("react");
-    var STRATEGY_ICONS = [Sparkles, RefreshCw, FileText, History];
     function readySourceCount(state, draft) {
       return state.engines.filter((engine) => {
         if (!draft.enabledEngines.includes(engine.id)) return false;
@@ -19606,7 +19566,7 @@ window.__ModuleLoader__.load({
       const integrated = state.integration.fullyIntegrated;
       const noSources = readyCount === 0;
       const ready = integrated && !noSources;
-      return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react49.createElement)("section", { className: `es-hero${ready ? " is-ready" : " is-pending"}`, "aria-labelledby": "es-home-title" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-top" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-hero-icon", "aria-hidden": "true" }, ready ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 26 }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 26 })), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-copy" }, /* @__PURE__ */ (0, import_react49.createElement)("h2", { id: "es-home-title", className: "es-hero-title" }, noSources ? home.noSourcesTitle : ready ? home.readyTitle : home.almostTitle), /* @__PURE__ */ (0, import_react49.createElement)("p", { className: "es-hero-desc" }, noSources ? home.noSourcesDesc : ready ? home.readyDesc : home.almostDesc))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-actions" }, noSources ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", onClick: onOpenAdvanced }, home.goAdvanced) : /* @__PURE__ */ (0, import_react49.createElement)(import_react49.Fragment, null, !integrated ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", disabled: providerBusy, onClick: onConnect }, providerBusy ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 18, "aria-hidden": "true" }), providerBusy ? home.connecting : home.connect) : null, /* @__PURE__ */ (0, import_react49.createElement)(
+      return /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react49.createElement)("section", { className: `es-hero${ready ? " is-ready" : " is-pending"}`, "aria-labelledby": "es-home-title" }, /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-top" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-hero-icon", "aria-hidden": "true" }, ready ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 24 }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 24 })), /* @__PURE__ */ (0, import_react49.createElement)("h2", { id: "es-home-title", className: "es-hero-title" }, noSources ? home.noSourcesTitle : ready ? home.readyTitle : home.almostTitle)), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-actions" }, noSources ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", onClick: onOpenAdvanced }, home.goAdvanced) : /* @__PURE__ */ (0, import_react49.createElement)(import_react49.Fragment, null, !integrated ? /* @__PURE__ */ (0, import_react49.createElement)(Button, { variant: "primary", size: "lg", disabled: providerBusy, onClick: onConnect }, providerBusy ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 18, "aria-hidden": "true" }), providerBusy ? home.connecting : home.connect) : null, /* @__PURE__ */ (0, import_react49.createElement)(
         Button,
         {
           variant: integrated ? "primary" : "outline",
@@ -19616,10 +19576,7 @@ window.__ModuleLoader__.load({
         },
         quickTesting ? /* @__PURE__ */ (0, import_react49.createElement)(LoaderCircle, { size: 18, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Search, { size: 18, "aria-hidden": "true" }),
         quickTesting ? home.testing : home.test
-      ))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-status", role: "status", "aria-live": "polite" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Earth, { size: 17, "aria-hidden": "true" }), home.status.sources(readyCount)), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, integrated ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 17, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Clock3, { size: 17, "aria-hidden": "true" }), integrated ? home.status.connected : home.status.pending), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Sparkles, { size: 17, "aria-hidden": "true" }), home.status.free))), /* @__PURE__ */ (0, import_react49.createElement)(Card, { title: home.strategyTitle, desc: home.strategyDesc }, /* @__PURE__ */ (0, import_react49.createElement)("ul", { className: "es-strategy-list" }, home.strategies.map((item, index) => {
-        const Icon2 = STRATEGY_ICONS[index] ?? Sparkles;
-        return /* @__PURE__ */ (0, import_react49.createElement)("li", { key: item.title, className: "es-strategy-item" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react49.createElement)(Icon2, { size: 20 })), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-copy" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-title" }, item.title), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-strategy-desc" }, item.desc)));
-      })), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-home-foot" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-home-note" }, home.footnote))));
+      ))), /* @__PURE__ */ (0, import_react49.createElement)("div", { className: "es-hero-status", role: "status", "aria-live": "polite" }, /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, /* @__PURE__ */ (0, import_react49.createElement)(Earth, { size: 16, "aria-hidden": "true" }), home.status.sources(readyCount)), /* @__PURE__ */ (0, import_react49.createElement)("span", { className: "es-status-item" }, integrated ? /* @__PURE__ */ (0, import_react49.createElement)(CircleCheck, { size: 16, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react49.createElement)(Clock3, { size: 16, "aria-hidden": "true" }), integrated ? home.status.connected : home.status.pending))));
     }
 
     // src/client/tabs/AdvancedTab.tsx
@@ -19649,18 +19606,18 @@ window.__ModuleLoader__.load({
         [order[index], order[target]] = [order[target], order[index]];
         patchDraft({ fallbackOrder: order });
       };
-      return /* @__PURE__ */ (0, import_react50.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react50.createElement)("p", { className: "es-section-lead" }, s.desc), /* @__PURE__ */ (0, import_react50.createElement)(
+      return /* @__PURE__ */ (0, import_react50.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react50.createElement)(
         RadioCards,
         {
-          ariaLabel: s.modeLabel ?? t.sections.strategy,
+          ariaLabel: t.sections.strategy,
           value: modeValue,
           onValueChange: (next) => patchDraft({
             provider: next === "single" ? singleValue || "auto" : next
           }),
           options: [
-            { value: "auto", title: s.auto, desc: s.autoDesc, icon: /* @__PURE__ */ (0, import_react50.createElement)(Sparkles, { size: 20 }) },
-            { value: "multi", title: s.multi, desc: s.multiDesc, icon: /* @__PURE__ */ (0, import_react50.createElement)(Layers, { size: 20 }) },
-            { value: "single", title: s.single, desc: s.singleDesc, icon: /* @__PURE__ */ (0, import_react50.createElement)(Search, { size: 20 }) }
+            { value: "auto", title: s.auto, icon: /* @__PURE__ */ (0, import_react50.createElement)(Sparkles, { size: 19 }) },
+            { value: "multi", title: s.multi, icon: /* @__PURE__ */ (0, import_react50.createElement)(Layers, { size: 19 }) },
+            { value: "single", title: s.single, icon: /* @__PURE__ */ (0, import_react50.createElement)(Search, { size: 19 }) }
           ]
         }
       ), modeValue === "single" ? /* @__PURE__ */ (0, import_react50.createElement)("div", { className: "es-inline-setting" }, /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-inline-label" }, s.singleLabel), /* @__PURE__ */ (0, import_react50.createElement)(
@@ -19672,7 +19629,7 @@ window.__ModuleLoader__.load({
           ariaLabel: s.singleLabel,
           disabled: singleOptions.length === 0
         }
-      )) : null, /* @__PURE__ */ (0, import_react50.createElement)(Section, { title: s.fallbackTitle, summary: s.fallbackCount(draft.fallbackOrder.length) }, /* @__PURE__ */ (0, import_react50.createElement)("p", { className: "es-section-lead" }, s.fallbackDesc), /* @__PURE__ */ (0, import_react50.createElement)("p", { className: "es-hint es-hint--block" }, s.fallbackHint), /* @__PURE__ */ (0, import_react50.createElement)("ol", { className: "es-order-list" }, draft.fallbackOrder.map((id3, index) => {
+      )) : null, /* @__PURE__ */ (0, import_react50.createElement)(Section, { title: s.fallbackTitle }, /* @__PURE__ */ (0, import_react50.createElement)("ol", { className: "es-order-list" }, draft.fallbackOrder.map((id3, index) => {
         const on = enabled.has(id3);
         return /* @__PURE__ */ (0, import_react50.createElement)("li", { key: id3, className: `es-order-row${on ? "" : " is-off"}` }, /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-index" }, index + 1), /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-name" }, engineName(enginesById.get(id3), lang, id3)), !on ? /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-disabled" }, s.disabled) : null, /* @__PURE__ */ (0, import_react50.createElement)("span", { className: "es-order-actions" }, /* @__PURE__ */ (0, import_react50.createElement)(
           Button,
@@ -19700,18 +19657,8 @@ window.__ModuleLoader__.load({
 
     // src/client/tabs/SourcesSection.tsx
     var import_react51 = require("react");
-    var GROUP_ORDER = ["general", "ai", "cn", "local"];
-    var GROUP_LABELS = {
-      general: { zh: "\u901A\u7528\u641C\u7D22", en: "General search" },
-      ai: { zh: "AI \u641C\u7D22", en: "AI search" },
-      cn: { zh: "\u4E2D\u6587\u7F51\u9875", en: "Chinese pages" },
-      local: { zh: "\u672C\u673A\u5DE5\u5177", en: "Local tools" }
-    };
     function engineLabel(engine, lang) {
       return lang === "zh" ? engine.labelZh || engine.label : engine.label;
-    }
-    function engineDesc(engine, lang) {
-      return lang === "zh" ? engine.desc : engine.descEn || engine.desc;
     }
     function needsSetup(engine, draft) {
       if (engine.id === "degoog") return (draft.degoogInstances ?? []).length === 0;
@@ -19731,7 +19678,6 @@ window.__ModuleLoader__.load({
     }) {
       const s = t.sources;
       const enabled = new Set(draft.enabledEngines);
-      const defaults = new Set(state.defaults.enabledEngines);
       const enabledCount = draft.enabledEngines.length;
       const toggleEngine = (id3) => {
         const next = enabled.has(id3) ? draft.enabledEngines.filter((item) => item !== id3) : [...draft.enabledEngines, id3];
@@ -19744,8 +19690,7 @@ window.__ModuleLoader__.load({
         const result = tests[engine.id];
         const pending = result === "pending";
         const setupMissing = needsSetup(engine, draft);
-        const setupHint = engine.setup === "cli" ? s.cliHint : setupMissing ? s.instanceHint : "";
-        return /* @__PURE__ */ (0, import_react51.createElement)("article", { key: engine.id, className: `es-source${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-main" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-head" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-source-name" }, engineLabel(engine, lang)), defaults.has(engine.id) ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "brand" }, s.defaultBadge) : null, setupMissing ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "warn" }, s.unconfiguredBadge) : null, engine.cooling ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "warn", icon: /* @__PURE__ */ (0, import_react51.createElement)(Clock3, { size: 14, "aria-hidden": "true" }) }, s.cooling(Math.max(1, Math.ceil((engine.remainingMs ?? 0) / 1e3)))) : null), /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-source-desc" }, engineDesc(engine, lang)), setupHint ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-source-hint" }, setupHint) : null, result && result !== "pending" ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: `es-test-result ${result.ok ? "is-ok" : "is-fail"}`, role: "status" }, result.ok ? s.testOk(result.count ?? 0, result.ms ?? 0) : `${s.testFail}${result.error ? ` \xB7 ${result.error}` : ""}`) : null), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-side" }, /* @__PURE__ */ (0, import_react51.createElement)(
+        return /* @__PURE__ */ (0, import_react51.createElement)("article", { key: engine.id, className: `es-source${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-main" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-head" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-source-name" }, engineLabel(engine, lang)), setupMissing ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "warn" }, s.unconfiguredBadge) : null, engine.cooling ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "warn", icon: /* @__PURE__ */ (0, import_react51.createElement)(Clock3, { size: 14, "aria-hidden": "true" }) }, s.cooling(Math.max(1, Math.ceil((engine.remainingMs ?? 0) / 1e3)))) : null), result && result !== "pending" ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: `es-test-result ${result.ok ? "is-ok" : "is-fail"}`, role: "status" }, result.ok ? s.testOk(result.count ?? 0, result.ms ?? 0) : `${s.testFail}${result.error ? ` \xB7 ${result.error}` : ""}`) : null), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-side" }, /* @__PURE__ */ (0, import_react51.createElement)(
           Switch3,
           {
             checked: on,
@@ -19765,7 +19710,7 @@ window.__ModuleLoader__.load({
           pending ? s.testing : s.test
         )));
       };
-      return /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-section-lead" }, s.desc), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-section-toolbar" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-toolbar-count" }, s.enabledCount(enabledCount, state.engines.length)), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-toolbar-actions" }, testSummary ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "success" }, testSummary) : null, /* @__PURE__ */ (0, import_react51.createElement)(
+      return /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-section-toolbar" }, /* @__PURE__ */ (0, import_react51.createElement)("span", { className: "es-toolbar-count" }, s.enabledCount(enabledCount, state.engines.length)), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-toolbar-actions" }, testSummary ? /* @__PURE__ */ (0, import_react51.createElement)(Badge, { tone: "success" }, testSummary) : null, /* @__PURE__ */ (0, import_react51.createElement)(
         Button,
         {
           variant: "secondary",
@@ -19775,12 +19720,7 @@ window.__ModuleLoader__.load({
         },
         testing ? /* @__PURE__ */ (0, import_react51.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react51.createElement)(Earth, { size: 16, "aria-hidden": "true" }),
         testing ? s.testAllBusy : s.testAll
-      ))), enabledCount === 0 ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-inline-warning", role: "alert" }, t.noEnabled) : null, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-groups" }, GROUP_ORDER.map((group) => {
-        const engines = state.engines.filter((engine) => engine.group === group);
-        if (engines.length === 0) return null;
-        const labels = GROUP_LABELS[group];
-        return /* @__PURE__ */ (0, import_react51.createElement)("div", { key: group, className: "es-source-group" }, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-group-label" }, labels[lang]), /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-grid" }, engines.map(renderEngine)));
-      })));
+      ))), enabledCount === 0 ? /* @__PURE__ */ (0, import_react51.createElement)("p", { className: "es-inline-warning", role: "alert" }, t.noEnabled) : null, /* @__PURE__ */ (0, import_react51.createElement)("div", { className: "es-source-grid" }, state.engines.map(renderEngine)));
     }
 
     // src/client/tabs/ToolsSection.tsx
@@ -19805,12 +19745,11 @@ window.__ModuleLoader__.load({
           disabledTools: disabled.has(id3) ? draft.disabledTools.filter((item) => item !== id3) : [...draft.disabledTools, id3]
         });
       };
-      const enabledTools = state.tools.filter(({ id: id3 }) => !disabled.has(id3)).length;
       const rows = [
         { kind: "search", label: t.integration.search, value: state.integration.searchState, integrated: state.integration.searchIntegrated },
         { kind: "fetch", label: t.integration.fetch, value: state.integration.fetchState, integrated: state.integration.fetchIntegrated }
       ];
-      return /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react52.createElement)("section", { className: "es-panel", "aria-label": t.integration.note }, /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-section-lead" }, t.integration.note), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-integration-list" }, rows.map((row) => /* @__PURE__ */ (0, import_react52.createElement)("div", { key: row.kind, className: "es-integration-row" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: `es-integration-icon${row.integrated ? " is-on" : ""}`, "aria-hidden": "true" }, row.integrated ? /* @__PURE__ */ (0, import_react52.createElement)(PlugZap, { size: 20 }) : /* @__PURE__ */ (0, import_react52.createElement)(Unplug, { size: 20 })), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-integration-main" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-integration-name" }, row.label), /* @__PURE__ */ (0, import_react52.createElement)(Badge, { tone: row.integrated ? "success" : row.value === "native" || row.value === "native-auto" ? "neutral" : "warn" }, stateLabel(t, row.value))), /* @__PURE__ */ (0, import_react52.createElement)(
+      return /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react52.createElement)("section", { className: "es-panel", "aria-label": t.sections.tools }, /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-integration-list" }, rows.map((row) => /* @__PURE__ */ (0, import_react52.createElement)("div", { key: row.kind, className: "es-integration-row" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: `es-integration-icon${row.integrated ? " is-on" : ""}`, "aria-hidden": "true" }, row.integrated ? /* @__PURE__ */ (0, import_react52.createElement)(PlugZap, { size: 18 }) : /* @__PURE__ */ (0, import_react52.createElement)(Unplug, { size: 18 })), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-integration-main" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-integration-name" }, row.label), /* @__PURE__ */ (0, import_react52.createElement)(Badge, { tone: row.integrated ? "success" : row.value === "native" || row.value === "native-auto" ? "neutral" : "warn" }, stateLabel(t, row.value))), /* @__PURE__ */ (0, import_react52.createElement)(
         Button,
         {
           variant: "outline",
@@ -19820,10 +19759,10 @@ window.__ModuleLoader__.load({
         },
         /* @__PURE__ */ (0, import_react52.createElement)(Link2, { size: 16, "aria-hidden": "true" }),
         row.integrated ? t.integration.restore : t.integration.connect
-      ))))), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-subsection" }, /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-subsection-head" }, /* @__PURE__ */ (0, import_react52.createElement)("div", null, /* @__PURE__ */ (0, import_react52.createElement)("h3", { className: "es-subsection-title" }, t.tools.capabilitiesTitle), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-section-lead" }, t.tools.desc)), /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-toolbar-count" }, t.tools.enabledCount(enabledTools, state.tools.length))), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-tool-grid" }, state.tools.map(({ id: id3 }) => {
-        const meta = t.toolCopy[id3] ?? { name: id3, desc: "" };
+      ))))), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-tool-grid" }, state.tools.map(({ id: id3 }) => {
+        const meta = t.toolCopy[id3] ?? { name: id3 };
         const on = !disabled.has(id3);
-        return /* @__PURE__ */ (0, import_react52.createElement)("article", { key: id3, className: `es-tool${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-tool-main" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-tool-name" }, meta.name), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-tool-desc" }, meta.desc)), /* @__PURE__ */ (0, import_react52.createElement)(
+        return /* @__PURE__ */ (0, import_react52.createElement)("article", { key: id3, className: `es-tool${on ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-tool-name" }, meta.name), /* @__PURE__ */ (0, import_react52.createElement)(
           Switch3,
           {
             checked: on,
@@ -19831,7 +19770,7 @@ window.__ModuleLoader__.load({
             label: on ? t.tools.turnOff(meta.name) : t.tools.turnOn(meta.name)
           }
         ));
-      }))), /* @__PURE__ */ (0, import_react52.createElement)("section", { className: "es-setting-row es-panel" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react52.createElement)(Boxes, { size: 20 })), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-setting-title" }, t.tools.toolboxTitle), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: "es-setting-desc" }, t.tools.toolboxDesc), /* @__PURE__ */ (0, import_react52.createElement)("p", { className: `es-setting-state${draft.toolbox ? " is-on" : ""}` }, draft.toolbox ? t.tools.toolboxActive : t.tools.toolboxInactive)), /* @__PURE__ */ (0, import_react52.createElement)(
+      })), /* @__PURE__ */ (0, import_react52.createElement)("section", { className: "es-setting-row es-panel" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react52.createElement)(Boxes, { size: 18 })), /* @__PURE__ */ (0, import_react52.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react52.createElement)("span", { className: "es-setting-title" }, t.tools.toolboxTitle)), /* @__PURE__ */ (0, import_react52.createElement)(
         Switch3,
         {
           checked: draft.toolbox,
@@ -19845,7 +19784,7 @@ window.__ModuleLoader__.load({
     var import_react53 = require("react");
     function DailySection({ t, draft, patchDraft }) {
       const d = t.daily;
-      return /* @__PURE__ */ (0, import_react53.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react53.createElement)("p", { className: "es-section-lead" }, d.desc), /* @__PURE__ */ (0, import_react53.createElement)("div", { className: "es-grid es-grid--3" }, /* @__PURE__ */ (0, import_react53.createElement)(
+      return /* @__PURE__ */ (0, import_react53.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react53.createElement)("div", { className: "es-grid es-grid--3" }, /* @__PURE__ */ (0, import_react53.createElement)(
         SelectField,
         {
           label: d.safeSearch,
@@ -19894,23 +19833,21 @@ window.__ModuleLoader__.load({
     function SwitchRow({
       icon,
       title,
-      desc,
       checked,
       onChange,
       disabled = false,
       children
     }) {
-      return /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-row" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, icon), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-title" }, title), /* @__PURE__ */ (0, import_react54.createElement)("p", { className: "es-setting-desc" }, desc), children), /* @__PURE__ */ (0, import_react54.createElement)(Switch3, { checked, onCheckedChange: onChange, label: title, disabled }));
+      return /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-row" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, icon), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-title" }, title), children), /* @__PURE__ */ (0, import_react54.createElement)(Switch3, { checked, onCheckedChange: onChange, label: title, disabled }));
     }
     function WebSection({ t, state, draft, patchDraft, clearing, onClearCache }) {
       const w = t.web;
       const disabled = !state.writable;
-      return /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react54.createElement)("p", { className: "es-section-lead" }, w.desc), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-panel es-divided" }, /* @__PURE__ */ (0, import_react54.createElement)(
+      return /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-panel es-divided" }, /* @__PURE__ */ (0, import_react54.createElement)(
         SwitchRow,
         {
-          icon: /* @__PURE__ */ (0, import_react54.createElement)(Monitor, { size: 20 }),
+          icon: /* @__PURE__ */ (0, import_react54.createElement)(Monitor, { size: 18 }),
           title: w.browserFetch,
-          desc: w.browserFetchDesc,
           checked: draft.browserFetch,
           onChange: (next) => patchDraft({ browserFetch: next }),
           disabled
@@ -19918,9 +19855,8 @@ window.__ModuleLoader__.load({
       ), /* @__PURE__ */ (0, import_react54.createElement)(
         SwitchRow,
         {
-          icon: /* @__PURE__ */ (0, import_react54.createElement)(ShieldCheck, { size: 20 }),
+          icon: /* @__PURE__ */ (0, import_react54.createElement)(ShieldCheck, { size: 18 }),
           title: w.parallelFetch,
-          desc: w.parallelFetchDesc,
           checked: draft.parallelFetch === "keyless",
           onChange: (next) => patchDraft({ parallelFetch: next ? "keyless" : "off" }),
           disabled
@@ -19928,14 +19864,13 @@ window.__ModuleLoader__.load({
       ), /* @__PURE__ */ (0, import_react54.createElement)(
         SwitchRow,
         {
-          icon: /* @__PURE__ */ (0, import_react54.createElement)(FileText, { size: 20 }),
+          icon: /* @__PURE__ */ (0, import_react54.createElement)(FileText, { size: 18 }),
           title: w.extract,
-          desc: w.extractDesc,
           checked: draft.extract === "simple",
           onChange: (next) => patchDraft({ extract: next ? "simple" : "off" }),
           disabled
         }
-      ), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-row" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react54.createElement)(Database, { size: 20 })), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-title" }, w.cacheEnable), /* @__PURE__ */ (0, import_react54.createElement)("p", { className: "es-setting-desc" }, w.cacheDesc), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-cache-line" }, /* @__PURE__ */ (0, import_react54.createElement)("span", null, w.cacheSize(state.cacheSize)), /* @__PURE__ */ (0, import_react54.createElement)(
+      ), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-row" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-icon", "aria-hidden": "true" }, /* @__PURE__ */ (0, import_react54.createElement)(Database, { size: 18 })), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-setting-copy" }, /* @__PURE__ */ (0, import_react54.createElement)("span", { className: "es-setting-title" }, w.cacheEnable), /* @__PURE__ */ (0, import_react54.createElement)("div", { className: "es-cache-line" }, /* @__PURE__ */ (0, import_react54.createElement)("span", null, w.cacheSize(state.cacheSize)), /* @__PURE__ */ (0, import_react54.createElement)(
         Button,
         {
           variant: "outline",
@@ -19969,11 +19904,10 @@ window.__ModuleLoader__.load({
         { value: "en", label: e.promptEn },
         { value: "zh", label: e.promptZh }
       ];
-      return /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.desc), /* @__PURE__ */ (0, import_react55.createElement)(Section, { title: e.performanceTitle, icon: /* @__PURE__ */ (0, import_react55.createElement)(Gauge, { size: 19 }) }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.performanceDesc), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
+      return /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-stack" }, /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
         NumberInput,
         {
           label: e.maxEngines,
-          hint: e.maxEnginesHint,
           value: draft.multiMaxEngines,
           onChange: (value) => patchDraft({ multiMaxEngines: value }),
           min: 1,
@@ -19984,7 +19918,6 @@ window.__ModuleLoader__.load({
         NumberInput,
         {
           label: e.minSources,
-          hint: e.minSourcesHint,
           value: draft.multiMinSources,
           onChange: (value) => patchDraft({ multiMinSources: value }),
           min: 1,
@@ -19995,7 +19928,6 @@ window.__ModuleLoader__.load({
         NumberInput,
         {
           label: e.maxResults,
-          hint: e.maxResultsHint,
           value: draft.multiMaxResults,
           onChange: (value) => patchDraft({ multiMaxResults: value }),
           min: 1,
@@ -20006,7 +19938,6 @@ window.__ModuleLoader__.load({
         NumberInput,
         {
           label: e.budgetMs,
-          hint: e.budgetMsHint,
           value: draft.searchBudgetMs,
           onChange: (value) => patchDraft({ searchBudgetMs: value }),
           min: 1e3,
@@ -20017,18 +19948,16 @@ window.__ModuleLoader__.load({
         NumberInput,
         {
           label: e.cacheTtl,
-          hint: e.cacheTtlHint,
           value: draft.cacheTtl,
           onChange: (value) => patchDraft({ cacheTtl: value }),
           min: 0,
           max: 60,
           disabled
         }
-      ))), /* @__PURE__ */ (0, import_react55.createElement)(Section, { title: e.networkTitle, icon: /* @__PURE__ */ (0, import_react55.createElement)(Network, { size: 19 }) }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.networkDesc), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
+      )), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
         ListInput,
         {
           label: e.searxng,
-          hint: e.instancesHint,
           value: draft.searxngInstances ?? [],
           onChange: (value) => patchDraft({ searxngInstances: value }),
           placeholder: "https://searx.example",
@@ -20038,7 +19967,6 @@ window.__ModuleLoader__.load({
         ListInput,
         {
           label: e.degoog,
-          hint: e.instancesHint,
           value: draft.degoogInstances ?? [],
           onChange: (value) => patchDraft({ degoogInstances: value }),
           placeholder: "https://degoog.example",
@@ -20048,7 +19976,6 @@ window.__ModuleLoader__.load({
         ListInput,
         {
           label: e.blocked,
-          hint: e.blockedHint,
           value: draft.blockedDomains ?? [],
           onChange: (value) => patchDraft({ blockedDomains: value }),
           placeholder: "spam.example, contentfarm.example",
@@ -20076,7 +20003,7 @@ window.__ModuleLoader__.load({
           autoComplete: "off",
           disabled
         }
-      ))), /* @__PURE__ */ (0, import_react55.createElement)(Section, { title: e.regionalTitle, icon: /* @__PURE__ */ (0, import_react55.createElement)(Languages, { size: 19 }) }, /* @__PURE__ */ (0, import_react55.createElement)("p", { className: "es-section-lead" }, e.regionalDesc), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
+      )), /* @__PURE__ */ (0, import_react55.createElement)("div", { className: "es-grid es-grid--2" }, /* @__PURE__ */ (0, import_react55.createElement)(
         SelectField,
         {
           label: e.bingMarket,
@@ -20094,20 +20021,10 @@ window.__ModuleLoader__.load({
           options: promptOptions,
           disabled
         }
-      ))));
+      )));
     }
 
     // src/client/tabs/AdvancedTab.tsx
-    function strategySummary(t, provider) {
-      if (provider === "auto") return t.strategy.auto;
-      if (provider === "multi") return t.strategy.multi;
-      return t.strategy.single;
-    }
-    function safeSummary(t, value) {
-      if (value === "moderate") return t.daily.safeModerate;
-      if (value === "strict") return t.daily.safeStrict;
-      return t.daily.safeOff;
-    }
     function AdvancedTab({
       lang,
       t,
@@ -20127,52 +20044,31 @@ window.__ModuleLoader__.load({
       onReset,
       onCancelReset
     }) {
-      const enabledTools = state.tools.filter(({ id: id3 }) => !draft.disabledTools.includes(id3)).length;
-      const toolSummary = `${t.tools.enabledCount(enabledTools, state.tools.length)}${state.integration.fullyIntegrated ? ` \xB7 ${t.integration.integrated}` : ""}`;
-      const webSummary = `${draft.browserFetch ? t.web.browserFetch : t.integration.native} \xB7 ${draft.cache ? t.web.cacheEnable : t.daily.safeOff}`;
-      const dailySummary = `${safeSummary(t, draft.safeSearch)} \xB7 ${draft.uiLang === "en" ? t.daily.langEn : draft.uiLang === "zh" ? t.daily.langZh : t.daily.uiAuto}`;
-      return /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react56.createElement)("p", { className: "es-tab-lead" }, t.advanced.desc), /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-sections" }, /* @__PURE__ */ (0, import_react56.createElement)(
-        Section,
-        {
-          title: t.sections.strategy,
-          summary: strategySummary(t, draft.provider),
-          icon: /* @__PURE__ */ (0, import_react56.createElement)(SlidersHorizontal, { size: 20 })
-        },
-        /* @__PURE__ */ (0, import_react56.createElement)(
-          StrategySection,
-          {
-            lang,
-            t,
-            draft,
-            patchDraft,
-            engines: state.engines
-          }
-        )
-      ), /* @__PURE__ */ (0, import_react56.createElement)(
-        Section,
-        {
-          title: t.sections.sources,
-          summary: t.sources.enabledCount(draft.enabledEngines.length, state.engines.length),
-          icon: /* @__PURE__ */ (0, import_react56.createElement)(Earth, { size: 20 })
-        },
-        /* @__PURE__ */ (0, import_react56.createElement)(
-          SourcesSection,
-          {
-            lang,
-            t,
-            state,
-            draft,
-            patchDraft,
-            tests,
-            testing,
-            testSummary,
-            onTest
-          }
-        )
-      ), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.tools, summary: toolSummary, icon: /* @__PURE__ */ (0, import_react56.createElement)(Wrench, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
-        ToolsSection,
+      return /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-tab-body" }, /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-sections" }, /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.strategy, icon: /* @__PURE__ */ (0, import_react56.createElement)(SlidersHorizontal, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
+        StrategySection,
         {
           lang,
+          t,
+          draft,
+          patchDraft,
+          engines: state.engines
+        }
+      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.sources, icon: /* @__PURE__ */ (0, import_react56.createElement)(Earth, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
+        SourcesSection,
+        {
+          lang,
+          t,
+          state,
+          draft,
+          patchDraft,
+          tests,
+          testing,
+          testSummary,
+          onTest
+        }
+      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.tools, icon: /* @__PURE__ */ (0, import_react56.createElement)(Wrench, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
+        ToolsSection,
+        {
           t,
           state,
           draft,
@@ -20180,7 +20076,7 @@ window.__ModuleLoader__.load({
           providerBusy,
           onProvider
         }
-      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.daily, summary: dailySummary, icon: /* @__PURE__ */ (0, import_react56.createElement)(Languages, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(DailySection, { t, draft, patchDraft })), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.web, summary: webSummary, icon: /* @__PURE__ */ (0, import_react56.createElement)(FileText, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
+      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.daily, icon: /* @__PURE__ */ (0, import_react56.createElement)(Languages, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(DailySection, { t, draft, patchDraft })), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.web, icon: /* @__PURE__ */ (0, import_react56.createElement)(FileText, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(
         WebSection,
         {
           t,
@@ -20190,7 +20086,7 @@ window.__ModuleLoader__.load({
           clearing,
           onClearCache
         }
-      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.expert, icon: /* @__PURE__ */ (0, import_react56.createElement)(Settings2, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(ExpertSection, { t, state, draft, patchDraft }))), /* @__PURE__ */ (0, import_react56.createElement)("section", { className: "es-panel es-reset-panel", "aria-labelledby": "es-reset-title" }, /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-reset-copy" }, /* @__PURE__ */ (0, import_react56.createElement)("h3", { id: "es-reset-title", className: "es-reset-title" }, t.advanced.resetTitle), /* @__PURE__ */ (0, import_react56.createElement)("p", { className: "es-reset-desc" }, t.advanced.resetDesc)), /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-reset-actions" }, resetArmed ? /* @__PURE__ */ (0, import_react56.createElement)(import_react56.Fragment, null, /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "outline", size: "md", disabled: saving, onClick: onCancelReset }, t.advanced.resetCancel), /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "primary", size: "md", disabled: saving, onClick: onReset }, t.advanced.resetConfirm)) : /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "outline", size: "md", disabled: saving || !state.writable, onClick: onReset }, /* @__PURE__ */ (0, import_react56.createElement)(RefreshCw, { size: 16, "aria-hidden": "true" }), t.advanced.resetButton))));
+      )), /* @__PURE__ */ (0, import_react56.createElement)(Section, { title: t.sections.expert, icon: /* @__PURE__ */ (0, import_react56.createElement)(Settings2, { size: 20 }) }, /* @__PURE__ */ (0, import_react56.createElement)(ExpertSection, { t, state, draft, patchDraft }))), /* @__PURE__ */ (0, import_react56.createElement)("div", { className: "es-reset-panel", role: "group", "aria-label": t.advanced.resetTitle }, resetArmed ? /* @__PURE__ */ (0, import_react56.createElement)(import_react56.Fragment, null, /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "outline", size: "md", disabled: saving, onClick: onCancelReset }, t.advanced.resetCancel), /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "primary", size: "md", disabled: saving, onClick: onReset }, t.advanced.resetConfirm)) : /* @__PURE__ */ (0, import_react56.createElement)(Button, { variant: "outline", size: "md", disabled: saving || !state.writable, onClick: onReset }, /* @__PURE__ */ (0, import_react56.createElement)(RefreshCw, { size: 16, "aria-hidden": "true" }), t.advanced.resetButton)));
     }
 
     // src/client/bridge.ts
@@ -20253,65 +20149,48 @@ window.__ModuleLoader__.load({
     var COPY = {
       zh: {
         brand: "\u5C0F\u6D0B Easy Search",
-        tagline: "\u641C\u7F51\u9875\u3001\u8BFB\u6B63\u6587\u3001\u67E5\u8D44\u6599\uFF0C\u88C5\u597D\u5C31\u80FD\u7528\u3002",
         version: (v) => `v${v}`,
         tabs: { home: "\u5F00\u59CB\u4F7F\u7528", advanced: "\u9AD8\u7EA7\u8BBE\u7F6E" },
         close: "\u5173\u95ED",
-        save: "\u4FDD\u5B58\u8BBE\u7F6E",
+        save: "\u4FDD\u5B58",
         saving: "\u6B63\u5728\u4FDD\u5B58\u2026",
         discard: "\u64A4\u9500\u66F4\u6539",
-        discardDone: "\u5DF2\u64A4\u9500\u672A\u4FDD\u5B58\u7684\u66F4\u6539",
-        unsaved: "\u6709\u4FEE\u6539\u8FD8\u6CA1\u4FDD\u5B58",
-        readOnly: "\u5F53\u524D\u914D\u7F6E\u53EA\u80FD\u67E5\u770B\uFF0C\u65E0\u6CD5\u4FEE\u6539",
-        loading: "\u6B63\u5728\u51C6\u5907\u641C\u7D22\u8BBE\u7F6E\u2026",
-        loadError: "\u6682\u65F6\u8BFB\u4E0D\u5230\u8BBE\u7F6E\uFF0C\u8BF7\u91CD\u8BD5",
+        discardDone: "\u5DF2\u64A4\u9500\u66F4\u6539",
+        unsaved: "\u6709\u672A\u4FDD\u5B58\u7684\u66F4\u6539",
+        readOnly: "\u5F53\u524D\u914D\u7F6E\u53EA\u8BFB",
+        loading: "\u6B63\u5728\u52A0\u8F7D\u2026",
+        loadError: "\u8BFB\u4E0D\u5230\u8BBE\u7F6E\uFF0C\u8BF7\u91CD\u8BD5",
         retry: "\u91CD\u8BD5",
-        saveSuccess: "\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF0C\u9A6C\u4E0A\u751F\u6548",
-        saveError: "\u4FDD\u5B58\u6CA1\u6709\u6210\u529F",
-        resetSuccess: "\u5DF2\u7ECF\u6062\u590D\u5230\u521D\u59CB\u8BBE\u7F6E",
-        resetError: "\u6062\u590D\u521D\u59CB\u8BBE\u7F6E\u6CA1\u6709\u6210\u529F",
-        providerSuccess: "\u8FDE\u63A5\u65B9\u5F0F\u5DF2\u7ECF\u66F4\u65B0",
-        connectSuccess: "\u5DF2\u7ECF\u63A5\u901A\uFF0C\u4E4B\u540E\u7167\u5E38\u63D0\u95EE\u5C31\u53EF\u4EE5\u3002",
-        providerError: "\u63A5\u901A\u6CA1\u6709\u6210\u529F\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5",
-        testError: "\u6D4B\u8BD5\u6CA1\u6709\u5B8C\u6210\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5",
-        cacheCleared: "\u5DF2\u7ECF\u6E05\u7A7A\u4FDD\u5B58\u7684\u7F51\u9875",
-        cacheError: "\u6E05\u7A7A\u7F51\u9875\u6CA1\u6709\u6210\u529F",
-        noEnabled: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u641C\u7D22\u6765\u6E90\u3002",
+        saveSuccess: "\u5DF2\u4FDD\u5B58",
+        saveError: "\u4FDD\u5B58\u5931\u8D25",
+        resetSuccess: "\u5DF2\u6062\u590D\u521D\u59CB\u8BBE\u7F6E",
+        resetError: "\u6062\u590D\u5931\u8D25",
+        providerSuccess: "\u8FDE\u63A5\u65B9\u5F0F\u5DF2\u66F4\u65B0",
+        connectSuccess: "\u5DF2\u63A5\u901A",
+        providerError: "\u63A5\u901A\u5931\u8D25",
+        testError: "\u6D4B\u8BD5\u6CA1\u6709\u5B8C\u6210",
+        cacheCleared: "\u5DF2\u6E05\u7A7A\u7F51\u9875\u7F13\u5B58",
+        cacheError: "\u6E05\u7A7A\u5931\u8D25",
+        noEnabled: "\u81F3\u5C11\u4FDD\u7559\u4E00\u4E2A\u641C\u7D22\u6765\u6E90\u3002",
         home: {
-          readyTitle: "\u5DF2\u7ECF\u51C6\u5907\u597D\u4E86\uFF0C\u76F4\u63A5\u63D0\u95EE\u5C31\u884C",
-          readyDesc: "\u9700\u8981\u6700\u65B0\u8D44\u6599\u65F6\uFF0C\u4F1A\u81EA\u52A8\u5E2E\u4F60\u641C\u7D22\u7F51\u9875\u3001\u8BFB\u53D6\u6B63\u6587\u5E76\u6574\u7406\u7B54\u6848\u3002\u5B8C\u5168\u514D\u8D39\uFF0C\u4E0D\u7528\u6CE8\u518C\uFF0C\u4E5F\u4E0D\u7528\u586B\u5199\u5BC6\u94A5\u3002",
-          almostTitle: "\u8FD8\u5DEE\u4E00\u6B65\uFF0C\u5C31\u80FD\u76F4\u63A5\u4F7F\u7528",
-          almostDesc: "DSH \u81EA\u5E26\u7684\u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\u8FD8\u6CA1\u6709\u5168\u90E8\u63A5\u901A\u3002\u70B9\u4E00\u4E0B\u63A5\u901A\uFF0C\u4E4B\u540E\u7167\u5E38\u63D0\u95EE\u5C31\u53EF\u4EE5\u3002",
+          readyTitle: "\u5DF2\u7ECF\u51C6\u5907\u597D\u4E86",
+          almostTitle: "\u8FD8\u5DEE\u4E00\u6B65",
+          noSourcesTitle: "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684\u641C\u7D22\u6765\u6E90",
           connect: "\u4E00\u952E\u63A5\u901A",
           connecting: "\u6B63\u5728\u63A5\u901A\u2026",
           test: "\u6D4B\u8BD5\u4E00\u4E0B\u641C\u7D22",
           testing: "\u6B63\u5728\u6D4B\u8BD5\u2026",
-          testOk: "\u6D4B\u8BD5\u5B8C\u6210\uFF1A\u641C\u7D22\u6B63\u5E38\uFF0C\u5DF2\u7ECF\u80FD\u627E\u5230\u7ED3\u679C\u3002",
-          testFail: "\u8FD9\u6B21\u6CA1\u6709\u627E\u5230\u7ED3\u679C\uFF0C\u53EF\u4EE5\u7A0D\u540E\u518D\u8BD5\u4E00\u6B21\u3002",
-          noSourcesTitle: "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684\u641C\u7D22\u6765\u6E90",
-          noSourcesDesc: "\u5148\u5230\u9AD8\u7EA7\u8BBE\u7F6E\u91CC\u5F00\u542F\u4E00\u4E2A\u53EF\u76F4\u63A5\u4F7F\u7528\u7684\u6765\u6E90\uFF1B\u5982\u679C\u8981\u4F7F\u7528\u81EA\u5DF1\u7684\u5B9E\u4F8B\uFF0C\u8BF7\u5148\u5728\u201C\u4E13\u5BB6\u9009\u9879\u201D\u91CC\u586B\u597D\u5730\u5740\u3002",
+          testOk: "\u641C\u7D22\u6B63\u5E38\uFF0C\u5DF2\u7ECF\u80FD\u627E\u5230\u7ED3\u679C\u3002",
+          testFail: "\u8FD9\u6B21\u6CA1\u6709\u627E\u5230\u7ED3\u679C\u3002",
           goAdvanced: "\u53BB\u542F\u7528\u641C\u7D22\u6765\u6E90",
           status: {
-            sources: (n) => `\u6709 ${n} \u4E2A\u641C\u7D22\u6765\u6E90\u53EF\u7528`,
-            connected: "DSH \u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\uFF1A\u5DF2\u63A5\u901A",
-            pending: "DSH \u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\uFF1A\u8FD8\u5DEE\u4E00\u6B65",
-            free: "\u5B8C\u5168\u514D\u8D39\uFF0C\u65E0\u9700\u586B\u5199\u5BC6\u94A5"
-          },
-          strategyTitle: "\u8FD9\u4E9B\u5DF2\u7ECF\u66FF\u4F60\u8BBE\u7F6E\u597D",
-          strategyDesc: "\u4E0D\u7528\u6311\u6A21\u5F0F\uFF0C\u4E5F\u4E0D\u7528\u9010\u4E2A\u7BA1\u7406\u6765\u6E90\u3002\u4FDD\u6301\u9ED8\u8BA4\uFF0C\u5C31\u80FD\u5F97\u5230\u7A33\u5B9A\u7684\u7ED3\u679C\u3002",
-          strategies: [
-            { title: "\u81EA\u52A8\u6311\u9009\u5408\u9002\u7684\u6765\u6E90", desc: "\u4E2D\u6587\u95EE\u9898\u4F18\u5148\u4E2D\u6587\u7ED3\u679C\uFF0C\u666E\u901A\u95EE\u9898\u81EA\u52A8\u9009\u66F4\u5408\u9002\u7684\u641C\u7D22\u6765\u6E90\u3002" },
-            { title: "\u4E00\u4E2A\u6765\u6E90\u4E0D\u884C\uFF0C\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A", desc: "\u9047\u5230\u7E41\u5FD9\u3001\u9650\u6D41\u6216\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u4F1A\u81EA\u52A8\u5C1D\u8BD5\u540E\u9762\u7684\u6765\u6E90\uFF0C\u4E0D\u7528\u624B\u52A8\u5207\u6362\u3002" },
-            { title: "\u9700\u8981\u65F6\u518D\u8BFB\u53D6\u7F51\u9875\u6B63\u6587", desc: "\u5148\u7ED9\u51FA\u53EF\u9760\u7684\u641C\u7D22\u6765\u6E90\uFF1B\u9700\u8981\u8BE6\u7EC6\u5185\u5BB9\u65F6\uFF0C\u518D\u6253\u5F00\u7F51\u9875\u5E76\u628A\u6B63\u6587\u6574\u7406\u597D\u3002" },
-            { title: "\u770B\u8FC7\u7684\u7F51\u9875\u77ED\u6682\u4FDD\u5B58", desc: "\u521A\u770B\u8FC7\u7684\u7F51\u9875\u4F1A\u77ED\u6682\u8BB0\u4F4F\uFF0C\u91CD\u590D\u67E5\u770B\u66F4\u5FEB\uFF1B\u8FC7\u671F\u540E\u81EA\u52A8\u6E05\u7406\uFF0C\u4E0D\u5360\u7A7A\u95F4\u3002" }
-          ],
-          footnote: "\u9700\u8981\u8C03\u6574\u6765\u6E90\u6216\u9AD8\u7EA7\u9009\u9879\u65F6\uFF0C\u518D\u6253\u5F00\u201C\u9AD8\u7EA7\u8BBE\u7F6E\u201D\u3002\u5E73\u65F6\u8FD9\u91CC\u4E0D\u7528\u6539\u3002"
+            sources: (n) => `${n} \u4E2A\u6765\u6E90\u53EF\u7528`,
+            connected: "\u5DF2\u63A5\u901A",
+            pending: "\u672A\u63A5\u901A"
+          }
         },
         advanced: {
-          title: "\u9AD8\u7EA7\u8BBE\u7F6E",
-          desc: "\u4E0B\u9762\u7684\u9009\u9879\u4E00\u822C\u4E0D\u7528\u6539\u3002\u9ED8\u8BA4\u7B56\u7565\u5DF2\u7ECF\u9002\u5408\u5927\u591A\u6570\u4EBA\uFF1B\u5C55\u5F00\u54EA\u4E00\u9879\uFF0C\u5C31\u6539\u54EA\u4E00\u9879\u3002",
           resetTitle: "\u6062\u590D\u521D\u59CB\u8BBE\u7F6E",
-          resetDesc: "\u628A\u6240\u6709\u9009\u9879\u6062\u590D\u5230\u63A8\u8350\u72B6\u6001\u3002\u5DF2\u7ECF\u63A5\u901A\u7684\u539F\u751F\u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\u4E0D\u4F1A\u88AB\u65AD\u5F00\u3002",
           resetButton: "\u6062\u590D\u521D\u59CB\u8BBE\u7F6E",
           resetConfirm: "\u786E\u8BA4\u6062\u590D",
           resetCancel: "\u53D6\u6D88"
@@ -20325,7 +20204,6 @@ window.__ModuleLoader__.load({
           expert: "\u4E13\u5BB6\u9009\u9879"
         },
         integration: {
-          note: "\u63A5\u901A\u540E\uFF0CDSH \u81EA\u5E26\u7684\u641C\u7D22\u548C\u7F51\u9875\u8BFB\u53D6\u4F1A\u76F4\u63A5\u4F7F\u7528 Easy Search\u3002",
           search: "DSH \u641C\u7D22",
           fetch: "\u7F51\u9875\u8BFB\u53D6",
           integrated: "\u5DF2\u63A5\u901A",
@@ -20333,74 +20211,51 @@ window.__ModuleLoader__.load({
           nativeAuto: "\u81EA\u52A8\u9009\u62E9",
           external: "\u5176\u4ED6\u670D\u52A1",
           connect: "\u6539\u7528 Easy Search",
-          restore: "\u6539\u56DE DSH \u9ED8\u8BA4",
-          current: (id3) => `\u5F53\u524D\uFF1A${id3}`
+          restore: "\u6539\u56DE DSH \u9ED8\u8BA4"
         },
         strategy: {
-          desc: "\u9ED8\u8BA4\u7684\u201C\u81EA\u52A8\u9009\u62E9\u201D\u9002\u5408\u7EDD\u5927\u591A\u6570\u95EE\u9898\u3002\u60F3\u591A\u770B\u51E0\u4E2A\u6765\u6E90\u65F6\uFF0C\u518D\u8003\u8651\u53E6\u5916\u4E24\u79CD\u65B9\u5F0F\u3002",
           auto: "\u81EA\u52A8\u9009\u62E9",
-          autoDesc: "\u6309\u95EE\u9898\u548C\u8BED\u8A00\u81EA\u52A8\u6311\u6765\u6E90\uFF0C\u641C\u4E0D\u5230\u65F6\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A\u3002",
           multi: "\u591A\u627E\u51E0\u4E2A\u6765\u6E90",
-          multiDesc: "\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF0C\u628A\u91CD\u590D\u7ED3\u679C\u5408\u5E76\uFF0C\u9002\u5408\u60F3\u591A\u770B\u51E0\u79CD\u8BF4\u6CD5\u65F6\u3002",
           single: "\u56FA\u5B9A\u4F18\u5148\u6765\u6E90",
-          singleDesc: "\u5148\u67E5\u4F60\u6307\u5B9A\u7684\u6765\u6E90\uFF1B\u5B83\u6682\u65F6\u4E0D\u53EF\u7528\u65F6\uFF0C\u4ECD\u7136\u4F1A\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A\u3002",
           singleLabel: "\u4F18\u5148\u6765\u6E90",
           fallbackTitle: "\u5907\u7528\u987A\u5E8F",
-          fallbackCount: (n) => `${n} \u4E2A\u6765\u6E90`,
-          fallbackDesc: "\u524D\u9762\u7684\u6765\u6E90\u4F1A\u5148\u5C1D\u8BD5\uFF0C\u4E0D\u53EF\u7528\u65F6\u518D\u4F9D\u6B21\u5F80\u540E\u3002\u5E73\u65F6\u4E0D\u7528\u6539\u3002",
-          fallbackHint: "\u53EA\u5F71\u54CD\u201C\u81EA\u52A8\u9009\u62E9\u201D\u548C\u201C\u591A\u627E\u51E0\u4E2A\u6765\u6E90\u201D\u65F6\u5C1D\u8BD5\u7684\u5148\u540E\u987A\u5E8F\u3002",
           moveUp: "\u4E0A\u79FB",
           moveDown: "\u4E0B\u79FB",
-          disabled: "\u672A\u5F00\u542F",
-          recommended: "\u63A8\u8350"
+          disabled: "\u672A\u5F00\u542F"
         },
         sources: {
-          desc: "\u9ED8\u8BA4\u5DF2\u7ECF\u6311\u597D\u53EF\u76F4\u63A5\u4F7F\u7528\u7684\u514D\u8D39\u6765\u6E90\uFF0C\u4E0D\u9700\u8981\u9010\u4E2A\u8BBE\u7F6E\u3002\u53EA\u6709\u60F3\u5173\u95ED\u67D0\u4E2A\u6765\u6E90\uFF0C\u6216\u589E\u52A0\u81EA\u5EFA\u5B9E\u4F8B\u65F6\u624D\u9700\u8981\u4FEE\u6539\u3002",
           enabledCount: (enabled, total) => `\u5DF2\u5F00\u542F ${enabled} / ${total}`,
-          defaultBadge: "\u63A8\u8350",
-          instanceBadge: "\u9700\u914D\u7F6E",
-          cliBadge: "\u9700\u5B89\u88C5",
-          cooling: (s) => `\u6682\u65F6\u7E41\u5FD9\uFF0C\u7EA6 ${s} \u79D2\u540E\u81EA\u52A8\u6062\u590D`,
+          cooling: (s) => `${s} \u79D2\u540E\u6062\u590D`,
           test: "\u6D4B\u8BD5",
           testing: "\u6D4B\u8BD5\u4E2D\u2026",
-          testAll: "\u6D4B\u8BD5\u5DF2\u5F00\u542F\u7684\u6765\u6E90",
+          testAll: "\u6D4B\u8BD5\u5DF2\u5F00\u542F\u6765\u6E90",
           testAllBusy: "\u6B63\u5728\u6D4B\u8BD5\u2026",
           testPassed: (passed, total) => `\u53EF\u7528 ${passed} / ${total}`,
-          testOk: (count2, ms) => `\u80FD\u627E\u5230 ${count2} \u6761\u7ED3\u679C\uFF0C\u7528\u65F6 ${ms} \u6BEB\u79D2`,
-          testFail: "\u8FD9\u6B21\u6CA1\u6709\u8FD4\u56DE\u7ED3\u679C",
-          instanceHint: "\u9700\u8981\u5148\u5728\u201C\u4E13\u5BB6\u9009\u9879\u201D\u91CC\u586B\u5199\u81EA\u5EFA\u5B9E\u4F8B\u5730\u5740\u3002",
-          cliHint: "\u9700\u8981\u5148\u5728\u672C\u673A\u5B89\u88C5\u5E76\u767B\u5F55\u5BF9\u5E94\u5DE5\u5177\uFF0C\u63D2\u4EF6\u624D\u80FD\u8C03\u7528\u3002",
+          testOk: (count2, ms) => `${count2} \u6761\u7ED3\u679C \xB7 ${ms} ms`,
+          testFail: "\u6CA1\u6709\u8FD4\u56DE\u7ED3\u679C",
           unconfiguredBadge: "\u5F85\u914D\u7F6E",
           turnOn: (name) => `\u5F00\u542F ${name}`,
           turnOff: (name) => `\u5173\u95ED ${name}`
         },
         tools: {
-          desc: "\u8FD9\u4E9B\u80FD\u529B\u9ED8\u8BA4\u5168\u90E8\u5F00\u542F\uFF0C\u6A21\u578B\u4F1A\u5728\u5408\u9002\u7684\u65F6\u5019\u81EA\u5DF1\u4F7F\u7528\uFF0C\u4E0D\u9700\u8981\u9010\u4E2A\u9009\u62E9\u3002\u53EA\u6709\u60F3\u51CF\u5C11\u67D0\u4E2A\u80FD\u529B\u65F6\u518D\u5173\u95ED\u3002",
-          capabilitiesTitle: "\u53EF\u7528\u80FD\u529B",
           toolboxTitle: "\u7CBE\u7B80\u5DE5\u5177\u5217\u8868",
-          toolboxDesc: "\u53EA\u7ED9\u6A21\u578B\u4E00\u4E2A\u603B\u5165\u53E3\uFF0C\u7531\u5B83\u6309\u9700\u8C03\u7528\u5176\u4ED6\u80FD\u529B\u3002\u901A\u5E38\u4FDD\u6301\u5173\u95ED\u5373\u53EF\uFF1B\u80FD\u540C\u65F6\u63D0\u4F9B\u7684\u5185\u5BB9\u6709\u9650\u65F6\u518D\u6253\u5F00\u3002",
-          toolboxBadge: "\u7CBE\u7B80",
           turnOn: (name) => `\u5F00\u542F ${name}`,
-          turnOff: (name) => `\u5173\u95ED ${name}`,
-          toolboxActive: "\u5DF2\u5F00\u542F\uFF1A\u5176\u4ED6\u80FD\u529B\u6536\u8FDB\u4E00\u4E2A\u603B\u5165\u53E3",
-          toolboxInactive: "\u5DF2\u5173\u95ED\uFF1A\u6BCF\u4E2A\u80FD\u529B\u5355\u72EC\u63D0\u4F9B\uFF0C\u6A21\u578B\u66F4\u5BB9\u6613\u76F4\u63A5\u4F7F\u7528",
-          enabledCount: (enabled, total) => `\u5DF2\u5F00\u542F ${enabled} / ${total} \u9879\u80FD\u529B`
+          turnOff: (name) => `\u5173\u95ED ${name}`
         },
         toolCopy: {
-          advanced_search: { name: "\u9AD8\u7EA7\u641C\u7D22", desc: "\u6309\u65F6\u95F4\u6216\u6307\u5B9A\u6765\u6E90\u641C\u7D22\u7F51\u9875\u3002" },
-          multi_search: { name: "\u591A\u6765\u6E90\u4E00\u8D77\u641C", desc: "\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF0C\u5408\u5E76\u91CD\u590D\u7ED3\u679C\u3002" },
-          platform_search: { name: "\u7AD9\u5185\u641C\u7D22", desc: "\u5728 GitHub\u3001V2EX\u3001B \u7AD9\u3001Reddit \u7B49\u652F\u6301\u7684\u5E73\u53F0\u5185\u67E5\u627E\u5185\u5BB9\u3002" },
-          video_search: { name: "\u89C6\u9891\u641C\u7D22", desc: "\u67E5\u627E\u89C6\u9891\u94FE\u63A5\u548C\u76F8\u5173\u8BF4\u660E\u3002" },
-          weather: { name: "\u5929\u6C14", desc: "\u67E5\u8BE2\u5F53\u524D\u5929\u6C14\u548C\u672A\u6765\u51E0\u5929\u7684\u9884\u62A5\u3002" },
-          free_search_test: { name: "\u6765\u6E90\u68C0\u67E5", desc: "\u68C0\u67E5\u5DF2\u5F00\u542F\u7684\u641C\u7D22\u6765\u6E90\u662F\u5426\u53EF\u7528\u3002" },
-          research: { name: "\u4E13\u9898\u8D44\u6599\u6574\u7406", desc: "\u56F4\u7ED5\u4E00\u4E2A\u95EE\u9898\u641C\u7D22\u591A\u4E2A\u6765\u6E90\u3001\u8BFB\u53D6\u6B63\u6587\u5E76\u6574\u7406\u4F9D\u636E\u3002" },
-          cache_search: { name: "\u5DF2\u8BFB\u7F51\u9875\u67E5\u627E", desc: "\u5728\u6700\u8FD1\u8BFB\u8FC7\u7684\u7F51\u9875\u6B63\u6587\u4E2D\u67E5\u627E\u5185\u5BB9\u3002" },
-          domain_search: { name: "\u4E13\u95E8\u6570\u636E\u67E5\u8BE2", desc: "\u67E5\u8BE2\u8F6F\u4EF6\u5305\u3001\u8BBA\u6587\u3001\u6F0F\u6D1E\u516C\u544A\u3001\u91D1\u878D\u548C\u65B0\u95FB\u7B49\u516C\u5F00\u8D44\u6599\u3002" },
-          scholar_fulltext: { name: "\u8BBA\u6587\u5168\u6587", desc: "\u627E\u5230\u5E76\u8BFB\u53D6\u516C\u5F00\u7684\u8BBA\u6587\u6B63\u6587\u3002" },
-          scholar_citations: { name: "\u8BBA\u6587\u5F15\u7528", desc: "\u67E5\u8BE2\u4E00\u7BC7\u8BBA\u6587\u5F15\u7528\u4E86\u8C01\uFF0C\u4EE5\u53CA\u88AB\u8C01\u5F15\u7528\u3002" }
+          advanced_search: { name: "\u9AD8\u7EA7\u641C\u7D22" },
+          multi_search: { name: "\u591A\u6765\u6E90\u4E00\u8D77\u641C" },
+          platform_search: { name: "\u7AD9\u5185\u641C\u7D22" },
+          video_search: { name: "\u89C6\u9891\u641C\u7D22" },
+          weather: { name: "\u5929\u6C14" },
+          free_search_test: { name: "\u6765\u6E90\u68C0\u67E5" },
+          research: { name: "\u4E13\u9898\u8D44\u6599\u6574\u7406" },
+          cache_search: { name: "\u5DF2\u8BFB\u7F51\u9875\u67E5\u627E" },
+          domain_search: { name: "\u4E13\u95E8\u6570\u636E\u67E5\u8BE2" },
+          scholar_fulltext: { name: "\u8BBA\u6587\u5168\u6587" },
+          scholar_citations: { name: "\u8BBA\u6587\u5F15\u7528" }
         },
         daily: {
-          desc: "\u53EA\u4FDD\u7559\u5927\u591A\u6570\u4EBA\u4F1A\u7528\u5230\u7684\u9009\u9879\u3002\u5176\u4F59\u9009\u9879\u5728\u201C\u4E13\u5BB6\u9009\u9879\u201D\u91CC\u3002",
           safeSearch: "\u7ED3\u679C\u8FC7\u6EE4",
           safeOff: "\u4E0D\u8FC7\u6EE4",
           safeModerate: "\u8FC7\u6EE4\u660E\u663E\u4E0D\u9002\u5185\u5BB9",
@@ -20418,45 +20273,26 @@ window.__ModuleLoader__.load({
           langKo: "\uD55C\uAD6D\uC5B4"
         },
         web: {
-          desc: "\u9700\u8981\u8BFB\u53D6\u7F51\u9875\u65F6\uFF0C\u4F1A\u81EA\u52A8\u6309\u987A\u5E8F\u5C1D\u8BD5\u3002\u65E5\u5E38\u4F7F\u7528\u4FDD\u6301\u5F00\u542F\u5373\u53EF\u3002",
           browserFetch: "\u7528\u672C\u673A\u6D4F\u89C8\u5668\u8865\u8BFB",
-          browserFetchDesc: "\u9047\u5230\u9700\u8981\u8FD0\u884C\u811A\u672C\u6216\u9A8C\u8BC1\u7684\u7F51\u9875\u65F6\uFF0C\u81EA\u52A8\u7528\u672C\u673A Chrome \u6216 Edge \u6253\u5F00\uFF0C\u8BFB\u53D6\u66F4\u5B8C\u6574\u7684\u5185\u5BB9\u3002",
           parallelFetch: "\u533F\u540D\u5907\u7528\u901A\u9053",
-          parallelFetchDesc: "\u672C\u673A\u8BFB\u53D6\u5931\u8D25\u65F6\uFF0C\u628A\u4E0D\u542B\u67E5\u8BE2\u53C2\u6570\u7684\u7F51\u5740\u4EA4\u7ED9 Parallel \u7684\u514D\u8D39\u533F\u540D\u901A\u9053\u518D\u8BD5\u4E00\u6B21\uFF1B\u4E0D\u53D1\u9001\u4EFB\u4F55\u5BC6\u94A5\u3002",
           extract: "\u53EA\u4FDD\u7559\u6B63\u6587",
-          extractDesc: "\u53BB\u6389\u7F51\u9875\u91CC\u7684\u5BFC\u822A\u3001\u5E7F\u544A\u548C\u4FA7\u680F\uFF0C\u53EA\u7559\u4E0B\u5BF9\u56DE\u7B54\u6709\u7528\u7684\u6B63\u6587\u3002",
           cacheEnable: "\u8BB0\u4F4F\u770B\u8FC7\u7684\u7F51\u9875",
-          cacheDesc: "\u5728\u4FDD\u7559\u65F6\u95F4\u5185\uFF0C\u91CD\u590D\u67E5\u770B\u540C\u4E00\u7F51\u9875\u4F1A\u66F4\u5FEB\uFF1B\u8FC7\u671F\u4F1A\u81EA\u52A8\u6E05\u7406\u3002",
-          cacheSize: (n) => `\u5F53\u524D\u4FDD\u5B58\u4E86 ${n} \u4E2A\u7F51\u9875`,
+          cacheSize: (n) => `\u5DF2\u4FDD\u5B58 ${n} \u4E2A\u7F51\u9875`,
           clearCache: "\u6E05\u7A7A\u5DF2\u4FDD\u5B58\u7F51\u9875"
         },
         expert: {
-          desc: "\u53EA\u6709\u6392\u67E5\u95EE\u9898\u3001\u8FFD\u6C42\u66F4\u7EC6\u7684\u63A7\u5236\uFF0C\u6216\u4F7F\u7528\u81EA\u5EFA\u670D\u52A1\u65F6\u624D\u9700\u8981\u4FEE\u6539\u3002",
-          performanceTitle: "\u901F\u5EA6\u4E0E\u7ED3\u679C\u6570\u91CF",
-          performanceDesc: "\u9ED8\u8BA4\u503C\u5DF2\u7ECF\u5E73\u8861\u4E86\u901F\u5EA6\u548C\u7ED3\u679C\u6570\u91CF\u3002",
           maxEngines: "\u540C\u65F6\u67E5\u8BE2\u7684\u6765\u6E90\u6570",
-          maxEnginesHint: "\u5728\u201C\u591A\u627E\u51E0\u4E2A\u6765\u6E90\u201D\u65F6\u540C\u65F6\u67E5\u8BE2\u51E0\u4E2A\u6765\u6E90\uFF081\u201318\uFF09\u3002\u9ED8\u8BA4 4 \u4E2A\u3002",
           minSources: "\u81F3\u5C11\u5C1D\u8BD5\u7684\u6765\u6E90\u6570",
-          minSourcesHint: "\u591A\u6765\u6E90\u6A21\u5F0F\u4E0B\uFF0C\u5C3D\u91CF\u5B8C\u6210\u8FD9\u4E48\u591A\u6B21\u6765\u6E90\u5C1D\u8BD5\uFF081\u201310\uFF09\u3002\u9ED8\u8BA4 2 \u4E2A\u3002",
           maxResults: "\u6700\u591A\u8FD4\u56DE\u591A\u5C11\u6761\u7ED3\u679C",
-          maxResultsHint: "\u591A\u6765\u6E90\u6A21\u5F0F\u9ED8\u8BA4\u8FD4\u56DE\u7684\u7ED3\u679C\u6570\u91CF\uFF081\u2013100\uFF09\u3002\u9ED8\u8BA4 20 \u6761\u3002",
           budgetMs: "\u5355\u6B21\u641C\u7D22\u65F6\u95F4\u4E0A\u9650\uFF08\u6BEB\u79D2\uFF09",
-          budgetMsHint: "\u7B49\u5F85\u591A\u4E2A\u6765\u6E90\u7684\u603B\u65F6\u95F4\uFF0C\u8D85\u65F6\u4F1A\u5E26\u7740\u5DF2\u6709\u7ED3\u679C\u8FD4\u56DE\uFF081000\u2013120000\uFF09\u3002\u9ED8\u8BA4 30000\u3002",
           cacheTtl: "\u7F51\u9875\u8BB0\u4F4F\u591A\u4E45\uFF08\u5206\u949F\uFF09",
-          cacheTtlHint: "0\u201360 \u5206\u949F\uFF1B\u586B 0 \u7B49\u540C\u4E8E\u5173\u95ED\u7F13\u5B58\u3002\u9ED8\u8BA4 5 \u5206\u949F\u3002",
-          networkTitle: "\u81EA\u5EFA\u670D\u52A1\u4E0E\u7F51\u7EDC",
-          networkDesc: "\u53EA\u6709\u4F7F\u7528\u81EA\u5DF1\u7684 SearXNG / Degoog\u3001\u9700\u8981\u4EE3\u7406\uFF0C\u6216\u8981\u9650\u5236\u67D0\u4E9B\u7F51\u7AD9\u65F6\u624D\u9700\u8981\u4FEE\u6539\u3002",
           searxng: "SearXNG \u5B9E\u4F8B\u5730\u5740",
           degoog: "Degoog \u5B9E\u4F8B\u5730\u5740",
-          instancesHint: "\u591A\u4E2A\u5730\u5740\u7528\u82F1\u6587\u9017\u53F7\u9694\u5F00\u3002\u7559\u7A7A\u65F6\uFF0C\u5BF9\u5E94\u6765\u6E90\u4F1A\u81EA\u52A8\u8DF3\u8FC7\u3002",
           blocked: "\u4E0D\u60F3\u51FA\u73B0\u7684\u7F51\u7AD9",
-          blockedHint: "\u591A\u4E2A\u57DF\u540D\u7528\u82F1\u6587\u9017\u53F7\u9694\u5F00\uFF0C\u641C\u7D22\u7ED3\u679C\u548C\u7F51\u9875\u8BFB\u53D6\u90FD\u4F1A\u8DF3\u8FC7\u3002",
           proxy: "\u7F51\u7EDC\u4EE3\u7406",
-          proxyPlaceholder: "\u4F8B\u5982 http://127.0.0.1:7890\uFF0C\u7559\u7A7A\u5C31\u8DDF\u968F\u7CFB\u7EDF",
+          proxyPlaceholder: "http://127.0.0.1:7890",
           browserPath: "\u6D4F\u89C8\u5668\u7A0B\u5E8F\u4F4D\u7F6E",
-          browserPathPlaceholder: "\u7559\u7A7A\u4F1A\u81EA\u52A8\u5BFB\u627E Chrome \u6216 Edge",
-          regionalTitle: "\u5730\u533A\u4E0E\u63D0\u793A\u8BED\u8A00",
-          regionalDesc: "\u901A\u5E38\u4FDD\u6301\u9ED8\u8BA4\u5373\u53EF\u3002",
+          browserPathPlaceholder: "\u81EA\u52A8\u5BFB\u627E Chrome \u6216 Edge",
           bingMarket: "\u641C\u7D22\u5730\u533A\uFF08Bing\uFF09",
           marketAuto: "\u81EA\u52A8\u5224\u65AD",
           promptLanguage: "\u7ED9\u6A21\u578B\u7684\u8BF4\u660E\u8BED\u8A00",
@@ -20464,71 +20300,53 @@ window.__ModuleLoader__.load({
           promptZh: "\u7B80\u4F53\u4E2D\u6587"
         },
         embed: {
-          open: "\u6253\u5F00\u63A7\u5236\u9762\u677F",
-          summary: "\u514D\u8D39\u641C\u7D22\u7F51\u9875\u3001\u8BFB\u53D6\u6B63\u6587\u548C\u6574\u7406\u8D44\u6599\uFF0C\u5DF2\u7ECF\u548C DSH \u81EA\u5E26\u7684\u641C\u7D22\u3001\u7F51\u9875\u8BFB\u53D6\u63A5\u597D\u3002"
+          open: "\u6253\u5F00\u63A7\u5236\u9762\u677F"
         }
       },
       en: {
         brand: "Easy Search by \u5C0F\u6D0B",
-        tagline: "Search the web, read pages and research \u2014 ready out of the box.",
         version: (v) => `v${v}`,
         tabs: { home: "Start", advanced: "Advanced" },
         close: "Close",
-        save: "Save settings",
+        save: "Save",
         saving: "Saving\u2026",
-        discard: "Discard changes",
-        discardDone: "Unsaved changes discarded",
-        unsaved: "You have unsaved changes",
-        readOnly: "This configuration is read-only",
-        loading: "Preparing search settings\u2026",
+        discard: "Discard",
+        discardDone: "Changes discarded",
+        unsaved: "Unsaved changes",
+        readOnly: "Read-only configuration",
+        loading: "Loading\u2026",
         loadError: "Could not load settings. Please try again.",
         retry: "Retry",
-        saveSuccess: "Settings saved and active",
+        saveSuccess: "Saved",
         saveError: "Could not save settings",
         resetSuccess: "Restored the starting settings",
         resetError: "Could not restore the starting settings",
         providerSuccess: "Connection updated",
-        connectSuccess: "Connected. Just ask questions as usual.",
-        providerError: "Could not connect. Please try again.",
-        testError: "The test did not finish. Please try again later.",
+        connectSuccess: "Connected",
+        providerError: "Could not connect",
+        testError: "The test did not finish",
         cacheCleared: "Saved pages cleared",
         cacheError: "Could not clear saved pages",
         noEnabled: "Keep at least one search source turned on.",
         home: {
-          readyTitle: "You're all set \u2014 just ask",
-          readyDesc: "When a question needs fresh information, Easy Search finds pages, reads the useful text and helps put the answer together. It is free; no sign-up or keys needed.",
-          almostTitle: "One step left and you're ready",
-          almostDesc: "DSH's own search and page reading are not fully connected yet. Connect them once, then keep asking questions as usual.",
+          readyTitle: "You're all set",
+          almostTitle: "One step left",
+          noSourcesTitle: "No search source available yet",
           connect: "Connect everything",
           connecting: "Connecting\u2026",
           test: "Try a search",
           testing: "Testing\u2026",
-          testOk: "Test complete: search works and results are coming back.",
-          testFail: "No results came back this time. Please try again later.",
-          noSourcesTitle: "No search source is available yet",
-          noSourcesDesc: "Turn on a ready-to-use source in Advanced settings; if you use your own instance, add its address under Expert options first.",
+          testOk: "Search works and results are coming back.",
+          testFail: "No results came back this time.",
           goAdvanced: "Turn on a search source",
           status: {
-            sources: (n) => `${n} search source${n === 1 ? "" : "s"} ready`,
-            connected: "DSH search and page reading: connected",
-            pending: "DSH search and page reading: one step left",
-            free: "Free to use, no keys needed"
-          },
-          strategyTitle: "Already set up for you",
-          strategyDesc: "No modes to pick and no sources to manage. Keep the defaults for steady results.",
-          strategies: [
-            { title: "Picks suitable sources automatically", desc: "Chinese questions prefer Chinese results; everyday questions get a fitting mix of search sources." },
-            { title: "Moves on when a source is busy", desc: "If one source is rate-limited or unavailable, the next one is tried without you switching anything." },
-            { title: "Reads full pages only when useful", desc: "First gives you sources; when details matter, it opens the pages and extracts the main text." },
-            { title: "Keeps recently viewed pages briefly", desc: "Pages you just read are remembered for a short time to make repeat lookups faster, then cleaned up automatically." }
-          ],
-          footnote: "Change sources or expert options only when you need to, under Advanced settings. Day to day, nothing here needs changing."
+            sources: (n) => `${n} source${n === 1 ? "" : "s"} ready`,
+            connected: "Connected",
+            pending: "Not connected"
+          }
         },
         advanced: {
-          title: "Advanced settings",
-          desc: "Most people never need to change anything below. The defaults already work well; open a section only when you want to adjust it.",
           resetTitle: "Restore starting settings",
-          resetDesc: "Restores every option to its recommended value. Your connected native search and page reading stay connected.",
           resetButton: "Restore starting settings",
           resetConfirm: "Confirm restore",
           resetCancel: "Cancel"
@@ -20542,7 +20360,6 @@ window.__ModuleLoader__.load({
           expert: "Expert options"
         },
         integration: {
-          note: "When connected, DSH's own search and page reading use Easy Search directly.",
           search: "DSH search",
           fetch: "Page reading",
           integrated: "Connected",
@@ -20550,74 +20367,51 @@ window.__ModuleLoader__.load({
           nativeAuto: "Automatic",
           external: "Another service",
           connect: "Use Easy Search",
-          restore: "Use DSH default",
-          current: (id3) => `Current: ${id3}`
+          restore: "Use DSH default"
         },
         strategy: {
-          desc: "Automatic is right for most questions. Try the other two only when you want to compare more sources.",
           auto: "Choose automatically",
-          autoDesc: "Picks sources by question and language, and falls back automatically when needed.",
           multi: "Look at several sources",
-          multiDesc: "Queries several sources together and merges duplicates. Useful when you want more than one view.",
           single: "Prefer one source",
-          singleDesc: "Tries your preferred source first, then automatically falls back if it is unavailable.",
           singleLabel: "Preferred source",
           fallbackTitle: "Backup order",
-          fallbackCount: (n) => `${n} sources`,
-          fallbackDesc: "Earlier sources are tried first and later ones step in when needed. You normally do not need to touch this.",
-          fallbackHint: "Controls the order tried by automatic and multi-source search.",
           moveUp: "Move up",
           moveDown: "Move down",
-          disabled: "Off",
-          recommended: "Recommended"
+          disabled: "Off"
         },
         sources: {
-          desc: "A ready-to-use set of free sources is already selected. Change this only to turn a source off or add your own self-hosted instance.",
           enabledCount: (enabled, total) => `${enabled} of ${total} on`,
-          defaultBadge: "Recommended",
-          instanceBadge: "Needs setup",
-          cliBadge: "Needs install",
-          cooling: (s) => `Busy right now; recovers in about ${s}s`,
+          cooling: (s) => `Back in ${s}s`,
           test: "Test",
           testing: "Testing\u2026",
           testAll: "Test enabled sources",
           testAllBusy: "Testing\u2026",
           testPassed: (passed, total) => `${passed} of ${total} available`,
-          testOk: (count2, ms) => `Found ${count2} result${count2 === 1 ? "" : "s"} in ${ms} ms`,
-          testFail: "No results came back this time",
-          instanceHint: "Add your self-hosted instance under Expert options first.",
-          cliHint: "Install and sign in to the matching local tool before enabling this source.",
+          testOk: (count2, ms) => `${count2} result${count2 === 1 ? "" : "s"} \xB7 ${ms} ms`,
+          testFail: "No results",
           unconfiguredBadge: "Needs setup",
           turnOn: (name) => `Turn on ${name}`,
           turnOff: (name) => `Turn off ${name}`
         },
         tools: {
-          desc: "Every capability is on by default and used only when relevant. Turn one off only if you want to hide it from the assistant.",
-          capabilitiesTitle: "Available capabilities",
           toolboxTitle: "Compact tool list",
-          toolboxDesc: "Gives the assistant one entry point and lets it pick the right capability on demand. Usually leave this off; turn it on when there is a lot to offer and room is limited.",
-          toolboxBadge: "Compact",
           turnOn: (name) => `Turn on ${name}`,
-          turnOff: (name) => `Turn off ${name}`,
-          toolboxActive: "On: other capabilities sit behind one entry point",
-          toolboxInactive: "Off: each capability is offered directly, which is easier for the assistant to pick",
-          enabledCount: (enabled, total) => `${enabled} of ${total} capabilities on`
+          turnOff: (name) => `Turn off ${name}`
         },
         toolCopy: {
-          advanced_search: { name: "Advanced search", desc: "Search pages with a time filter or a specific source." },
-          multi_search: { name: "Search several sources", desc: "Query several sources together and merge duplicate results." },
-          platform_search: { name: "Search inside sites", desc: "Look inside GitHub, Reddit, Bilibili, V2EX and other supported sites." },
-          video_search: { name: "Video search", desc: "Find videos and their descriptions." },
-          weather: { name: "Weather", desc: "Current weather and a forecast for the next few days." },
-          free_search_test: { name: "Source check", desc: "Check whether the enabled search sources respond." },
-          research: { name: "Topic research", desc: "Search several sources around one question, read the pages and collect evidence." },
-          cache_search: { name: "Search pages already read", desc: "Look inside the text of pages read recently." },
-          domain_search: { name: "Specialist data lookup", desc: "Look up packages, papers, security advisories, finance and news from public data sources." },
-          scholar_fulltext: { name: "Paper full text", desc: "Find and read open-access paper text." },
-          scholar_citations: { name: "Paper citations", desc: "See who a paper cites and who cites it." }
+          advanced_search: { name: "Advanced search" },
+          multi_search: { name: "Search several sources" },
+          platform_search: { name: "Search inside sites" },
+          video_search: { name: "Video search" },
+          weather: { name: "Weather" },
+          free_search_test: { name: "Source check" },
+          research: { name: "Topic research" },
+          cache_search: { name: "Search pages already read" },
+          domain_search: { name: "Specialist data lookup" },
+          scholar_fulltext: { name: "Paper full text" },
+          scholar_citations: { name: "Paper citations" }
         },
         daily: {
-          desc: "Only the options most people use. Everything else is under Expert options.",
           safeSearch: "Result filtering",
           safeOff: "No filtering",
           safeModerate: "Filter clearly inappropriate results",
@@ -20635,45 +20429,26 @@ window.__ModuleLoader__.load({
           langKo: "\uD55C\uAD6D\uC5B4"
         },
         web: {
-          desc: "Page reads are attempted automatically in order. Leave these on for everyday use.",
           browserFetch: "Use this computer's browser as backup",
-          browserFetchDesc: "For pages that need scripts or a verification step, open them with local Chrome or Edge to read the full content.",
           parallelFetch: "Anonymous backup route",
-          parallelFetchDesc: "If local reading fails, try Parallel's free anonymous route with a URL without query parameters. No keys are sent.",
           extract: "Keep the main text only",
-          extractDesc: "Remove navigation, adverts and sidebars, leaving the useful article text.",
           cacheEnable: "Remember pages I've read",
-          cacheDesc: "Reading the same page again is faster within the retention time. Entries are cleaned up after expiry.",
-          cacheSize: (n) => `${n} saved page${n === 1 ? "" : "s"} right now`,
+          cacheSize: (n) => `${n} saved page${n === 1 ? "" : "s"}`,
           clearCache: "Clear saved pages"
         },
         expert: {
-          desc: "Only needed for troubleshooting, finer control, or when you use your own services.",
-          performanceTitle: "Speed and result count",
-          performanceDesc: "The defaults balance speed and the amount of material returned.",
           maxEngines: "Sources queried at once",
-          maxEnginesHint: "How many sources run in parallel in multi-source search (1\u201318). Default: 4.",
           minSources: "Sources to try at least",
-          minSourcesHint: "How many source attempts multi-source search aims to complete (1\u201310). Default: 2.",
           maxResults: "Most results to return",
-          maxResultsHint: "Default number of merged results in multi-source search (1\u2013100). Default: 20.",
           budgetMs: "Time limit per search (ms)",
-          budgetMsHint: "Total wait for several sources before returning what is ready (1000\u2013120000). Default: 30000.",
           cacheTtl: "Remember pages for (minutes)",
-          cacheTtlHint: "0\u201360 minutes; 0 turns the cache off. Default: 5.",
-          networkTitle: "Self-hosted services and network",
-          networkDesc: "Only needed for your own SearXNG / Degoog, a proxy, or blocking certain sites.",
           searxng: "SearXNG instance URLs",
           degoog: "Degoog instance URLs",
-          instancesHint: "Separate several addresses with commas. Leave empty to skip that source.",
           blocked: "Sites you never want to see",
-          blockedHint: "Separate domains with commas. Both search results and page reads will skip them.",
           proxy: "Network proxy",
-          proxyPlaceholder: "For example http://127.0.0.1:7890; empty follows the system",
+          proxyPlaceholder: "http://127.0.0.1:7890",
           browserPath: "Browser program path",
-          browserPathPlaceholder: "Empty finds Chrome or Edge automatically",
-          regionalTitle: "Region and instruction language",
-          regionalDesc: "The defaults are usually best.",
+          browserPathPlaceholder: "Find Chrome or Edge automatically",
           bingMarket: "Search region (Bing)",
           marketAuto: "Choose automatically",
           promptLanguage: "Language of instructions to the model",
@@ -20681,8 +20456,7 @@ window.__ModuleLoader__.load({
           promptZh: "\u7B80\u4F53\u4E2D\u6587"
         },
         embed: {
-          open: "Open control panel",
-          summary: "Free web search, page reading and research, connected to DSH's own search and page reading."
+          open: "Open control panel"
         }
       }
     };
@@ -20735,7 +20509,6 @@ window.__ModuleLoader__.load({
       font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--es-ink-2);
       padding: 3px 10px; border-radius: 999px; background: var(--es-surface-2); border: 1px solid var(--es-border);
     }
-    .es-tagline { margin: 4px 0 0; color: var(--es-ink-2); font-size: 15px; line-height: 1.5; }
     .es-head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
     .es-unsaved { color: var(--es-warn); font-size: 14px; font-weight: 600; }
     .es-spin { animation: es-spin 0.9s linear infinite; }
@@ -20757,18 +20530,6 @@ window.__ModuleLoader__.load({
     .es-root .es-tabs-list { background: var(--es-surface-2); border: 1px solid var(--es-border); border-radius: 14px; padding: 4px; gap: 4px; }
     .es-root .es-tab-panel { margin-top: 18px; outline: none; }
     .es-tab-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-    .es-tab-lead { margin: 0; color: var(--es-ink-2); font-size: 15px; line-height: 1.6; max-width: 78ch; }
-
-    .es-card {
-      background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 18px;
-      padding: 24px; min-width: 0; box-shadow: 0 1px 2px color-mix(in srgb, var(--es-ink) 4%, transparent);
-    }
-    .es-card--soft { background: var(--es-surface-2); box-shadow: none; }
-    .es-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px 18px; flex-wrap: wrap; margin-bottom: 18px; }
-    .es-card-heading { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 280px; }
-    .es-card-title { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
-    .es-card-desc { margin: 0; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.6; max-width: 70ch; }
-    .es-card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .es-badge {
       display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 1.35; font-weight: 600;
@@ -20787,77 +20548,55 @@ window.__ModuleLoader__.load({
     }
 
     .es-hero {
-      display: flex; flex-direction: column; gap: 22px; padding: 28px 30px; border-radius: 22px;
+      display: flex; flex-direction: column; gap: 20px; padding: 26px 28px; border-radius: 20px;
       border: 1px solid var(--es-border); background: var(--es-surface);
       box-shadow: 0 10px 30px color-mix(in srgb, var(--es-ink) 5%, transparent);
     }
     .es-hero.is-ready { border-color: color-mix(in srgb, var(--es-success) 24%, var(--es-border)); background: color-mix(in srgb, var(--es-success) 4%, var(--es-surface)); }
     .es-hero.is-pending { border-color: color-mix(in srgb, var(--es-brand) 22%, var(--es-border)); }
-    .es-hero-top { display: flex; align-items: flex-start; gap: 16px; }
+    .es-hero-top { display: flex; align-items: center; gap: 14px; }
     .es-hero-icon {
-      width: 52px; height: 52px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
       background: var(--es-brand-soft); color: var(--es-brand);
     }
     .es-hero.is-ready .es-hero-icon { background: color-mix(in srgb, var(--es-success) 12%, var(--es-surface)); color: var(--es-success); }
-    .es-hero-copy { min-width: 0; }
-    .es-hero-title { margin: 0; font-size: 25px; line-height: 1.3; font-weight: 720; letter-spacing: -0.015em; }
-    .es-hero-desc { margin: 8px 0 0; color: var(--es-ink-2); font-size: 15.5px; line-height: 1.65; max-width: 68ch; }
+    .es-hero-title { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 720; letter-spacing: -0.015em; }
     .es-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .es-hero-status { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--es-border); }
-    .es-status-item { display: inline-flex; align-items: center; gap: 7px; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.5; }
+    .es-hero-status { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--es-border); }
+    .es-status-item { display: inline-flex; align-items: center; gap: 7px; color: var(--es-ink-2); font-size: 14px; line-height: 1.5; }
     .es-hero.is-ready .es-hero-status .es-status-item:nth-child(2) { color: var(--es-success); }
 
-    .es-strategy-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
-    .es-strategy-item { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
-    .es-strategy-icon {
-      width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      background: var(--es-brand-soft); color: var(--es-brand);
-    }
-    .es-strategy-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .es-strategy-title { font-size: 15.5px; line-height: 1.45; font-weight: 650; }
-    .es-strategy-desc { color: var(--es-ink-2); font-size: 14.5px; line-height: 1.6; }
-    .es-home-foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--es-border); }
-    .es-home-note { color: var(--es-ink-2); font-size: 14px; line-height: 1.6; }
-
-    .es-sections { display: flex; flex-direction: column; gap: 12px; }
-    .es-section { position: relative; border-radius: 18px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: visible; }
+    .es-sections { display: flex; flex-direction: column; gap: 10px; }
+    .es-section { position: relative; border-radius: 16px; background: var(--es-surface); border: 1px solid var(--es-border); overflow: visible; }
     .es-section[data-state="open"] { z-index: 5; }
     .es-section:has([role="listbox"][aria-hidden="false"]) { z-index: 80; }
     .es-root .es-section-trigger {
-      width: 100%; min-height: 76px; height: auto; padding: 16px 20px; border-radius: 18px;
-      display: flex; align-items: center; justify-content: flex-start; gap: 14px; text-align: left;
-      white-space: normal; background: var(--es-surface); color: var(--es-ink); font-size: 15px; font-weight: 600;
+      width: 100%; min-height: 64px; height: auto; padding: 12px 18px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: flex-start; gap: 12px; text-align: left;
+      white-space: normal; background: var(--es-surface); color: var(--es-ink); font-size: 16px; font-weight: 650;
     }
     .es-root .es-section-trigger:hover { background: color-mix(in srgb, var(--es-ink) 4%, var(--es-surface)); }
     .es-section-icon {
-      width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
       background: var(--es-surface-2); color: var(--es-ink-2);
     }
-    .es-section-heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-    .es-section-title { font-size: 17px; line-height: 1.4; font-weight: 680; }
-    .es-section-summary { font-size: 14px; line-height: 1.5; font-weight: 450; color: var(--es-ink-2); overflow-wrap: anywhere; }
+    .es-section-heading { display: flex; align-items: center; min-width: 0; flex: 1; }
+    .es-section-title { line-height: 1.4; font-weight: 650; }
     .es-section-chevron { flex-shrink: 0; color: var(--es-ink-2); transition: transform 180ms ease; }
     .es-section[data-state="open"] > .es-section-trigger .es-section-chevron { transform: rotate(180deg); }
     .es-section-content { overflow: visible; }
     .es-section-content[data-state="open"] { animation: es-reveal 180ms ease-out; }
     @keyframes es-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-    .es-section-inner { padding: 4px 22px 24px; border-top: 1px solid var(--es-border); }
+    .es-section-inner { padding: 0 22px 22px; border-top: 1px solid var(--es-border); }
     .es-section-inner .es-section { background: var(--es-surface); box-shadow: none; border-radius: 14px; }
-    .es-root .es-section-inner .es-section-trigger { min-height: 64px; padding: 12px 16px; border-radius: 14px; }
-    .es-root .es-section-inner .es-section-trigger .es-section-icon { width: 34px; height: 34px; border-radius: 10px; }
-    .es-root .es-section-inner .es-section-trigger .es-section-title { font-size: 15.5px; }
-    .es-root .es-section-inner .es-section-inner { padding: 4px 18px 20px; }
-    .es-stack { display: flex; flex-direction: column; gap: 18px; padding-top: 18px; min-width: 0; }
-    .es-section-lead { margin: 0; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.65; max-width: 78ch; }
-    .es-subsection { display: flex; flex-direction: column; gap: 14px; }
-    .es-subsection-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .es-subsection-title { margin: 0 0 4px; font-size: 17px; line-height: 1.4; font-weight: 680; }
+    .es-root .es-section-inner .es-section-trigger { min-height: 54px; padding: 10px 14px; border-radius: 14px; font-size: 15px; }
+    .es-root .es-section-inner .es-section-trigger .es-section-icon { width: 32px; height: 32px; border-radius: 10px; }
+    .es-root .es-section-inner .es-section-inner { padding: 0 14px 16px; }
+    .es-stack { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; min-width: 0; }
 
     .es-root .es-input-label { padding-left: 0; font-size: 14px; font-weight: 600; color: var(--es-ink); }
-    .es-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .es-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .es-field-label { font-size: 14px; font-weight: 600; color: var(--es-ink); line-height: 1.45; }
-    .es-hint { margin: 0; color: var(--es-ink-2); font-size: 13.5px; line-height: 1.55; }
-    .es-hint--block { margin-top: -2px; }
     .es-input-control { color: var(--es-ink); }
     .es-root input[type="number"]::-webkit-inner-spin-button,
     .es-root input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -20865,16 +20604,16 @@ window.__ModuleLoader__.load({
     .es-select-root { width: 100%; }
     .es-select-trigger { border-radius: 12px; }
     .es-select-content { z-index: 80; }
-    .es-grid { display: grid; gap: 20px 22px; min-width: 0; }
+    .es-grid { display: grid; gap: 18px 20px; min-width: 0; }
     .es-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .es-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .es-inline-setting { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: var(--es-surface-2); border: 1px solid var(--es-border); max-width: 420px; }
+    .es-inline-setting { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--es-surface-2); border: 1px solid var(--es-border); max-width: 420px; }
     .es-inline-label { font-size: 14px; font-weight: 600; }
 
-    .es-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .es-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .es-choice {
-      position: relative; display: flex; align-items: flex-start; gap: 12px; text-align: left; min-height: 118px;
-      padding: 16px; border-radius: 15px; border: 1px solid var(--es-border); background: var(--es-surface); color: inherit; cursor: pointer;
+      position: relative; display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--es-border); background: var(--es-surface); color: inherit; cursor: pointer;
       transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
     }
     .es-choice:hover { border-color: var(--es-border-strong); background: var(--es-surface-2); }
@@ -20884,12 +20623,11 @@ window.__ModuleLoader__.load({
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--es-brand) 20%, transparent);
     }
     .es-choice:focus-visible { outline: 2px solid color-mix(in srgb, var(--es-brand) 55%, transparent); outline-offset: 2px; }
-    .es-choice-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--es-surface-2); color: var(--es-ink-2); flex-shrink: 0; }
+    .es-choice-icon { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--es-surface-2); color: var(--es-ink-2); flex-shrink: 0; }
     .es-choice[data-state="checked"] .es-choice-icon { background: var(--es-brand); color: var(--es-on-brand); }
-    .es-choice-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-right: 18px; }
-    .es-choice-title { font-size: 15.5px; line-height: 1.4; font-weight: 650; }
-    .es-choice-desc { font-size: 14px; line-height: 1.55; color: var(--es-ink-2); }
-    .es-choice-indicator { position: absolute; right: 13px; top: 14px; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--es-border-strong); color: transparent; background: var(--es-surface); }
+    .es-choice-copy { display: flex; align-items: center; min-width: 0; padding-right: 16px; }
+    .es-choice-title { font-size: 15px; line-height: 1.4; font-weight: 650; }
+    .es-choice-indicator { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--es-border-strong); color: transparent; background: var(--es-surface); }
     .es-choice[data-state="checked"] .es-choice-indicator { border-color: var(--es-brand); background: var(--es-brand); color: var(--es-on-brand); }
 
     .es-root .es-switch {
@@ -20906,77 +20644,63 @@ window.__ModuleLoader__.load({
     }
     .es-root .es-switch[data-state="checked"] .es-switch-thumb { transform: translateX(22px); }
 
-    .es-section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
-    .es-toolbar-count { color: var(--es-ink-2); font-size: 14.5px; line-height: 1.5; }
-    .es-toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .es-source-groups { display: flex; flex-direction: column; gap: 22px; }
-    .es-group-label { font-size: 14px; font-weight: 680; color: var(--es-ink-2); margin-bottom: 10px; }
-    .es-source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .es-source { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 16px; border-radius: 15px; border: 1px solid var(--es-border); background: var(--es-surface); min-width: 0; }
+    .es-section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+    .es-toolbar-count { color: var(--es-ink-2); font-size: 14px; line-height: 1.5; }
+    .es-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .es-source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .es-source { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 14px; border-radius: 13px; border: 1px solid var(--es-border); background: var(--es-surface); min-width: 0; }
     .es-source.is-on { border-color: color-mix(in srgb, var(--es-brand) 26%, var(--es-border)); background: color-mix(in srgb, var(--es-brand) 3%, var(--es-surface)); }
-    .es-source-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-    .es-source-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .es-source-name { font-size: 16px; line-height: 1.4; font-weight: 660; }
-    .es-source-desc { margin: 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-    .es-source-hint { margin: 0; color: var(--es-warn); font-size: 13.5px; line-height: 1.55; }
-    .es-source-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
-    .es-test-result { margin: 2px 0 0; font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+    .es-source-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .es-source-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .es-source-name { font-size: 15.5px; line-height: 1.4; font-weight: 650; }
+    .es-source-side { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .es-test-result { margin: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
     .es-test-result.is-ok { color: var(--es-success); }
     .es-test-result.is-fail { color: var(--es-error); }
 
-    .es-order-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 380px; overflow: auto; }
-    .es-order-row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 4px 0 8px; border-radius: 10px; font-size: 14.5px; }
+    .es-order-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 380px; overflow: auto; }
+    .es-order-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px 0 8px; border-radius: 10px; font-size: 14.5px; }
     .es-order-row:hover { background: var(--es-surface-2); }
     .es-order-row.is-off { color: var(--es-ink-2); }
-    .es-order-index { width: 24px; text-align: right; font-size: 13.5px; color: var(--es-ink-2); font-variant-numeric: tabular-nums; }
+    .es-order-index { width: 24px; text-align: right; font-size: 13px; color: var(--es-ink-2); font-variant-numeric: tabular-nums; }
     .es-order-name { flex: 1; min-width: 0; font-weight: 560; }
-    .es-order-disabled { color: var(--es-ink-2); font-size: 13.5px; }
+    .es-order-disabled { color: var(--es-ink-2); font-size: 13px; }
     .es-order-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 
-    .es-panel { background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 16px; padding: 18px 20px; min-width: 0; }
-    .es-divided { padding-top: 2px; padding-bottom: 2px; }
+    .es-panel { background: var(--es-surface); border: 1px solid var(--es-border); border-radius: 15px; padding: 12px 18px; min-width: 0; }
     .es-divided > * + * { border-top: 1px solid var(--es-border); }
-    .es-divided > .es-setting-row { padding-top: 18px; padding-bottom: 18px; }
-    .es-integration-list { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
-    .es-integration-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0; }
-    .es-integration-icon { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--es-surface-2); color: var(--es-ink-2); }
+    .es-divided > .es-setting-row { padding-top: 12px; padding-bottom: 12px; }
+    .es-integration-list { display: flex; flex-direction: column; gap: 0; }
+    .es-integration-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; }
+    .es-integration-row + .es-integration-row { border-top: 1px solid var(--es-border); }
+    .es-integration-icon { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--es-surface-2); color: var(--es-ink-2); }
     .es-integration-icon.is-on { background: color-mix(in srgb, var(--es-success) 12%, var(--es-surface)); color: var(--es-success); }
-    .es-integration-main { display: flex; align-items: center; gap: 10px; flex: 1 1 180px; min-width: 0; flex-wrap: wrap; }
+    .es-integration-main { display: flex; align-items: center; gap: 8px; flex: 1 1 160px; min-width: 0; flex-wrap: wrap; }
     .es-integration-name { font-size: 15.5px; font-weight: 620; }
-    .es-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .es-tool { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border-radius: 14px; border: 1px solid var(--es-border); background: var(--es-surface); }
+    .es-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .es-tool { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--es-border); background: var(--es-surface); }
     .es-tool.is-on { border-color: color-mix(in srgb, var(--es-brand) 22%, var(--es-border)); }
-    .es-tool-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .es-tool-name { font-size: 15.5px; line-height: 1.45; font-weight: 640; }
-    .es-tool-desc { margin: 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.58; }
+    .es-tool-main { display: flex; align-items: center; min-width: 0; }
+    .es-tool-name { font-size: 15.5px; line-height: 1.4; font-weight: 640; }
 
-    .es-setting-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; min-width: 0; }
-    .es-setting-icon { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--es-brand-soft); color: var(--es-brand); }
-    .es-setting-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .es-setting-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; min-width: 0; }
+    .es-setting-icon { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--es-brand-soft); color: var(--es-brand); }
+    .es-setting-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
     .es-setting-title { font-size: 15.5px; line-height: 1.45; font-weight: 650; }
-    .es-setting-desc { margin: 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.6; max-width: 72ch; }
-    .es-setting-state { margin: 2px 0 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.55; }
-    .es-setting-state.is-on { color: var(--es-success); }
-    .es-cache-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; color: var(--es-ink-2); font-size: 14px; }
+    .es-cache-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--es-ink-2); font-size: 14px; }
 
-    .es-reset-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--es-surface-2); }
-    .es-reset-copy { min-width: 0; flex: 1 1 320px; }
-    .es-reset-title { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 680; }
-    .es-reset-desc { margin: 4px 0 0; color: var(--es-ink-2); font-size: 14px; line-height: 1.6; max-width: 66ch; }
-    .es-reset-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
+    .es-reset-panel { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
     .es-state-box { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-width: 460px; padding: 28px; border-radius: 18px; border: 1px solid var(--es-border); background: var(--es-surface); color: var(--es-ink-2); font-size: 15px; }
     .es-state-box strong { color: var(--es-ink); font-size: 18px; }
     .es-state-box code { font-size: 13.5px; overflow-wrap: anywhere; }
 
     .es-root--embed { height: auto; background: transparent; }
     .es-summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 6px 2px; }
-    .es-summary-main { display: flex; align-items: flex-start; gap: 14px; min-width: 0; flex: 1 1 320px; }
+    .es-summary-main { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 320px; }
     .es-summary-mark { display: inline-flex; flex-shrink: 0; }
-    .es-summary-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .es-summary-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .es-summary-title { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
-    .es-summary-desc { margin: 0; color: var(--es-ink-2); font-size: 14.5px; line-height: 1.6; max-width: 68ch; }
-    .es-summary-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .es-summary-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .es-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--es-ink-2); font-size: 13.5px; line-height: 1.4; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--es-border); background: var(--es-surface-2); }
     .es-chip.is-on { color: var(--es-success); border-color: color-mix(in srgb, var(--es-success) 24%, var(--es-border)); background: color-mix(in srgb, var(--es-success) 7%, var(--es-surface)); }
 
@@ -20984,25 +20708,22 @@ window.__ModuleLoader__.load({
       .es-shell { padding: 22px 20px 36px; }
       .es-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .es-choice-grid { grid-template-columns: 1fr; }
-      .es-choice { min-height: 0; }
-      .es-strategy-list { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .es-shell { padding: 18px 14px 30px; gap: 14px; }
       .es-title { font-size: 23px; }
-      .es-hero { padding: 22px 18px; border-radius: 18px; }
-      .es-hero-title { font-size: 22px; }
+      .es-hero { padding: 20px 18px; border-radius: 18px; gap: 16px; }
+      .es-hero-title { font-size: 21px; }
       .es-hero-top { gap: 12px; }
-      .es-hero-icon { width: 44px; height: 44px; border-radius: 13px; }
-      .es-card { padding: 18px 16px; border-radius: 16px; }
-      .es-section-inner { padding: 4px 16px 20px; }
-      .es-root .es-section-trigger { padding: 14px 16px; gap: 12px; min-height: 70px; }
-      .es-section-icon { width: 36px; height: 36px; border-radius: 11px; }
+      .es-hero-icon { width: 42px; height: 42px; border-radius: 13px; }
+      .es-section-inner { padding: 0 16px 18px; }
+      .es-root .es-section-trigger { padding: 12px 14px; gap: 10px; min-height: 58px; }
+      .es-section-icon { width: 32px; height: 32px; border-radius: 10px; }
       .es-source-grid, .es-tool-grid, .es-grid--2, .es-grid--3 { grid-template-columns: 1fr; }
-      .es-source { padding: 14px; }
-      .es-panel { padding: 14px 16px; }
-      .es-setting-row { gap: 12px; }
-      .es-setting-icon { width: 36px; height: 36px; border-radius: 11px; }
+      .es-source { padding: 10px 10px 10px 12px; }
+      .es-panel { padding: 10px 14px; }
+      .es-setting-row { gap: 10px; }
+      .es-setting-icon { width: 32px; height: 32px; border-radius: 10px; }
       .es-head-actions { justify-content: flex-start; }
       .es-summary { align-items: flex-start; }
     }
@@ -21253,7 +20974,7 @@ window.__ModuleLoader__.load({
       if (!state || !draft || !saved) {
         return /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-root es-root--center" }, styleNode, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-state-box es-state-box--error", role: "alert" }, /* @__PURE__ */ (0, import_react57.createElement)("strong", null, t.loadError), loadError ? /* @__PURE__ */ (0, import_react57.createElement)("code", null, loadError) : null, /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "primary", size: "md", onClick: () => void load() }, /* @__PURE__ */ (0, import_react57.createElement)(RefreshCw, { size: 16, "aria-hidden": "true" }), t.retry)));
       }
-      return /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-root" }, styleNode, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-scroll" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-shell" }, /* @__PURE__ */ (0, import_react57.createElement)("header", { className: "es-header" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-brand" }, /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-brand-mark" }, /* @__PURE__ */ (0, import_react57.createElement)(BrandMark, null)), /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-brand-copy" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-title-row" }, /* @__PURE__ */ (0, import_react57.createElement)("h1", { className: "es-title" }, t.brand), /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-version" }, t.version(state.version))), /* @__PURE__ */ (0, import_react57.createElement)("p", { className: "es-tagline" }, t.tagline))), /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-head-actions" }, dirty ? /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-unsaved", role: "status" }, t.unsaved) : null, dirty ? /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "ghost", size: "md", disabled: saving || !state.writable, onClick: discardDraft }, /* @__PURE__ */ (0, import_react57.createElement)(Undo2, { size: 16, "aria-hidden": "true" }), t.discard) : null, dirty ? /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "primary", size: "md", disabled: saving || !state.writable, onClick: () => void saveDraft() }, saving ? /* @__PURE__ */ (0, import_react57.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react57.createElement)(Save, { size: 16, "aria-hidden": "true" }), saving ? t.saving : t.save) : null)), !state.writable ? /* @__PURE__ */ (0, import_react57.createElement)("p", { className: "es-inline-warning" }, t.readOnly) : null, message ? /* @__PURE__ */ (0, import_react57.createElement)(
+      return /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-root" }, styleNode, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-scroll" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-shell" }, /* @__PURE__ */ (0, import_react57.createElement)("header", { className: "es-header" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-brand" }, /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-brand-mark" }, /* @__PURE__ */ (0, import_react57.createElement)(BrandMark, null)), /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-brand-copy" }, /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-title-row" }, /* @__PURE__ */ (0, import_react57.createElement)("h1", { className: "es-title" }, t.brand), /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-version" }, t.version(state.version))))), /* @__PURE__ */ (0, import_react57.createElement)("div", { className: "es-head-actions" }, dirty ? /* @__PURE__ */ (0, import_react57.createElement)("span", { className: "es-unsaved", role: "status" }, t.unsaved) : null, dirty ? /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "ghost", size: "md", disabled: saving || !state.writable, onClick: discardDraft }, /* @__PURE__ */ (0, import_react57.createElement)(Undo2, { size: 16, "aria-hidden": "true" }), t.discard) : null, dirty ? /* @__PURE__ */ (0, import_react57.createElement)(Button, { variant: "primary", size: "md", disabled: saving || !state.writable, onClick: () => void saveDraft() }, saving ? /* @__PURE__ */ (0, import_react57.createElement)(LoaderCircle, { size: 16, className: "es-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_react57.createElement)(Save, { size: 16, "aria-hidden": "true" }), saving ? t.saving : t.save) : null)), !state.writable ? /* @__PURE__ */ (0, import_react57.createElement)("p", { className: "es-inline-warning" }, t.readOnly) : null, message ? /* @__PURE__ */ (0, import_react57.createElement)(
         Message,
         {
           kind: message.kind,
@@ -21312,7 +21033,7 @@ window.__ModuleLoader__.load({
       }, []);
       const lang = String(localeId ?? navigator.language ?? "").toLowerCase().startsWith("en") ? "en" : "zh";
       const t = copyFor(lang);
-      return /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-root es-root--embed" }, /* @__PURE__ */ (0, import_react58.createElement)("style", null, CSS2 + BEUI_CSS), /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary" }, /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-main" }, /* @__PURE__ */ (0, import_react58.createElement)("span", { className: "es-summary-mark" }, /* @__PURE__ */ (0, import_react58.createElement)(BrandMark2, null)), /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-copy" }, /* @__PURE__ */ (0, import_react58.createElement)("h3", { className: "es-summary-title" }, t.brand), /* @__PURE__ */ (0, import_react58.createElement)("p", { className: "es-summary-desc" }, t.embed.summary), state ? /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-chips" }, /* @__PURE__ */ (0, import_react58.createElement)("span", { className: `es-chip${state.integration.searchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react58.createElement)(Search, { size: 14, "aria-hidden": "true" }), t.integration.search, " \xB7 ", state.integration.searchIntegrated ? t.integration.integrated : t.integration.native), /* @__PURE__ */ (0, import_react58.createElement)("span", { className: `es-chip${state.integration.fetchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react58.createElement)(Wrench, { size: 14, "aria-hidden": "true" }), t.integration.fetch, " \xB7 ", state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native)) : null)), /* @__PURE__ */ (0, import_react58.createElement)(Button, { variant: "secondary", size: "md", onClick: onOpen }, t.embed.open, /* @__PURE__ */ (0, import_react58.createElement)(ArrowUpRight, { size: 16, "aria-hidden": "true" }))));
+      return /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-root es-root--embed" }, /* @__PURE__ */ (0, import_react58.createElement)("style", null, CSS2 + BEUI_CSS), /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary" }, /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-main" }, /* @__PURE__ */ (0, import_react58.createElement)("span", { className: "es-summary-mark" }, /* @__PURE__ */ (0, import_react58.createElement)(BrandMark2, null)), /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-copy" }, /* @__PURE__ */ (0, import_react58.createElement)("h3", { className: "es-summary-title" }, t.brand), state ? /* @__PURE__ */ (0, import_react58.createElement)("div", { className: "es-summary-chips" }, /* @__PURE__ */ (0, import_react58.createElement)("span", { className: `es-chip${state.integration.searchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react58.createElement)(Search, { size: 14, "aria-hidden": "true" }), t.integration.search, " \xB7 ", state.integration.searchIntegrated ? t.integration.integrated : t.integration.native), /* @__PURE__ */ (0, import_react58.createElement)("span", { className: `es-chip${state.integration.fetchIntegrated ? " is-on" : ""}` }, /* @__PURE__ */ (0, import_react58.createElement)(Wrench, { size: 14, "aria-hidden": "true" }), t.integration.fetch, " \xB7 ", state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native)) : null)), /* @__PURE__ */ (0, import_react58.createElement)(Button, { variant: "secondary", size: "md", onClick: onOpen }, t.embed.open, /* @__PURE__ */ (0, import_react58.createElement)(ArrowUpRight, { size: 16, "aria-hidden": "true" }))));
     }
 
     // src/client/plugin.tsx
@@ -21399,7 +21120,7 @@ window.__ModuleLoader__.load({
                 name: "easy-search-engine",
                 description: () => {
                   const lang = getLocaleId().toLowerCase().startsWith("zh") ? "zh" : "en";
-                  return lang === "zh" ? "\u5FEB\u901F\u5207\u6362\u641C\u7D22\u65B9\u5F0F\uFF08\u4FDD\u6301\u81EA\u52A8\u5373\u53EF\uFF09" : "Quickly switch the search approach (automatic suits most questions)";
+                  return lang === "zh" ? "\u5FEB\u901F\u9009\u62E9\u641C\u7D22\u65B9\u5F0F" : "Quickly choose a search approach";
                 },
                 available: () => true,
                 ui: {
@@ -21411,8 +21132,8 @@ window.__ModuleLoader__.load({
                     const current = state.settings.provider;
                     const engineById = new Map(state.engines.map((engine) => [engine.id, engine]));
                     const base = [
-                      { id: "auto", label: copy.strategy.auto, detail: copy.strategy.autoDesc },
-                      { id: "multi", label: copy.strategy.multi, detail: copy.strategy.multiDesc }
+                      { id: "auto", label: copy.strategy.auto },
+                      { id: "multi", label: copy.strategy.multi }
                     ];
                     const engineRows = state.settings.enabledEngines.map((id3) => {
                       const engine = engineById.get(id3);
@@ -21423,7 +21144,14 @@ window.__ModuleLoader__.load({
                         active: id3 === current
                       };
                     });
-                    return [...base.map((item) => ({ ...item, active: item.id === current, detail: item.id === current ? lang === "zh" ? "\u5F53\u524D" : "Current" : item.detail })), ...engineRows];
+                    return [
+                      ...base.map((item) => ({
+                        ...item,
+                        active: item.id === current,
+                        detail: item.id === current ? lang === "zh" ? "\u5F53\u524D" : "Current" : void 0
+                      })),
+                      ...engineRows
+                    ];
                   },
                   onSelect: async (option) => {
                     const id3 = String(option?.id ?? "");

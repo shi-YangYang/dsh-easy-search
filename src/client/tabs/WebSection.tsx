@@ -13,11 +13,10 @@ interface Props {
 }
 
 function SwitchRow({
-  icon, title, desc, checked, onChange, disabled = false, children,
+  icon, title, checked, onChange, disabled = false, children,
 }: {
   icon: any;
   title: string;
-  desc: string;
   checked: boolean;
   onChange: (next: boolean) => void;
   disabled?: boolean;
@@ -28,7 +27,6 @@ function SwitchRow({
       <span className="es-setting-icon" aria-hidden="true">{icon}</span>
       <div className="es-setting-copy">
         <span className="es-setting-title">{title}</span>
-        <p className="es-setting-desc">{desc}</p>
         {children}
       </div>
       <Switch checked={checked} onCheckedChange={onChange} label={title} disabled={disabled} />
@@ -41,37 +39,32 @@ export function WebSection({ t, state, draft, patchDraft, clearing, onClearCache
   const disabled = !state.writable;
   return (
     <div className="es-stack">
-      <p className="es-section-lead">{w.desc}</p>
       <div className="es-panel es-divided">
         <SwitchRow
-          icon={<Monitor size={20} />}
+          icon={<Monitor size={18} />}
           title={w.browserFetch}
-          desc={w.browserFetchDesc}
           checked={draft.browserFetch}
           onChange={(next) => patchDraft({ browserFetch: next })}
           disabled={disabled}
         />
         <SwitchRow
-          icon={<ShieldCheck size={20} />}
+          icon={<ShieldCheck size={18} />}
           title={w.parallelFetch}
-          desc={w.parallelFetchDesc}
           checked={draft.parallelFetch === "keyless"}
           onChange={(next) => patchDraft({ parallelFetch: next ? "keyless" : "off" })}
           disabled={disabled}
         />
         <SwitchRow
-          icon={<FileText size={20} />}
+          icon={<FileText size={18} />}
           title={w.extract}
-          desc={w.extractDesc}
           checked={draft.extract === "simple"}
           onChange={(next) => patchDraft({ extract: next ? "simple" : "off" })}
           disabled={disabled}
         />
         <div className="es-setting-row">
-          <span className="es-setting-icon" aria-hidden="true"><Database size={20} /></span>
+          <span className="es-setting-icon" aria-hidden="true"><Database size={18} /></span>
           <div className="es-setting-copy">
             <span className="es-setting-title">{w.cacheEnable}</span>
-            <p className="es-setting-desc">{w.cacheDesc}</p>
             <div className="es-cache-line">
               <span>{w.cacheSize(state.cacheSize)}</span>
               <Button

@@ -41,17 +41,16 @@ export function StrategySection({ lang, t, draft, patchDraft, engines }: Props) 
 
   return (
     <div className="es-stack">
-      <p className="es-section-lead">{s.desc}</p>
       <RadioCards
-        ariaLabel={s.modeLabel ?? t.sections.strategy}
+        ariaLabel={t.sections.strategy}
         value={modeValue}
         onValueChange={(next) => patchDraft({
           provider: next === "single" ? (singleValue || "auto") : next,
         })}
         options={[
-          { value: "auto", title: s.auto, desc: s.autoDesc, icon: <Sparkles size={20} /> },
-          { value: "multi", title: s.multi, desc: s.multiDesc, icon: <Layers size={20} /> },
-          { value: "single", title: s.single, desc: s.singleDesc, icon: <Search size={20} /> },
+          { value: "auto", title: s.auto, icon: <Sparkles size={19} /> },
+          { value: "multi", title: s.multi, icon: <Layers size={19} /> },
+          { value: "single", title: s.single, icon: <Search size={19} /> },
         ]}
       />
       {modeValue === "single" ? (
@@ -67,9 +66,7 @@ export function StrategySection({ lang, t, draft, patchDraft, engines }: Props) 
         </div>
       ) : null}
 
-      <Section title={s.fallbackTitle} summary={s.fallbackCount(draft.fallbackOrder.length)}>
-        <p className="es-section-lead">{s.fallbackDesc}</p>
-        <p className="es-hint es-hint--block">{s.fallbackHint}</p>
+      <Section title={s.fallbackTitle}>
         <ol className="es-order-list">
           {draft.fallbackOrder.map((id, index) => {
             const on = enabled.has(id);

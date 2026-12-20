@@ -334,7 +334,6 @@ export function EasySearchApp({ localeId }: EasySearchAppProps) {
                   <h1 className="es-title">{t.brand}</h1>
                   <span className="es-version">{t.version(state.version)}</span>
                 </div>
-                <p className="es-tagline">{t.tagline}</p>
               </div>
             </div>
             <div className="es-head-actions">
