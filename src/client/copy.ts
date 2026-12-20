@@ -128,7 +128,7 @@ export const COPY = {
       desc: "这些能力默认全部开启，模型会在合适的时候自己使用，不需要逐个选择。只有想减少某个能力时再关闭。",
       capabilitiesTitle: "可用能力",
       toolboxTitle: "精简工具列表",
-      toolboxDesc: "只给模型一个总入口，由它按需调用其他能力。通常保持关闭即可；工具很多或上下文空间紧张时再打开。",
+      toolboxDesc: "只给模型一个总入口，由它按需调用其他能力。通常保持关闭即可；能同时提供的内容有限时再打开。",
       toolboxBadge: "精简",
       turnOn: (name: string) => `开启 ${name}`,
       turnOff: (name: string) => `关闭 ${name}`,

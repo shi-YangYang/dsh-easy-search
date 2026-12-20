@@ -46,11 +46,11 @@ export function PluginSummary({ localeId, onOpen }: { localeId: string; onOpen: 
               <div className="es-summary-chips">
                 <span className={`es-chip${state.integration.searchIntegrated ? " is-on" : ""}`}>
                   <Search size={14} aria-hidden="true" />
-                  web_search · {state.integration.searchIntegrated ? t.integration.integrated : t.integration.native}
+                  {t.integration.search} · {state.integration.searchIntegrated ? t.integration.integrated : t.integration.native}
                 </span>
                 <span className={`es-chip${state.integration.fetchIntegrated ? " is-on" : ""}`}>
                   <Wrench size={14} aria-hidden="true" />
-                  web_fetch · {state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native}
+                  {t.integration.fetch} · {state.integration.fetchIntegrated ? t.integration.integrated : t.integration.native}
                 </span>
               </div>
             ) : null}
