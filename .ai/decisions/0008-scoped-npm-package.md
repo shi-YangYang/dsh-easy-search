@@ -25,4 +25,5 @@ npm 的相似名称保护不接受 `dsh-easy-search`，但 `@shi-yangyang/dsh-ea
 ## Consequences
 
 - npm 页面、安装命令与文档使用 `@shi-yangyang/dsh-easy-search`；产品标题仍为 Easy-Search，仓库名仍为 `dsh-easy-search`。
-- DSH 本地 link profile 若旧安装以非作用域名登记，需要按新包名重新 link/安装后才能通过 npm 同款入口加载；发布后需在干净 profile 实装验证。
+- DSH 本地 link profile 若旧安装以非作用域名登记，需要按新包名重新 link/安装后才能通过 npm 同款入口加载。实际升级中 Desktop 旧依赖别名 `dsh-easy-search` 请求旧 client module id 而报 `loaded without registering "dsh-easy-search"`；已通过 `plugin_manager` 移除旧别名并从 npm 安装 `@shi-yangyang/dsh-easy-search@0.1.0` 迁移 profile，隔离 npm profile 实机加载验证正常。
+- npm 首次公开发布时因名称近似策略拒绝非作用域名称；最终以作用域包 `@shi-yangyang/dsh-easy-search@0.1.0` 发布成功，市场 PR #24774 随后合并上架。
