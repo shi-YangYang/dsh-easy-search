@@ -137,7 +137,7 @@ SearXNG 与 Degoog 需要你在 **高级设置 → 专家选项** 里填写自�
 
 ## 开发
 
-要求 Node.js ≥ 22.18、pnpm，以及 DSH 0.3.x。
+要求 Node.js ≥ 22.18、pnpm，以及 DSH 0.4.x（当前验证 0.4.0-rc.1；兼容范围 `^0.4.0-rc.1`）。
 
 ```bash
 pnpm install

@@ -264,6 +264,7 @@ for (const path of ["README.md", "README.zh-CN.md"]) {
     ? ["./assets/screenshot-en.png", "./assets/preview-en.svg"]
     : ["./assets/screenshot.png", "./assets/preview.svg"];
   if (!text.includes("DSH-0.4.x")) fail(`${path}: DSH compatibility badge must match the verified 0.4.x range`);
+  if (/0\.3\.x/.test(text)) fail(`${path}: DSH requirements must not advertise 0.3.x compatibility`);
   for (const asset of wantedAssets) {
     if (!text.includes(`](${asset})`)) fail(`${path}: localized image ${asset} is not referenced`);
   }
