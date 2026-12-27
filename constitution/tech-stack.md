@@ -3,7 +3,7 @@
 ## 运行环境
 
 - Node.js `>=22.18`，ES Modules。
-- DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`；当前验证版本为 DSH Desktop `0.3.0-rc.4`。
+- DeepSeek Harness `^0.4.0-rc.1`（0.4.x）；当前验证版本为 DSH Desktop `0.4.0-rc.1`；插件发布版本 `0.1.1`。
 - 包管理器：`pnpm`（仅用于依赖与打包；不引入宿主未使用的框架）。
 
 ## Host 端

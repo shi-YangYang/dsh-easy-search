@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](./LICENSE)
 
-[![DSH 0.3.x](https://img.shields.io/badge/DSH-0.3.x-2563eb?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH 0.4.x](https://img.shields.io/badge/DSH-0.4.x-2563eb?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-06b6d4?style=flat-square)](./docs/DETAIL.en.md)
 

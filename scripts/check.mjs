@@ -18,6 +18,9 @@ if (!manifest.author?.includes("小洋") || !manifest.author?.includes("shi-Yang
 if (manifest.license !== "MIT") fail("license must be MIT");
 if (!manifest.dsh?.bundle?.patch) fail("dsh.bundle.patch missing");
 if (manifest.dsh?.client?.platform !== "web") fail("dsh.client.platform must be web");
+if (manifest.engines?.dsh !== "^0.4.0-rc.1" || manifest.dsh?.engines?.dsh !== manifest.engines.dsh) {
+  fail("engines.dsh and dsh.engines.dsh must both declare the verified ^0.4.0-rc.1 range");
+}
 const versionSource = read("lib/version.js");
 const runtimeVersion = versionSource.match(/export const PACKAGE_VERSION = "([^"]+)";/)?.[1];
 if (!runtimeVersion || runtimeVersion !== manifest.version) {
@@ -257,6 +260,7 @@ for (const path of ["README.md", "README.zh-CN.md"]) {
   const wantedAssets = path === "README.md"
     ? ["./assets/screenshot-en.png", "./assets/preview-en.svg"]
     : ["./assets/screenshot.png", "./assets/preview.svg"];
+  if (!text.includes("DSH-0.4.x")) fail(`${path}: DSH compatibility badge must match the verified 0.4.x range`);
   for (const asset of wantedAssets) {
     if (!text.includes(`](${asset})`)) fail(`${path}: localized image ${asset} is not referenced`);
   }

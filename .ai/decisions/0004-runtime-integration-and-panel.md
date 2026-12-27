@@ -1,5 +1,7 @@
 # Decision: 原生接管、抓取层级与控制面板实现
 
+> 后续变更：DSH 0.4.0-rc.1 升级后已复验相同的 `ctx.web`、`ctx.settings`、`ctx.tools`、`ctx.slots` 接口与面板接入，见 `0009-dsh-0.4-upgrade.md`。
+
 ## Context
 
 DSH 0.3.0-rc.4 的 `web` provider 选择保存在 volatile config ref 中，写入必须经过
