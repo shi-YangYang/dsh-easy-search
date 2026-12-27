@@ -162,6 +162,9 @@ for (const rel of [...new Set(files)]) {
   if (generated.has(rel) || binaryExt.has(extname(rel))) continue;
   if (rel === "pnpm-lock.yaml") continue;
   const text = readFileSync(resolve(root, rel), "utf8");
+  if (/(?:inject|get|set|provide|isolate|intercept)\s*(?:\?\.)?\(\s*\[?\s*["'](?:remote\.|connection\.authentication|uiSession\.)[^"']*["']/.test(text)) {
+    fail(`${rel}: legacy dotted Cordis associated service key; use the DSH 0.4 colon form`);
+  }
   if (bannedBrand.test(text)) fail(`${rel}: upstream project identifier found`);
   if (bannedEngines.test(text)) fail(`${rel}: paid engine identifier found`);
   if (bannedLegacy.test(text)) fail(`${rel}: legacy project fingerprint found`);

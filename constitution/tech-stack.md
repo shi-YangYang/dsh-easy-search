@@ -10,7 +10,7 @@
 
 - 目录：`lib/`。
 - 入口：`lib/index.js`。
-- 复用 DSH Host 服务：`ctx.web`、`ctx.tools`、`ctx.systemPrompt`、`ctx.settings`、`ctx.webServer`、`ctx.commands`、`ctx.connection`。
+- 复用 DSH Host 服务：`ctx.web`、`ctx.tools`、`ctx.systemPrompt`、`ctx.settings`、`ctx.webServer`、`ctx.commands`、`ctx.connection`；`ctx.inject()` 的关联服务键使用 DSH 0.4 冒号形式（如 `connection:authentication`）。
 - 依赖：`@deepseek-ai/schemastery`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/dsh-web-fetch-http`（复用原生匿名 HTTP 抓取器）。
 - 不读取 `ctx.credentials`，不保存或解析搜索 API Key。
 
