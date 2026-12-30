@@ -18,8 +18,8 @@ if (!manifest.author?.includes("小洋") || !manifest.author?.includes("shi-Yang
 if (manifest.license !== "MIT") fail("license must be MIT");
 if (!manifest.dsh?.bundle?.patch) fail("dsh.bundle.patch missing");
 if (manifest.dsh?.client?.platform !== "web") fail("dsh.client.platform must be web");
-if (manifest.engines?.dsh !== "^0.4.0-rc.1" || manifest.dsh?.engines?.dsh !== manifest.engines.dsh) {
-  fail("engines.dsh and dsh.engines.dsh must both declare the verified ^0.4.0-rc.1 range");
+if (manifest.engines?.dsh !== "^0.4.0-rc.2" || manifest.dsh?.engines?.dsh !== manifest.engines.dsh) {
+  fail("engines.dsh and dsh.engines.dsh must both declare the verified ^0.4.0-rc.2 range");
 }
 const versionSource = read("lib/version.js");
 const runtimeVersion = versionSource.match(/export const PACKAGE_VERSION = "([^"]+)";/)?.[1];

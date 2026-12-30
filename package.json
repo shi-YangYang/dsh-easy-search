@@ -1,6 +1,6 @@
 {
   "name": "@shi-yangyang/dsh-easy-search",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Easy-Search：免费免 Key 的 DSH 多引擎搜索、网页抓取与研究工具面板，融合原生 web_search / web_fetch。",
   "type": "module",
   "main": "lib/index.js",
@@ -64,14 +64,14 @@
   },
   "engines": {
     "node": ">=22.18",
-    "dsh": "^0.4.0-rc.1"
+    "dsh": "^0.4.0-rc.2"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.3.0",
-    "@deepseek-ai/dsh-settings": "^0.4.0-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.4.0-rc.1",
-    "@deepseek-ai/dsh-web": "^0.4.0-rc.1",
-    "@deepseek-ai/dsh-web-fetch-http": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-settings": "^0.4.0-rc.2",
+    "@deepseek-ai/dsh-tools": "^0.4.0-rc.2",
+    "@deepseek-ai/dsh-web": "^0.4.0-rc.2",
+    "@deepseek-ai/dsh-web-fetch-http": "^0.4.0-rc.2",
     "@deepseek-ai/schemastery": "^3.21.0"
   },
   "peerDependenciesMeta": {
@@ -83,8 +83,8 @@
     "@deepseek-ai/schemastery": { "optional": true }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-web-fetch-http": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-web-fetch-http": "0.4.0-rc.2",
     "@deepseek-ai/schemastery": "^3.21.0",
     "@radix-ui/react-collapsible": "^1.2.6",
     "@radix-ui/react-radio-group": "^1.5.6",
@@ -110,7 +110,7 @@
       ]
     },
     "engines": {
-      "dsh": "^0.4.0-rc.1"
+      "dsh": "^0.4.0-rc.2"
     }
   }
 }

@@ -137,7 +137,7 @@ Environment overrides: `EASY_SEARCH_CACHE_DIR` for the research cache directory 
 
 ## Development
 
-Requires Node.js ≥ 22.18, pnpm and DSH 0.4.x (verified on 0.4.0-rc.1; compatible range `^0.4.0-rc.1`).
+Requires Node.js ≥ 22.18, pnpm and DSH 0.4.x (verified on 0.4.0-rc.2; compatible range `^0.4.0-rc.2`).
 
 ```bash
 pnpm install

@@ -61,7 +61,7 @@
 - npm 包名 `@shi-yangyang/dsh-easy-search`（npm 因名称近似拒绝非作用域 `dsh-easy-search`），仓库名与插件 ID 仍为 `dsh-easy-search`；MIT 许可证，权利人为「小洋 (shi-YangYang)」。
 - 源文件、产物、文档与元数据中不得出现上游包名、作者、仓库 URL、旧配置/命令名或旧问题编号痕迹；英文短语 `free search` 仅允许出现在普通描述中。
 - 提供 `icon.svg`、`assets/banner.svg`、`docs/DETAIL.md` 与中文详情图、真实控制面板截图、英文 `README.md` 与 `README.zh-CN.md`。
-- 推送 GitHub `main`；发布 npm 公开包 `@shi-yangyang/dsh-easy-search`（初代 `0.1.0`，DSH 0.4 兼容更新 `0.1.1`）；向 dsh-market 的收录仓库提交 PR（含插件详情主图）。
+- 推送 GitHub `main`；发布 npm 公开包 `@shi-yangyang/dsh-easy-search`（初代 `0.1.0`，DSH 0.4 兼容更新 `0.1.1`、`0.1.2`）；向 dsh-market 的收录仓库提交 PR（含插件详情主图）。
 
 ## 边界条件
 
@@ -73,14 +73,14 @@
 
 ## 技术约束
 
-- Node >=22.18；DSH 0.4.0-rc.1；ESM。
+- Node >=22.18；DSH 0.4.0-rc.2；ESM。
 - Client 只能通过 `window.__ModuleLoader__.load` 注册，不导入 DSH Client 内部包。
 - Host 不访问 `ctx.credentials`；不得存在付费 API 客户端模块。
 - 单文件保持职责单一，入口只做编排。
 
 ## 兼容性要求
 
-- 兼容 DSH Desktop 0.4.0-rc.1 及 `^0.4.0-rc.1` 覆盖的 0.4.x 系列；不再声明 0.3.x 兼容。
+- 兼容 DSH Desktop 0.4.0-rc.2 及 `^0.4.0-rc.2` 覆盖的 0.4.x 系列；不再声明 0.3.x 兼容。
 - 旧上游配置值 `ddg` / `fs-quality-fetch` 自动迁入 `easy-search`；用户自定义的其他提供方保持不变。
 - 不改变 DSH 原生 `web_search` / `web_fetch` 的输入输出契约。
 
