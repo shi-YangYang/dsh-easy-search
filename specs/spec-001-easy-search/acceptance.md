@@ -5,6 +5,8 @@ PASS
 
 历史记录：首轮验收 FAIL（原生选择持久化、工具独立开关、缓存语义、浏览器 SSRF、残留指纹、Token 与本地化素材），多轮返工后由独立验收 Agent 复验 `be42c3c` PASS。随后用户反馈组件库、输入框尺寸、字号与小白化问题，界面在 `c839f36`、`42afefd`、`68c1ac6` 重构；独立验收在 `68c1ac6` 发现下拉裁切等 4 项问题，`0224485` 修复后复验 PASS。用户继续反馈“解释性小字和 title 还是多，去掉”，`809df3d`、`fccf905` 完成极简重构；独立验收在 `fccf905` 发现未接通首屏双按钮、预览 SVG 推广脚注、静态检查绕过及测试汇总语言残留 4 项问题，返工提交 `2ed33aa` 修复后，由新的独立验收 Agent 复验 **PASS**。用户随后询问为何产品名为“小洋 Easy Search”，要求直接叫 `Easy-Search`；`012f6c0` 将全部可见产品名统一为 **`Easy-Search`**，由新的独立验收 Agent 复验 **PASS**。用户再要求将初代版本定为 **v0.1.0** 并完成提交、推送、npm 发布与插件市场上架（PR 附图）；`78f4e5b` 将 manifest、运行时版本常量、测试 fixture 与真实截图统一到 v0.1.0 并推送。独立验收在 `78f4e5b` 发现 7 个文件 8 处首方出站 User-Agent 仍自称 `dsh-easy-search/1.0`；`2611bdd` 新增 `lib/version.js` 单一常量、所有 UA 由 `PACKAGE_VERSION` 派生并在 `scripts/check.mjs` 固化版本一致性检查，由新的独立验收 Agent 复验 **PASS**。用户随后完成 npm 登录与发布授权：首次发布因 npm 名称近似策略 E403 拒绝非作用域名，`2211bd1` 将 npm 包名、`cordis.patch.yml` 行名与 client wrapper id 统一为作用域包 **`@shi-yangyang/dsh-easy-search`**；公开 npm 包 `@shi-yangyang/dsh-easy-search@0.1.0` 已发布并通过注册表、tarball 摘要及全新 DSH profile 安装验证，独立复验 **PASS**（无阻塞缺陷，Required Rework：无）；市场 PR #24774 已更新主图、描述与 npm 信息；独立验收在 `2211bd1` 复验 PASS。市场 PR #24774 随后于 `2026-12-20T17:05:06Z` 通过 `check`、`18:26:16Z` 通过 `Submission gate`，于 `19:46:03Z` 由维护者 fkysly 合并（merge commit `bd823e037cffe8815fa693b82cc96890979df394`），`main` 数据条目已确认存在。用户随后在 Desktop 遇到旧 profile 依赖别名 `dsh-easy-search` 与新作用域包 client wrapper id 不一致导致的页面同步错误；已用 `plugin_manager` 移除旧别名并从 npm 重新安装 `@shi-yangyang/dsh-easy-search@0.1.0` 迁移 Desktop profile，隔离 npm profile 实机验证客户端正常加载且无报错。用户于 2026-12-27 报告 DSH 升级并同步更新插件：当前 DSH Desktop 为 `0.4.0-rc.1`，旧 `0.1.0` 因 `engines.dsh <0.4.0-0` 被拒绝。`da06a1c` 将插件版本升到 **`0.1.1`**，将 `engines.dsh`、`dsh.engines.dsh`、peer/dev 依赖与锁定文件升级到 `^0.4.0-rc.1`（Cordis `^4.3.0`、Schemastery `^3.21.0`），刷新四张 v0.1.1 截图并更新 README 的 DSH 0.4.x 声明。首轮独立复验 `reviewer13` 发现两个返工项：桥接认证上下文仍用旧式关联服务键 `connection.authentication`（改为 `connection:authentication` 并加检查），以及 tools 截图未显示版本（`1cd4629` 重新截图）；`reviewer14` 复核代码与实机通过但又发现 README 开发要求仍写 0.3.x 与决策末句笔误（`f29531b` 修正并加 README 检查）；新的独立复验 `reviewer15` 结论 **PASS**（49 tests、check、80 文件 pack 全部通过，Required Rework：无）。当前最终代码基线为 `f29531b`。用户完成 npm 登录与发布 OTP 后，`@shi-yangyang/dsh-easy-search@0.1.1` 于 `2026-12-27T15:00:17Z` 在 npm 成功发布，`dist-tags.latest=0.1.1`；公开 tarball HTTP 200、954,267 bytes、80 文件，shasum 与 integrity 和本地 pack 完全一致，并在全新隔离 DSH `0.4.0-rc.1` profile 从 npm 安装成功；Desktop profile 已切回正式 npm `0.1.1` 并启用。
 
+用户于 2026-12-30 再次报告 DSH 升级并要求适配插件：运行版本为 DSH Desktop `0.4.0-rc.2`。`86837a1` 将插件补丁版本升到 **`0.1.2`**，`engines.dsh` 与 `dsh.engines.dsh` 改为 `^0.4.0-rc.2`，DSH peer/dev 依赖与锁定文件对齐 `0.4.0-rc.2`，刷新四张 v0.1.2 截图并更新 README、Spec、技术栈与 Decision 0010；业务代码未改。独立验收 `reviewer16` 结论 **PASS**（49 tests、check、构建、80 文件 pack、四张截图与隔离 DSH rc.2 实机全部通过，无 Required Rework）。当前最终代码基线为 `86837a1`。
+
 ## Spec Coverage
 
 | 验收项 | 结果 | 证据 |
@@ -18,6 +20,7 @@ PASS
 | F4 下拉与文案一致性 | 通过 | 六个分组全部展开时，结果过滤/搜索语言/界面语言/搜索地区 Bing/给模型的说明语言五个下拉的选项均以真实鼠标中心命中并成功选择，位于视口内且无遮挡。测试汇总保存结构化 `{ok,tested}`，按当前界面语言格式化：中文“可用 1 / 1” → English“1 of 1 available” → 撤销回中文。中英文 `copy.ts` 各 129 个叶子键集合一致且无未使用键；内嵌摘要只保留品牌、两项状态与打开按钮，斜杠命令只保留选项名称与当前标记。 |
 | F5 品牌与发布 | 通过（GitHub + npm + 插件市场公开交付） | 产品显示名统一为 `Easy-Search`；npm 公开包名 `@shi-yangyang/dsh-easy-search@0.1.0`，GitHub 仓库/插件 ID 保持 `dsh-easy-search`，命令/命名空间不变。MIT，作者与版权仍署名小洋 (shi-YangYang)。品牌素材、双语详情、双语 README（安装命令已更新为 `dsh plugin --profile desktop add @shi-yangyang/dsh-easy-search`）、四张 2880×2080 极简真实截图、`screenshots.json`、中英文极简预览 SVG 完整。最终 `npm pack --dry-run --ignore-scripts --json` 为 `@shi-yangyang/dsh-easy-search@0.1.0`、80 个文件、929,170 bytes（解包 2,105,242 bytes），与公开 tarball 逐字节一致；市场 PR #24774 含 YAML、主图与 npm 信息，`check` 与 `Submission gate` 均通过并于 `2026-12-20T19:46:03Z` 合并上架（merge commit `bd823e037cffe8815fa693b82cc96890979df394`）；上游 `main` 的 `data/plugins/shi-YangYang__dsh-easy-search.yml` 已确认存在。 |
 | F5 DSH 0.4 适配 | 通过（v0.1.1） | 运行版本 DSH `0.4.0-rc.1`；`engines.dsh` 与 `dsh.engines.dsh` 为 `^0.4.0-rc.1`；认证注入键为 `connection:authentication`；版本/测试/构建/打包/四张截图与隔离 DSH 实机全部通过，独立终验 PASS；npm 公开包 `@shi-yangyang/dsh-easy-search@0.1.1` 已发布（latest=0.1.1，tarball 954,267 bytes/80 文件，shasum `8bc472c72a0e755c7282df200280d6a6635f3bb5`），隔离 DSH 0.4 从 npm 安装成功，Desktop profile 使用正式 npm `0.1.1` 并已启用。 |
+| F5 DSH 0.4.0-rc.2 适配 | 通过（v0.1.2，待 npm 发布） | 运行版本 DSH `0.4.0-rc.2`；`engines.dsh` 与 `dsh.engines.dsh` 为 `^0.4.0-rc.2`；依赖与锁定文件对齐 rc.2； `node --test` 49 pass、`check.mjs` 通过、两次构建均为 907,657 bytes/SHA-256 `201c151f…`，pack 为 80 文件/954,425 bytes（解包 2,128,874 bytes）、shasum `8fb7bad24db6c0c973a71672c0d0aaf292a5cee6`；四张真实 2880×2080 截图均显示 `v0.1.2`；隔离 rc.2 实机面板、11 工具、18 引擎、认证桥接 200、真实搜索成功、斜杠命令可用且 console/page/HTTP 错误为 0；独立验收 PASS。 |
 
 ### 本轮极简返工闭环
 
@@ -79,6 +82,15 @@ PASS
 - **独立验收返工闭环**：`reviewer13` 首轮 **FAIL**（P2 旧服务键、P3 tools 截图隐藏版本）→ `1cd4629` 修复；`reviewer14` 第二轮 **FAIL**（仅 README 开发要求 0.3.x 与 Decision 4.x 笔误，代码/截图/实机均通过）→ `f29531b` 修复；`reviewer15` 终验 **PASS**，明确无阻塞问题、Required Rework：无。
 - **npm 发布与安装状态**：用户重新完成 npm 网页登录及发布 OTP 后，`npm publish --access public` 于 `2026-12-27T15:00:17Z` 发布 `@shi-yangyang/dsh-easy-search@0.1.1`；公开 registry `dist-tags.latest=0.1.1`，tarball HTTP 200、954,267 bytes、80 文件、解包 2,127,816 bytes，shasum `8bc472c72a0e755c7282df200280d6a6635f3bb5`、integrity `sha512-3penhj/+HuuMWos0EJxveFc8CDOh80MvP8+reoee7CTyQqCU3xcY7sSpWXbMx2yUwRLmeA0nB0EZa+fdb8N5RA==` 与本地 pack 一致；解包核对版本 `0.1.1`、engines `^0.4.0-rc.1`、`connection:authentication`、四张 2880×2080 截图和 `lib/version.js`。全新隔离 DSH `0.4.0-rc.1` profile 执行 `dsh plugin --profile web add @shi-yangyang/dsh-easy-search@0.1.1` 退出 0，确认从 npm 安装到 0.1.1。Desktop 经 `plugin_manager` 移除本地 link 后安装 `@shi-yangyang/dsh-easy-search@0.1.1`，返回 `enabled:true`、`application:applied`、`warnings:[]`；桌面 profile 依赖与安装包版本均为 0.1.1，工具恢复激活。Git 已推送至 `3936bf6`（本次文档提交后为新的 HEAD）。
 
+### DSH 0.4.0-rc.2 与 v0.1.2 适配验收（2026-12-30）
+
+- **版本与升级指南审核**：运行中的 `@deepseek-ai/dsh` 为 `0.4.0-rc.2`（安装位置为 `/Applications/DeepSeek Harness.app/Contents/Resources/app/dsh/node_modules/@deepseek-ai/dsh`）。升级索引以 `v<T>` 表示离开 vT 的相邻指南：包内没有 `v0.4.0-rc.1` 目录，未记录 rc.1→rc.2 的额外 Breaking；`v0.4.0-rc.2/new-text-file-permissions` 描述的新文本文件默认 `0644` 权限变更仅涉及 `write`/`apply_patch`/`ctx.fs.writeText`，插件不调用这些接口（使用 Node `node:fs` 的缓存/冷却/临时目录，自行管理权限），不受影响。
+- **变更范围**：`package.json.version`、`lib/version.js`（`PACKAGE_VERSION`）、桥接默认版本与 `tests/bridge.test.js` fixture 统一 `0.1.2`；`engines.dsh` 与 `dsh.engines.dsh` 为 `^0.4.0-rc.2`；peerDependencies 对齐 `@deepseek-ai/dsh-settings`/`dsh-tools`/`dsh-web`/`dsh-web-fetch-http` `^0.4.0-rc.2` 与 Cordis `^4.3.0`、Schemastery `^3.21.0`；devDependencies 升级到 DSH tools/web-fetch-http `0.4.0-rc.2`；`pnpm-lock.yaml` 与 `pnpm-workspace.yaml` 供应链豁免同步；`scripts/check.mjs` 的精确 engines 断言改为 `^0.4.0-rc.2`。中英文 README、Spec、技术栈更新当前验证版本与兼容范围，新增 Decision 0010，Decision 0009 标注后续变更。`lib/index.js` 等业务代码、`client/client.js` 均未改（构建哈希不变）。
+- **自动验证**：`node --test tests/*.test.js` **49 pass / 0 fail**；`node scripts/check.mjs` 通过；连续两次 `node scripts/build-client.mjs` 均为 **907,657 bytes**、SHA-256 `201c151f8c44ebc0d4a298ef1a48d246627aff1506d096a2b7978dce1576be02`；`npm pack --dry-run --ignore-scripts --json` 为 `@shi-yangyang/dsh-easy-search@0.1.2`、**80 个文件**、**954,425 bytes**（解压 **2,128,874 bytes**）、shasum `8fb7bad24db6c0c973a71672c0d0aaf292a5cee6`、integrity `sha512-ntPebrOqta9ymgWh1rHCMM/bi6Srjs71fMEYx24a2aaylqq4M3RI6XrvJ6tK24RtCN8gevav8VNCodfOlNAZqw==`；实际 tgz 安装到隔离 rc.2 profile 退出 0。
+- **隔离实机（链接与 tarball）**：DSH `0.4.0-rc.2` 全新 `DSH_HOME` Web profile，启动后侧栏显示 Easy-Search，面板实际显示 `Easy-Search / v0.1.2 / 已经准备好了 / 已接通 / 10 个来源可用`；认证后 `GET /api/easy-search/state` HTTP 200（未认证 401），`version=0.1.2`、11 个工具、18 个引擎、`integration.fullyIntegrated=true`（搜索与抓取均 `easy-search`）；真实点击“测试一下搜索”返回 200 并显示“搜索正常，已经能找到结果。”；`/easy-search` 菜单同时列出 `easy-search` 与 `easy-search-engine`，选择后成功打开面板；全程 console/page/HTTP 错误为 0。四张截图均为真实 PNG、2880×2080，全部可见 `Easy-Search / v0.1.2`（tools 截图滚动位置 0，标题栏与 11 个工具首屏可见）。
+- **独立验收**：`reviewer16` 审核 rc.2 指南、源码 diff、锁文件、四张截图、自动检查与独立隔离 rc.2 实机；Result **PASS**，Required Rework：无。回归提示：`check.mjs` 只精确锁定 engines 的 rc 版本，不锁定 README 中的精确 rc 版本；本次已人工核对文档一致。
+- **发布/Desktop 状态**：截至验收时 npm 本机凭据仍 E401，`0.1.2` 尚待重新登录后发布（npm 公开 `latest` 仍为 `0.1.1`）；Desktop profile 曾尝试安装本地 0.1.2 时出现 DSH 运行进程内旧的 rc.1 依赖解析路径缓存导致激活失败，正在最终发布后按正式 npm 包处理/重启桌面宿主。Git 已推送 `86837a1`。
+
 ## Issues
 
 无阻塞代码缺陷；独立验收无其他真实功能缺陷。外部交付状态（最终状态，2026-12-21T02:26Z UTC 复核）：
@@ -86,6 +98,7 @@ PASS
 - dsh-market：PR https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24774 **已合并上架**（`MERGED` at `2026-12-20T19:46:03Z`，mergedBy `fkysly`，merge commit `bd823e037cffe8815fa693b82cc96890979df394`）；`check` 与 `Submission gate` 均 SUCCESS，数据条目已进入上游 `main`。
 - DSH Desktop：旧本地 link 别名迁移已完成，Desktop profile 现安装 scoped npm 包 0.1.0；如果当前页面仍显示旧的同步错误条，点击“重试本页面同步”或刷新页面即可加载新模块。全新 npm profile 实机加载已验证正常。
 - npm `0.1.1`：**已发布**并公开可下载，`dist-tags.latest=0.1.1`，tarball 与本地 pack 逐字节摘要一致；Desktop profile 已从本地链接切回正式 npm `0.1.1`，无需继续保留开发链接。
+- npm `0.1.2`：2026-12-30 验收时本机 `npm whoami` E401，发布待用户重新登录；npm 公开 `latest` 仍为 `0.1.1`。
 - 外部免费引擎可能限流、反爬或调整接口；插件通过回退、冷却与诊断呈现降级，不将其视为全部实时可用保证。
 
 ## Regression Risks
@@ -94,6 +107,8 @@ PASS
 - `check.mjs` 是静态启发式：能拦截已列旧 helper 类、直接 JSX `hint`/`summary` 赋值与旧推广脚注，但不能识别全新中性类名或间接变量传入的说明文案；本轮仓库不存在这种情况，后续评审需继续判断必要标签与说明文字边界。
 - 下拉层级仍依赖目标 DSH 0.4.x / Chromium 110+ 的 `:has()`；当前真实命中正常。
 - DSH 0.4 小版本仍可能调整关联服务键或客户端注入；每次升级须重读安装版升级指南、复验真实 DSH Web，不能仅依赖静态检查。
+- `v0.4.0-rc.2/new-text-file-permissions` 属于 rc.2 之后变更，下次升级需复核文件权限表面；本插件未使用 `ctx.fs.writeText`。
+- DSH 进程在插件原地换源/升级后可能保留旧虚拟存储解析路径；遇到仅 Desktop 热重载失败、隔离新进程正常时，重启桌面宿主清除模块缓存即可。
 - 并发缓存边界：禁用前已发起、重新启用后才完成的在途搜索在低概率下可能写回缓存；当前需求路径已覆盖，如后续需要严格并发隔离可加入缓存策略代际号。
 - npm 名称相似性策略、市场仓库侧 CI 队列与维护者合并不由插件代码控制；PR 过夜仍 open 时可查看审核状态。
 
